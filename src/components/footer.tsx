@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
           <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
             <BrandMark asLink variant="full" inverted className="w-[180px] sm:w-[200px]" ariaLabel="Triads Future home" />
             <p className="text-sm text-[#a1a1aa] max-w-[45ch] leading-relaxed">
-              We partner with ambitious companies to build high-performance web systems, automate critical operations, and drive measurable customer acquisition.
+              A digital marketing and creative agency helping businesses grow through strategy, content, branding, web development and smart automation. Based in Thiruvananthapuram, Kerala, India.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/solutions" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
-                  Solutions
+                  Services
                 </Link>
               </li>
               <li>
@@ -55,32 +55,47 @@ export const Footer: React.FC = () => {
           {/* 3. Solutions / Capabilities Column */}
           <div className="flex flex-col gap-4">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">
-              Solutions
+              Services
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/solutions#custom-web-applications" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
-                  Custom Web Applications
+                <Link href="/solutions#digital-marketing-strategy" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  Marketing Strategy
                 </Link>
               </li>
               <li>
-                <Link href="/solutions#process-automation" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
-                  Process Automation
+                <Link href="/solutions#social-media-marketing" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  Social Media Marketing
                 </Link>
               </li>
               <li>
-                <Link href="/solutions#brand-architecture" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
-                  Brand Architecture
+                <Link href="/solutions#performance-advertising" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  Performance Advertising
                 </Link>
               </li>
               <li>
-                <Link href="/solutions#high-performance-websites" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
-                  High-Performance Websites
+                <Link href="/solutions#seo" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  Search Engine Optimization
                 </Link>
               </li>
               <li>
-                <Link href="/solutions#growth-infrastructure" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
-                  Growth Infrastructure
+                <Link href="/solutions#content-marketing-video" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  Content &amp; Video Production
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions#branding-creative" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  Branding &amp; Creative
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions#website-development" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  Website Development
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions#ai-automation" className="text-[#a1a1aa] hover:text-white transition-colors fz-link-underline">
+                  AI &amp; Automation
                 </Link>
               </li>
             </ul>

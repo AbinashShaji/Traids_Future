@@ -7,8 +7,8 @@ import { SectionWrapper } from "../../components/section-wrapper";
 import { Container } from "../../components/container";
 
 export const metadata: Metadata = {
-  title: "Our Work — Triads Future",
-  description: "Explore selected case studies and digital systems built by Triads Future for ambitious companies.",
+  title: "Our Work — Triads Future | Ideas in Action",
+  description: "Explore selected client projects, brand campaigns, and digital platforms delivered by Triads Future for growing businesses.",
 };
 
 export default async function WorkPage() {

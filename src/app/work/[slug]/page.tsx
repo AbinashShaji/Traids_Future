@@ -262,14 +262,14 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               Start A Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
-              Ready for similar results in your business?
+              Ready to move your brand forward?
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
-              Book an introductory 30-minute call. We will review your current software and explain how custom tools can save you time and overhead.
+              Tell us about your business, what you want to improve, and what you&apos;re planning. We will help you explore the right next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
-                Book a Strategy Call
+                Let&apos;s Talk About Your Project
               </ButtonLink>
               <ButtonLink href="/work" variant="outline" size="lg" className="w-full sm:w-auto">
                 Back to All Projects

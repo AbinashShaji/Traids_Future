@@ -8,7 +8,7 @@ import { Container } from "../../components/container";
 
 export const metadata: Metadata = {
   title: "Insights & Perspectives — Triads Future",
-  description: "Practical guides, technical perspectives, and business growth strategies from the Triads Future team.",
+  description: "Articles, guides and perspectives on digital marketing, branding, search visibility and practical business automation from Triads Future.",
 };
 
 export default async function InsightsPage() {

@@ -44,28 +44,28 @@ export default function TermsPage() {
             <section className="space-y-3">
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">1. Engagement Model</h2>
               <p>
-                Triads Future operates on structured commercial agreements defined in mutual Statements of Work (SOW). All engagements are scope- and value-based, delivered in weekly sprint cycles with transparent deliverables.
+                Triads Future operates on structured commercial agreements defined in mutual Statements of Work (SOW). All engagements are scope- and outcome-based, delivered in structured milestones with transparent deliverables.
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">2. 100% Client IP Ownership</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">2. 100% Client Deliverable Ownership</h2>
               <p>
-                Upon final settlement of engagement fees, clients retain 100% ownership of all custom software source code, design assets, database architectures, and cloud configurations developed for their project.
+                Upon final settlement of engagement fees, clients retain 100% ownership of all creative assets, branding collateral, website code, and campaign materials developed for their project.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">3. Professional Standards</h2>
               <p>
-                We build production-ready systems using proven, open-source architectures to ensure maintainability by internal developer teams without proprietary vendor lock-in.
+                We execute marketing campaigns, design systems, and digital platforms using verified industry standards to ensure long-term brand equity and sustainable growth without proprietary vendor lock-in.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">4. Confidentiality</h2>
               <p>
-                Both parties agree to treat proprietary technical and commercial data exchanged during consultations and project delivery as strictly confidential under binding non-disclosure terms.
+                Both parties agree to treat proprietary technical, creative, and commercial data exchanged during consultations and project delivery as strictly confidential under binding non-disclosure terms.
               </p>
             </section>
 
@@ -73,8 +73,8 @@ export default function TermsPage() {
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">5. Commercial Inquiries</h2>
               <p>
                 For questions regarding engagement terms or specific legal agreements, please reach out to{" "}
-                <a href="mailto:partners@triadsfuture.com" className="text-[#0a0a0a] font-medium underline hover:text-[#e11d48]">
-                  partners@triadsfuture.com
+                <a href="mailto:contact@triadsfuture.com" className="text-[#0a0a0a] font-medium underline hover:text-[#e11d48]">
+                  contact@triadsfuture.com
                 </a>.
               </p>
             </section>

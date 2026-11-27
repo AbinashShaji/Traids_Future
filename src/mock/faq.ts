@@ -1,19 +1,10 @@
 /**
  * FILE: src/mock/faq.ts
  *
- * WHAT THIS DOES:
- * Stores Frequently Asked Questions (FAQs) and their detailed answers.
+ * Frequently Asked Questions for Triads Future.
+ * Source of truth: Triads_Future_Website_Content_Development_Brief.pdf (Section 11)
  *
- * WHERE IT IS USED:
- * - Displayed on the About page (/about) in the FAQ slide.
- * - Displayed on the Contact page (/contact) below the booking form.
- *
- * HOW IT WORKS:
- * Each question has a unique `id`, `question` text, `answer` text,
- * topic `category`, and a `displayOrder` number so questions show in the right sequence.
- *
- * BEGINNER TIP:
- * When you add a new question, give it a unique ID (like "faq-007") and set `displayOrder`!
+ * Contains the 12 authoritative questions and answers specified in the client brief.
  */
 
 export interface FAQ {
@@ -28,56 +19,110 @@ export interface FAQ {
 export const faqs: FAQ[] = [
   {
     id: "faq-001",
-    question: "What kind of businesses do you work with?",
+    question: "What does Triads Future do?",
     answer:
-      "We work with startups, growing SMEs, and established businesses across a range of industries. The common thread is a business owner or director who takes their growth seriously and wants a long-term partner rather than a one-off vendor. We do not work with businesses where we cannot see a clear path to real results.",
+      "Triads Future provides digital marketing, content, creative, branding, website development, lead-generation and business automation services. We help businesses improve their digital presence and create opportunities for growth.",
     category: "General",
     displayOrder: 1,
     published: true,
   },
   {
     id: "faq-002",
-    question: "What does a Strategy Call involve?",
+    question: "Which businesses do you work with?",
     answer:
-      "A Strategy Call is a focused 45-minute conversation. We listen to your situation, understand what you are trying to achieve, and share honest thoughts on what would make the biggest difference. There is no pressure and no sales process. If we are a good fit, we will tell you how we would approach your challenge. If we are not the right partner, we will tell you that too.",
-    category: "Process",
+      "We work with startups, SMEs, manufacturers, retail brands, service businesses and organizations with different marketing and digital needs.",
+    category: "General",
     displayOrder: 2,
     published: true,
   },
   {
     id: "faq-003",
-    question: "How long does a typical engagement take?",
+    question: "Do you provide social media management?",
     answer:
-      "This depends entirely on the scope of work. A website project typically takes 6 to 10 weeks. A custom application takes 12 to 20 weeks. Automation and systems work varies based on complexity. We always provide a clear timeline at the start of every engagement and we do not begin work until the scope is agreed.",
-    category: "Process",
+      "Yes. Social media services may include strategy, content planning, creative design, captions, short-form video and publishing support. Exact scope is defined in the proposal.",
+    category: "Services",
     displayOrder: 3,
     published: true,
   },
   {
     id: "faq-004",
-    question: "Do you work with businesses outside the UK?",
+    question: "Do you run paid advertising campaigns?",
     answer:
-      "Yes. We work with businesses across the UK, Europe, and internationally. Most of our working relationships are conducted remotely. Where it makes sense, we travel to meet clients in person.",
-    category: "General",
+      "We can plan and manage paid advertising based on objectives, audience, budget and platforms. Media spend and service fees should be clearly separated in the proposal.",
+    category: "Services",
     displayOrder: 4,
     published: true,
   },
   {
     id: "faq-005",
-    question: "What is your pricing structure?",
+    question: "Can you build a website?",
     answer:
-      "We price based on the scope and value of the work rather than hours. Every engagement begins with a clear proposal that outlines deliverables, timeline, and investment. We do not charge by the hour because we believe that creates the wrong incentives. We get paid to deliver results, not to log time.",
-    category: "Pricing",
+      "Website projects can include planning, UI/UX, responsive design, development, content structure, forms and launch support. Scope depends on the project.",
+    category: "Services",
     displayOrder: 5,
     published: true,
   },
   {
     id: "faq-006",
-    question: "What happens after a project is delivered?",
+    question: "Do you provide SEO?",
     answer:
-      "We build long-term relationships. Most of our clients continue working with us after the initial project because there is always a next stage of growth. We offer ongoing retainer arrangements for businesses who want continued support, and we remain available for all past clients when they need us.",
-    category: "Working Together",
+      "SEO may include keyword research, on-page optimization, content direction and technical recommendations. SEO is ongoing and results depend on multiple factors; rankings or timelines are not guaranteed.",
+    category: "Services",
     displayOrder: 6,
+    published: true,
+  },
+  {
+    id: "faq-007",
+    question: "Can you create reels and videos?",
+    answer:
+      "Yes. Content and video services can include concepts, scripts, shoot planning, editing and creative assets, depending on agreed scope.",
+    category: "Services",
+    displayOrder: 7,
+    published: true,
+  },
+  {
+    id: "faq-008",
+    question: "How much do services cost?",
+    answer:
+      "Pricing depends on service, scope, deliverables, timeline and resources required. Contact us for a proposal based on your requirements.",
+    category: "Pricing",
+    displayOrder: 8,
+    published: true,
+  },
+  {
+    id: "faq-009",
+    question: "How do I get started?",
+    answer:
+      "Send your business details and goals through the enquiry form or WhatsApp. We’ll review your requirements and discuss a suitable next step.",
+    category: "Process",
+    displayOrder: 9,
+    published: true,
+  },
+  {
+    id: "faq-010",
+    question: "Do you work outside Kerala?",
+    answer:
+      "Yes. While we are based in Thiruvananthapuram, Kerala, we work with businesses across Kerala as well as national and remote clients internationally. Where in-person coordination is needed, we travel to meet clients across Kerala.",
+    category: "General",
+    displayOrder: 10,
+    published: true,
+  },
+  {
+    id: "faq-011",
+    question: "How long does a project take?",
+    answer:
+      "Timeline depends on service and scope. We’ll provide an estimate after understanding requirements and confirming deliverables.",
+    category: "Process",
+    displayOrder: 11,
+    published: true,
+  },
+  {
+    id: "faq-012",
+    question: "Can I choose one service?",
+    answer:
+      "Yes. You can enquire about an individual service or combination of services, depending on availability and requirements.",
+    category: "Services",
+    displayOrder: 12,
     published: true,
   },
 ];

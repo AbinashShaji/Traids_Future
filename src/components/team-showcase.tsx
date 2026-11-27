@@ -54,7 +54,7 @@ function ArchitecturalMemberPlaceholder({
       <div className="flex items-center justify-between">
         <TriadMark size="sm" />
         <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[#71717a]">
-          {member.location || "London · Global"}
+          {member.location || "Thiruvananthapuram, Kerala"}
         </span>
       </div>
 

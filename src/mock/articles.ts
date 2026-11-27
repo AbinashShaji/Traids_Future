@@ -1,30 +1,16 @@
 /**
  * FILE: src/mock/articles.ts
  *
- * WHAT THIS DOES:
- * Stores blog and thought leadership articles (called "Insights").
- *
- * WHERE IT IS USED:
- * - Featured article shown on the Homepage (/).
- * - All articles listed on the Insights directory (/insights).
- * - Generates individual article reading pages (/insights/[slug]).
- *
- * HOW IT WORKS:
- * Each article contains an ID, URL slug, title, markdown text content,
- * author details, cover photo, category tag, and estimated reading time.
- *
- * BEGINNER TIP:
- * The `content` field uses Markdown (e.g. `## Heading` and `*italic*`),
- * which the reader component turns into formatted article text!
+ * Articles, insights and thought leadership for Triads Future.
+ * Aligned with the client's digital marketing, branding, SEO and automation services.
  */
 
-// Article defines the details that go into a single blog post.
 export interface Article {
   id: string;
   slug: string;
   title: string;
   excerpt: string;
-  content: string; // The full text of the article in markdown format.
+  content: string;
   author: string;
   authorRole: string;
   coverImage: string;
@@ -32,227 +18,149 @@ export interface Article {
   published: boolean;
   category: string;
   tags: string[];
-  readingTime: number; // Estimated minutes it takes for a person to read the article.
-  publishedAt: string; // The date the article was written.
-  featured: boolean; // Determines if this article is shown prominently at the top of the insights page.
+  readingTime: number;
+  publishedAt: string;
+  featured: boolean;
 }
 
-// List of blog categories.
 export const categories = [
-  "Business Strategy",
-  "Technology",
-  "Brand & Marketing",
-  "Operations",
-  "Growth",
+  "Digital Marketing",
+  "Social Media",
+  "Branding & Design",
+  "SEO & Search",
+  "Business Automation",
 ];
 
-// The actual mock database of blog posts.
 export const articles: Article[] = [
   {
     id: "art-001",
     slug: "why-most-business-websites-fail",
-    title: "Why most business websites fail to convert visitors",
+    title: "Why most business websites fail to generate enquiries (And how to fix it)",
     excerpt:
-      "Most business websites are built to look good. Very few are built to convert. Here is the difference — and what you can do about it.",
+      "Most business websites look polished but fail to convert visitors into phone calls, WhatsApp messages, or consultations. Here is what makes the difference.",
     content: `
-Your website has one job. Not to win design awards. Not to impress your competitors. Its job is to turn a stranger into a qualified enquiry.
+Your website has one primary commercial role: to turn digital attention into qualified enquiries and business opportunities.
 
-Most websites fail this test completely.
+Yet many businesses invest in visually impressive websites that deliver little to no measurable return.
 
-## The problem is not design
+## The problem is not design — it is communication
 
-Businesses spend thousands on a website that looks polished. New photography, nice typography, a hero section with a confident headline. And then nothing happens.
+Businesses often spend months perfecting aesthetics, selecting photography, and debating color schemes. When the site launches, traffic arrives, browsers look around, and they leave without taking action.
 
-The visitors arrive. They browse. They leave.
+The problem was rarely the visual design. The problem was that the website failed to answer three immediate questions:
 
-The design was not the problem. The structure was.
+*What does your business do?*
+*Who do you help?*
+*What should I do next?*
 
-## Visitors make decisions in seconds
+Visitors make decisions within seconds. If your homepage cannot communicate clear value immediately, you have already lost them.
 
-Research consistently shows that a visitor decides whether to stay or leave within the first few seconds. During that time, they are asking one question:
+## Strategy before activity
 
-*Is this for me?*
+Effective websites are built around a clear commercial objective. Rather than talking exclusively about internal history, awards, or technical specifications, they address the customer's situation first.
 
-If your homepage cannot answer that question immediately, you have already lost them.
+They lead with the specific challenge the customer faces. They explain how the business solves it through clear services. They provide verifiable evidence through real work and testimonials. And they make taking the next step completely frictionless.
 
-Most business websites fail this test because they talk about themselves — their history, their team, their process — rather than the visitor's problem.
+## Practical improvements you can make today
 
-## What actually works
-
-The businesses we have helped grow all share one thing in common. Their websites talk about the visitor first.
-
-They lead with the problem the visitor is trying to solve. They explain how the business solves it. They provide evidence that they have solved it before. And then they make it easy to take the next step.
-
-This is not complicated. But it requires discipline. Most business owners find it very difficult to write about their customers before writing about themselves.
-
-## The single change that makes the biggest difference
-
-Rewrite your homepage headline. Instead of stating what your business does, state what problem it solves.
-
-Before: *We are a full-service digital agency.*
-
-After: *We help growing businesses look and work like larger ones.*
-
-The second version speaks directly to the visitor's situation. It creates immediate recognition. And recognition builds trust before a single word of body copy is read.
-
-## Where to start
-
-Audit your current website. On every page, ask:
-
-- Is this talking about us or about the visitor?
-- Can a business owner understand this in 10 seconds?
-- Is there a clear next step?
-
-If the answers are no, you know what to do.
-    `.trim(),
-    author: "James Okafor",
-    authorRole: "Head of Strategy",
+1. **Clarify your hero headline**: State what problem you solve and who you help rather than using vague slogans.
+2. **Feature prominent next steps**: Ensure consultation and WhatsApp buttons are clearly visible across mobile and desktop.
+3. **Showcase authentic work**: Feature real project outcomes, video stills, and client stories over generic stock photography.
+4. **Optimize for mobile speed**: Most regional visitors browse on mobile devices; fast loading and clear typography are essential.
+`,
+    author: "Abinash Shaji",
+    authorRole: "Founder & Growth Director",
     coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
     featuredImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
     published: true,
-    category: "Business Strategy",
-    tags: ["Website", "Conversion", "Strategy"],
-    readingTime: 5,
-    publishedAt: "2026-05-14T09:00:00Z",
+    category: "Digital Marketing",
+    tags: ["Digital Marketing", "Web Design", "Conversion", "Strategy"],
+    readingTime: 4,
+    publishedAt: "2026-10-15",
     featured: true,
   },
   {
     id: "art-002",
-    slug: "automation-for-growing-businesses",
-    title: "Automation is not about replacing people. It is about freeing them.",
+    slug: "strategic-social-media-vs-random-posting",
+    title: "Strategic social media vs random posting: What actually builds an audience",
     excerpt:
-      "Business owners often resist automation because they think it means fewer jobs. The businesses that grow fastest understand the opposite is true.",
+      "Posting daily without a clear strategy leads to team exhaustion without business results. Here is how to create content that communicates and converts.",
     content: `
-The word automation makes many business owners uncomfortable. It sounds expensive. It sounds technical. And it sounds like it might put people out of work.
+Many businesses mistake social media activity for social media marketing. They post daily updates, product photos, or trending audios without a clear business objective.
 
-None of that is true — at least not in the way most growing businesses use it.
+After months of effort, follower counts may fluctuate, but customer enquiries remain inconsistent.
 
-## What automation actually means for a small business
+## Creativity that communicates
 
-Automation, in practical terms, means replacing repetitive manual steps with a system that runs them without human involvement.
+At Triads Future, one of our core messaging pillars is **Creativity that communicates**. Design and social content must be clear, memorable, and relevant to the audience you want to attract.
 
-This is not robots. This is not artificial intelligence. This is a rule that says: *When X happens, do Y automatically.*
+When social media works, it accomplishes three distinct tasks:
 
-When a client fills in a contact form, send them a confirmation email.
+1. **Builds awareness**: Introduces your brand to people who have never heard of you.
+2. **Builds trust**: Demonstrates real expertise, behind-the-scenes craftsmanship, and client transformations.
+3. **Creates opportunity**: Offers a clear, comfortable pathway to enquire, message, or visit your website.
 
-When a delivery is marked late, alert the operations manager.
+## Content themes that work for growing businesses
 
-When a payment is received, update the CRM and send the invoice.
+Instead of wondering what to post every morning, structure your monthly content around proven pillars:
 
-These are not complicated automations. But they eliminate hours of manual work every week.
-
-## The hidden cost of manual processes
-
-Most business owners do not realise how much of their team's time is spent on work a system could do.
-
-We have worked with businesses where senior members of the team were spending three hours every Friday manually compiling a report that a dashboard could generate in seconds.
-
-That is three hours per week. 150 hours per year. Spent on a task that added no value beyond moving information from one place to another.
-
-## Automation does not remove jobs. It changes them.
-
-When repetitive tasks are automated, the people who were doing them can focus on work that actually requires human judgment.
-
-The sales executive who spent Monday mornings entering leads into a spreadsheet can spend Monday mornings following up with prospects.
-
-The operations manager who spent Friday afternoons in reporting can spend Friday afternoons identifying improvements.
-
-Better use of time. Better results. Happier team.
-
-## Where to start
-
-Identify the three most repetitive tasks in your business. Write down every step involved in completing them. Then ask: which of these steps could happen automatically if the right information were in the right place?
-
-That is where to begin.
-    `.trim(),
-    author: "Sarah Chen",
-    authorRole: "Technology Director",
-    coverImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
-    featuredImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+- **Proof of capability**: Real project walkthroughs, manufacturing processes, and finished transformations.
+- **Client education**: Answering the top questions customers ask before making an enquiry.
+- **Brand values & team**: Showing the people behind the work to build authentic human rapport.
+- **Clear invitations**: Direct calls to action inviting interested clients to discuss their upcoming project.
+`,
+    author: "Abinash Shaji",
+    authorRole: "Founder & Growth Director",
+    coverImage: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80",
+    featuredImage: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80",
     published: true,
-    category: "Operations",
-    tags: ["Automation", "Operations", "Growth"],
-    readingTime: 6,
-    publishedAt: "2026-04-22T09:00:00Z",
+    category: "Social Media",
+    tags: ["Social Media", "Content Strategy", "Video Production", "Branding"],
+    readingTime: 5,
+    publishedAt: "2026-10-18",
     featured: false,
   },
   {
     id: "art-003",
-    slug: "what-brand-actually-means-for-business",
-    title: "What brand actually means for a growing business",
+    slug: "practical-automation-for-growing-businesses",
+    title: "Practical automation for growing businesses: Where to start without the confusion",
     excerpt:
-      "Brand is not your logo. It is not your colours. It is the answer to one question: why should someone choose you over anyone else?",
+      "Technology for smarter work. How practical automation eliminates manual data handling, speeds up lead responses, and supports team growth.",
     content: `
-Most business owners think about brand as a visual exercise. Pick a logo. Choose some colours. Write a tagline. Done.
+Automation does not require massive budgets or complex enterprise software. For most growing businesses, the biggest gains come from automating simple, repetitive communication steps.
 
-But if brand were just visual, then the businesses with the best designers would always win. And we all know that is not true.
+## The cost of delayed response
 
-## Brand is the answer to one question
+When a prospective customer submits an enquiry on your website or sends a WhatsApp message, response speed matters. Research consistently shows that businesses that respond within 15 minutes are significantly more likely to secure the consultation.
 
-Why should someone choose you?
+Yet in many offices, enquiries sit in an unattended email inbox for hours or days because staff are occupied with manual tasks.
 
-Not your product or service in general — there are many businesses offering similar things. Why should they choose *you*, specifically?
+## 3 high-impact automation opportunities
 
-If you cannot answer that question in one or two sentences, your brand is not clear. And if it is not clear to you, it certainly will not be clear to your customers.
+1. **Instant enquiry routing**: Automatically notify the right team member via WhatsApp or notification when an enquiry form is submitted.
+2. **Follow-up reminders**: Trigger scheduled check-ins so no warm prospect is forgotten after an initial discussion.
+3. **Information consolidation**: Connect website forms, WhatsApp leads, and social enquiries into one simple dashboard or shared spreadsheet.
 
-## The problem with vague positioning
-
-Most businesses position themselves using language that applies equally to every competitor in their industry.
-
-*We are passionate about delivering results.*
-
-*We put our clients first.*
-
-*We offer quality service at competitive prices.*
-
-These statements say nothing. They apply to everyone. They create no reason to choose you.
-
-## Real brand positioning is built on real differences
-
-The best brand positions are built on something genuinely true about how the business operates — something specific enough that a competitor could not say the same thing without lying.
-
-This might be:
-
-- The type of client you focus on
-- The way you deliver your service
-- The specific problem you are best at solving
-- The values that shape how you make decisions
-
-When you find the thing that is genuinely yours, you have the foundation for a real brand.
-
-## What strong brand does for a business commercially
-
-Businesses with clear brands close more deals at higher prices. Not because customers are irrational. Because clear positioning reduces risk.
-
-When someone understands exactly who you are and exactly what you do, the decision to work with you feels safe. Ambiguity creates hesitation. Clarity creates confidence.
-
-## Where to start
-
-Write down your answer to this question: *What would your best clients say about working with you that they could not say about anyone else?*
-
-That is your brand.
-    `.trim(),
-    author: "James Okafor",
-    authorRole: "Head of Strategy",
-    coverImage: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80",
-    featuredImage: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80",
+Start small. Automate where it eliminates daily friction, and build systems that make operations easier for your team.
+`,
+    author: "Abinash Shaji",
+    authorRole: "Founder & Growth Director",
+    coverImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+    featuredImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
     published: true,
-    category: "Brand & Marketing",
-    tags: ["Brand", "Strategy", "Marketing"],
-    readingTime: 5,
-    publishedAt: "2026-03-18T09:00:00Z",
+    category: "Business Automation",
+    tags: ["Business Automation", "Lead Generation", "Operations", "AI"],
+    readingTime: 4,
+    publishedAt: "2026-10-22",
     featured: false,
   },
 ];
 
-// getArticleBySlug looks up a single blog post using its URL slug (like "why-most-business-websites-fail").
-export const getArticleBySlug = (slug: string): Article | undefined =>
+export const getInsightBySlug = (slug: string): Article | undefined =>
   articles.find((a) => a.slug === slug);
 
-// getFeaturedArticle returns the single post marked as "featured" to highlight on the page.
 export const getFeaturedArticle = (): Article | undefined =>
   articles.find((a) => a.featured);
 
-// getRelatedArticles returns a list of other blog posts, excluding the one currently being read, to suggest to the reader.
-export const getRelatedArticles = (currentSlug: string, limit = 2): Article[] =>
-  articles.filter((a) => a.slug !== currentSlug).slice(0, limit);
+export const getRelatedInsights = (category: string, currentSlug: string): Article[] =>
+  articles.filter((a) => a.category === category && a.slug !== currentSlug);

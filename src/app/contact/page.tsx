@@ -8,7 +8,7 @@ import { getFAQs } from "@/actions/faq";
 
 export const metadata: Metadata = {
   title: "Contact & Consultation — Triads Future",
-  description: "Get in touch with Triads Future to schedule a discovery call or discuss your upcoming digital project.",
+  description: "Get in touch with Triads Future to discuss digital marketing, branding, web development, or growth strategy for your business.",
 };
 
 export default async function ContactPage() {

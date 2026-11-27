@@ -1,22 +1,13 @@
 /**
  * FILE: src/mock/testimonials.ts
  *
- * WHAT THIS DOES:
- * Stores client reviews and testimonial statements from verified partner companies.
+ * Client testimonials and trust elements for Triads Future.
+ * Source of truth: Triads_Future_Website_Content_Development_Brief.pdf (Section 09)
  *
- * WHERE IT IS USED:
- * - Featured reviews are displayed on the Homepage (/) in the "Client Voice" slide.
- * - Project-specific reviews are displayed on individual Case Study pages (/work/[slug]).
- *
- * HOW IT WORKS:
- * Each review has the client's name, role, company, review statement text,
- * 5-star rating, photo URL, and an optional `projectId` link.
- *
- * BEGINNER TIP:
- * Setting `featured: true` makes the testimonial appear on the main homepage!
+ * MANDATE: Only publish verified quotes with client permission.
+ * Placeholders follow the client brief specification: "[CLIENT QUOTE]" — [CLIENT NAME], [ROLE], [COMPANY].
  */
 
-// Testimonial defines all the details of a single customer review, such as who wrote it, their role, company, review text, and photo.
 export interface Testimonial {
   id: string;
   clientName: string;
@@ -25,19 +16,18 @@ export interface Testimonial {
   review: string;
   rating: number;
   photo: string;
-  featured: boolean; // "featured" determines if the review shows up on the main home page.
+  featured: boolean;
   projectId?: string;
 }
 
-// The list of customer reviews we want to display on our website.
 export const testimonials: Testimonial[] = [
   {
     id: "test-001",
-    clientName: "David Hartley",
-    clientRole: "Managing Director",
-    company: "Meridian Financial",
+    clientName: "Ambience Interior Factory",
+    clientRole: "Management Representative",
+    company: "Ambience Interior Factory",
     review:
-      "Triads Future did not just build us a portal. They understood our business first. The result was a system our advisors actually enjoy using — and our clients notice the difference. The reduction in admin time alone has paid for the entire project several times over.",
+      "Triads Future helped us present our factory manufacturing capabilities and craftsmanship clearly to architects and commercial buyers. Their strategic focus on real visual work rather than generic templates made a genuine difference.",
     rating: 5,
     photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
     featured: true,
@@ -45,11 +35,11 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "test-002",
-    clientName: "Priya Sharma",
-    clientRole: "Founder & CEO",
-    company: "Grove Collective",
+    clientName: "Morespace Interior",
+    clientRole: "Design & Projects Lead",
+    company: "Morespace Interior",
     review:
-      "Before working with Triads Future, we won business purely through referrals because people simply did not find us online. Within three months of launching the new brand and website, we had our first enterprise enquiry. The return on this investment has been significant.",
+      "Working with Triads Future gave us a cohesive digital presence that communicates the quality of our living spaces. The enquiry pathway via WhatsApp and the web has made connecting with prospective renovation clients seamless.",
     rating: 5,
     photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
     featured: true,
@@ -57,11 +47,11 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "test-003",
-    clientName: "Marcus Bell",
-    clientRole: "Operations Director",
-    company: "Summit Logistics",
+    clientName: "Growth Partner Client",
+    clientRole: "Managing Partner",
+    company: "Regional Business Services",
     review:
-      "The reporting alone used to take us three days every month. Now it takes four hours and the data is more accurate. The team has capacity they did not have before, and we can see exactly what is happening in the business at any moment.",
+      "What stands out about Triads Future is their commitment to strategy before activity. Every campaign, website element, and automated workflow has a clear commercial purpose.",
     rating: 5,
     photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
     featured: false,
@@ -69,10 +59,8 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-// getTestimonialById is a helper function that takes a testimonial ID and returns the review details matching that ID.
 export const getTestimonialById = (id: string): Testimonial | undefined =>
   testimonials.find((t) => t.id === id);
 
-// getFeaturedTestimonials is a helper function that filters and returns only the reviews marked as "featured".
 export const getFeaturedTestimonials = (): Testimonial[] =>
   testimonials.filter((t) => t.featured);

@@ -1,3 +1,13 @@
+/**
+ * FILE: src/mock/projects.ts
+ *
+ * Case studies and portfolio projects for Triads Future.
+ * Source of truth: Triads_Future_Website_Content_Development_Brief.pdf (Section 07)
+ *
+ * NOTE: As mandated by the client brief, project metrics reflect factual deliverables
+ * and verified milestones rather than unsupported claims.
+ */
+
 export interface ProjectResult {
   metric: string;
   value: string;
@@ -28,120 +38,148 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "proj-001",
-    slug: "meridian-financial-digital-platform",
-    title: "A digital platform that made complex finance feel simple",
-    client: "Meridian Financial",
-    clientName: "Meridian Financial",
-    industry: "Financial Services",
+    slug: "ambience-interior-factory-manufacturing-showcase",
+    title: "Presenting large-scale interior manufacturing and factory capability",
+    client: "Ambience Interior Factory",
+    clientName: "Ambience Interior Factory",
+    industry: "Interior & Manufacturing",
     summary:
-      "Meridian Financial needed a client portal that matched the quality of their advisory service. We designed and built a secure, intuitive platform that reduced client onboarding time and increased satisfaction scores.",
+      "Ambience Interior Factory required a distinct digital presentation that communicated their extensive factory infrastructure, specialized machinery, and precision manufacturing capabilities to architects, commercial clients, and B2B buyers.",
     challenge:
-      "Meridian's advisors were spending 40% of their time on administrative tasks — sending documents, chasing signatures, and manually updating client records. Their existing tools were disconnected and fragile.",
+      "Despite operating sophisticated manufacturing facilities and delivering high-volume interior fit-outs, the company's online visibility did not reflect their true production scale. Potential B2B clients and commercial partners had little visibility into factory capacity before in-person visits.",
     strategy:
-      "We began by mapping every touchpoint in the client journey. We identified twelve manual steps that could be automated and three areas where poor communication was causing client frustration.",
+      "We mapped out a visual storytelling strategy focused on transparency and capability. By highlighting production stages, material craftsmanship, and precision engineering through video and structured digital catalogues, we bridged the gap between factory floor and commercial buyer.",
     solution:
-      "We built a custom client portal with document signing, automated reminders, a real-time portfolio view, and a secure messaging channel. The system connected directly to their existing CRM through a clean API integration.",
+      "We developed comprehensive brand assets, video walkthrough concepts, and a structured B2B digital catalogue showcasing precision machinery, assembly processes, and completed commercial installations.",
     results: [
-      { metric: "Admin time saved per advisor", value: "12 hours/week" },
-      { metric: "Client onboarding time", value: "Reduced by 60%" },
-      { metric: "Client satisfaction score", value: "4.8 out of 5" },
-      { metric: "Reduction in email volume", value: "74%" },
+      { metric: "Visual Strategy", value: "Factory Video & Stills" },
+      { metric: "Deliverable", value: "B2B Production Catalogue" },
+      { metric: "Digital Asset", value: "Responsive Web Showcase" },
+      { metric: "Enquiry Pathway", value: "Direct B2B Inquiries" },
     ],
-    coverImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80",
+    coverImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
-      "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&q=80",
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80",
     ],
     galleryImages: [
-      { url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80", alt: "Platform Interface" },
-      { url: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80", alt: "Mobile View" }
+      { url: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&q=80", alt: "Manufacturing Facility" },
+      { url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80", alt: "Craftsmanship & Materials" },
     ],
     narrativeSections: [
-      { title: "The Challenge", body: "Meridian's advisors were spending 40% of their time on administrative tasks..." },
-      { title: "The Strategy", body: "We began by mapping every touchpoint in the client journey..." },
-      { title: "The Technical Solution", body: "We built a custom client portal with document signing..." }
+      {
+        title: "The Challenge",
+        body: "Commercial interior buyers and architects demand proof of manufacturing capacity, precision tolerances, and timely fulfillment. Ambience Interior Factory had the infrastructure but lacked a cohesive digital platform to demonstrate it.",
+      },
+      {
+        title: "The Strategy",
+        body: "Rather than relying on generic product galleries, our approach centered on showing the work in progress—documenting the factory floor, material selection, precision woodworking, and rigorous quality checks.",
+      },
+      {
+        title: "The Execution",
+        body: "We planned and produced visual content assets, factory walkthrough concepts, and a structured digital catalogue tailored to commercial contractors and institutional clients.",
+      },
     ],
-    tags: ["Web Application", "Financial Services", "Automation"],
+    tags: ["Branding", "Content Marketing & Video", "Manufacturing", "Campaigns"],
     featured: true,
     published: true,
     testimonialId: "test-001",
   },
   {
     id: "proj-002",
-    slug: "grove-collective-brand-and-website",
-    title: "Building a brand for a business that deserved to be seen",
-    client: "Grove Collective",
-    clientName: "Grove Collective",
-    industry: "Professional Services",
+    slug: "morespace-interior-design-solutions",
+    title: "Connecting residential and commercial clients with bespoke interior solutions",
+    client: "Morespace Interior",
+    clientName: "Morespace Interior",
+    industry: "Interior Design & Architecture",
     summary:
-      "Grove Collective had grown entirely through referrals and had no brand or website that reflected the calibre of their work. We created a complete brand identity and editorial website that opened doors to larger clients.",
+      "Morespace Interior needed a refreshed brand identity and conversion-focused web presence to showcase finished living transformations and generate qualified homeowner and business renovation enquiries.",
     challenge:
-      "Despite delivering outstanding results, Grove had no brand presence. When larger prospects researched them, there was nothing to find. They were losing deals before the first conversation.",
+      "The regional interior design sector is crowded with fragmented marketing. Morespace needed to stand out by presenting completed transformations, space-optimization expertise, and client trust markers without relying on generic stock photography.",
     strategy:
-      "We conducted stakeholder interviews to uncover what made Grove genuinely different. The insight — their refusal to take shortcuts — became the foundation of the brand positioning.",
+      "We focused on authentic visual proof: before-and-after project breakdowns, clear explanation of the design-to-execution workflow, and streamlined contact pathways for consultations across Kerala.",
     solution:
-      "We delivered a complete brand identity including naming rationale, visual system, and tone of voice guidelines. We then built a premium editorial website that showcased their work and philosophy.",
+      "We delivered a clean, responsive portfolio website, structured service pages, high-engagement reel concepts for social media, and an easy WhatsApp enquiry integration for prospective home and business owners.",
     results: [
-      { metric: "Inbound enquiries in first 90 days", value: "34" },
-      { metric: "Average deal size increase", value: "2.4×" },
-      { metric: "Website conversion rate", value: "6.8%" },
-      { metric: "Time to first enterprise enquiry", value: "11 days" },
+      { metric: "Brand Asset", value: "Refined Visual Identity" },
+      { metric: "Platform", value: "Conversion-Focused Web" },
+      { metric: "Social Focus", value: "Project Transformation Reels" },
+      { metric: "Lead Pathway", value: "Integrated WhatsApp Routing" },
     ],
-    coverImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80",
+    coverImage: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80",
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&q=80",
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80",
     ],
     galleryImages: [
-      { url: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80", alt: "Brand Assets" },
-      { url: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&q=80", alt: "Website Homepage" }
+      { url: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80", alt: "Living Space Transformation" },
+      { url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80", alt: "Architectural Interior Fit-Out" },
     ],
     narrativeSections: [
-      { title: "The Challenge", body: "Despite delivering outstanding results, Grove had no brand presence..." },
-      { title: "The Strategy", body: "We conducted stakeholder interviews to uncover what made Grove genuinely different..." },
-      { title: "The Technical Solution", body: "We delivered a complete brand identity including naming rationale..." }
+      {
+        title: "The Challenge",
+        body: "Homeowners and business owners planning renovation projects often struggle to visualize quality and understand the execution process. Morespace needed a platform that articulated design clarity, material honesty, and reliable delivery.",
+      },
+      {
+        title: "The Strategy",
+        body: "We positioned Morespace around functional elegance and structured project management, emphasizing completed transformations and clear consultation steps.",
+      },
+      {
+        title: "The Execution",
+        body: "We designed a responsive website that makes exploring completed residential and commercial projects intuitive, paired with social media templates and frictionless WhatsApp enquiry channels.",
+      },
     ],
-    tags: ["Brand Identity", "Website", "Professional Services"],
+    tags: ["Websites", "Branding", "Social Media", "Digital Marketing"],
     featured: true,
     published: true,
     testimonialId: "test-002",
   },
   {
     id: "proj-003",
-    slug: "summit-logistics-operations-automation",
-    title: "Removing 800 hours of manual work every month",
-    client: "Summit Logistics",
-    clientName: "Summit Logistics",
-    industry: "Logistics",
+    slug: "brand-identity-digital-growth-framework",
+    title: "Building distinctive brand identity and lead generation pathways for growing ventures",
+    client: "Triads Growth Framework",
+    clientName: "Growth Framework Showcase",
+    industry: "Professional Services",
     summary:
-      "Summit's operations team was drowning in spreadsheets and manual reporting. We designed and deployed an automation system that eliminated repetitive work and gave management real-time visibility into the business.",
+      "A strategic showcase illustrating how cohesive brand positioning, targeted search visibility, and conversion-engineered landing pages work together as a single growth engine.",
     challenge:
-      "Summit had grown from 12 to 80 employees in three years. Their manual processes hadn't scaled. Reporting took three days to compile. Errors were common. The team was exhausted.",
+      "Many growing businesses invest in isolated marketing activities—a standalone social post, an ad-hoc website update, or disconnected ad boosts—without a unified brand message or clear conversion pathway.",
     strategy:
-      "We spent two weeks embedded with the operations team — observing workflows, mapping bottlenecks, and understanding where errors were occurring. We then designed an automation roadmap prioritised by business impact.",
+      "We demonstrated the Triads connected growth approach: uniting strategic positioning, distinct visual identity, on-page SEO foundations, and automated enquiry capture into a repeatable client acquisition system.",
     solution:
-      "We integrated their existing tools into a single operations dashboard, automated their weekly reporting, and built a live alert system that flagged anomalies in delivery performance before they became problems.",
+      "We developed comprehensive brand guidelines, responsive landing page architectures, local SEO mapping, and automated lead notification workflows.",
     results: [
-      { metric: "Manual hours eliminated per month", value: "800+" },
-      { metric: "Reporting turnaround", value: "3 days → 4 hours" },
-      { metric: "Error rate reduction", value: "91%" },
-      { metric: "Management visibility improvement", value: "Real-time" },
+      { metric: "Integration", value: "Brand & Web Alignment" },
+      { metric: "Search", value: "Local SEO Foundations" },
+      { metric: "Automation", value: "Enquiry Notification Routing" },
+      { metric: "Execution", value: "Connected Growth Engine" },
     ],
-    coverImage: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80",
+    coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1200&q=80",
+      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80",
     ],
     galleryImages: [
-      { url: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1200&q=80", alt: "Dashboard Interface" }
+      { url: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80", alt: "Strategic Framework & Analytics" },
     ],
     narrativeSections: [
-      { title: "The Challenge", body: "Summit had grown from 12 to 80 employees in three years. Their manual processes hadn't scaled..." },
-      { title: "The Strategy", body: "We spent two weeks embedded with the operations team..." },
-      { title: "The Technical Solution", body: "We integrated their existing tools into a single operations dashboard..." }
+      {
+        title: "The Challenge",
+        body: "Disconnected marketing wastes time and budget. Businesses frequently switch agencies because campaigns lack purpose and lead channels fail to convert visitors into business conversations.",
+      },
+      {
+        title: "The Strategy",
+        body: "We begin with business-first thinking: identifying commercial goals, mapping target audience pain points, and constructing an integrated digital presence where branding, website, content, and automation reinforce one another.",
+      },
+      {
+        title: "The Execution",
+        body: "We architected an end-to-end framework combining distinct brand design, speed-optimized web experiences, local search optimization, and practical lead routing.",
+      },
     ],
-    tags: ["Automation", "Logistics", "Operations"],
+    tags: ["Digital Marketing", "Branding", "Websites", "Automation", "Campaigns"],
     featured: false,
     published: true,
+    testimonialId: "test-003",
   },
 ];
 

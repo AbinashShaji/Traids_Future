@@ -213,20 +213,20 @@ export const FloatingContactOrb: React.FC = () => {
   // Safe WhatsApp link using real configured settings
   const whatsappUrl = React.useMemo(() => {
     const rawNumber = (settings as Record<string, unknown>).whatsapp as string | undefined;
+    const msg = encodeURIComponent(
+      settings.whatsappPrefilledMessage ||
+        "Hello Triads Future, I am interested in discussing your digital marketing and creative services."
+    );
     if (rawNumber && rawNumber.trim().length > 0) {
       const clean = rawNumber.replace(/[^0-9]/g, "");
-      return `https://wa.me/${clean}`;
+      return `https://wa.me/${clean}?text=${msg}`;
     }
-    // Prefilled official consultation inquiry
-    const msg = encodeURIComponent(
-      "Hello Triads Future team, I would like to inquire about your business strategy and technology services."
-    );
     return `https://wa.me/?text=${msg}`;
   }, []);
 
   // Safe Email link using real configured settings
   const emailUrl = React.useMemo(() => {
-    const subject = encodeURIComponent("Strategic Consultation Inquiry — Triads Future");
+    const subject = encodeURIComponent("Consultation Inquiry — Triads Future");
     return `mailto:${settings.email}?subject=${subject}`;
   }, []);
 
@@ -236,7 +236,7 @@ export const FloatingContactOrb: React.FC = () => {
     if (rawPhone && rawPhone.trim().length > 0) {
       return { href: `tel:${rawPhone.replace(/\s+/g, "")}`, isTel: true, label: rawPhone };
     }
-    return { href: "/contact", isTel: false, label: "Book a Strategy Call" };
+    return { href: "/contact", isTel: false, label: "Schedule Consultation" };
   }, []);
 
   // SSR fallback styling before client mount
@@ -359,10 +359,10 @@ export const FloatingContactOrb: React.FC = () => {
                   </div>
                   <div className="flex flex-col text-left">
                     <span className="text-xs font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
-                      Schedule Call
+                      Consultation
                     </span>
                     <span className="text-[11px] text-[#71717a]">
-                      30-min strategy session
+                      Request free session
                     </span>
                   </div>
                 </div>

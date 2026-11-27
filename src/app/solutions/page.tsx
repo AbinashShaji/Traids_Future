@@ -14,10 +14,15 @@ import Link from "next/link";
 import { 
   ArrowRight, 
   Check, 
-  Layers, 
-  Cpu, 
-  Database, 
-  ShieldCheck, 
+  Megaphone,
+  Share2,
+  Target,
+  Search,
+  Video,
+  Palette,
+  Globe,
+  UserCheck,
+  Bot,
   ArrowUpRight 
 } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
@@ -29,11 +34,11 @@ import { HeroSupport } from "../../components/hero-reveal";
 import { solutions } from "../../mock/solutions";
 
 export const metadata: Metadata = {
-  title: "Solutions — Triads Future",
-  description: "Custom web software, automated workflows, and digital infrastructure built to help growing businesses run smoothly and scale.",
+  title: "Services — Triads Future | Digital Marketing & Creative Agency",
+  description: "Comprehensive digital marketing, social media marketing, paid ads, SEO, branding, web development, and AI business automation in Kerala.",
 };
 
-const domainIcons = [Layers, Cpu, Database, ShieldCheck];
+const serviceIcons = [Megaphone, Share2, Target, Search, Video, Palette, Globe, UserCheck, Bot];
 
 export default function SolutionsPage() {
   return (
@@ -44,48 +49,49 @@ export default function SolutionsPage() {
         <div 
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[800px] h-[500px] sm:h-[700px] md:h-[800px] bg-gradient-to-tr from-[#f4f4f5] to-white rounded-full blur-[100px] -z-10 opacity-60 pointer-events-none" 
           aria-hidden="true" 
-        />        <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
+        />
+        <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
           <WordReveal
-            text="Software built to help your business run smoothly and scale."
+            text="Everything your brand needs to move forward."
             as="h1"
             className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.98] mb-5 sm:mb-6 md:mb-8 max-w-5xl mx-auto"
           />
 
           <HeroSupport delayMs={300} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
-              We design and build custom client portals, automated business workflows, and modern web platforms that save your team hours every week and give you total control over your technology.
+              From building your identity to creating campaigns and conversion-focused digital experiences, we bring the pieces of your growth journey together.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full bg-[#0a0a0a] hover:bg-[#e11d48] text-white font-medium text-sm sm:text-base shadow-lg shadow-black/10 hover:shadow-red-500/20 transition-all duration-300">
-                Book a Strategy Call
+                Let&apos;s Talk About Your Project
               </ButtonLink>
               <ButtonLink href="#solutions-list" variant="outline" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full text-sm sm:text-base">
-                Explore What We Build
+                Explore Services
               </ButtonLink>
             </div>
           </HeroSupport>
         </Container>
       </section>
 
-      {/* 2. SOLUTION DOMAINS (Clean Lined Rows) */}
+      {/* 2. SERVICES DIRECTORY (Clean Lined Rows) */}
       <section id="solutions-list" className="py-20 md:py-32 bg-white border-b border-[#e4e4e7] scroll-mt-24">
         <Container size="default">
           <Reveal variant="slideLeft" className="max-w-3xl mb-16">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
-              What We Build
+              What We Offer
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
-              Dedicated digital tools shaped around your exact business needs.
+              Services shaped around what your business actually needs.
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] mt-4 leading-relaxed">
-              Every system is built from scratch for your team. You get full source code ownership, zero subscription traps, and software that fits your real daily operations.
+              Every business starts at a different stage. Whether you need a full marketing rollout or focused help in one area, we create solutions that make sense for where you are and where you want to go.
             </p>
           </Reveal>
 
           <div className="divide-y divide-[#e4e4e7] border-t border-b border-[#e4e4e7]">
             {solutions.map((sol, index) => {
-              const Icon = domainIcons[index % domainIcons.length];
+              const Icon = serviceIcons[index % serviceIcons.length];
               return (
                 <Reveal 
                   key={sol.id} 
@@ -100,11 +106,11 @@ export default function SolutionsPage() {
                     <div className="lg:col-span-5 flex flex-col gap-4">
                       <div className="flex items-center gap-2.5">
                         <span className="text-sm font-mono font-bold text-[#71717a] fz-scroll-num">
-                          0{index + 1}
+                          {index + 1 < 10 ? `0${index + 1}` : index + 1}
                         </span>
                         <Icon className="w-4 h-4 text-[#e11d48]" />
                         <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">
-                          Solution
+                          Service
                         </span>
                       </div>
 
@@ -136,7 +142,7 @@ export default function SolutionsPage() {
                     <div className="lg:col-span-7 flex flex-col gap-6 pt-2">
                       <div>
                         <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] mb-4">
-                          What you get
+                          What is included
                         </h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                           {sol.services.map((feat, fIdx) => (
@@ -162,7 +168,7 @@ export default function SolutionsPage() {
                             How We Work
                           </span>
                           <p className="text-sm font-medium text-[#0a0a0a]">
-                            Direct communication with builders. Weekly live progress demos.
+                            Transparent communication, structured milestones, and regular progress reviews.
                           </p>
                         </div>
                       </div>
@@ -172,7 +178,7 @@ export default function SolutionsPage() {
                           href="/work" 
                           className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 fz-link-underline"
                         >
-                          <span>See projects we have delivered</span> <ArrowRight className="w-3.5 h-3.5" />
+                          <span>See our work in action</span> <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>
@@ -189,13 +195,13 @@ export default function SolutionsPage() {
         <Container size="default">
           <Reveal variant="slideLeft" className="max-w-2xl mb-14">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
-              Common Problems We Fix
+              Common Growth Bottlenecks
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
               Where most growing businesses get stuck.
             </h2>
             <p className="text-base text-[#71717a] mt-3">
-              If your team spends valuable hours fixing software headaches or answering repetitive questions, we replace that friction with reliable systems.
+              If your marketing feels scattered, your social media isn&apos;t driving inquiries, or your website is losing visitors, we fix the gaps.
             </p>
           </Reveal>
 
@@ -203,27 +209,27 @@ export default function SolutionsPage() {
             {[
               {
                 id: "01",
-                label: "Manual Data Entry",
-                problem: "Staff wasting hours copying and pasting details across multiple spreadsheets and apps.",
-                solution: "We link your apps so data moves automatically, accurately, and without human effort.",
+                label: "Disconnected Marketing",
+                problem: "Running disjointed ads, sporadic social posts, and unoptimized campaigns without a unified strategy.",
+                solution: "A single cohesive growth roadmap connecting your brand, messaging, advertising, and lead capture.",
               },
               {
                 id: "02",
-                label: "Client Status Chasing",
-                problem: "Clients repeatedly emailing and calling to ask 'What is the current status of my order?'",
-                solution: "A simple client portal where customers can check status, files, and milestones 24/7.",
+                label: "Inconsistent Social Presence",
+                problem: "Posting content randomly without commercial intent, resulting in low reach and zero business impact.",
+                solution: "Structured content pillars, high-retention video production, and intentional audience nurturing.",
               },
               {
                 id: "03",
-                label: "Slow, Unreliable Websites",
-                problem: "Websites that take seconds to load, look outdated on phones, or crash during promotions.",
-                solution: "Ultra-fast modern web platforms built for speed, security, and effortless mobile browsing.",
+                label: "Low Website Inquiries",
+                problem: "Websites that look outdated, load slowly, or fail to convert visitors into genuine business inquiries.",
+                solution: "Fast, conversion-focused websites with clear calls-to-action, high trust factors, and clean mobile UI.",
               },
               {
                 id: "04",
-                label: "Vendor Code Lock-In",
-                problem: "Agencies holding your code or accounts hostage, forcing you into expensive monthly retainers.",
-                solution: "100% full ownership. You receive all code, passwords, and assets with no strings attached.",
+                label: "Wasted Advertising Spend",
+                problem: "Spending money on ads that generate empty clicks and unqualified impressions without delivering real sales leads.",
+                solution: "Targeted Meta and Google campaigns optimized for conversion, lead quality, and measurable return on ad spend.",
               },
             ].map((item, idx) => (
               <Reveal key={item.id} variant="fadeUp" delay={idx + 1} className="h-full">
@@ -258,17 +264,17 @@ export default function SolutionsPage() {
               Start A Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
-              Ready to build systems that save time and grow revenue?
+              Ready to make your next move?
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
-              Book a friendly, no-pressure 30-minute discovery call. We will review your current workflows and give you honest recommendations.
+              Tell us about your business, what you want to improve, and what you&apos;re planning. We will help you explore the right next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
-                Book a Strategy Call
+                Let&apos;s Talk About What&apos;s Next
               </ButtonLink>
               <ButtonLink href="/work" variant="outline" size="lg" className="w-full sm:w-auto">
-                See Completed Projects
+                Explore Selected Work
               </ButtonLink>
             </div>
           </Reveal>

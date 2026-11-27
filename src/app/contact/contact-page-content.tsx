@@ -67,20 +67,20 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
   }, [interest, setValue]);
 
   const onSubmit = async (data: ContactFormValues) => {
-    const subject = encodeURIComponent(`Discovery Call Request: ${data.name}${data.businessName ? ` (${data.businessName})` : ""}`);
+    const subject = encodeURIComponent(`Consultation Enquiry: ${data.name}${data.businessName ? ` (${data.businessName})` : ""}`);
     const body = encodeURIComponent(
       `Name: ${data.name}\n` +
       `Phone: ${data.phone}\n` +
       `Email: ${data.email || "Not provided"}\n` +
       `Business: ${data.businessName || "Not provided"}\n` +
-      `Message: ${data.message || "Discovery call request"}\n`
+      `Message: ${data.message || "Consultation enquiry"}\n`
     );
     if (typeof window !== "undefined") {
       const mailtoLink = document.createElement("a");
       mailtoLink.href = `mailto:${settings.email}?subject=${subject}&body=${body}`;
       mailtoLink.click();
     }
-    toast.info("Opening your email client to send your message directly to our senior team.", {
+    toast.info("Opening your email client to send your message directly to our team.", {
       duration: 6000,
     });
   };
@@ -105,28 +105,28 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
             <Reveal variant="slideLeft" className="lg:col-span-5 flex flex-col gap-8">
               <div className="flex flex-col gap-3">
                 <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
-                  Discovery Call
+                  Consultation &amp; Inquiries
                 </p>
                 <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[3.75rem] xl:text-[4.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[1.02]">
                   <WordReveal as="span" text="Let's talk " delayOffset={0} className="block sm:inline" />
-                  <WordReveal as="span" text="about what your " delayOffset={160} className="block sm:inline" />
-                  <WordReveal as="span" text="business needs." delayOffset={400} className="block" />
+                  <WordReveal as="span" text="about what's " delayOffset={160} className="block sm:inline" />
+                  <WordReveal as="span" text="next." delayOffset={400} className="block sm:inline" />
                 </h1>
                 <p className="text-[#52525b] text-sm sm:text-base md:text-lg leading-relaxed mt-2 font-normal">
-                  Book a quick 30-minute discovery call. We will review your current systems, spot the bottlenecks costing you time, and give you straightforward advice with zero pressure.
+                  Tell us about your business, what you want to improve and what you&apos;re planning. We&apos;ll help you explore the right next steps.
                 </p>
               </div>
 
               {/* Scope Checklist (Clean Lines) */}
               <div className="border-t border-b border-[#e4e4e7] py-6">
                 <span className="text-xs text-[#0a0a0a] uppercase tracking-wider block font-bold mb-4">
-                  What we will cover on the call:
+                  What we will explore together:
                 </span>
                 <ul className="space-y-3.5">
                   {[
-                    "Where your team is spending too much manual time.",
-                    "Which repetitive tasks can be safely automated.",
-                    "Estimated timeline, costs, and practical next steps.",
+                    "Understand your business, audience, and growth objectives.",
+                    "Identify the right combination of marketing and digital services.",
+                    "Provide a clear, transparent scope, timeline, and next steps.",
                   ].map((item, idx) => (
                     <li key={idx} className="text-sm text-[#71717a] flex items-start gap-3">
                       <div className="w-5 h-5 rounded-full bg-[#e11d48]/10 text-[#e11d48] flex items-center justify-center shrink-0 mt-0.5">
@@ -170,7 +170,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                   </h2>
                 </div>
                 <p className="text-sm text-[#71717a]">
-                  We typically reply within one business day with available times.
+                  We typically reply within one business day with clear, practical guidance.
                 </p>
               </div>
 
@@ -184,9 +184,9 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                 />
 
                 <FormInput
-                  label="Phone number"
+                  label="Phone or WhatsApp number"
                   type="text"
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+91 00000 00000"
                   error={errors.phone?.message}
                   {...register("phone")}
                 />
@@ -200,15 +200,15 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                 />
 
                 <FormInput
-                  label="Company name (optional)"
+                  label="Business / Brand name (optional)"
                   type="text"
-                  placeholder="Your Company"
+                  placeholder="Your Business Name"
                   {...register("businessName")}
                 />
 
                 <FormTextarea
                   label="What can we help you with? (optional)"
-                  placeholder="Tell us briefly about your current operations, software challenges, or what you want to build..."
+                  placeholder="Tell us about your business, target audience, or what you want to achieve..."
                   {...register("message")}
                 />
 
@@ -218,11 +218,11 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                     disabled={isSubmitting}
                     className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#0a0a0a] text-white font-medium hover:bg-[#e11d48] transition-all duration-300 disabled:opacity-50 text-base"
                   >
-                    <span>{isSubmitting ? "Sending..." : "Request a Discovery Call"}</span>
+                    <span>{isSubmitting ? "Sending..." : "Send Message & Request Consultation"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <p className="text-xs text-[#71717a] text-center pt-3">
-                    We never share your information. No spam, ever.
+                    By submitting this form, you agree that Triads Future may contact you about your enquiry. No spam, ever.
                   </p>
                 </div>
               </form>
@@ -240,10 +240,10 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                 Common Questions
               </p>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#0a0a0a]">
-                Everything you need to know.
+                Frequently Asked Questions
               </h2>
               <p className="text-[#71717a] text-base leading-relaxed">
-                Clear answers about how we work, project timelines, code handover, and ongoing support.
+                Clear answers about our services, engagement process, timelines, deliverables, and reporting.
               </p>
             </Reveal>
 

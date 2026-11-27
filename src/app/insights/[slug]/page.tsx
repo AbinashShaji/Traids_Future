@@ -313,14 +313,14 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               Start A Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
-              Ready to apply these solutions to your business?
+              Ready to put these ideas to work?
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
-              Book an introductory 30-minute discovery call. We will review your current software and explain how custom tools can save you time and overhead.
+              Talk to our team about building a focused digital marketing, branding, and growth strategy for your business.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
-                Book a Strategy Call
+                Let&apos;s Talk About Your Project
               </ButtonLink>
               <ButtonLink href="/insights" variant="outline" size="lg" className="w-full sm:w-auto">
                 Back to All Articles

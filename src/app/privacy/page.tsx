@@ -51,14 +51,14 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">2. How We Use Information</h2>
               <p>
-                We use collected information solely to evaluate potential partnerships, deliver scheduled consultations, provide our engineering and advisory services, and maintain administrative records. We do not sell, rent, or monetize your data.
+                We use collected information solely to evaluate potential partnerships, deliver scheduled consultations, provide our digital marketing and creative services, and maintain administrative records. We do not sell, rent, or monetize your data.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">3. Client IP & Confidentiality</h2>
               <p>
-                All proprietary client information, source code, data architectures, and operational insights shared during engagements are held under strict confidentiality and protected by our client IP ownership standard.
+                All proprietary client information, brand assets, campaign data, and business insights shared during engagements are held under strict confidentiality and protected by our client IP ownership standard.
               </p>
             </section>
 
@@ -73,8 +73,8 @@ export default function PrivacyPage() {
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">5. Contact Us</h2>
               <p>
                 For privacy-related enquiries or data requests, contact us directly at{" "}
-                <a href="mailto:partners@triadsfuture.com" className="text-[#0a0a0a] font-medium underline hover:text-[#e11d48]">
-                  partners@triadsfuture.com
+                <a href="mailto:contact@triadsfuture.com" className="text-[#0a0a0a] font-medium underline hover:text-[#e11d48]">
+                  contact@triadsfuture.com
                 </a>.
               </p>
             </section>

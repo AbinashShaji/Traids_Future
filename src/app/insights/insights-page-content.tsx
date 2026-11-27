@@ -53,7 +53,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
       toast.error("Please enter a valid work email address.");
       return;
     }
-    toast.success("Thank you for subscribing to our strategy letters.");
+    toast.success("Thank you for subscribing to our perspectives.");
     setEmail("");
   };
 
@@ -69,14 +69,14 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
 
         <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
           <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.95] mb-6 sm:mb-8 md:mb-10 max-w-5xl mx-auto">
-            <WordReveal as="span" text="Practical guides" delayOffset={0} className="block min-[360px]:whitespace-nowrap" />
-            <WordReveal as="span" text="for growing" delayOffset={160} className="block min-[360px]:whitespace-nowrap" />
-            <WordReveal as="span" text="businesses." delayOffset={320} className="block min-[360px]:whitespace-nowrap" />
+            <WordReveal as="span" text="Insights for" delayOffset={0} className="block min-[360px]:whitespace-nowrap" />
+            <WordReveal as="span" text="business" delayOffset={160} className="block min-[360px]:whitespace-nowrap" />
+            <WordReveal as="span" text="growth." delayOffset={320} className="block min-[360px]:whitespace-nowrap" />
           </h1>
 
           <HeroSupport delayMs={300} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
-              No confusing tech jargon. Just honest, practical advice on automating daily operations, choosing the right software, and scaling your company sustainably.
+              Articles, guides and perspectives on digital marketing, branding, search visibility and practical business automation.
             </p>
 
             <div className="flex justify-center">
@@ -273,10 +273,10 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                     <Mail className="w-5 h-5 stroke-[2]" />
                   </div>
                   <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#0a0a0a]">
-                    Practical business growth guides in your inbox.
+                    Practical marketing and growth perspectives in your inbox.
                   </h3>
                   <p className="text-sm text-[#52525b] leading-relaxed">
-                    Join hundreds of founders and business owners who read our bi-weekly updates on automating operations and scaling sustainably. Zero spam. Unsubscribe anytime.
+                    Join business owners and marketing leaders who read our updates on digital strategy, creative execution, and automation. Zero spam. Unsubscribe anytime.
                   </p>
                 </div>
 

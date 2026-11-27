@@ -46,22 +46,21 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
 
         <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
           <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.95] mb-6 sm:mb-8 md:mb-10 max-w-5xl mx-auto">
-            <WordReveal as="span" text="Real software" delayOffset={0} className="block min-[360px]:whitespace-nowrap" />
-            <WordReveal as="span" text="built for real" delayOffset={160} className="block min-[360px]:whitespace-nowrap" />
-            <WordReveal as="span" text="businesses." delayOffset={400} className="block min-[360px]:whitespace-nowrap" />
+            <WordReveal as="span" text="Ideas in" delayOffset={0} className="block min-[360px]:whitespace-nowrap" />
+            <WordReveal as="span" text="action." delayOffset={160} className="block min-[360px]:whitespace-nowrap" />
           </h1>
 
           <HeroSupport delayMs={300} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
-              Every project below represents software currently in active daily use. We build platforms that solve actual operational problems and help companies run more smoothly.
+              Explore selected work that shows how strategy, creativity and execution come together. Each project explains the challenge, the approach and the work delivered.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full bg-[#0a0a0a] hover:bg-[#e11d48] text-white font-medium text-sm sm:text-base shadow-lg shadow-black/10 hover:shadow-red-500/20 transition-all duration-300">
-                Book a Strategy Call
+                Start a Conversation
               </ButtonLink>
               <ButtonLink href="#cases" variant="outline" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full text-sm sm:text-base">
-                Explore Our Work
+                View Selected Projects
               </ButtonLink>
             </div>
           </HeroSupport>
@@ -75,26 +74,26 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
             <div className="border-t border-b border-[#e4e4e7] divide-y md:divide-y-0 md:divide-x divide-[#e4e4e7] grid grid-cols-1 md:grid-cols-3">
               <div className="py-6 px-6 sm:px-8 flex flex-col justify-center bg-white">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48] mb-1">
-                  Real Daily Use
+                  Real Brand Work
                 </span>
                 <p className="text-sm text-[#0a0a0a] font-medium leading-relaxed">
-                  100% production code running live for actual clients and their customers.
+                  Dedicated campaigns and digital platforms built for growing businesses.
                 </p>
               </div>
               <div className="py-6 px-6 sm:px-8 flex flex-col justify-center bg-white">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48] mb-1">
-                  Full Client Ownership
+                  Transparent Process
                 </span>
                 <p className="text-sm text-[#0a0a0a] font-medium leading-relaxed">
-                  You own all code, passwords, and server accounts completely. Zero lock-in.
+                  Clear scopes, client collaboration, and agreed deliverables.
                 </p>
               </div>
               <div className="py-6 px-6 sm:px-8 flex flex-col justify-center bg-white">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48] mb-1">
-                  Measurable Impact
+                  Factual Deliverables
                 </span>
                 <p className="text-sm text-[#0a0a0a] font-medium leading-relaxed">
-                  Measured by hours saved, reduced mistakes, and smoother customer flow.
+                  Real assets and verified milestones without unsupported claims.
                 </p>
               </div>
             </div>
@@ -228,17 +227,17 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
               Start A Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
-              Ready to build reliable technology for your business?
+              Ready to move your brand forward?
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
-              Book a 30-minute discovery call with our team. We will review your current systems and give you honest, actionable advice.
+              Tell us about your business, what you want to improve, and what you&apos;re planning. We will help you explore the right next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
-                Book a Strategy Call
+                Let&apos;s Talk About Your Project
               </ButtonLink>
               <ButtonLink href="/solutions" variant="outline" size="lg" className="w-full sm:w-auto">
-                Explore Solutions
+                Explore Services
               </ButtonLink>
             </div>
           </Reveal>

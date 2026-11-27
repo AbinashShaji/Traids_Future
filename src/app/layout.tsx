@@ -43,13 +43,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://triadsfuture.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Triads Future — Business Growth & Technology Partner",
+    default: "Triads Future — Digital Marketing & Creative Agency in Kerala",
     template: "%s | Triads Future",
   },
-  description: "We partner with growing businesses to deliver sustained growth through strategy, modern technology, and practical execution.",
+  description: "A digital marketing and creative agency helping businesses grow through strategy, content, branding, web development and smart automation. Based in Thiruvananthapuram, Kerala, India.",
   openGraph: {
-    title: "Triads Future — Business Growth & Technology Partner",
-    description: "We partner with growing businesses to deliver sustained growth through strategy, modern technology, and practical execution.",
+    title: "Triads Future — Digital Marketing & Creative Agency in Kerala",
+    description: "A digital marketing and creative agency helping businesses grow through strategy, content, branding, web development and smart automation. Based in Thiruvananthapuram, Kerala, India.",
     url: siteUrl,
     siteName: "Triads Future",
     locale: "en_US",
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Triads Future — Business Growth & Technology Partner",
-    description: "We partner with growing businesses to deliver sustained growth through strategy, modern technology, and practical execution.",
+    title: "Triads Future — Digital Marketing & Creative Agency in Kerala",
+    description: "A digital marketing and creative agency helping businesses grow through strategy, content, branding, web development and smart automation. Based in Thiruvananthapuram, Kerala, India.",
   },
   robots: {
     index: true,

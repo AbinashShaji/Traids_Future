@@ -61,14 +61,18 @@ test("dynamic articles: every article has valid slug, title, category, and readi
   }
 });
 
-test("solutions dataset: exactly 5 approved services exist with business values and services lists", () => {
-  assert.equal(solutions.length, 5, "Must have exactly 5 approved solution domains");
+test("solutions dataset: 9 approved services exist with business values and services lists", () => {
+  assert.equal(solutions.length, 9, "Must have 9 approved service categories");
   const requiredTitles = [
-    "Custom Web Applications",
-    "Process Automation",
-    "Brand Architecture",
-    "High-Performance Websites",
-    "Growth Infrastructure",
+    "Digital Marketing Strategy",
+    "Social Media Marketing & Management",
+    "Performance Advertising",
+    "Search Engine Optimization (SEO)",
+    "Content Marketing & Video Production",
+    "Branding & Creative Design",
+    "Website Design & Development",
+    "Lead Generation & Business Development",
+    "AI & Business Automation",
   ];
 
   for (const title of requiredTitles) {
