@@ -264,11 +264,11 @@ export const FloatingContactOrb: React.FC = () => {
           role="dialog"
           aria-label="Direct Contact Channels"
           className={cn(
-            "absolute bottom-[64px] w-[270px] bg-white/98 backdrop-blur-md border border-[#e4e4e7] rounded-2xl shadow-[0_16px_40px_rgb(0,0,0,0.16)] p-3 flex flex-col gap-1 fz-drawer-enter z-50",
+            "absolute bottom-[66px] w-[276px] bg-white/85 backdrop-blur-2xl border border-white/80 rounded-[20px] shadow-[inset_0_1.5px_0_0_rgba(255,255,255,0.95),_0_24px_50px_-8px_rgba(0,0,0,0.18)] p-3.5 flex flex-col gap-1.5 fz-drawer-enter z-50",
             snappedEdge === "right" ? "right-0" : "left-0"
           )}
         >
-          <div className="flex items-center justify-between px-2 pt-1 pb-2 border-b border-[#f4f4f5]">
+          <div className="flex items-center justify-between px-2 pt-0.5 pb-2 border-b border-[#e4e4e7]/60">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#71717a]">
               Direct Contact
             </span>
@@ -278,17 +278,17 @@ export const FloatingContactOrb: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex flex-col gap-1 pt-1.5">
+          <div className="flex flex-col gap-1 pt-1">
             {/* 1. WhatsApp Action */}
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between p-2.5 rounded-xl hover:bg-[#fafafa] border border-transparent hover:border-[#e4e4e7] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
+              className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#25D366]/10 text-[#25D366] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-[10px] bg-[#25D366]/10 text-[#25D366] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   <MessageCircle className="w-4 h-4 stroke-[2.2]" />
                 </div>
                 <div className="flex flex-col text-left">
@@ -307,10 +307,10 @@ export const FloatingContactOrb: React.FC = () => {
             <a
               href={emailUrl}
               onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between p-2.5 rounded-xl hover:bg-[#fafafa] border border-transparent hover:border-[#e4e4e7] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
+              className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#0a0a0a]/5 text-[#0a0a0a] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-[10px] bg-[#0a0a0a]/5 text-[#0a0a0a] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   <Mail className="w-4 h-4 stroke-[2]" />
                 </div>
                 <div className="flex flex-col text-left truncate max-w-[170px]">
@@ -325,15 +325,15 @@ export const FloatingContactOrb: React.FC = () => {
               <ArrowUpRight className="w-3.5 h-3.5 text-[#a1a1aa] group-hover:text-[#0a0a0a] transition-colors" />
             </a>
 
-            {/* 3. Phone / Strategy Call Action */}
+            {/* 3. Phone / Consultation Action */}
             {phoneTarget.isTel ? (
               <a
                 href={phoneTarget.href}
                 onClick={() => setIsOpen(false)}
-                className="group flex items-center justify-between p-2.5 rounded-xl hover:bg-[#fafafa] border border-transparent hover:border-[#e4e4e7] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
+                className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#e11d48]/10 text-[#e11d48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-9 h-9 rounded-[10px] bg-[#e11d48]/10 text-[#e11d48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <Phone className="w-4 h-4 stroke-[2.2]" />
                   </div>
                   <div className="flex flex-col text-left">
@@ -351,10 +351,10 @@ export const FloatingContactOrb: React.FC = () => {
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="group flex items-center justify-between p-2.5 rounded-xl hover:bg-[#fafafa] border border-transparent hover:border-[#e4e4e7] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
+                className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#e11d48]/10 text-[#e11d48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-9 h-9 rounded-[10px] bg-[#e11d48]/10 text-[#e11d48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <Phone className="w-4 h-4 stroke-[2.2]" />
                   </div>
                   <div className="flex flex-col text-left">
@@ -373,7 +373,7 @@ export const FloatingContactOrb: React.FC = () => {
         </div>
       )}
 
-      {/* Main Draggable AssistiveTouch Orb Button */}
+      {/* Main Draggable Liquid Glass Lens Dock */}
       <button
         type="button"
         onPointerDown={handlePointerDown}
@@ -383,23 +383,26 @@ export const FloatingContactOrb: React.FC = () => {
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         className={cn(
-          "relative flex items-center justify-center w-[52px] h-[52px] rounded-full bg-white/95 backdrop-blur-md border border-[#e4e4e7] shadow-[0_8px_30px_rgb(0,0,0,0.12)] text-[#0a0a0a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] focus-visible:ring-offset-2 cursor-grab active:cursor-grabbing",
-          isOpen ? "border-[#0a0a0a] bg-white" : "hover:border-[#e11d48]"
+          "relative flex items-center justify-center w-[54px] h-[54px] rounded-[18px] bg-white/75 backdrop-blur-xl border border-white/80 shadow-[inset_0_1.5px_0_0_rgba(255,255,255,0.95),_inset_0_-1px_0_0_rgba(0,0,0,0.06),_0_12px_36px_-4px_rgba(0,0,0,0.16),_0_2px_8px_rgba(0,0,0,0.05)] text-[#0a0a0a] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-white/90 hover:border-white hover:shadow-[inset_0_2px_0_0_rgba(255,255,255,1),_0_18px_44px_-4px_rgba(0,0,0,0.22)] hover:scale-[1.04] active:scale-95 active:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7),_0_4px_12px_rgba(0,0,0,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] focus-visible:ring-offset-2 cursor-grab active:cursor-grabbing group overflow-hidden before:absolute before:inset-[2.5px] before:rounded-[15px] before:border before:border-white/50 before:pointer-events-none after:absolute after:inset-0 after:rounded-[18px] after:bg-gradient-to-tr after:from-white/0 after:via-white/25 after:to-white/0 after:opacity-0 hover:after:opacity-100 after:transition-opacity after:duration-500 after:pointer-events-none",
+          isOpen ? "border-[#0a0a0a]/30 bg-white/95 shadow-[0_8px_32px_rgba(0,0,0,0.2)]" : ""
         )}
       >
-        {/* Subtle Live Status Beacon */}
+        {/* Subtle Live Crimson Status Beacon */}
         {!isOpen && (
           <span
             aria-hidden="true"
-            className="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-[#e11d48] ring-2 ring-white"
-          />
+            className="absolute top-1 right-1 flex items-center justify-center w-3.5 h-3.5 z-20 pointer-events-none"
+          >
+            <span className="absolute inline-flex w-full h-full rounded-full bg-[#e11d48] opacity-75 animate-ping" />
+            <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-[#e11d48] ring-2 ring-white/95 shadow-[0_0_8px_rgba(225,29,72,0.8)]" />
+          </span>
         )}
 
         {/* Dynamic Center Icon */}
         {isOpen ? (
-          <X className="w-5 h-5 stroke-[2.2] text-[#0a0a0a] transition-transform duration-200 rotate-90" />
+          <X className="relative z-10 w-5 h-5 stroke-[2.2] text-[#0a0a0a] transition-transform duration-200 rotate-90" />
         ) : (
-          <MessageSquare className="w-5 h-5 stroke-[2] text-[#0a0a0a] transition-transform duration-200 group-hover:scale-105" />
+          <MessageSquare className="relative z-10 w-5 h-5 stroke-[2] text-[#0a0a0a] transition-all duration-200 group-hover:scale-110 group-hover:text-[#e11d48]" />
         )}
       </button>
     </div>

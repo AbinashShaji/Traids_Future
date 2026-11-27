@@ -5,10 +5,10 @@
  */
 
 import * as React from "react";
-import Link from "next/link";
 import { House, LayoutGrid, BriefcaseBusiness } from "lucide-react";
 import { GlobalLayout } from "../components/global-layout";
 import { Container } from "../components/container";
+import { ButtonLink } from "../components/button-link";
 
 export default function NotFound() {
   return (
@@ -36,27 +36,33 @@ export default function NotFound() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-4 w-full justify-center">
-            <Link
+            <ButtonLink
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0a0a0a] text-white font-medium hover:bg-[#e11d48] transition-all duration-300 text-sm"
+              variant="primary"
+              size="md"
+              className="gap-2"
             >
               <House className="w-4 h-4 stroke-[2]" />
               <span>Return to Home</span>
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
               href="/solutions"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#e4e4e7] bg-white text-[#0a0a0a] font-medium hover:border-[#0a0a0a] transition-all duration-300 text-sm"
+              variant="secondary"
+              size="md"
+              className="gap-2"
             >
               <LayoutGrid className="w-4 h-4 stroke-[2]" />
               <span>Explore Solutions</span>
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
               href="/work"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#e4e4e7] bg-white text-[#0a0a0a] font-medium hover:border-[#0a0a0a] transition-all duration-300 text-sm"
+              variant="secondary"
+              size="md"
+              className="gap-2"
             >
               <BriefcaseBusiness className="w-4 h-4 stroke-[2]" />
               <span>See Completed Projects</span>
-            </Link>
+            </ButtonLink>
           </div>
         </Container>
       </section>

@@ -56,10 +56,10 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
-              <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full bg-[#0a0a0a] hover:bg-[#e11d48] text-white font-medium text-sm sm:text-base shadow-lg shadow-black/10 hover:shadow-red-500/20 transition-all duration-300">
+              <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
                 Start a Conversation
               </ButtonLink>
-              <ButtonLink href="#cases" variant="outline" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full text-sm sm:text-base">
+              <ButtonLink href="#cases" variant="outline" size="lg" className="w-full sm:w-auto">
                 View Selected Projects
               </ButtonLink>
             </div>
@@ -120,10 +120,10 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
               <button
                 type="button"
                 onClick={() => setSelectedIndustry(null)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all ${
+                className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
                   selectedIndustry === null
-                    ? "bg-[#0a0a0a] text-white"
-                    : "bg-[#f4f4f5] text-[#71717a] hover:bg-[#e4e4e7]"
+                    ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
+                    : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
                 }`}
               >
                 All Industries
@@ -133,10 +133,10 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
                   key={ind}
                   type="button"
                   onClick={() => setSelectedIndustry(ind)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all ${
+                  className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
                     selectedIndustry === ind
-                      ? "bg-[#0a0a0a] text-white"
-                      : "bg-[#f4f4f5] text-[#71717a] hover:bg-[#e4e4e7]"
+                      ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
+                    : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
                   }`}
                 >
                   {ind}

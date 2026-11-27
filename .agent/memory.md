@@ -1759,6 +1759,51 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing, exit code 0)**.
   - **Production Build (`pnpm run build`)**: **PASS (30/30 static pages generated in 16.3s + 2.0s via Turbopack, exit code 0)**.
 
+---
+
+## 47. Phase 47 — Original Liquid Glass Interaction System (Buttons & Floating Communication Lens)
+
+- **Objective**:
+  - Transcend generic, ubiquitous rounded pill-shaped buttons (`rounded-full`) across the website in favor of an original, technological design language tailored to Triads Future's brand identity (Obsidian `#0a0a0a`, White `#ffffff`, Crimson `#e11d48`).
+  - Upgrade the persistent floating communication dock (`src/components/floating-contact-orb.tsx`) into a tactile, floating Liquid Glass Lens while preserving 100% of its gesture physics, drag bounds, desktop snapping, and contact drawer capabilities.
+  - Zero external dependencies. Strict `motion-reduce` support. 100% responsive and accessible.
+
+- **Design System Architecture**:
+  1. **Geometric Asymmetric Chassis**:
+     - Engineered a faceted, technological silhouette: `rounded-tl-[8px] rounded-tr-[3px] rounded-br-[8px] rounded-bl-[3px]`.
+     - The subtle diagonal tension echoes the forward geometry of the Triads Future delta-mark logo without compromising internal text padding or typographic rhythm.
+  2. **Liquid Glass Substrate & Refraction**:
+     - Multi-layered translucency with hardware-accelerated `backdrop-blur-md`.
+     - Micro-refraction top specular highlight: `shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),inset_0_-1px_0_0_rgba(0,0,0,0.15)]` (dark glass) and `shadow-[inset_0_1px_0_0_rgba(255,255,255,0.85),0_1px_3px_0_rgba(0,0,0,0.06)]` (light glass).
+     - Sweeping optical sheen: an angled, pseudo-element highlight (`before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:transition-transform before:duration-700`) that glides across the glass surface on hover.
+  3. **Liquid Crimson Ignition**:
+     - Dynamic crimson glow on hover (`hover:shadow-[0_4px_24px_-4px_rgba(225,29,72,0.5),inset_0_1px_0_0_rgba(255,255,255,0.35)]`).
+     - Liquid red boundary illumination on outline and text variants (`hover:border-[#e11d48]/50 hover:bg-[#e11d48]/10`).
+  4. **Floating Communication Lens**:
+     - Upgraded the trigger from a circular bubble to a floating squircle Liquid Glass lens: `w-[54px] h-[54px] rounded-[18px] bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.9)]`.
+     - Preserved and intensified the crimson live status beacon with dual-layer pulse animation.
+     - Upgraded the contact action drawer to an frosted liquid dialog (`bg-white/85 backdrop-blur-2xl border border-white/80 rounded-[20px] shadow-[0_20px_50px_rgba(0,0,0,0.15)]`).
+     - Preserved dragging mechanics: pointer capture, viewport bounds checking, desktop auto-snapping to left/right screen edges, and unblocked touch gestures.
+
+- **Files Refactored**:
+  - `src/components/button.tsx`: Liquid glass chassis for interactive button primitives (`primary`, `secondary`, `outline`, `glass`).
+  - `src/components/button-link.tsx`: Parallel liquid glass architecture for semantic navigation link buttons.
+  - `src/components/floating-contact-orb.tsx`: Tactile liquid glass lens and frosted glass action drawer.
+  - `src/app/home-page-content.tsx`: Stripped hardcoded `rounded-full` classes from hero and CTA buttons; styled WhatsApp link with matching geometric glass.
+  - `src/app/about/about-page-content.tsx`: Removed pill overrides on hero CTAs.
+  - `src/app/solutions/page.tsx`: Removed pill overrides on hero CTAs.
+  - `src/app/work/work-page-content.tsx`: Upgraded category filter tags to faceted geometric liquid glass controls (`rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px]`).
+  - `src/app/insights/insights-page-content.tsx`: Upgraded category tabs, article card buttons, and newsletter submit button.
+  - `src/app/contact/contact-page-content.tsx`: Upgraded inquiry submit button.
+  - `src/app/not-found.tsx`: Upgraded navigation buttons.
+
+- **Verification Results**:
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing, exit code 0)**.
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static pages compiled cleanly with Turbopack, exit code 0)**.
+
+
 
 
 

@@ -93,10 +93,10 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
-              <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full bg-[#0a0a0a] hover:bg-[#e11d48] text-white font-medium text-sm sm:text-base shadow-lg shadow-black/10 hover:shadow-red-500/20 transition-all duration-300">
+              <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
                 Start a Conversation
               </ButtonLink>
-              <ButtonLink href="#our-approach" variant="outline" size="lg" className="w-full sm:w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full text-sm sm:text-base">
+              <ButtonLink href="#our-approach" variant="outline" size="lg" className="w-full sm:w-auto">
                 How We Work
               </ButtonLink>
             </div>

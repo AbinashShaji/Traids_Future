@@ -80,7 +80,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
             </p>
 
             <div className="flex justify-center">
-              <ButtonLink href="#articles" variant="primary" size="lg" className="w-auto px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full bg-[#0a0a0a] hover:bg-[#e11d48] text-white font-medium text-sm sm:text-base shadow-lg shadow-black/10 hover:shadow-red-500/20 transition-all duration-300">
+              <ButtonLink href="#articles" variant="primary" size="lg" className="w-auto min-w-[180px] sm:min-w-0">
                 Explore Articles
               </ButtonLink>
             </div>
@@ -130,7 +130,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                       <span className="text-xs text-[#71717a]">{featuredArticle.authorRole}</span>
                     </div>
 
-                    <ButtonLink href={`/insights/${featuredArticle.slug}`} variant="primary" size="sm" className="rounded-full px-5 py-2">
+                    <ButtonLink href={`/insights/${featuredArticle.slug}`} variant="primary" size="sm">
                       Read Guide <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                     </ButtonLink>
                   </div>
@@ -154,10 +154,10 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                 <button
                   type="button"
                   onClick={() => setSelectedCategory(null)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all ${
+                  className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
                     selectedCategory === null
-                      ? "bg-[#0a0a0a] text-white"
-                      : "bg-[#f4f4f5] text-[#71717a] hover:bg-[#e4e4e7]"
+                      ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
+                      : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
                   }`}
                 >
                   All Topics
@@ -167,10 +167,10 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all ${
+                    className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
                       selectedCategory === cat
-                        ? "bg-[#0a0a0a] text-white"
-                        : "bg-[#f4f4f5] text-[#71717a] hover:bg-[#e4e4e7]"
+                        ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
+                        : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
                     }`}
                   >
                     {cat}
@@ -250,7 +250,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
 
                     <div className="md:col-span-3 flex md:flex-col items-center md:items-end justify-between md:justify-center gap-4 h-full md:text-right pt-2 md:pt-0">
                       <span className="text-xs text-[#71717a]">{article.author}</span>
-                      <ButtonLink href={`/insights/${article.slug}`} variant="outline" size="sm" className="rounded-full px-4 py-1.5 text-xs hover:border-[#0a0a0a]">
+                      <ButtonLink href={`/insights/${article.slug}`} variant="outline" size="sm" className="text-xs">
                         Read Guide →
                       </ButtonLink>
                     </div>
@@ -290,7 +290,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                       onChange={(e) => setEmail(e.target.value)}
                       className="flex-1 px-4 py-3 rounded-full border border-[#e4e4e7] bg-white text-sm text-[#0a0a0a] focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a] outline-none shadow-sm transition-all"
                     />
-                    <Button variant="primary" type="submit" size="md" className="rounded-full px-6 py-3 whitespace-nowrap bg-[#0a0a0a] hover:bg-[#e11d48] text-white">
+                    <Button variant="primary" type="submit" size="md" className="whitespace-nowrap px-7">
                       Subscribe
                     </Button>
                   </form>

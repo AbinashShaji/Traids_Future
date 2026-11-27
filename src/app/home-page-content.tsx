@@ -24,7 +24,6 @@ import {
   ShieldCheck, 
   Users, 
   Sparkles,
-  CheckCircle2,
   MessageCircle
 } from "lucide-react";
 import { Container } from "../components/container";
@@ -88,7 +87,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 href="/contact" 
                 variant="primary" 
                 size="lg" 
-                className="w-auto min-w-[200px] sm:min-w-0 px-7 sm:px-9 md:px-10 py-3.5 sm:py-4 rounded-full bg-[#0a0a0a] hover:bg-[#e11d48] text-white font-medium text-sm sm:text-base shadow-lg shadow-black/10 hover:shadow-red-500/20 transition-all duration-300"
+                className="w-auto min-w-[200px] sm:min-w-0"
               >
                 Let&apos;s Talk About Growth
               </ButtonLink>
@@ -612,7 +611,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 href="/contact" 
                 variant="primary" 
                 size="lg" 
-                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#0a0a0a] hover:bg-[#e11d48] text-white font-medium text-base shadow-sm"
+                className="w-full sm:w-auto"
               >
                 Start a Conversation
               </ButtonLink>
@@ -620,7 +619,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 href={whatsappUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-[#e4e4e7] bg-white text-[#0a0a0a] hover:border-[#0a0a0a] hover:text-[#e11d48] font-medium text-base transition-all duration-300 shadow-sm"
+                className="w-full sm:w-auto relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-tl-[8px] rounded-tr-[3px] rounded-br-[8px] rounded-bl-[3px] bg-white/80 backdrop-blur-md border border-[#e4e4e7] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),_0_2px_8px_rgba(0,0,0,0.04)] text-[#0a0a0a] hover:bg-white hover:border-[#0a0a0a] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,1),_0_6px_18px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 active:scale-[0.98] font-medium text-base transition-all duration-300"
               >
                 <MessageCircle className="w-5 h-5 text-[#25D366]" />
                 <span>WhatsApp Us</span>
