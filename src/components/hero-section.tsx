@@ -84,20 +84,26 @@ export const HeroSection: React.FC = () => {
 
   // Handle font loading and window resize
   React.useEffect(() => {
-    measureWidths();
+    let active = true;
+    const safeMeasure = () => {
+      if (active) measureWidths();
+    };
+
+    safeMeasure();
 
     if (typeof document !== "undefined" && "fonts" in document) {
-      document.fonts.ready.then(measureWidths);
+      document.fonts.ready.then(safeMeasure);
     }
 
     let resizeTimer: ReturnType<typeof setTimeout>;
     const handleResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(measureWidths, 80);
+      resizeTimer = setTimeout(safeMeasure, 80);
     };
 
     window.addEventListener("resize", handleResize);
     return () => {
+      active = false;
       clearTimeout(resizeTimer);
       window.removeEventListener("resize", handleResize);
     };
@@ -184,20 +190,18 @@ export const HeroSection: React.FC = () => {
       while (isMounted) {
         if (!typewriterRef.current) break;
 
-        // Ensure word width is measured
-        let targetWidth = measuredWidthsRef.current[idx];
-        if (!targetWidth || targetWidth === 0) {
-          const el = measureRefs.current[idx];
-          if (el) {
-            targetWidth = Math.ceil(el.getBoundingClientRect().width);
-            measuredWidthsRef.current[idx] = targetWidth;
-          }
+        // Measure active word dynamically so fluid clamp() font sizing stays exact on resize
+        const measureEl = measureRefs.current[idx];
+        const liveWidth = measureEl ? Math.ceil(measureEl.getBoundingClientRect().width) : 0;
+        if (liveWidth > 0) {
+          measuredWidthsRef.current[idx] = liveWidth;
         }
+        const targetWidth = liveWidth || measuredWidthsRef.current[idx];
 
         const finalWidth =
           targetWidth && targetWidth > 0
             ? targetWidth
-            : (stableSlotRef.current?.getBoundingClientRect().width || 420);
+            : (stableSlotRef.current?.getBoundingClientRect().width || 240);
 
         // 1. REVEAL: Expand container width from 0 to target width, fade opacity 0 -> 1 (800ms)
         isHoldingRef.current = false;
@@ -256,13 +260,13 @@ export const HeroSection: React.FC = () => {
     };
   }, []);
 
-  // Exact typographic scale matching the Services page hero (/solutions):
-  // - Font size: text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem]
-  // - Font weight: font-bold
-  // - Tracking: tracking-tighter
-  // - Line height: leading-[0.98]
+  // Fluid responsive typographic scale using CSS clamp():
+  // - Mobile (<768px): clamp(1.55rem, 7.55vw, 3.25rem) keeps all 3 lines completely
+  //   within the viewport (375px/390px/430px) with zero horizontal clipping or wrapping.
+  // - Tablet (768px-1023px): clamp(3.15rem, 6.55vw, 4.35rem) accounts for the 72px tablet left rail.
+  // - Desktop (>=1024px): smoothly scales up to exact 6.5rem (104px) matching /solutions.
   const typographyClass =
-    "text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem] font-bold tracking-tighter leading-[0.98]";
+    "text-[clamp(1.55rem,7.55vw,3.25rem)] md:text-[clamp(3.15rem,6.55vw,4.35rem)] lg:text-[clamp(4.75rem,7.25vw,6.5rem)] xl:text-[clamp(6.05rem,7.3vw,6.5rem)] font-bold tracking-tighter leading-[1.06] md:leading-[0.98]";
 
   return (
     <section
@@ -290,7 +294,7 @@ export const HeroSection: React.FC = () => {
             ref={(el) => {
               measureRefs.current[index] = el;
             }}
-            className="inline-block px-1"
+            className="inline-block pr-0.5"
           >
             {word}
           </span>
@@ -302,7 +306,7 @@ export const HeroSection: React.FC = () => {
         <h1
           className={cn(
             typographyClass,
-            "text-[#0a0a0a] mb-5 sm:mb-6 md:mb-8 w-full max-w-7xl mx-auto flex flex-col items-center"
+            "text-[#0a0a0a] mb-5 sm:mb-6 md:mb-8 w-full max-w-full md:max-w-7xl mx-auto flex flex-col items-center"
           )}
           aria-label="Build Brands. Create Possibilities. Drive Meaningful Growth."
         >
@@ -316,9 +320,9 @@ export const HeroSection: React.FC = () => {
             Create Possibilities.
           </span>
 
-          {/* Line 3: Static text (#d4d4d8) + Locked-width typewriter slot (always exactly 1 line on desktop) */}
-          <span className="tf-hero-line-3 flex flex-nowrap items-baseline justify-center whitespace-nowrap">
-            <span className="text-[#d4d4d8] mr-[0.24em] shrink-0">
+          {/* Line 3: Static text (#d4d4d8) + Locked-width typewriter slot (never wraps or clips) */}
+          <span className="tf-hero-line-3 flex flex-nowrap items-baseline justify-center whitespace-nowrap max-w-full">
+            <span className="text-[#d4d4d8] mr-[0.22em] shrink-0">
               Drive Meaningful
             </span>
 
@@ -338,7 +342,7 @@ export const HeroSection: React.FC = () => {
                 className="inline-block overflow-hidden whitespace-nowrap align-baseline text-[#e11d48]"
                 style={{ width: 0, opacity: 0 }}
               >
-                <span className="inline-block px-1">
+                <span className="inline-block pr-0.5">
                   {displayedWord}
                 </span>
               </span>

@@ -2074,6 +2074,27 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG routes compiled cleanly via Turbopack in 4.7s + 3.2s, exit code 0)**.
   - **Browser Responsive Audit (Headless Chrome against `next start`)**: Verified `/about` at `1920px, 1440px, 1280px, 1024px, 768px, 430px, 390px, 375px` and `/, /solutions, /work, /insights, /contact` at `1440px, 768px, 375px` with zero horizontal overflow (`scrollW === clientW`), transparent Core Values grid cells, and working `FilterChips` & `FloatingContactOrb` interactions.
 
+---
+
+## 57. Phase 57 — Fluid `clamp()` Mobile/Tablet Responsive Fix for Homepage Hero Headline
+
+- **Root Cause**:
+  - Applying `/solutions` fixed step breakpoints (`2.25rem` -> `2.75rem` at 380px -> `4.5rem` at 768px -> `5.75rem` at 1024px) to the homepage hero caused Line 3 (`"Drive Meaningful [Word]"`, 26 characters with `whitespace-nowrap`) to overflow and clip on both sides at `375px` (`423px > 343px`), `390px` (`516px > 358px`), `430px` (`516px > 398px`), `768px` (`839px > 617px` beside the 72px tablet rail), and `1024px` (`1070px > 913px`).
+
+- **Implemented Changes (`src/components/hero-section.tsx`)**:
+  - Replaced fixed breakpoint font sizes with calibrated CSS `clamp()` scaling:
+    - Mobile (`< 768px`): `text-[clamp(1.55rem,7.55vw,3.25rem)]` (`leading-[1.06]`)
+    - Tablet (`768px–1023px`, accounting for 72px rail): `md:text-[clamp(3.15rem,6.55vw,4.35rem)]` (`md:leading-[0.98]`)
+    - Desktop (`>= 1024px`): `lg:text-[clamp(4.75rem,7.25vw,6.5rem)] xl:text-[clamp(6.05rem,7.3vw,6.5rem)]`
+  - Refined typewriter word spacing (`mr-[0.22em]` + `pr-0.5` replacing `px-1`), added `max-w-full` containment on Line 3, and updated `runTypewriterLoop` to read live measured word widths at the active `clamp()` size across resizes with unmount-safe `document.fonts.ready` handling.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 661ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static/SSG routes compiled cleanly via Turbopack in 6.9s + 2.9s, exit code 0)**.
+  - **Browser Verification (Chrome against `next start`)**: Verified zero clipping, zero horizontal overflow, and rock-solid centering (`l3Left === staticLeft`) at `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, and `1440px`, plus full 21s cycle verification across all 4 words (`Growth.`, `Impact.`, `Progress.`, `Success.`) at `375px`.
+
 
 
 
