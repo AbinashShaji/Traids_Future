@@ -1803,6 +1803,279 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
   - **Production Build (`pnpm run build`)**: **PASS (30/30 static pages compiled cleanly with Turbopack, exit code 0)**.
 
+---
+
+## 48. Phase 48 — Comprehensive "Unslop" Transformation & Syntax Artifact Cleanup
+
+- **Objective**: Apply Unslop design-quality principles across the entire website; fix 3 files with duplicate CTA syntax artifacts left from prior batch edits.
+- **Syntax Fixes**: Removed duplicate trailing CTA blocks in `src/app/about/about-page-content.tsx` (18 lines), `src/app/solutions/page.tsx` (18 lines), and `src/app/insights/insights-page-content.tsx` (82 lines of stray JSX and duplicate newsletter section).
+- **Verification Results**:
+  - **TypeScript**: PASS (0 errors). **ESLint**: PASS (0 errors, 0 warnings). **Tests**: PASS (18/18). **Build**: PASS (30/30 pages).
+
+---
+
+## 49. Phase 49 — Complete Hero Section Redesign with Cinematic Kinetic Grid Animation
+
+- **Objective**:
+  - Replace the existing centered template hero (HeroReveal letter cascade + ambient glow orb + centered text) with an entirely new creative composition featuring an asymmetric editorial layout, a live interactive Canvas2D background, and a cinematic connected entrance sequence.
+  - Strictly scoped: only the hero section was modified; all other homepage sections, pages, navigation, footer, floating dock, and global design tokens remain untouched.
+
+- **New Architecture**:
+  1. **`src/components/hero-canvas.tsx`** — Kinetic Grid Canvas:
+     - Pure Canvas2D (zero external dependencies), GPU-composited via `will-change: transform`.
+     - Renders a living architectural grid of intersecting hairlines that subtly pulse.
+     - Floating triangular "triad" glyphs drift with sinusoidal motion and slow rotation.
+     - **Mouse-reactive displacement field**: grid nodes and triads near the cursor scatter outward with configurable force radius (`MOUSE_RADIUS: 180px`, `MOUSE_FORCE: 28px`).
+     - Crimson connection lines drawn between proximate triads (`CONNECTION_DISTANCE: 160px`).
+     - Intersection dots at grid crossings illuminate crimson when near the pointer.
+     - Responsive: fewer triads on mobile (8 vs 18 desktop). DPR-aware (capped at 2×).
+     - `prefers-reduced-motion`: renders a single static frame, no rAF loop.
+
+  2. **`src/components/hero-cinematic.tsx`** — Cinematic Hero Orchestrator:
+     - **Layout**: Full-viewport split composition (`min-h-[100svh]`).
+       - Left column (7 cols): Mono agency eyebrow with crimson beacon, editorial headline stack, subtext, primary/secondary CTAs.
+       - Right column (5 cols, desktop only): Transparent canvas viewing area with architectural frame overlay (corner marks, center crosshair).
+       - Bottom edge: Metric telemetry bar (`< 24h` Response time, `9` Service areas, `100%` Bespoke work, `Kerala` Based in India).
+       - Scroll cue with crimson gradient line at bottom center.
+     - **Connected Entrance Timeline** (single `useEffect`, data-attribute state machine):
+       - Phase 1 (0–100ms): Canvas wrapper fades in from `opacity: 0`.
+       - Phase 2 (300ms + i×18ms): Per-character headline cascade with blur-to-sharp resolve.
+       - Phase 3 (850ms): Support block rises into position.
+       - Phase 4 (1100–1500ms): Metric cells and scroll cue materialize with staggered delays.
+
+  3. **CSS Animation System** (added to `src/app/globals.css`):
+     - `.tf-hero-*` class family (~125 lines) with full `prefers-reduced-motion` overrides.
+     - `@keyframes tfBeaconPulse` — 2.4s infinite crimson beacon pulse.
+
+- **Files Created**: `src/components/hero-canvas.tsx`, `src/components/hero-cinematic.tsx`.
+- **Files Modified**: `src/app/home-page-content.tsx` (replaced hero), `src/app/globals.css` (added hero CSS).
+- **Files Preserved**: `src/components/hero-reveal.tsx` (kept for subpage use), all other pages/components.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 676ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG pages compiled cleanly via Turbopack, exit code 0)**.
+
+---
+
+## 50. Phase 50 — TheBlyve-Style Rotating Word Animation on Triads Future Hero
+
+- **Objective**:
+  - Implement the vertical word-conveyor animation mechanics analysed directly from https://www.theblyve.com/ for Triads Future's homepage hero.
+  - Replicate the exact animation technique, single-cell grid stacking, dynamic width interpolation, and timing while preserving Triads Future's own identity, branding, and typography.
+  - Headline strictly follows the 3-line requirement:
+    - **Line 1:** `Build Brands.`
+    - **Line 2:** `Create Possibilities.`
+    - **Line 3:** `Drive Meaningful ` + rotating word (`Growth.` -> `Impact.` -> `Progress.` -> `Success.`).
+  - Lines 1, 2, and "Drive Meaningful" remain completely static; only the final word rotates.
+
+- **Animation Architecture (`src/components/hero-section.tsx`)**:
+  1. **Vertical Word-Conveyor Mechanics**:
+     - Single-cell CSS Grid: `inline-grid grid-cols-1 grid-rows-1 justify-items-start text-left align-baseline overflow-hidden relative pb-1`.
+     - All words share `col-start-1 row-start-1`, locking into the exact baseline of "Drive Meaningful".
+     - Active word: `opacity-100 translate-y-0 filter-none`.
+     - Outgoing word: `opacity-0 -translate-y-8 blur-[2px] pointer-events-none` (exits upward).
+     - Inactive/Incoming words: `opacity-0 translate-y-8 blur-[2px] pointer-events-none` (waits below).
+     - Transition: `transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform`.
+  2. **Dynamic Width Auto-Interpolation**:
+     - Invisible offscreen measurement container with matching display typography (`typographyClass`).
+     - Refs measure each word's `getBoundingClientRect().width`.
+     - Inline width applied to grid container with smooth `transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]`.
+     - Automatically updates on active index change, window resize, and `document.fonts.ready`.
+  3. **Timing & Cycle**:
+     - Interval: `2800ms`.
+     - Word transition: `700ms` duration.
+     - Container width transition: `500ms` duration.
+     - Infinite modulo loop across `["Growth.", "Impact.", "Progress.", "Success."]`.
+  4. **Initial GSAP Entrance Timeline**:
+     - Sequence on mount: Badge (`.tf-hero-badge`) -> Line 1 (`.tf-hero-line-1`) -> Line 2 (`.tf-hero-line-2`) -> Line 3 (`.tf-hero-line-3`) -> Description (`.tf-hero-desc`) -> CTAs (`.tf-hero-actions`) -> Telemetry (`.tf-hero-telemetry`).
+     - Word rotation starts only after the initial entrance settles (~1400ms delay).
+  5. **Reduced-Motion & Accessibility**:
+     - Respects `prefers-reduced-motion: reduce`: word rotation interval is disabled and static resting state is displayed.
+     - Global CSS override in `src/app/globals.css` sets all hero elements to `opacity: 1 !important; transform: none !important; transition: none !important`.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 786ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG pages compiled cleanly via Turbopack in 7.0s + 2.8s, exit code 0)**.
+
+---
+
+## 51. Phase 51 — Hero Refinement: Badge & Metrics Removal and Animation Performance Optimization
+
+- **Objective**:
+  - Completely remove the top badge above the headline (`Digital Marketing & Creative Agency • Kerala, India`).
+  - Completely remove the bottom metrics strip below the CTA buttons (`< 24h`, `9 Areas`, `100%`, labels, and dividers).
+  - Preserve the 3-line headline (`Build Brands.`, `Create Possibilities.`, `Drive Meaningful [Growth.]`) and rotating word mechanics (`Growth.` -> `Impact.` -> `Progress.` -> `Success.`).
+  - Optimize animation performance: batch measurement caching, direct-DOM ref width application (zero cascading React re-renders), remove unnecessary `will-change` layer overhead, eliminate forced synchronous reflows during interval ticks.
+
+- **Key Refinements Executed**:
+  1. **Clean Minimalist Hero (`src/components/hero-section.tsx`)**:
+     - Removed `.tf-hero-badge` and surrounding container markup.
+     - Removed `.tf-hero-telemetry` container, columns, dividers, and telemetry data.
+     - Adjusted hero vertical rhythm (`py-12 sm:py-16 md:py-24`) and removed bottom margin on CTA wrapper to center the content naturally in the viewport.
+  2. **High-Performance Direct-DOM Width Application**:
+     - Replaced React state `setContainerWidth` with a direct ref `wordContainerRef.current.style.width = ...` to eliminate cascading re-renders on width transitions.
+     - Batched initial word width measurements into `cachedWidthsRef.current` upfront. During the 2800ms rotation interval, widths are applied instantaneously from memory cache with **zero** `getBoundingClientRect()` or forced DOM layout reads.
+     - Cache is re-measured only on debounced window resize or `document.fonts.ready`.
+     - Removed unnecessary `will-change` rules to conserve GPU memory on lower-end mobile devices.
+  3. **GSAP Entrance Streamlined**:
+     - Removed badge and telemetry steps from the entrance timeline.
+     - Sequence smoothly cascades Line 1 -> Line 2 -> Line 3 -> Description -> Actions.
+  4. **CSS & Reduced-Motion Cleanup (`src/app/globals.css`)**:
+     - Removed `.tf-hero-badge` and `.tf-hero-telemetry` selectors from the `@media (prefers-reduced-motion: reduce)` block.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 638ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG pages compiled cleanly via Turbopack in 19.2s + 2.5s, exit code 0)**.
+
+---
+
+## 52. Phase 52 — Hero Headline Alignment, Spacing, Visual Noise Reduction, and Immediate Timing
+
+- **Objective**:
+  - Fix headline alignment so all three lines remain horizontally centred at all times without jumping or shifting.
+  - Prevent the static text "Drive Meaningful" from shifting horizontally by reserving a stable slot width matching the longest word (`Progress.`).
+  - Guarantee exactly three lines on desktop viewports without wrapping into a 4th line when the longest word appears.
+  - Eliminate visual noise: purge motion blur haze, remove double-word ghosting, and ensure only one clearly readable active word is visible.
+  - Fix animation timing: start the first word rotation promptly at 1400ms without the previous 4.2-second frozen delay, maintaining a continuous, rhythmic 2800ms cycle.
+
+- **Key Refinements Executed**:
+  1. **Stable Slot Width & Zero Horizontal Wobble (`src/components/hero-section.tsx`)**:
+     - `measureStableSlotWidth` calculates `maxWidth` across all 4 words (`Progress.` being the widest at 9 chars) and locks `wordContainerRef.current.style.width = `${maxWidth}px``.
+     - Because Line 3's total width is `width("Drive Meaningful ") + maxWidth` (completely constant), the line remains permanently and rock-solid centred.
+     - "Drive Meaningful" stays 100% stationary throughout every transition.
+  2. **Three-Line Desktop Composition Guaranteed**:
+     - Calibrated typography scale (`text-[1.85rem] ... lg:text-[4.35rem] xl:text-[4.85rem] 2xl:text-[5.25rem] tracking-tight sm:tracking-tighter leading-[1.08] sm:leading-[1.05]`).
+     - Added `sm:whitespace-nowrap flex-nowrap` on Line 3 so all 26 characters of `"Drive Meaningful Progress."` fit on a single line on desktop and tablet viewports without wrapping into a 4th line.
+  3. **Visual Noise & Ghosting Elimination**:
+     - Removed `blur-[2px]` completely. Movement is crisp, clear, and razor-sharp.
+     - Adjusted timing curves: active word transitions in over 700ms (`duration-700`), outgoing word fades out over 450ms (`duration-450`), and inactive words sit hidden below with `transition-none`.
+     - Exactly one active word is legible at any given moment; zero ghosting or overlapping characters.
+  4. **Immediate, Smooth Timing**:
+     - GSAP entrance sequence completes briskly (~600ms).
+     - First word rotation triggers at 1400ms, giving the visitor ~800ms to read "Growth." before the first upward transition begins.
+     - Recurring interval runs continuously every 2800ms like clockwork.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 635ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG pages compiled cleanly via Turbopack in 5.6s + 2.8s, exit code 0)**.
+
+---
+
+## 53. Phase 53 — Hero Headline Color Palette Alignment to Reference Specification
+
+- **Objective**:
+  - Realign the headline color palette in `src/components/hero-section.tsx` to match the exact design hierarchy:
+    - **Line 1 ("Build Brands.")**: Black (`#0a0a0a`).
+    - **Line 2 ("Create Possibilities.")**: Light grey (`#d4d4d8`).
+    - **Static text ("Drive Meaningful")**: Light grey (`#d4d4d8`).
+    - **Rotating final word ("Growth." / "Impact." / "Progress." / "Success.")**: Brand Crimson (`#e11d48`).
+  - Preserved 100% of existing typography, responsive scaling, locked slot width, and vertical conveyor animation.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 612ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG pages compiled cleanly via Turbopack in 4.8s + 1.9s, exit code 0)**.
+
+---
+
+## 54. Phase 54 — Homepage Hero Word Animation with Portfolio Typewriter Clipping Loop
+
+- **Objective**:
+  - Replaced the vertical conveyor word animation with the portfolio's horizontal width-clipping reveal-and-erase typewriter animation (derived from `typewriter-loop.jsx`).
+  - Preserved the exact three-line headline copy, color palette, responsive typography, and layout structure.
+  - Cycling words: `Growth.` -> `Impact.` -> `Progress.` -> `Success.`.
+
+- **Animation Mechanics & Timing**:
+  1. **Start Delay**: 100ms.
+  2. **Reveal (800ms)**: Expands container width from `0` to full target word width with `easeInOut`, fading in opacity `0 -> 1` (revealing text smoothly left-to-right).
+  3. **Visible Hold (3000ms)**: Holds full word legibly at 100% opacity for 3000ms.
+  4. **Erase (800ms)**: Collapses container width from full word width to `0` with `easeInOut`, fading out opacity `1 -> 0` (erasing text smoothly right-to-left).
+  5. **Hidden Pause (800ms)**: Holds at `width: 0` and `opacity: 0` for 800ms, seamlessly swapping to the next word while completely hidden.
+  6. **Infinite Cycle**: Continuous smooth loop across all four words.
+
+- **Layout Stability & Alignment**:
+  - Sized outer stable container (`stableSlotRef`) to the widest word (`Progress.`).
+  - Total width of Line 3 remains 100% constant; static text `"Drive Meaningful "` NEVER moves or shifts horizontally.
+  - Guaranteed 3-line composition on desktop viewports without wrapping into a 4th line.
+  - Color palette preserved: Line 1 (`#0a0a0a`), Line 2 (`#d4d4d8`), Line 3 static text (`#d4d4d8`), changing final word (`#e11d48`).
+  - Zero blinking cursor, zero background glow, zero gradient text.
+  - Full `prefers-reduced-motion` compliance.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 565ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG pages compiled cleanly via Turbopack in 5.8s + 2.0s, exit code 0)**.
+
+---
+
+## 55. Phase 55 — Homepage Hero Typography Alignment with Services Hero Reference (`/solutions`)
+
+- **Objective**:
+  - Adjusted the homepage hero headline typography in `src/components/hero-section.tsx` to match the exact visual reference of the Services page hero headline (`/solutions`):
+    - **Font Size**: `text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem]`
+    - **Font Weight**: `font-bold`
+    - **Line Height**: `leading-[0.98]`
+    - **Letter Spacing**: `tracking-tighter`
+    - **Headline Margin**: `mb-5 sm:mb-6 md:mb-8`
+    - **Headline Container**: `max-w-7xl` with `Container size="wide"`
+  - Preserved 100% of:
+    - Three-line headline copy (`Build Brands.`, `Create Possibilities.`, `Drive Meaningful [Word]`).
+    - Colour scheme (`#0a0a0a` Line 1, `#d4d4d8` Line 2 and Line 3 prefix, `#e11d48` rotating word).
+    - Horizontal width-clipping reveal-and-erase typewriter animation with dynamic word measurement.
+    - Zero horizontal wobble, zero layout shifts, zero unwanted wrapping.
+  - Strict preservation: Services page (`/solutions`) and all other sections remained completely untouched.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 762ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG pages compiled cleanly via Turbopack in 6.1s + 2.4s, exit code 0)**.
+
+---
+
+## 56. Phase 56 — About Core Values Line-Based Redesign, Codebase Optimisation & Filesystem Investigation
+
+- **1. About Page Core Values Redesign (`src/app/about/about-page-content.tsx`)**:
+  - Replaced the 6 rounded white value cards (`fz-card`, `rounded-2xl`, `bg-white`) with an editorial hairline-divider layout modeled on the homepage "Who We Help" section.
+  - Preserved all 6 titles, descriptions, icons, numbers, section copy, and alternating `#fafafa` section cadence.
+  - Applied explicit breakpoint-aware hairline borders (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`, `border-t border-b border-[#e4e4e7]` plus clean cell `border-r` / `border-b` rules) with zero stray outer borders or rounded boxes.
+
+- **2. Codebase Optimisation & Hygiene**:
+  - **Dead Code Removal**: Deleted 8 verified unreachable files (`src/components/badge.tsx`, `src/components/brand-intro.tsx`, `src/components/cta.tsx`, `src/components/divider.tsx`, `src/components/editorial-testimonial.tsx`, `src/components/tag.tsx`, `src/providers/device-experience-manager.tsx`, `src/actions/appointments.ts`).
+  - **Dead Component & SVG Cleanup**: Removed unused `HeroReveal` component from `src/components/hero-reveal.tsx` (preserving `HeroSupport`), unused `BRAND_HEADER_PATH` / `BRAND_HEADER_TRIANGLE_PATH` from `src/components/brand-assets.ts`, and unused `leadershipTeam` alias from `src/mock/team.ts`.
+  - **Obsolete CSS Cleanup (`src/app/globals.css`)**: Removed dead `.fz-btn-primary`, `.fz-btn-secondary`, `.fz-card`, `.fz-input`, and `.fz-hero-*` letter/word rules (~205 lines removed).
+  - **Shared Primitives**:
+    - Extracted `src/components/button-variants.ts` (`getButtonClassNames`) so `Button`, `ButtonLink`, `contact-page-content.tsx` submit button, and `home-page-content.tsx` WhatsApp CTA share a single source of truth.
+    - Extracted `src/components/filter-chips.tsx` (`FilterChips`) shared by `/work` and `/insights`, paired with `React.useMemo` for category/industry/filtered lists.
+  - **Component Performance & Bug Fixes**:
+    - `src/components/reveal.tsx`: Eliminated per-instance React `useState` re-renders on hydration and intersection by writing `data-reveal-state` and `transitionDelay` directly to `ref.current`, and removed unused `force` prop.
+    - `src/components/floating-contact-orb.tsx`: Fixed 1-frame unpositioned hydration flash (`hasResolvedPosition`), stabilized single window `resize` listener via `snappedEdgeRef`, added keyboard/click activation (`onClick` with drag suppression), and unified 3 duplicated contact channel rows.
+    - `src/components/global-layout.tsx`: Added `overflow-x-clip` to clip horizontal `slideRight` reveal transforms on mobile (`375px–430px`) without breaking `position: sticky`.
+    - Fixed broken `text-graphite` utility in `form-input.tsx` / `form-textarea.tsx` (`text-[#71717a]`) and legacy `bg-ink` in `triad-mark.tsx` (`bg-[#0a0a0a]`).
+
+- **3. Filesystem Warning Investigation**:
+  - Inspected `.next/dev/logs/next-development.log`, `@next/swc-win32-x64-msvc` native binary, and NTFS attributes.
+  - Confirmed `C:\Users\abina\OneDrive\Desktop\Triads_future` carries OneDrive cloud sync reparse point (`Attributes: ReadOnly, Directory, Archive, ReparsePoint`, Reparse Tag `0x9000e01a`) with active `OneDrive.exe`, `OneDrive.Sync.Service.exe`, and Windows Defender (`MsMpEng.exe`) scanning `node_modules` (~27,186 files) and `.next/dev` (~1,153 files). Root cause is environment/filesystem overhead, not application code.
+
+- **Verification Results**:
+  - **TypeScript (`pnpm exec tsc --noEmit`)**: **PASS (0 errors, exit code 0)**.
+  - **ESLint (`pnpm lint`)**: **PASS (0 errors, 0 warnings, exit code 0)**.
+  - **Automated Tests (`pnpm test`)**: **PASS (18/18 tests passing in 727ms, exit code 0)**.
+  - **Production Build (`pnpm run build`)**: **PASS (30/30 static & SSG routes compiled cleanly via Turbopack in 4.7s + 3.2s, exit code 0)**.
+  - **Browser Responsive Audit (Headless Chrome against `next start`)**: Verified `/about` at `1920px, 1440px, 1280px, 1024px, 768px, 430px, 390px, 375px` and `/, /solutions, /work, /insights, /contact` at `1440px, 768px, 375px` with zero horizontal overflow (`scrollW === clientW`), transparent Core Values grid cells, and working `FilterChips` & `FloatingContactOrb` interactions.
+
+
+
 
 
 

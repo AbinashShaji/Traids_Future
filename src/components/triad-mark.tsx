@@ -34,9 +34,9 @@ export const TriadMark: React.FC<TriadMarkProps> = ({
       aria-hidden="true"
       {...props}
     >
-      <span className="bg-ink opacity-35" />
-      <span className="bg-ink opacity-65" />
-      <span className="bg-ink opacity-100" />
+      <span className="bg-[#0a0a0a] opacity-35" />
+      <span className="bg-[#0a0a0a] opacity-65" />
+      <span className="bg-[#0a0a0a] opacity-100" />
     </span>
   );
 };

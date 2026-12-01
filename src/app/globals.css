@@ -33,16 +33,24 @@
 
   /* Motion Tokens — Triads Future Design System */
   /* Durations */
-  --motion-fast: 180ms;      /* button/link hover feedback */
-  --motion-base: 400ms;      /* short reveal, micro transitions — increased from 350ms (+50ms) */
-  --motion-reveal: 620ms;    /* standard section entrance — increased from 550ms (+70ms) */
-  --motion-slow: 780ms;      /* hero headline lines — increased from 700ms (+80ms) */
+  --motion-fast: 180ms;
+  /* button/link hover feedback */
+  --motion-base: 400ms;
+  /* short reveal, micro transitions — increased from 350ms (+50ms) */
+  --motion-reveal: 620ms;
+  /* standard section entrance — increased from 550ms (+70ms) */
+  --motion-slow: 780ms;
+  /* hero headline lines — increased from 700ms (+80ms) */
   /* Distances */
-  --motion-lift: 20px;       /* hero line lift-in */
-  --motion-travel: 28px;     /* section fadeUp travel */
-  --motion-slide: 32px;      /* horizontal slide distance */
+  --motion-lift: 20px;
+  /* hero line lift-in */
+  --motion-travel: 28px;
+  /* section fadeUp travel */
+  --motion-slide: 32px;
+  /* horizontal slide distance */
   /* Stagger base interval */
-  --motion-stagger: 95ms;    /* increased from 80ms (+15ms) */
+  --motion-stagger: 95ms;
+  /* increased from 80ms (+15ms) */
 }
 
 @theme {
@@ -90,7 +98,12 @@ body {
 }
 
 /* Headings strictly styled with tight negative tracking */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   letter-spacing: -0.035em;
   font-weight: 700;
@@ -149,93 +162,6 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #e11d48 !important;
 }
 
-
-/* Primary Pill Button (.fz-btn-primary) */
-.fz-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #0a0a0a;
-  color: #ffffff;
-  border-radius: 9999px;
-  padding: 0.875rem 2.25rem;
-  font-weight: 500;
-  font-size: 0.9375rem;
-  letter-spacing: 0.01em;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-  border: 1px solid #0a0a0a;
-}
-
-.fz-btn-primary:hover {
-  background-color: #e11d48;
-  border-color: #e11d48;
-  transform: translateY(-2px);
-  box-shadow: 0 15px 30px -5px rgba(225, 29, 72, 0.25);
-}
-
-.fz-btn-primary:active {
-  transform: translateY(0);
-}
-
-/* Secondary White Pill Button */
-.fz-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #ffffff;
-  color: #0a0a0a;
-  border-radius: 9999px;
-  padding: 0.875rem 2.25rem;
-  font-weight: 500;
-  font-size: 0.9375rem;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--fz-gray-200);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
-}
-
-.fz-btn-secondary:hover {
-  background-color: var(--fz-gray-100);
-  border-color: var(--fz-gray-300);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.06);
-}
-
-/* Card Surface (.fz-card) */
-.fz-card {
-  background-color: #ffffff;
-  border: 1px solid var(--fz-gray-200);
-  border-radius: 1.5rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.fz-card:hover {
-  border-color: #0a0a0a;
-  transform: translateY(-3px);
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.06);
-}
-
-/* Form Input Control */
-.fz-input {
-  width: 100%;
-  padding: 0.875rem 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--fz-gray-200);
-  background-color: #ffffff;
-  color: #0a0a0a;
-  font-family: var(--font-outfit);
-  font-size: 0.9375rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.fz-input:focus {
-  outline: none;
-  border-color: #0a0a0a;
-  box-shadow: 0 0 0 2px #0a0a0a;
-}
-
 /* Triad Bar Signature Motif */
 .triad-mark {
   display: inline-flex;
@@ -254,107 +180,7 @@ h1, h2, h3, h4, h5, h6 {
    MOTION ARCHITECTURE — Triads Future Design System
    ============================================================ */
 
-/* ——— 1. Hero Editorial Line Reveal ——————————————————————————
-   .fz-hero-line wraps each visual line in the hero headline.
-   Each line sits inside overflow:hidden so the rising text is
-   clipped at the containment boundary, producing a clean mask.
-   Triggered immediately on page load; no scroll dependency.
-   Respects prefers-reduced-motion via the global override below. */
-
-.fz-hero-line {
-  overflow: hidden;
-  display: block;
-  white-space: nowrap;
-  padding-bottom: 0.15em;
-  margin-bottom: -0.05em;
-}
-
-.fz-hero-word-wrap {
-  display: inline-block;
-  white-space: nowrap;
-  vertical-align: top;
-  margin-right: 0.28em;
-}
-
-.fz-hero-word-wrap:last-child {
-  margin-right: 0;
-}
-
-.fz-hero-letter {
-  display: inline-block;
-  /* Default: fully visible for SSR, no-JS, and crawlers */
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0px);
-}
-
-/* Armed state — applied post-hydration by HeroReveal useEffect */
-.fz-hero-letter[data-letter-state="armed"] {
-  opacity: 0;
-  transform: translateY(22px);
-  filter: blur(8px);
-}
-
-/* Visible state — letter-by-letter masked reveal with progressive blur resolving into sharp text */
-.fz-hero-letter[data-letter-state="visible"] {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0px);
-  transition:
-    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 560ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity, filter;
-}
-
-.fz-hero-word {
-  display: inline-block;
-  /* Default: fully visible for SSR, no-JS, and crawlers */
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0px);
-}
-
-/* Armed state — applied post-hydration by HeroReveal useEffect */
-.fz-hero-word[data-word-state="armed"] {
-  opacity: 0;
-  transform: translateY(28px);
-  filter: blur(8px);
-}
-
-/* Visible state — word-by-word masked reveal with progressive blur resolving into sharp text */
-.fz-hero-word[data-word-state="visible"] {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0px);
-  transition:
-    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 560ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity, filter;
-}
-
-/* Backward compatibility for line-level inner elements if used */
-.fz-hero-line__inner {
-  display: block;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.fz-hero-line__inner[data-line-state="armed"] {
-  opacity: 0;
-  transform: translateY(var(--motion-lift));
-}
-
-.fz-hero-line__inner[data-line-state="visible"] {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity var(--motion-slow) var(--ease),
-    transform var(--motion-slow) var(--ease);
-}
-
-/* ——— 2. Hero Support Elements (subtitle, CTA) ——————————————
+/* ——— 1. Hero Support Elements (subtitle, CTA on subpages) ——
    Lighter entrance following the headline lines. */
 
 .fz-hero-support {
@@ -384,6 +210,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -461,6 +288,7 @@ html.js-ready .fz-word-reveal {
     opacity: 0;
     transform: translateY(-8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -480,6 +308,7 @@ html.js-ready .fz-word-reveal {
     opacity: 0;
     transform: translateX(-16px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -501,7 +330,9 @@ html.js-ready .fz-word-reveal {
     scroll-behavior: auto !important;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
@@ -509,14 +340,6 @@ html.js-ready .fz-word-reveal {
   }
 
   /* Hero reveal — show content immediately */
-  .fz-hero-line__inner,
-  .fz-hero-line__inner[data-line-state="armed"],
-  .fz-hero-line__inner[data-line-state="visible"] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
   .fz-hero-support,
   .fz-hero-support[data-support-state="armed"],
   .fz-hero-support[data-support-state="visible"] {
@@ -541,15 +364,6 @@ html.js-ready .fz-word-reveal {
     animation: none !important;
   }
 
-  /* Hero letters and words — show immediately without blur or displacement */
-  .fz-hero-letter,
-  .fz-hero-word {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
-
   /* Drawer — show immediately */
   .fz-drawer-enter {
     animation: none !important;
@@ -569,6 +383,17 @@ html.js-ready .fz-word-reveal {
     transform: none !important;
     animation: none !important;
   }
+
+  /* Triads Future Rotating Word & Hero Elements — show immediately */
+  .tf-hero-line-1,
+  .tf-hero-line-2,
+  .tf-hero-line-3,
+  .tf-hero-desc,
+  .tf-hero-actions {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ——— 9. Triad Indicator Progress Lines (About Page Operating Model) ——
@@ -580,6 +405,7 @@ html.js-ready .fz-word-reveal {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }

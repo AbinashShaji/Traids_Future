@@ -22,6 +22,7 @@ import { ImageWrapper } from "../../components/image-wrapper";
 import { WordReveal } from "../../components/word-reveal";
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
+import { FilterChips } from "../../components/filter-chips";
 import { toast } from "sonner";
 import { type Article as BlogPost } from "@/mock/articles";
 
@@ -34,18 +35,25 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
   const [email, setEmail] = React.useState("");
 
-  const categories = Array.from(new Set(articles.map((a) => a.category).filter(Boolean))) as string[];
-  const featuredArticle = articles.find((a) => a.featured);
+  const categories = React.useMemo(
+    () => Array.from(new Set(articles.map((a) => a.category).filter(Boolean))) as string[],
+    [articles]
+  );
+  const featuredArticle = React.useMemo(() => articles.find((a) => a.featured), [articles]);
 
-  const filteredArticles = articles.filter((article) => {
-    const matchesSearch =
-      article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (article.excerpt?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
-      (article.category?.toLowerCase() || "").includes(searchQuery.toLowerCase());
+  const filteredArticles = React.useMemo(() => {
+    const query = searchQuery.toLowerCase();
+    return articles.filter((article) => {
+      const matchesSearch =
+        !query ||
+        article.title.toLowerCase().includes(query) ||
+        (article.excerpt?.toLowerCase() || "").includes(query) ||
+        (article.category?.toLowerCase() || "").includes(query);
 
-    const matchesCategory = selectedCategory ? article.category === selectedCategory : true;
-    return matchesSearch && matchesCategory;
-  });
+      const matchesCategory = selectedCategory ? article.category === selectedCategory : true;
+      return matchesSearch && matchesCategory;
+    });
+  }, [articles, searchQuery, selectedCategory]);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -150,33 +158,12 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
               <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a]">
                 Filter by Category
               </span>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory(null)}
-                  className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
-                    selectedCategory === null
-                      ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
-                      : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
-                  }`}
-                >
-                  All Topics
-                </button>
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
-                      selectedCategory === cat
-                        ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
-                        : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
+              <FilterChips
+                items={categories}
+                selected={selectedCategory}
+                onSelect={setSelectedCategory}
+                allLabel="All Topics"
+              />
             </div>
 
             <div className="w-full md:w-80 flex flex-col gap-2">

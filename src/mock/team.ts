@@ -65,5 +65,3 @@ export function getActiveTeamMembers(data: TeamMember[] = teamMembers): TeamMemb
       return (a.order ?? 99) - (b.order ?? 99);
     });
 }
-
-export const leadershipTeam = teamMembers;

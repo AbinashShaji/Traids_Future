@@ -18,6 +18,7 @@ import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { FormInput } from "../../components/form-input";
 import { FormTextarea } from "../../components/form-textarea";
+import { Button } from "../../components/button";
 import { FAQItem } from "../../components/faq-item";
 import { Reveal } from "../../components/reveal";
 import { WordReveal } from "../../components/word-reveal";
@@ -213,16 +214,16 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                 />
 
                 <div className="pt-2">
-                  <button
+                  <Button
                     type="submit"
+                    variant="primary"
+                    size="lg"
                     disabled={isSubmitting}
-                    className="relative w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-tl-[8px] rounded-tr-[3px] rounded-br-[8px] rounded-bl-[3px] bg-[#0a0a0a]/92 backdrop-blur-md text-white border border-white/[0.14] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),_inset_0_-1px_0_0_rgba(0,0,0,0.4),_0_4px_14px_rgba(0,0,0,0.12)] hover:bg-[#e11d48] hover:border-[#f43f5e] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),_0_6px_22px_-2px_rgba(225,29,72,0.45)] hover:-translate-y-0.5 active:scale-[0.98] font-medium transition-all duration-300 disabled:pointer-events-none disabled:opacity-40 text-base select-none cursor-pointer overflow-hidden group before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/[0.14] before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-out"
+                    className="w-full py-4"
                   >
-                    <span className="relative z-10 inline-flex items-center gap-2">
-                      <span>{isSubmitting ? "Sending..." : "Send Message & Request Consultation"}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </button>
+                    <span>{isSubmitting ? "Sending..." : "Send Message & Request Consultation"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
                   <p className="text-xs text-[#71717a] text-center pt-3">
                     By submitting this form, you agree that Triads Future may contact you about your enquiry. No spam, ever.
                   </p>

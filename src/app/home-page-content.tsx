@@ -11,26 +11,27 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  Layers, 
+import {
+  ArrowRight,
+  Layers,
   Compass,
   Target,
   Search,
   Monitor,
-  Cpu, 
+  Cpu,
   Share2,
   Video,
-  ShieldCheck, 
-  Users, 
+  ShieldCheck,
+  Users,
   Sparkles,
   MessageCircle
 } from "lucide-react";
 import { Container } from "../components/container";
 import { ButtonLink } from "../components/button-link";
+import { getButtonClassNames } from "../components/button-variants";
 import { ImageWrapper } from "../components/image-wrapper";
 import { GlobalLayout } from "../components/global-layout";
-import { HeroReveal, HeroSupport } from "../components/hero-reveal";
+import { HeroSection } from "../components/hero-section";
 import { Reveal } from "../components/reveal";
 import { type Project } from "@/mock/projects";
 import { type Testimonial } from "@/mock/testimonials";
@@ -54,53 +55,8 @@ export default function HomePageContent(props: HomePageContentProps) {
 
   return (
     <GlobalLayout>
-      {/* 1. HERO SECTION — Editorial Masked Line Reveal (PDF Section 03 - Hero) */}
-      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-white border-b border-[#e4e4e7] relative overflow-hidden">
-        {/* Subtle Ambient Radial Glow Orb */}
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[800px] h-[500px] sm:h-[700px] md:h-[800px] bg-gradient-to-tr from-[#f4f4f5] to-white rounded-full blur-[100px] -z-10 opacity-60 pointer-events-none" 
-          aria-hidden="true" 
-        />
-
-        <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
-          {/* Editorial Line-Mask Hero Headline from Client PDF */}
-          <HeroReveal
-            as="h1"
-            headingClassName="text-[1.85rem] min-[360px]:text-[2.1rem] min-[400px]:text-[2.4rem] min-[480px]:text-[2.85rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[5.25rem] xl:text-[6rem] 2xl:text-[6.75rem] font-bold tracking-tighter leading-[1.04] mb-5 sm:mb-6 md:mb-8 max-w-6xl mx-auto"
-            baseDelay={80}
-            staggerInterval={24}
-            lines={[
-              { text: "Build Your Brand.", className: "text-[#0a0a0a] whitespace-nowrap" },
-              { text: "Create Demand.", className: "text-[#d4d4d8] whitespace-nowrap" },
-              { text: "Grow With Purpose.", className: "text-[#d4d4d8] whitespace-nowrap" },
-            ]}
-          />
-
-          {/* Supporting content — coordinated entrance resolving right after headline */}
-          <HeroSupport delay={780} className="flex flex-col items-center gap-6 sm:gap-8 w-full">
-            <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-[320px] sm:max-w-[420px] md:max-w-xl lg:max-w-2xl mx-auto leading-relaxed">
-              We help businesses move forward with strategic marketing, compelling content, stronger branding and digital experiences built to turn attention into opportunity.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
-              <ButtonLink 
-                href="/contact" 
-                variant="primary" 
-                size="lg" 
-                className="w-auto min-w-[200px] sm:min-w-0"
-              >
-                Let&apos;s Talk About Growth
-              </ButtonLink>
-              <Link 
-                href="/solutions" 
-                className="fz-link-underline text-sm sm:text-base md:text-lg font-medium text-[#0a0a0a] hover:text-[#e11d48] transition-colors py-2 px-2 inline-flex items-center"
-              >
-                Explore Our Services
-              </Link>
-            </div>
-          </HeroSupport>
-        </Container>
-      </section>
+      {/* 1. HERO SECTION — Rotating Word Headline (Build Brands. Create Possibilities. Drive Meaningful [Growth.]) */}
+      <HeroSection />
 
       {/* 2. INTRO SECTION (PDF Section 03 - Intro Section) */}
       <section className="py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7]">
@@ -186,10 +142,10 @@ export default function HomePageContent(props: HomePageContentProps) {
                 From building your identity to creating campaigns and digital experiences, we bring the pieces of your growth journey together.
               </p>
               <div className="pt-4">
-                <ButtonLink 
-                  href="/solutions" 
-                  variant="outline" 
-                  size="md" 
+                <ButtonLink
+                  href="/solutions"
+                  variant="outline"
+                  size="md"
                   className="text-white border-[#27272a] hover:bg-[#e11d48] hover:border-[#e11d48] hover:text-white"
                 >
                   View All Services →
@@ -319,7 +275,7 @@ export default function HomePageContent(props: HomePageContentProps) {
               },
             ].map((step, idx) => (
               <Reveal key={idx} variant="fadeUp" delay={idx + 1} as="div">
-                <div 
+                <div
                   className="py-10 md:py-12 border-b border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-baseline"
                 >
                   <div className="md:col-span-2">
@@ -536,9 +492,9 @@ export default function HomePageContent(props: HomePageContentProps) {
           <div className="divide-y divide-[#e4e4e7] border-t border-b border-[#e4e4e7]">
             {projects.slice(0, 2).map((project, idx) => (
               <div key={project.id} className="py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
-                <Reveal 
-                  variant={idx % 2 === 1 ? "slideRight" : "slideLeft"} 
-                  delay={1} 
+                <Reveal
+                  variant={idx % 2 === 1 ? "slideRight" : "slideLeft"}
+                  delay={1}
                   className={`lg:col-span-6 relative aspect-[16/10] w-full overflow-hidden border border-[#e4e4e7] bg-white ${idx % 2 === 1 ? "lg:order-2" : ""}`}
                 >
                   <Link href={`/work/${project.slug}`}>
@@ -552,9 +508,9 @@ export default function HomePageContent(props: HomePageContentProps) {
                     />
                   </Link>
                 </Reveal>
-                <Reveal 
-                  variant={idx % 2 === 1 ? "slideLeft" : "slideRight"} 
-                  delay={2} 
+                <Reveal
+                  variant={idx % 2 === 1 ? "slideLeft" : "slideRight"}
+                  delay={2}
                   className={`lg:col-span-6 flex flex-col gap-5 ${idx % 2 === 1 ? "lg:order-1" : ""}`}
                 >
                   <div className="flex items-center gap-3">
@@ -574,7 +530,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                   </p>
 
                   <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#e4e4e7]">
-                    {((Array.isArray(project.results) ? project.results : []) as {metric: string, value: string}[]).slice(0, 2).map((res, rIdx) => (
+                    {((Array.isArray(project.results) ? project.results : []) as { metric: string, value: string }[]).slice(0, 2).map((res, rIdx) => (
                       <div key={rIdx} className="flex flex-col">
                         <span className="text-xl sm:text-2xl font-bold text-[#0a0a0a] tracking-tight">{res.value}</span>
                         <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a] mt-0.5">{res.metric}</span>
@@ -607,19 +563,23 @@ export default function HomePageContent(props: HomePageContentProps) {
               Tell us where your business is today and where you want to go. We’ll help you explore the right next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto">
-              <ButtonLink 
-                href="/contact" 
-                variant="primary" 
-                size="lg" 
+              <ButtonLink
+                href="/contact"
+                variant="primary"
+                size="lg"
                 className="w-full sm:w-auto"
               >
                 Start a Conversation
               </ButtonLink>
-              <a 
-                href={whatsappUrl} 
-                target="_blank" 
+              <a
+                href={whatsappUrl}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-tl-[8px] rounded-tr-[3px] rounded-br-[8px] rounded-bl-[3px] bg-white/80 backdrop-blur-md border border-[#e4e4e7] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.95),_0_2px_8px_rgba(0,0,0,0.04)] text-[#0a0a0a] hover:bg-white hover:border-[#0a0a0a] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,1),_0_6px_18px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 active:scale-[0.98] font-medium text-base transition-all duration-300"
+                className={getButtonClassNames({
+                  variant: "secondary",
+                  size: "lg",
+                  className: "w-full sm:w-auto gap-2 font-medium",
+                })}
               >
                 <MessageCircle className="w-5 h-5 text-[#25D366]" />
                 <span>WhatsApp Us</span>

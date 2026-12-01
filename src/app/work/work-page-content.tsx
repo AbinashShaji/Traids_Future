@@ -19,6 +19,7 @@ import { ImageWrapper } from "../../components/image-wrapper";
 import { WordReveal } from "../../components/word-reveal";
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
+import { FilterChips } from "../../components/filter-chips";
 import { type Project } from "@/mock/projects";
 
 interface WorkPageContentProps {
@@ -28,11 +29,15 @@ interface WorkPageContentProps {
 export default function WorkPageContent({ projects }: WorkPageContentProps) {
   const [selectedIndustry, setSelectedIndustry] = React.useState<string | null>(null);
 
-  const industries = Array.from(new Set(projects.map((p) => p.industry).filter(Boolean))) as string[];
+  const industries = React.useMemo(
+    () => Array.from(new Set(projects.map((p) => p.industry).filter(Boolean))) as string[],
+    [projects]
+  );
 
-  const filteredProjects = selectedIndustry
-    ? projects.filter((p) => p.industry === selectedIndustry)
-    : projects;
+  const filteredProjects = React.useMemo(
+    () => (selectedIndustry ? projects.filter((p) => p.industry === selectedIndustry) : projects),
+    [projects, selectedIndustry]
+  );
 
   return (
     <GlobalLayout>
@@ -116,33 +121,12 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
             </div>
 
             {/* Filter Buttons */}
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedIndustry(null)}
-                className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
-                  selectedIndustry === null
-                    ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
-                    : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
-                }`}
-              >
-                All Industries
-              </button>
-              {industries.map((ind) => (
-                <button
-                  key={ind}
-                  type="button"
-                  onClick={() => setSelectedIndustry(ind)}
-                  className={`px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border ${
-                    selectedIndustry === ind
-                      ? "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]"
-                    : "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
-                  }`}
-                >
-                  {ind}
-                </button>
-              ))}
-            </div>
+            <FilterChips
+              items={industries}
+              selected={selectedIndustry}
+              onSelect={setSelectedIndustry}
+              allLabel="All Industries"
+            />
           </Reveal>
 
           {/* Cases Stack (Clean Line Dividers) */}

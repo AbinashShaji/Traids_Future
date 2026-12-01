@@ -60,7 +60,7 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
           {...props}
         />
         {helperText && !error && (
-          <span id={`${inputId}-helper`} className="font-sans text-xs text-graphite">
+          <span id={`${inputId}-helper`} className="font-sans text-xs text-[#71717a]">
             {helperText}
           </span>
         )}

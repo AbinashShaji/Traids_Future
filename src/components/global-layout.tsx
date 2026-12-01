@@ -22,7 +22,7 @@ export const GlobalLayout: React.FC<GlobalLayoutProps> = ({
   className,
 }) => {
   return (
-    <div className="flex flex-col min-h-screen bg-white text-[#0a0a0a] relative z-0">
+    <div className="flex flex-col min-h-screen bg-white text-[#0a0a0a] relative z-0 overflow-x-clip">
 
       {/* Top Glassmorphism Navigation */}
       <Navigation />

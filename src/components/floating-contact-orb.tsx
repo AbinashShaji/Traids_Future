@@ -43,6 +43,13 @@ export const FloatingContactOrb: React.FC = () => {
   const orbRef = React.useRef<HTMLDivElement>(null);
   const pointerStartRef = React.useRef<{ x: number; y: number; posX: number; posY: number } | null>(null);
   const hasMovedRef = React.useRef(false);
+  const suppressNextClickRef = React.useRef(false);
+  const snappedEdgeRef = React.useRef<"left" | "right">("right");
+
+  const updateSnappedEdge = React.useCallback((edge: "left" | "right") => {
+    snappedEdgeRef.current = edge;
+    setSnappedEdge(edge);
+  }, []);
 
   // Compute viewport boundaries considering tablet rail and sticky top header
   const getBounds = React.useCallback(() => {
@@ -73,7 +80,7 @@ export const FloatingContactOrb: React.FC = () => {
         const clampedY = Math.min(Math.max(parsed.y, bounds.minY), bounds.maxY);
         requestAnimationFrame(() => {
           setPosition({ x: clampedX, y: clampedY });
-          setSnappedEdge(clampedX + ORB_SIZE / 2 < window.innerWidth / 2 ? "left" : "right");
+          updateSnappedEdge(clampedX + ORB_SIZE / 2 < window.innerWidth / 2 ? "left" : "right");
         });
         return;
       }
@@ -85,9 +92,9 @@ export const FloatingContactOrb: React.FC = () => {
     const defaultPos = { x: bounds.maxX, y: bounds.maxY };
     requestAnimationFrame(() => {
       setPosition(defaultPos);
-      setSnappedEdge("right");
+      updateSnappedEdge("right");
     });
-  }, [getBounds]);
+  }, [getBounds, updateSnappedEdge]);
 
   // Adjust position on window resize to ensure orb stays within view
   React.useEffect(() => {
@@ -95,7 +102,7 @@ export const FloatingContactOrb: React.FC = () => {
       const bounds = getBounds();
       setPosition((prev) => {
         if (!prev) return null;
-        const newX = snappedEdge === "left" ? bounds.minX : bounds.maxX;
+        const newX = snappedEdgeRef.current === "left" ? bounds.minX : bounds.maxX;
         const newY = Math.min(Math.max(prev.y, bounds.minY), bounds.maxY);
         return { x: newX, y: newY };
       });
@@ -103,7 +110,7 @@ export const FloatingContactOrb: React.FC = () => {
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [getBounds, snappedEdge]);
+  }, [getBounds]);
 
   // Close popup menu on Escape key press or outside click
   React.useEffect(() => {
@@ -145,6 +152,7 @@ export const FloatingContactOrb: React.FC = () => {
       posY: currentY,
     };
     hasMovedRef.current = false;
+    suppressNextClickRef.current = false;
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
@@ -183,7 +191,11 @@ export const FloatingContactOrb: React.FC = () => {
     }
 
     if (hasMovedRef.current) {
-      // It was a drag: snap to nearest horizontal edge
+      // It was a drag: snap to nearest horizontal edge and suppress the trailing click
+      suppressNextClickRef.current = true;
+      requestAnimationFrame(() => {
+        suppressNextClickRef.current = false;
+      });
       const bounds = getBounds();
       const currentX = position ? position.x : pointerStartRef.current.posX;
       const currentY = position ? position.y : pointerStartRef.current.posY;
@@ -194,7 +206,7 @@ export const FloatingContactOrb: React.FC = () => {
 
       const finalPos = { x: snappedX, y: clampedY };
       setPosition(finalPos);
-      setSnappedEdge(toLeft ? "left" : "right");
+      updateSnappedEdge(toLeft ? "left" : "right");
       setIsDragging(false);
 
       try {
@@ -202,12 +214,17 @@ export const FloatingContactOrb: React.FC = () => {
       } catch {
         // Safe fallback
       }
-    } else {
-      // It was a tap/click: toggle open state
-      setIsOpen((prev) => !prev);
     }
 
     pointerStartRef.current = null;
+  };
+
+  const handleClick = () => {
+    if (suppressNextClickRef.current) {
+      suppressNextClickRef.current = false;
+      return;
+    }
+    setIsOpen((prev) => !prev);
   };
 
   // Safe WhatsApp link using real configured settings
@@ -239,8 +256,9 @@ export const FloatingContactOrb: React.FC = () => {
     return { href: "/contact", isTel: false, label: "Schedule Consultation" };
   }, []);
 
-  // SSR fallback styling before client mount
-  const style: React.CSSProperties = mounted && position
+  // SSR fallback styling before client position resolves
+  const hasResolvedPosition = mounted && position !== null;
+  const style: React.CSSProperties = hasResolvedPosition
     ? {
         position: "fixed",
         left: `${position.x}px`,
@@ -249,13 +267,49 @@ export const FloatingContactOrb: React.FC = () => {
       }
     : {};
 
+  const actionRowClass =
+    "group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]";
+
+  const contactChannels = [
+    {
+      key: "whatsapp",
+      href: whatsappUrl,
+      external: true,
+      title: "WhatsApp",
+      subtitle: "Direct message team",
+      iconBg: "bg-[#25D366]/10 text-[#25D366]",
+      Icon: MessageCircle,
+      iconStroke: "stroke-[2.2]",
+    },
+    {
+      key: "email",
+      href: emailUrl,
+      external: true,
+      title: "Email Direct",
+      subtitle: settings.email,
+      iconBg: "bg-[#0a0a0a]/5 text-[#0a0a0a]",
+      Icon: Mail,
+      iconStroke: "stroke-[2]",
+    },
+    {
+      key: "phone",
+      href: phoneTarget.href,
+      external: phoneTarget.isTel,
+      title: phoneTarget.isTel ? "Call Direct" : "Consultation",
+      subtitle: phoneTarget.isTel ? phoneTarget.label : "Request free session",
+      iconBg: "bg-[#e11d48]/10 text-[#e11d48]",
+      Icon: Phone,
+      iconStroke: "stroke-[2.2]",
+    },
+  ];
+
   return (
     <div
       ref={orbRef}
       style={style}
       className={cn(
         "z-40 select-none touch-none",
-        !mounted ? "fixed bottom-6 right-6 md:bottom-8 md:right-8" : ""
+        !hasResolvedPosition && "fixed bottom-6 right-6 md:bottom-8 md:right-8"
       )}
     >
       {/* Expanded Actions Panel */}
@@ -279,96 +333,48 @@ export const FloatingContactOrb: React.FC = () => {
           </div>
 
           <div className="flex flex-col gap-1 pt-1">
-            {/* 1. WhatsApp Action */}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-[10px] bg-[#25D366]/10 text-[#25D366] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <MessageCircle className="w-4 h-4 stroke-[2.2]" />
-                </div>
-                <div className="flex flex-col text-left">
-                  <span className="text-xs font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
-                    WhatsApp
-                  </span>
-                  <span className="text-[11px] text-[#71717a]">
-                    Direct message team
-                  </span>
-                </div>
-              </div>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#a1a1aa] group-hover:text-[#0a0a0a] transition-colors" />
-            </a>
+            {contactChannels.map(({ key, href, external, title, subtitle, iconBg, Icon, iconStroke }) => {
+              const inner = (
+                <>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={cn("w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform", iconBg)}>
+                      <Icon className={cn("w-4 h-4", iconStroke)} />
+                    </div>
+                    <div className="flex flex-col text-left truncate max-w-[170px]">
+                      <span className="text-xs font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
+                        {title}
+                      </span>
+                      <span className="text-[11px] text-[#71717a] truncate">
+                        {subtitle}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#a1a1aa] group-hover:text-[#0a0a0a] transition-colors shrink-0" />
+                </>
+              );
 
-            {/* 2. Email Action */}
-            <a
-              href={emailUrl}
-              onClick={() => setIsOpen(false)}
-              className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-[10px] bg-[#0a0a0a]/5 text-[#0a0a0a] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <Mail className="w-4 h-4 stroke-[2]" />
-                </div>
-                <div className="flex flex-col text-left truncate max-w-[170px]">
-                  <span className="text-xs font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
-                    Email Direct
-                  </span>
-                  <span className="text-[11px] text-[#71717a] truncate">
-                    {settings.email}
-                  </span>
-                </div>
-              </div>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#a1a1aa] group-hover:text-[#0a0a0a] transition-colors" />
-            </a>
-
-            {/* 3. Phone / Consultation Action */}
-            {phoneTarget.isTel ? (
-              <a
-                href={phoneTarget.href}
-                onClick={() => setIsOpen(false)}
-                className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-[10px] bg-[#e11d48]/10 text-[#e11d48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Phone className="w-4 h-4 stroke-[2.2]" />
-                  </div>
-                  <div className="flex flex-col text-left">
-                    <span className="text-xs font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
-                      Call Direct
-                    </span>
-                    <span className="text-[11px] text-[#71717a]">
-                      {phoneTarget.label}
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#a1a1aa] group-hover:text-[#0a0a0a] transition-colors" />
-              </a>
-            ) : (
-              <Link
-                href="/contact"
-                onClick={() => setIsOpen(false)}
-                className="group flex items-center justify-between p-2.5 rounded-xl bg-white/30 hover:bg-white/95 border border-transparent hover:border-white/90 hover:shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-[10px] bg-[#e11d48]/10 text-[#e11d48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Phone className="w-4 h-4 stroke-[2.2]" />
-                  </div>
-                  <div className="flex flex-col text-left">
-                    <span className="text-xs font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
-                      Consultation
-                    </span>
-                    <span className="text-[11px] text-[#71717a]">
-                      Request free session
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#a1a1aa] group-hover:text-[#0a0a0a] transition-colors" />
-              </Link>
-            )}
+              return external ? (
+                <a
+                  key={key}
+                  href={href}
+                  target={key === "whatsapp" ? "_blank" : undefined}
+                  rel={key === "whatsapp" ? "noopener noreferrer" : undefined}
+                  onClick={() => setIsOpen(false)}
+                  className={actionRowClass}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <Link
+                  key={key}
+                  href={href}
+                  onClick={() => setIsOpen(false)}
+                  className={actionRowClass}
+                >
+                  {inner}
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}
@@ -376,6 +382,7 @@ export const FloatingContactOrb: React.FC = () => {
       {/* Main Draggable Liquid Glass Lens Dock */}
       <button
         type="button"
+        onClick={handleClick}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

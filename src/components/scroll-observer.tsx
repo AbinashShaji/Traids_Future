@@ -1,11 +1,10 @@
 /**
  * FILE: src/components/scroll-observer.tsx
  *
- * Global lightweight scroll-reveal & scroll-spy observer following FinZave specification:
- * - Observes elements with .observe-me (threshold 0.15) and adds .is-visible
- * - Observes elements with .fz-scroll-num (threshold 0.3) and toggles .is-active for color transitions
- * - Zero external animation library dependencies
- * - Full reduced-motion fallback (renders instantly without animation)
+ * Global lightweight scroll-spy observer:
+ * - Sets html.js-ready post-hydration for WordReveal subpage animations
+ * - Observes elements with .fz-scroll-num (threshold 0.2) and sets data-active="true"
+ * - Full reduced-motion fallback (activates immediately without animation)
  */
 "use client";
 

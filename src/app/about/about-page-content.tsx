@@ -21,6 +21,7 @@ import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { teamMembers } from "../../mock/team";
 import { type FAQ } from "@/mock/faq";
+import { cn } from "../../utils/cn";
 
 // Core Values from PDF Section 04 (Purpose, Creativity, Integrity, Collaboration, Adaptability, Impact)
 const coreValues = [
@@ -194,30 +195,44 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {coreValues.map((v, idx) => (
-              <Reveal 
-                key={v.num} 
-                variant="fadeUp" 
-                delay={idx + 1}
-                className="h-full"
-              >
-                <div className="fz-card p-8 sm:p-10 flex flex-col justify-between bg-white border border-[#e4e4e7] rounded-2xl hover:border-[#0a0a0a] transition-all h-full">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-mono font-bold text-[#e11d48] fz-scroll-num block">
-                        VALUE {v.num}
-                      </span>
-                      <v.icon className="w-5 h-5 text-[#71717a]" />
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#0a0a0a] mb-3 tracking-tight">{v.title}</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-b border-[#e4e4e7]">
+            {coreValues.map((v, idx) => {
+              const Icon = v.icon;
+              return (
+                <Reveal
+                  key={v.num}
+                  variant="fadeUp"
+                  delay={(idx % 3) + 1}
+                  className={cn(
+                    "py-7 pl-0 pr-0 flex flex-col gap-2.5 border-[#e4e4e7]",
+                    idx < 5 && "border-b",
+                    idx % 2 === 0
+                      ? "md:py-8 md:pl-0 md:pr-7 md:border-r"
+                      : "md:py-8 md:pl-7 md:pr-0 md:border-r-0",
+                    idx < 4 ? "md:border-b" : "md:border-b-0",
+                    idx % 3 === 0
+                      ? "lg:py-9 lg:pl-0 lg:pr-8 lg:border-r"
+                      : idx % 3 === 1
+                        ? "lg:py-9 lg:pl-8 lg:pr-8 lg:border-r"
+                        : "lg:py-9 lg:pl-8 lg:pr-0 lg:border-r-0",
+                    idx < 3 ? "lg:border-b" : "lg:border-b-0"
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-[#e11d48] fz-scroll-num">
+                      Value {v.num}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#71717a] shrink-0" aria-hidden="true" />
                   </div>
-                  <p className="text-sm text-[#71717a] leading-relaxed mt-2">
+                  <h3 className="text-lg font-bold text-[#0a0a0a] tracking-tight">
+                    {v.title}
+                  </h3>
+                  <p className="text-sm text-[#71717a] leading-relaxed">
                     {v.description}
                   </p>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </section>

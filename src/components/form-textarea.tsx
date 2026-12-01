@@ -58,7 +58,7 @@ export const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaPr
           {...props}
         />
         {helperText && !error && (
-          <span id={`${textareaId}-helper`} className="font-sans text-xs text-graphite">
+          <span id={`${textareaId}-helper`} className="font-sans text-xs text-[#71717a]">
             {helperText}
           </span>
         )}
