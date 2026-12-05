@@ -20,6 +20,7 @@ import Link from "next/link";
 import { MessageCircle, Mail, Phone, X, MessageSquare, ArrowUpRight } from "lucide-react";
 import { cn } from "../utils/cn";
 import { settings } from "../mock/settings";
+import { usePreloader } from "../providers/preloader-context";
 
 const ORB_SIZE = 52; // 52px width and height
 const STORAGE_KEY = "tf_contact_orb_pos";
@@ -34,6 +35,7 @@ const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 export const FloatingContactOrb: React.FC = () => {
+  const { sequenceComplete } = usePreloader();
   const mounted = React.useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
   const [isOpen, setIsOpen] = React.useState(false);
   const [position, setPosition] = React.useState<Position | null>(null);
@@ -308,7 +310,8 @@ export const FloatingContactOrb: React.FC = () => {
       ref={orbRef}
       style={style}
       className={cn(
-        "z-40 select-none touch-none",
+        "z-40 select-none touch-none transition-opacity duration-500 motion-reduce:transition-none",
+        !sequenceComplete && "opacity-0 pointer-events-none",
         !hasResolvedPosition && "fixed bottom-6 right-6 md:bottom-8 md:right-8"
       )}
     >

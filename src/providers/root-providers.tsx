@@ -21,10 +21,13 @@
 import * as React from "react";
 import { Toaster } from "sonner";
 import { ScrollObserver } from "../components/scroll-observer";
+import { PreloaderProvider } from "./preloader-context";
+import { CinematicPreloader } from "../components/cinematic-preloader";
 
 export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
-    <>
+    <PreloaderProvider>
+      <CinematicPreloader />
       <ScrollObserver />
       {children}
       <Toaster
@@ -35,12 +38,12 @@ export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ childre
             color: "#0a0a0a",
             border: "1px solid #e4e4e7",
             borderRadius: "12px",
-            fontFamily: "Outfit, sans-serif",
+            fontFamily: "var(--font-outfit), system-ui, sans-serif",
             fontSize: "14px",
           },
         }}
       />
-    </>
+    </PreloaderProvider>
   );
 };
 

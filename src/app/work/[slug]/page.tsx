@@ -9,9 +9,8 @@
 
 import * as React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, Quote } from "lucide-react";
+import { Check, Quote } from "lucide-react";
 import { GlobalLayout } from "../../../components/global-layout";
 import { Container } from "../../../components/container";
 import { ButtonLink } from "../../../components/button-link";
@@ -67,16 +66,6 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         />
 
         <Container size="default" className="relative z-10 px-4 sm:px-6 md:px-8">
-          <div className="mb-6 sm:mb-8">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#71717a] hover:text-[#e11d48] transition-colors fz-link-underline"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to All Work</span>
-            </Link>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-8 flex flex-col gap-6">
               <div className="flex items-center gap-3">

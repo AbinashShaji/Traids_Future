@@ -20,15 +20,17 @@
  */
 
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { RootProviders } from "../providers/root-providers";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const outfit = localFont({
+  src: "../fonts/outfit-variable-latin.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-outfit",
   display: "swap",
+  fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
 });
 
 export const viewport: Viewport = {
@@ -66,6 +68,8 @@ export const metadata: Metadata = {
   },
 };
 
+const PRELOADER_BOOT_SCRIPT = `(function(){try{if(window.location.pathname==="/"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-tf-preloader","active");document.documentElement.setAttribute("data-tf-nav","hidden");window.setTimeout(function(){document.documentElement.removeAttribute("data-tf-preloader");},21000);window.setTimeout(function(){document.documentElement.removeAttribute("data-tf-nav");},24000);}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -78,6 +82,9 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PRELOADER_BOOT_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
         className={`${outfit.className} min-h-full flex flex-col bg-white text-[#0a0a0a] selection:bg-[#e11d48] selection:text-white`}

@@ -19,7 +19,7 @@ import { Container } from "../../components/container";
 import { Button } from "../../components/button";
 import { ButtonLink } from "../../components/button-link";
 import { ImageWrapper } from "../../components/image-wrapper";
-import { WordReveal } from "../../components/word-reveal";
+import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { FilterChips } from "../../components/filter-chips";
@@ -76,13 +76,31 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
         />
 
         <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
-          <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.95] mb-6 sm:mb-8 md:mb-10 max-w-5xl mx-auto">
-            <WordReveal as="span" text="Insights for" delayOffset={0} className="block min-[360px]:whitespace-nowrap" />
-            <WordReveal as="span" text="business" delayOffset={160} className="block min-[360px]:whitespace-nowrap" />
-            <WordReveal as="span" text="growth." delayOffset={320} className="block min-[360px]:whitespace-nowrap" />
-          </h1>
+          <TypewriterHeroHeading
+            segments={[
+              {
+                text: "Insights for",
+                colorClass: "text-[#0a0a0a]",
+                asBlock: true,
+                className: "min-[360px]:whitespace-nowrap",
+              },
+              {
+                text: "business",
+                colorClass: "text-[#d4d4d8]",
+                asBlock: true,
+                className: "min-[360px]:whitespace-nowrap",
+              },
+              {
+                text: "growth.",
+                colorClass: "text-[#e11d48]",
+                asBlock: true,
+                className: "min-[360px]:whitespace-nowrap",
+              },
+            ]}
+            className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.95] mb-6 sm:mb-8 md:mb-10 max-w-5xl mx-auto"
+          />
 
-          <HeroSupport delayMs={300} className="w-full">
+          <HeroSupport delayMs={780} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
               Articles, guides and perspectives on digital marketing, branding, search visibility and practical business automation.
             </p>

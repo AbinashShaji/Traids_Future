@@ -11,7 +11,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Clock, ArrowRight } from "lucide-react";
+import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { GlobalLayout } from "../../../components/global-layout";
 import { Container } from "../../../components/container";
 import { ButtonLink } from "../../../components/button-link";
@@ -150,16 +150,6 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         />
 
         <Container size="default" className="relative z-10 px-4 sm:px-6 md:px-8">
-          <div className="mb-6 sm:mb-8">
-            <Link
-              href="/insights"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#71717a] hover:text-[#e11d48] transition-colors fz-link-underline"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to All Articles</span>
-            </Link>
-          </div>
-
           <div className="max-w-4xl flex flex-col gap-6">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48]">{article.category}</span>

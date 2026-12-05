@@ -97,17 +97,20 @@ body {
   line-height: 1.6;
 }
 
-/* Headings strictly styled with tight negative tracking */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-  color: inherit;
+/* Headings strictly styled with tight negative tracking (layered so utilities win) */
+@layer base {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    color: inherit;
+  }
 }
 
 /* FinZave Glassmorphism Header */
@@ -160,6 +163,10 @@ h6 {
 
 .fz-underline-hover-red::after {
   background-color: #e11d48 !important;
+}
+
+.tf-nav-link[data-nav-typing="true"]::after {
+  transform: scaleX(0) !important;
 }
 
 /* Triad Bar Signature Motif */
@@ -234,12 +241,12 @@ html.js-ready .fz-word-reveal {
 .fz-reveal-wrap {
   opacity: 1;
   transform: none;
-  will-change: opacity, transform;
 }
 
 /* Armed state — applied below the fold strictly post-hydration */
 .fz-reveal-wrap[data-reveal-state="armed"] {
   opacity: 0;
+  will-change: opacity, transform;
   transition: none !important;
 }
 
@@ -388,18 +395,125 @@ html.js-ready .fz-word-reveal {
   .tf-hero-line-1,
   .tf-hero-line-2,
   .tf-hero-line-3,
+  .tf-hero-char,
+  .tf-hero-desc-char,
+  .tf-hero-word-slot,
+  .tf-hero-word-clip,
   .tf-hero-desc,
-  .tf-hero-actions {
+  .tf-hero-desc-word,
+  .tf-hero-actions,
+  .tf-hero-cta-1,
+  .tf-hero-cta-2,
+  .tf-nav-shell,
+  .tf-nav-char,
+  .tf-cta-char,
+  .tf-section-heading-char,
+  .tf-hero-heading-char,
+  [data-tf-rev-heading="true"],
+  [data-tf-rev-block] {
     opacity: 1 !important;
+    width: auto !important;
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
+
+  [data-tf-hero-veil="true"],
+  [data-tf-about-veil="true"],
+  [data-tf-who-veil="true"],
+  [data-tf-capabilities-veil="true"],
+  [data-tf-hero-horizon="true"] {
+    opacity: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* ——— 10. Preloader First-Paint Guard & Hero Hold ———————————————————
+   Prevents homepage flash on initial load/refresh on "/" before React hydrates
+   the black-and-white 5-stage expanding preloader, keeping nav & hero blank until ready. */
+
+html[data-tf-preloader="active"],
+html[data-tf-preloader="running"],
+html[data-tf-preloader="expanding"] {
+  overflow: hidden !important;
+}
+
+html[data-tf-preloader="active"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: #0a0a0a;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+html[data-tf-nav="hidden"] .tf-nav-shell,
+html[data-tf-preloader="active"] .tf-nav-shell,
+html[data-tf-preloader="running"] .tf-nav-shell,
+html[data-tf-preloader="active"] .tf-hero-stage-item,
+html[data-tf-preloader="running"] .tf-hero-stage-item {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* ——— 9. Triad Indicator Progress Lines (About Page Operating Model) ——
    Sequentially animates Strategy -> Technology -> Execution indicator lines.
    Zero layout shifts (transform: scaleX), pure CSS keyframes triggered
    by existing parent Reveal IntersectionObserver. */
+
+/* ——— 11. Active Row Subtle Liquid-Glass Text Refraction ————————————————— */
+
+.tf-liquid-text-title {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.96),
+    -0.3px -0.15px 0 rgba(56, 189, 248, 0.12),
+    0.3px 0.2px 0 rgba(225, 29, 72, 0.1),
+    0 3px 10px rgba(10, 10, 10, 0.05);
+}
+
+.tf-liquid-text-body {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.94),
+    -0.25px 0 0 rgba(56, 189, 248, 0.08),
+    0.25px 0.15px 0 rgba(225, 29, 72, 0.07),
+    0 2px 6px rgba(10, 10, 10, 0.035);
+}
+
+.tf-liquid-text-num {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.96),
+    -0.35px 0 0 rgba(251, 113, 133, 0.2),
+    0.35px 0.25px 0 rgba(190, 18, 60, 0.16),
+    0 6px 14px rgba(225, 29, 72, 0.14);
+}
+
+.tf-liquid-text-title-silver {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.78),
+    -0.3px -0.15px 0 rgba(225, 29, 72, 0.15),
+    0.3px 0.2px 0 rgba(161, 161, 170, 0.22),
+    0 3px 10px rgba(10, 10, 10, 0.06);
+}
+
+.tf-liquid-text-body-silver {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72),
+    -0.25px 0 0 rgba(225, 29, 72, 0.1),
+    0.25px 0.15px 0 rgba(161, 161, 170, 0.18);
+}
+
+.tf-liquid-text-crimson-title {
+  text-shadow:
+    0 1px 0 rgba(136, 19, 55, 0.35),
+    0 3px 12px rgba(136, 19, 55, 0.22);
+}
+
+.tf-liquid-text-crimson-body {
+  text-shadow:
+    0 1px 0 rgba(136, 19, 55, 0.24),
+    0 2px 6px rgba(136, 19, 55, 0.14);
+}
 
 @keyframes fzTriadLineProgress {
   from {

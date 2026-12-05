@@ -16,7 +16,7 @@ import { GlobalLayout } from "../../components/global-layout";
 import { TeamShowcase } from "../../components/team-showcase";
 import { FAQItem } from "../../components/faq-item";
 import { TriadPanel } from "../../components/triad-mark";
-import { WordReveal } from "../../components/word-reveal";
+import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { teamMembers } from "../../mock/team";
@@ -82,13 +82,16 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
         />
 
         <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
-          <WordReveal
-            text="We Help Businesses Move Forward."
-            as="h1"
+          <TypewriterHeroHeading
+            segments={[
+              { text: "We Help", colorClass: "text-[#0a0a0a]" },
+              { text: "Businesses Move", colorClass: "text-[#d4d4d8]" },
+              { text: "Forward.", colorClass: "text-[#e11d48]" },
+            ]}
             className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.98] mb-5 sm:mb-6 md:mb-8 max-w-5xl mx-auto"
           />
 
-          <HeroSupport delayMs={300} className="w-full">
+          <HeroSupport delayMs={820} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
               Triads Future is a digital marketing and creative agency focused on helping businesses build a stronger presence, communicate their value and create growth opportunities.
             </p>

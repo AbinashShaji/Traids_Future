@@ -1,7 +1,5 @@
 import * as React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 
@@ -13,18 +11,8 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <GlobalLayout>
-      <section className="pt-10 sm:pt-12 md:pt-14 pb-20 md:pb-28 bg-white">
+      <section className="pt-12 sm:pt-16 md:pt-20 pb-20 md:pb-28 bg-white">
         <Container className="max-w-3xl">
-          <div className="mb-6 sm:mb-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm text-[#71717a] hover:text-[#e11d48] transition-colors fz-link-underline"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Return to Home</span>
-            </Link>
-          </div>
-
           <header className="mb-12 border-b border-[#e4e4e7] pb-8">
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="w-2 h-2 rounded-full bg-[#e11d48]" />

@@ -16,7 +16,7 @@ import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { ButtonLink } from "../../components/button-link";
 import { ImageWrapper } from "../../components/image-wrapper";
-import { WordReveal } from "../../components/word-reveal";
+import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { FilterChips } from "../../components/filter-chips";
@@ -50,12 +50,21 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
         />
 
         <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
-          <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.95] mb-6 sm:mb-8 md:mb-10 max-w-5xl mx-auto">
-            <WordReveal as="span" text="Ideas in" delayOffset={0} className="block min-[360px]:whitespace-nowrap" />
-            <WordReveal as="span" text="action." delayOffset={160} className="block min-[360px]:whitespace-nowrap" />
-          </h1>
+          <TypewriterHeroHeading
+            segments={[
+              { text: "Ideas", colorClass: "text-[#0a0a0a]" },
+              { text: "in", colorClass: "text-[#d4d4d8]" },
+              {
+                text: "action.",
+                colorClass: "text-[#e11d48]",
+                asBlock: true,
+                className: "min-[360px]:whitespace-nowrap",
+              },
+            ]}
+            className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.95] mb-6 sm:mb-8 md:mb-10 max-w-5xl mx-auto"
+          />
 
-          <HeroSupport delayMs={300} className="w-full">
+          <HeroSupport delayMs={540} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
               Explore selected work that shows how strategy, creativity and execution come together. Each project explains the challenge, the approach and the work delivered.
             </p>

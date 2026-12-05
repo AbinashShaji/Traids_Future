@@ -23,16 +23,25 @@ import {
   Video,
   ShieldCheck,
   Users,
-  Sparkles,
-  MessageCircle
+  Sparkles
 } from "lucide-react";
 import { Container } from "../components/container";
 import { ButtonLink } from "../components/button-link";
-import { getButtonClassNames } from "../components/button-variants";
 import { ImageWrapper } from "../components/image-wrapper";
 import { GlobalLayout } from "../components/global-layout";
 import { HeroSection } from "../components/hero-section";
 import { Reveal } from "../components/reveal";
+import {
+  InteractiveDarkList,
+  getDarkRowTextClasses,
+  getShowcaseRowTextClasses,
+} from "../components/interactive-dark-showcase";
+import { ClosingCtaSection } from "../components/closing-cta-section";
+import { TypewriterHeading } from "../components/typewriter-heading";
+import { ReversibleRevealProvider } from "../providers/reversible-reveal-context";
+import { useSectionPolarityTransitions } from "../hooks/use-hero-to-about-transition";
+import { useSectionReversibleReveals } from "../hooks/use-section-reversible-reveals";
+import { cn } from "../utils/cn";
 import { type Project } from "@/mock/projects";
 import { type Testimonial } from "@/mock/testimonials";
 import { type Article as BlogPost } from "@/mock/articles";
@@ -53,333 +62,320 @@ export default function HomePageContent(props: HomePageContentProps) {
     ? `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(settings.whatsappPrefilledMessage)}`
     : `https://wa.me/?text=${encodeURIComponent(settings.whatsappPrefilledMessage)}`;
 
+  const sectionsRootRef = React.useRef<HTMLDivElement>(null);
+  useSectionPolarityTransitions(sectionsRootRef);
+  useSectionReversibleReveals(sectionsRootRef);
+
   return (
     <GlobalLayout>
-      {/* 1. HERO SECTION — Rotating Word Headline (Build Brands. Create Possibilities. Drive Meaningful [Growth.]) */}
-      <HeroSection />
+      <div ref={sectionsRootRef} className="w-full flex flex-col">
+        {/* 1. HERO SECTION (#FFFFFF -> #0A0A0A Polarity Bridge) */}
+        <HeroSection />
 
-      {/* 2. INTRO SECTION (PDF Section 03 - Intro Section) */}
-      <section className="py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7]">
-        <Container size="default">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left 5 Columns: Reveal heading from the left */}
-            <Reveal variant="slideLeft" className="lg:col-span-5 flex flex-col gap-3">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
-                About Triads Future
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a] leading-tight">
-                Growth Is More Than Being Seen.
-              </h2>
-            </Reveal>
+        <ReversibleRevealProvider>
+          {/* 2. INTRO SECTION — Dark Theme (#0A0A0A -> #FFFFFF Polarity Bridge into Our Process) */}
+          <section
+            id="about-triads-future"
+            data-tf-rev-section="true"
+            className="relative py-24 md:py-36 bg-[#0a0a0a] text-white overflow-hidden"
+          >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-[#18181b] z-[1]"
+          />
+          <div
+            aria-hidden="true"
+            data-tf-about-veil="true"
+            style={{ opacity: 0 }}
+            className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-white/80 via-45% to-white to-82% will-change-[opacity]"
+          />
+          <div className="tf-about-handoff-stage relative z-10 will-change-[transform,opacity]">
+            <Container size="default">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              {/* Left 5 Columns: Eyebrow + Typewriter Heading */}
+              <div className="lg:col-span-5 flex flex-col gap-3">
+                <Reveal variant="slideLeft">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
+                    About Triads Future
+                  </p>
+                </Reveal>
+                <TypewriterHeading
+                  text="Growth Is More Than Being Seen."
+                  className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight"
+                />
+              </div>
 
-            {/* Right 7 Columns: Introductory paragraph and core messaging pillars */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <Reveal variant="slideLeft" delay={1}>
-                <p className="text-lg text-[#71717a] leading-relaxed">
-                  Your business deserves more than disconnected marketing activities. Triads Future brings strategy, creative execution and digital solutions together to help your brand communicate clearly, reach the right people and create meaningful opportunities. We work to understand your business first—then build the right combination of services around your goals.
-                </p>
-              </Reveal>
-
-              <div className="border-t border-[#e4e4e7] divide-y divide-[#e4e4e7] mt-2">
-                <Reveal variant="slideLeft" delay={2}>
-                  <div className="py-4 md:py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 md:gap-8 items-baseline">
-                    <span className="text-sm font-bold text-[#e11d48] sm:col-span-5 leading-snug">
-                      01. Strategy Before Activity
-                    </span>
-                    <p className="text-sm text-[#52525b] sm:col-span-7 leading-relaxed">
-                      Campaigns and content have a clear commercial purpose connected to measurable business objectives.
-                    </p>
-                  </div>
+              {/* Right 7 Columns: Introductory paragraph and core messaging pillars */}
+              <div className="lg:col-span-7 flex flex-col gap-6">
+                <Reveal variant="slideLeft" delay={1}>
+                  <p className="text-lg text-[#d4d4d8] leading-relaxed">
+                    Your business deserves more than disconnected marketing activities. Triads Future brings strategy, creative execution and digital solutions together to help your brand communicate clearly, reach the right people and create meaningful opportunities. We work to understand your business first—then build the right combination of services around your goals.
+                  </p>
                 </Reveal>
 
-                <Reveal variant="slideLeft" delay={3}>
-                  <div className="py-4 md:py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 md:gap-8 items-baseline">
-                    <span className="text-sm font-bold text-[#e11d48] sm:col-span-5 leading-snug">
-                      02. Creativity That Communicates
-                    </span>
-                    <p className="text-sm text-[#52525b] sm:col-span-7 leading-relaxed">
-                      Design and messaging are clear, memorable and relevant to the customers you genuinely want to attract.
-                    </p>
-                  </div>
-                </Reveal>
+                <div className="border-t border-[#27272a] divide-y divide-[#27272a] mt-2">
+                  <Reveal variant="slideLeft" delay={2}>
+                    <div className="py-4 md:py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 md:gap-8 items-baseline">
+                      <span className="text-sm font-bold text-[#e11d48] sm:col-span-5 leading-snug">
+                        01. Strategy Before Activity
+                      </span>
+                      <p className="text-sm text-[#a1a1aa] sm:col-span-7 leading-relaxed">
+                        Campaigns and content have a clear commercial purpose connected to measurable business objectives.
+                      </p>
+                    </div>
+                  </Reveal>
 
-                <Reveal variant="slideLeft" delay={4}>
-                  <div className="py-4 md:py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 md:gap-8 items-baseline">
-                    <span className="text-sm font-bold text-[#e11d48] sm:col-span-5 leading-snug">
-                      03. One Connected Digital Presence
-                    </span>
-                    <p className="text-sm text-[#52525b] sm:col-span-7 leading-relaxed">
-                      Branding, content, website and campaigns work together as one cohesive customer acquisition engine.
-                    </p>
-                  </div>
-                </Reveal>
+                  <Reveal variant="slideLeft" delay={3}>
+                    <div className="py-4 md:py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 md:gap-8 items-baseline">
+                      <span className="text-sm font-bold text-[#e11d48] sm:col-span-5 leading-snug">
+                        02. Creativity That Communicates
+                      </span>
+                      <p className="text-sm text-[#a1a1aa] sm:col-span-7 leading-relaxed">
+                        Design and messaging are clear, memorable and relevant to the customers you genuinely want to attract.
+                      </p>
+                    </div>
+                  </Reveal>
+
+                  <Reveal variant="slideLeft" delay={4}>
+                    <div className="py-4 md:py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 md:gap-8 items-baseline">
+                      <span className="text-sm font-bold text-[#e11d48] sm:col-span-5 leading-snug">
+                        03. One Connected Digital Presence
+                      </span>
+                      <p className="text-sm text-[#a1a1aa] sm:col-span-7 leading-relaxed">
+                        Branding, content, website and campaigns work together as one cohesive customer acquisition engine.
+                      </p>
+                    </div>
+                  </Reveal>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Centered CTA below the two-column content */}
-          <Reveal variant="fadeUp" delay={5} className="mt-12 sm:mt-16 flex justify-center w-full">
-            <ButtonLink href="/about" variant="outline" size="sm">
-              Discover Triads Future →
-            </ButtonLink>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* 3. SERVICES OVERVIEW (PDF Section 03 - Services Overview) */}
-      <section className="py-24 md:py-32 bg-[#0a0a0a] text-white border-b border-[#18181b]">
-        <Container size="default">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: Heading & Summary from left */}
-            <Reveal variant="slideLeft" className="lg:col-span-5 flex flex-col gap-4">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
-                Services Overview
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-                Everything Your Brand Needs to Move Forward.
-              </h2>
-              <p className="text-base sm:text-lg text-[#a1a1aa] leading-relaxed font-normal">
-                From building your identity to creating campaigns and digital experiences, we bring the pieces of your growth journey together.
-              </p>
-              <div className="pt-4">
-                <ButtonLink
-                  href="/solutions"
-                  variant="outline"
-                  size="md"
-                  className="text-white border-[#27272a] hover:bg-[#e11d48] hover:border-[#e11d48] hover:text-white"
-                >
-                  View All Services →
-                </ButtonLink>
-              </div>
+            {/* Centered CTA below the two-column content */}
+            <Reveal variant="fadeUp" delay={5} className="mt-12 sm:mt-16 flex justify-center w-full">
+              <ButtonLink
+                href="/about"
+                variant="secondary"
+                size="sm"
+                className="bg-white text-[#0a0a0a] border-white hover:bg-[#e11d48] hover:text-white hover:border-[#f43f5e] shadow-[0_4px_18px_rgba(255,255,255,0.08)] hover:shadow-[0_6px_22px_-2px_rgba(225,29,72,0.45)]"
+              >
+                Discover Triads Future →
+              </ButtonLink>
             </Reveal>
+            </Container>
+          </div>
+        </section>
 
-            {/* Right Column: Sequenced capability rows from left */}
-            <div className="lg:col-span-7 flex flex-col border-t border-[#27272a] divide-y divide-[#27272a]">
-              <Reveal variant="slideLeft" delay={1}>
-                <div className="py-7 flex flex-col gap-2.5">
-                  <div className="flex items-center gap-3">
-                    <Compass className="w-5 h-5 text-[#e11d48]" />
-                    <h3 className="text-xl font-bold text-white tracking-tight">Digital Marketing Strategy</h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pl-8">
-                    Plan and execute marketing activities with a clear commercial objective, aligning audience, content and campaign priorities.
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal variant="slideLeft" delay={2}>
-                <div className="py-7 flex flex-col gap-2.5">
-                  <div className="flex items-center gap-3">
-                    <Share2 className="w-5 h-5 text-[#e11d48]" />
-                    <h3 className="text-xl font-bold text-white tracking-tight">Social Media &amp; Content</h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pl-8">
-                    Create content that builds awareness, trust and genuine audience connection across Instagram, LinkedIn and Facebook.
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal variant="slideLeft" delay={3}>
-                <div className="py-7 flex flex-col gap-2.5">
-                  <div className="flex items-center gap-3">
-                    <Target className="w-5 h-5 text-[#e11d48]" />
-                    <h3 className="text-xl font-bold text-white tracking-tight">Performance Advertising</h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pl-8">
-                    Run targeted Meta and Google campaigns designed to generate measurable enquiries, leads and conversions with transparent ad spend.
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal variant="slideLeft" delay={4}>
-                <div className="py-7 flex flex-col gap-2.5">
-                  <div className="flex items-center gap-3">
-                    <Search className="w-5 h-5 text-[#e11d48]" />
-                    <h3 className="text-xl font-bold text-white tracking-tight">Search Engine Optimization (SEO)</h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pl-8">
-                    Strengthen discoverability when customers in Kerala and beyond search for your products, services or business expertise.
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal variant="slideLeft" delay={5}>
-                <div className="py-7 flex flex-col gap-2.5">
-                  <div className="flex items-center gap-3">
-                    <Monitor className="w-5 h-5 text-[#e11d48]" />
-                    <h3 className="text-xl font-bold text-white tracking-tight">Website Design &amp; Development</h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pl-8">
-                    Create responsive, useful and conversion-focused websites that explain your services, strengthen trust and capture leads.
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal variant="slideLeft" delay={6}>
-                <div className="py-7 flex flex-col gap-2.5">
-                  <div className="flex items-center gap-3">
-                    <Cpu className="w-5 h-5 text-[#e11d48]" />
-                    <h3 className="text-xl font-bold text-white tracking-tight">AI &amp; Business Automation</h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pl-8">
-                    Simplify repetitive workflows, speed up customer enquiry responses, and improve daily business efficiency.
-                  </p>
-                </div>
-              </Reveal>
-            </div>
+      {/* 3. PROCESS (PDF Section 03 & 08 - Process & Engagement Model — Light Theme #FFFFFF + Full-Width Crimson #E11D48 Hover/Tap) */}
+      <section
+        id="our-process"
+        data-tf-rev-section="true"
+        className="py-24 md:py-36 bg-white text-[#0a0a0a] border-b border-[#e4e4e7] overflow-x-clip"
+      >
+        <Container size="default">
+          <div className="max-w-3xl mb-16">
+            <Reveal variant="slideLeft">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+                Our Process
+              </p>
+            </Reveal>
+            <TypewriterHeading
+              text="Clear Thinking. Creative Execution. Continuous Improvement."
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a] leading-tight"
+            />
+            <Reveal variant="fadeUp" delay={1}>
+              <p className="text-base sm:text-lg text-[#52525b] mt-4 leading-relaxed font-normal">
+                From first conversation to sustained growth, our five-step process ensures clarity at every stage.
+              </p>
+            </Reveal>
           </div>
         </Container>
-      </section>
 
-      {/* 4. PROCESS (PDF Section 03 & 08 - Process & Engagement Model) */}
-      <section className="py-24 md:py-36 bg-white border-b border-[#e4e4e7]">
-        <Container size="default">
-          <Reveal variant="slideLeft" className="max-w-3xl mb-16">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
-              Our Process
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
-              Clear Thinking. Creative Execution. Continuous Improvement.
-            </h2>
-            <p className="text-base sm:text-lg text-[#71717a] mt-4 leading-relaxed">
-              From first conversation to sustained growth, our five-step process ensures clarity at every stage.
-            </p>
-          </Reveal>
-
-          <div className="border-t border-[#e4e4e7]">
-            {[
-              {
-                num: "01",
-                title: "Understand",
-                desc: "Learn about your business, target audience, current marketing channels and commercial goals.",
-              },
-              {
-                num: "02",
-                title: "Plan",
-                desc: "Define the strategy, deliverables, timeline, milestones, channel priorities and success measures.",
-              },
-              {
-                num: "03",
-                title: "Create",
-                desc: "Develop strategic campaigns, content calendars, distinctive brand assets, or digital web experiences.",
-              },
-              {
-                num: "04",
-                title: "Launch",
-                desc: "Publish, deploy or activate the work with agreed setup, quality checks and client approvals.",
-              },
-              {
-                num: "05",
-                title: "Improve",
-                desc: "Review campaign performance, audience feedback, and available data to identify continuous refinements.",
-              },
-            ].map((step, idx) => (
-              <Reveal key={idx} variant="fadeUp" delay={idx + 1} as="div">
-                <div
-                  className="py-10 md:py-12 border-b border-[#e4e4e7] grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-baseline"
-                >
+        <InteractiveDarkList
+          fullBleed
+          surface="light"
+          activeTheme="crimson"
+          revealVariant="fadeUp"
+          rowTestIdPrefix="process"
+          items={[
+            {
+              num: "01",
+              title: "Understand",
+              desc: "Learn about your business, target audience, current marketing channels and commercial goals.",
+            },
+            {
+              num: "02",
+              title: "Plan",
+              desc: "Define the strategy, deliverables, timeline, milestones, channel priorities and success measures.",
+            },
+            {
+              num: "03",
+              title: "Create",
+              desc: "Develop strategic campaigns, content calendars, distinctive brand assets, or digital web experiences.",
+            },
+            {
+              num: "04",
+              title: "Launch",
+              desc: "Publish, deploy or activate the work with agreed setup, quality checks and client approvals.",
+            },
+            {
+              num: "05",
+              title: "Improve",
+              desc: "Review campaign performance, audience feedback, and available data to identify continuous refinements.",
+            },
+          ]}
+          getKey={(step) => step.num}
+          renderRow={(step, _idx, isActive) => {
+            const textCls = getShowcaseRowTextClasses(isActive, {
+              surface: "light",
+              activeTheme: "crimson",
+            });
+            return (
+              <Container size="default" className="relative z-10">
+                <div className="py-9 md:py-11 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-baseline">
                   <div className="md:col-span-2">
-                    <span className="text-3xl md:text-4xl font-normal text-[#71717a] fz-scroll-num">
-                      {step.num}
-                    </span>
+                    <span className={textCls.num}>{step.num}</span>
                   </div>
                   <div className="md:col-span-3">
-                    <h3 className="text-xl md:text-2xl font-bold text-[#0a0a0a] tracking-tight">
+                    <h3 className={cn("text-xl md:text-2xl font-bold tracking-tight", textCls.title)}>
                       {step.title}
                     </h3>
                   </div>
                   <div className="md:col-span-7">
-                    <p className="text-sm md:text-base text-[#52525b] leading-relaxed">
+                    <p className={cn("text-sm md:text-base leading-relaxed", textCls.body)}>
                       {step.desc}
                     </p>
                   </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
+              </Container>
+            );
+          }}
+        />
       </section>
 
       {/* 5. WHY TRIADS FUTURE (PDF Section 03 - Why Triads Future) */}
-      <section className="py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7]">
+      <section
+        id="why-triads-future"
+        data-tf-rev-section="true"
+        className="py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7]"
+      >
         <Container size="default">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start">
-            <Reveal variant="slideLeft" className="flex flex-col gap-5">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
-                Why Triads Future
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0a0a0a]">
-                A Partner That Thinks Beyond the Post.
-              </h2>
-              <p className="text-base text-[#52525b] leading-relaxed">
-                We work to understand your business first—then build the right combination of services around your goals.
-              </p>
-              <ul className="space-y-4 pt-2">
-                {[
-                  { title: "Business-first thinking", desc: "We start with your commercial goals, audience, and challenges before recommending tactics." },
-                  { title: "Connected execution", desc: "Branding, content, campaigns and website work together as one cohesive system." },
-                  { title: "Creative with purpose", desc: "Every creative asset communicates something meaningful and relevant to your customer." },
-                  { title: "Practical collaboration", desc: "Clear process, honest communication, transparent scopes, and predictable next steps." },
-                  { title: "Adaptable solutions", desc: "Services shaped around your business stage, team capabilities, and realistic budget." },
-                ].map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm text-[#0a0a0a]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] mt-2 shrink-0" />
-                    <div>
-                      <strong className="font-bold">{item.title}</strong> — <span className="text-[#52525b]">{item.desc}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal variant="slideRight" delay={1} className="flex flex-col md:border-l md:border-[#e4e4e7] md:pl-10 lg:pl-14 pt-8 md:pt-0 border-t md:border-t-0 border-[#e4e4e7]">
-              <div className="pb-6 border-b border-[#e4e4e7] flex flex-col gap-3">
+            <div className="flex flex-col gap-5">
+              <Reveal variant="slideLeft">
                 <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
-                  Our Commitment
+                  Why Triads Future
                 </p>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a] leading-tight">
-                  Clear communication. Thoughtful execution.
-                </h3>
-              </div>
-
-              <div className="py-6 space-y-4">
+              </Reveal>
+              <TypewriterHeading
+                text="A Partner That Thinks Beyond the Post."
+                className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0a0a0a]"
+              />
+              <Reveal variant="slideLeft" delay={1} className="flex flex-col gap-5">
                 <p className="text-base text-[#52525b] leading-relaxed">
-                  Clear communication, defined scope and thoughtful execution are central to how we work. We aim to make every project understandable—from what we recommend to what we deliver and what happens next.
+                  We work to understand your business first—then build the right combination of services around your goals.
                 </p>
-                <p className="text-sm text-[#52525b] leading-relaxed">
-                  Whether your business needs to improve its social media presence, launch a targeted campaign, strengthen its brand identity, build a website or develop a lead-generation approach, Triads Future helps bring the pieces together.
-                </p>
+                <ul className="space-y-4 pt-2">
+                  {[
+                    { title: "Business-first thinking", desc: "We start with your commercial goals, audience, and challenges before recommending tactics." },
+                    { title: "Connected execution", desc: "Branding, content, campaigns and website work together as one cohesive system." },
+                    { title: "Creative with purpose", desc: "Every creative asset communicates something meaningful and relevant to your customer." },
+                    { title: "Practical collaboration", desc: "Clear process, honest communication, transparent scopes, and predictable next steps." },
+                    { title: "Adaptable solutions", desc: "Services shaped around your business stage, team capabilities, and realistic budget." },
+                  ].map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-[#0a0a0a]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] mt-2 shrink-0" />
+                      <div>
+                        <strong className="font-bold">{item.title}</strong> — <span className="text-[#52525b]">{item.desc}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
+
+            <div className="flex flex-col md:border-l md:border-[#e4e4e7] md:pl-10 lg:pl-14 pt-8 md:pt-0 border-t md:border-t-0 border-[#e4e4e7]">
+              <div className="pb-6 border-b border-[#e4e4e7] flex flex-col gap-3">
+                <Reveal variant="slideRight">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
+                    Our Commitment
+                  </p>
+                </Reveal>
+                <TypewriterHeading
+                  as="h3"
+                  text="Clear communication. Thoughtful execution."
+                  stepSec={0.068}
+                  charDurationSec={0.15}
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a] leading-tight"
+                />
               </div>
 
-              <div className="pt-6 border-t border-[#e4e4e7]">
-                <ButtonLink href="/contact" variant="primary" size="md">
-                  Discuss Your Growth Goals →
-                </ButtonLink>
-              </div>
-            </Reveal>
+              <Reveal variant="slideRight" delay={1}>
+                <div className="py-6 space-y-4">
+                  <p className="text-base text-[#52525b] leading-relaxed">
+                    Clear communication, defined scope and thoughtful execution are central to how we work. We aim to make every project understandable—from what we recommend to what we deliver and what happens next.
+                  </p>
+                  <p className="text-sm text-[#52525b] leading-relaxed">
+                    Whether your business needs to improve its social media presence, launch a targeted campaign, strengthen its brand identity, build a website or develop a lead-generation approach, Triads Future helps bring the pieces together.
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-[#e4e4e7]">
+                  <ButtonLink href="/contact" variant="primary" size="md">
+                    Discuss Your Growth Goals →
+                  </ButtonLink>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* 6. WHO WE HELP (PDF Section 03 & 06 - Who We Help / Industries) */}
-      <section className="py-20 md:py-28 bg-white border-b border-[#e4e4e7]">
-        <Container size="default">
-          <Reveal variant="slideLeft" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      {/* 6. WHO WE HELP (#FFFFFF -> #0A0A0A Polarity Bridge into Capabilities) */}
+      <section
+        id="who-we-help"
+        data-tf-rev-section="true"
+        className="relative py-20 md:py-28 bg-white overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-[#e4e4e7] z-[1]"
+        />
+        <div
+          aria-hidden="true"
+          data-tf-who-veil="true"
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#0a0a0a]/80 via-45% to-[#0a0a0a] to-82% will-change-[opacity]"
+        />
+        <div className="tf-who-handoff-stage relative z-10 will-change-[transform,opacity]">
+          <Container size="default">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-1">
-                Who We Help
-              </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#0a0a0a]">
-                Built for Businesses With Ambition.
-              </h2>
-              <p className="text-sm sm:text-base text-[#71717a] mt-2 max-w-2xl">
-                We work with businesses across different industries and growth stages—from new ventures establishing their presence to established companies improving how they market and communicate.
-              </p>
+              <Reveal variant="slideLeft">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-1">
+                  Who We Help
+                </p>
+              </Reveal>
+              <TypewriterHeading
+                text="Built for Businesses With Ambition."
+                className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#0a0a0a]"
+              />
+              <Reveal variant="fadeUp" delay={1}>
+                <p className="text-sm sm:text-base text-[#71717a] mt-2 max-w-2xl">
+                  We work with businesses across different industries and growth stages—from new ventures establishing their presence to established companies improving how they market and communicate.
+                </p>
+              </Reveal>
             </div>
-            <ButtonLink href="/contact" variant="outline" size="sm">
-              Find the Right Solution →
-            </ButtonLink>
-          </Reveal>
+            <Reveal variant="fadeUp" delay={1}>
+              <ButtonLink
+                href="/contact"
+                variant="primary"
+                size="sm"
+                className="bg-[#0a0a0a] hover:bg-[#e11d48] text-white"
+              >
+                Find the Right Solution →
+              </ButtonLink>
+            </Reveal>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#e4e4e7] divide-y sm:divide-y-0 sm:divide-x divide-[#e4e4e7] py-8">
             {[
@@ -395,62 +391,102 @@ export default function HomePageContent(props: HomePageContentProps) {
               </Reveal>
             ))}
           </div>
-        </Container>
+          </Container>
+        </div>
       </section>
 
-      {/* 7. CORE CAPABILITIES (PDF Section 05 - Services Master Breakdown) */}
-      <section className="py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7]">
-        <Container size="default">
-          <Reveal variant="slideLeft" className="max-w-2xl mb-16">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
-              Capabilities
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
-              Dedicated marketing and digital services shaped around your goals.
-            </h2>
-          </Reveal>
+      {/* 7. CORE CAPABILITIES (#0A0A0A -> #FFFFFF Polarity Bridge into Our Values) */}
+      <section
+        id="our-capabilities"
+        data-tf-rev-section="true"
+        className="relative py-24 md:py-36 bg-[#0a0a0a] text-white overflow-x-clip"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-[#18181b] z-[1]"
+        />
+        <div
+          aria-hidden="true"
+          data-tf-capabilities-veil="true"
+          style={{ opacity: 0 }}
+          className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-transparent via-white/80 via-48% to-white to-84% will-change-[opacity]"
+        />
+        <div className="tf-capabilities-handoff-stage relative z-10 will-change-[transform,opacity]">
+          <Container size="default">
+          <div className="max-w-2xl mb-16">
+            <Reveal variant="slideLeft">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+                Capabilities
+              </p>
+            </Reveal>
+            <TypewriterHeading
+              text="Dedicated marketing and digital services shaped around your goals."
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight"
+            />
+          </div>
+        </Container>
 
-          <div className="border-t border-[#e4e4e7] divide-y divide-[#e4e4e7]">
-            {[
-              { Icon: Compass, title: "Digital Marketing Strategy", href: "/solutions#digital-marketing-strategy", desc: "Digital marketing plans bringing your brand, audience, content and campaign objectives into clear alignment." },
-              { Icon: Share2, title: "Social Media Marketing & Management", href: "/solutions#social-media-marketing", desc: "Purposeful, consistent social media content communicating value and building active audience connection." },
-              { Icon: Target, title: "Performance Advertising", href: "/solutions#performance-advertising", desc: "Targeted paid Meta and Google campaigns designed to generate measurable pathways to enquiries and sales." },
-              { Icon: Search, title: "Search Engine Optimization (SEO)", href: "/solutions#search-engine-optimization", desc: "Long-term search visibility foundations through keyword research, on-page optimization, and local SEO." },
-              { Icon: Video, title: "Content Marketing & Video Production", href: "/solutions#content-marketing-video", desc: "Engaging content ideas, reels, and video concepts that tell your story and give people a reason to care." },
-              { Icon: Layers, title: "Branding & Creative Design", href: "/solutions#branding-creative-design", desc: "Visual identity, logo design, and marketing communications that make your brand look consistent and memorable." },
-              { Icon: Monitor, title: "Website Design & Development", href: "/solutions#website-design-development", desc: "Responsive, modern websites that explain your services, strengthen trust, and convert visitors into enquiries." },
-              { Icon: Cpu, title: "AI & Business Automation", href: "/solutions#ai-business-automation", desc: "Practical automation opportunities and workflows that reduce manual tasks and speed up customer responses." },
-            ].map(({ Icon, title, href, desc }, idx) => (
-              <Reveal key={idx} variant="slideLeft" delay={idx + 1} as="div">
-                <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+        <InteractiveDarkList
+          fullBleed
+          activeTheme="crimsonSilver"
+          revealVariant="slideLeft"
+          rowTestIdPrefix="capability"
+          items={[
+            { Icon: Compass, title: "Digital Marketing Strategy", href: "/solutions#digital-marketing-strategy", desc: "Digital marketing plans bringing your brand, audience, content and campaign objectives into clear alignment." },
+            { Icon: Share2, title: "Social Media Marketing & Management", href: "/solutions#social-media-marketing", desc: "Purposeful, consistent social media content communicating value and building active audience connection." },
+            { Icon: Target, title: "Performance Advertising", href: "/solutions#performance-advertising", desc: "Targeted paid Meta and Google campaigns designed to generate measurable pathways to enquiries and sales." },
+            { Icon: Search, title: "Search Engine Optimization (SEO)", href: "/solutions#search-engine-optimization", desc: "Long-term search visibility foundations through keyword research, on-page optimization, and local SEO." },
+            { Icon: Video, title: "Content Marketing & Video Production", href: "/solutions#content-marketing-video", desc: "Engaging content ideas, reels, and video concepts that tell your story and give people a reason to care." },
+            { Icon: Layers, title: "Branding & Creative Design", href: "/solutions#branding-creative-design", desc: "Visual identity, logo design, and marketing communications that make your brand look consistent and memorable." },
+            { Icon: Monitor, title: "Website Design & Development", href: "/solutions#website-design-development", desc: "Responsive, modern websites that explain your services, strengthen trust, and convert visitors into enquiries." },
+            { Icon: Cpu, title: "AI & Business Automation", href: "/solutions#ai-business-automation", desc: "Practical automation opportunities and workflows that reduce manual tasks and speed up customer responses." },
+          ]}
+          getKey={(item) => item.href}
+          renderRow={({ Icon, title, href, desc }, _idx, isActive) => {
+            const textCls = getDarkRowTextClasses(isActive, "crimsonSilver");
+            return (
+              <Container size="default" className="relative z-10">
+                <div className="py-7 md:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
                   <div className="md:col-span-4 flex items-center gap-3">
-                    <Icon className="w-5 h-5 text-[#e11d48]" />
-                    <h3 className="text-xl font-bold text-[#0a0a0a] tracking-tight">{title}</h3>
+                    <Icon className={textCls.icon} />
+                    <h3 className={cn("text-xl font-bold tracking-tight", textCls.title)}>
+                      {title}
+                    </h3>
                   </div>
-                  <p className="md:col-span-6 text-sm text-[#52525b] leading-relaxed">{desc}</p>
+                  <p className={cn("md:col-span-6 text-sm leading-relaxed", textCls.body)}>
+                    {desc}
+                  </p>
                   <div className="md:col-span-2 md:text-right">
-                    <Link href={href} className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 fz-link-underline">
+                    <Link href={href} className={textCls.link}>
                       <span>Learn more</span> <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
+              </Container>
+            );
+          }}
+        />
+        </div>
       </section>
 
       {/* 8. OUR VALUES (PDF Section 04 - Values) */}
-      <section className="py-24 md:py-36 bg-white border-b border-[#e4e4e7]">
+      <section
+        id="our-values"
+        data-tf-rev-section="true"
+        className="py-24 md:py-36 bg-white border-b border-[#e4e4e7]"
+      >
         <Container size="default">
-          <Reveal variant="fadeUp" className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
-              Our Values
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
-              The principles guiding our work every day.
-            </h2>
-          </Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <Reveal variant="fadeUp">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+                Our Values
+              </p>
+            </Reveal>
+            <TypewriterHeading
+              text="The principles guiding our work every day."
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]"
+            />
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#e4e4e7] divide-y lg:divide-y-0 lg:divide-x divide-[#e4e4e7] py-8">
             {[
@@ -470,24 +506,35 @@ export default function HomePageContent(props: HomePageContentProps) {
       </section>
 
       {/* 9. FEATURED WORK (PDF Section 03 & 07 - Featured Work / Ideas in Action) */}
-      <section className="py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7]">
+      <section
+        id="featured-work"
+        data-tf-rev-section="true"
+        className="py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7]"
+      >
         <Container size="default">
-          <Reveal variant="slideLeft" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div className="max-w-xl">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
-                Featured Work
-              </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
-                Ideas in Action.
-              </h2>
-              <p className="text-sm sm:text-base text-[#71717a] mt-2">
-                Explore selected work showing how strategy, creativity and execution come together—without unsupported performance claims.
-              </p>
+              <Reveal variant="slideLeft">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+                  Featured Work
+                </p>
+              </Reveal>
+              <TypewriterHeading
+                text="Ideas in Action."
+                className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]"
+              />
+              <Reveal variant="fadeUp" delay={1}>
+                <p className="text-sm sm:text-base text-[#71717a] mt-2">
+                  Explore selected work showing how strategy, creativity and execution come together—without unsupported performance claims.
+                </p>
+              </Reveal>
             </div>
-            <ButtonLink href="/work" variant="primary" size="md">
-              Explore Our Work →
-            </ButtonLink>
-          </Reveal>
+            <Reveal variant="fadeUp" delay={1}>
+              <ButtonLink href="/work" variant="primary" size="md">
+                Explore Our Work →
+              </ButtonLink>
+            </Reveal>
+          </div>
 
           <div className="divide-y divide-[#e4e4e7] border-t border-b border-[#e4e4e7]">
             {projects.slice(0, 2).map((project, idx) => (
@@ -549,45 +596,11 @@ export default function HomePageContent(props: HomePageContentProps) {
           </div>
         </Container>
       </section>
+        </ReversibleRevealProvider>
 
-      {/* 10. CLOSING CTA (PDF Section 03 - Closing CTA) */}
-      <section className="relative py-28 md:py-40 bg-white overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] md:w-[700px] h-[300px] md:h-[400px] bg-gradient-to-tr from-[#e11d48]/5 to-transparent blur-[100px] pointer-events-none -z-0" />
-        <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
-          <Reveal variant="fadeUp" className="flex flex-col items-center gap-6">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.08] max-w-2xl">
-              <span className="block">Ready to Make Your</span>
-              <span className="block text-[#e11d48]">Next Move?</span>
-            </h2>
-            <p className="text-lg text-[#52525b] leading-relaxed max-w-xl font-normal">
-              Tell us where your business is today and where you want to go. We’ll help you explore the right next steps.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto">
-              <ButtonLink
-                href="/contact"
-                variant="primary"
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                Start a Conversation
-              </ButtonLink>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={getButtonClassNames({
-                  variant: "secondary",
-                  size: "lg",
-                  className: "w-full sm:w-auto gap-2 font-medium",
-                })}
-              >
-                <MessageCircle className="w-5 h-5 text-[#25D366]" />
-                <span>WhatsApp Us</span>
-              </a>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      {/* 10. CLOSING CTA (PDF Section 03 - Closing CTA with Viewport Typewriter — Excluded from Reversible Scroll Reveals) */}
+      <ClosingCtaSection whatsappUrl={whatsappUrl} />
+      </div>
     </GlobalLayout>
   );
 }

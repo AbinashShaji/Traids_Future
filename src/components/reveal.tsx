@@ -10,6 +10,7 @@
 "use client";
 
 import * as React from "react";
+import { useIsReversibleManaged } from "../providers/reversible-reveal-context";
 
 export interface RevealProps {
   children: React.ReactNode;
@@ -40,11 +41,14 @@ export const Reveal: React.FC<RevealProps> = ({
   as: Tag = "div",
 }) => {
   const ref = React.useRef<HTMLElement | null>(null);
+  const isReversibleManaged = useIsReversibleManaged();
 
   // Normalize delay: if <= 10, treat as stagger step index (e.g. 1 -> 95ms, 2 -> 190ms), else raw ms
   const delayMs = delay > 0 ? (delay <= 10 ? delay * 95 : delay) : 0;
 
   React.useEffect(() => {
+    if (isReversibleManaged) return;
+
     const el = ref.current;
     if (!el) return;
 
@@ -91,15 +95,18 @@ export const Reveal: React.FC<RevealProps> = ({
     return () => {
       observer.disconnect();
     };
-  }, [delayMs]);
+  }, [delayMs, isReversibleManaged]);
 
-  const combinedClassName = `fz-reveal-wrap variant-${variant} ${className}`.trim();
+  const combinedClassName = isReversibleManaged
+    ? className.trim()
+    : `fz-reveal-wrap variant-${variant} ${className}`.trim();
 
   return React.createElement(
     Tag,
     {
       ref,
       className: combinedClassName,
+      "data-tf-rev-block": isReversibleManaged ? variant : undefined,
     },
     children
   );
