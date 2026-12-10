@@ -23,11 +23,6 @@ import {
   Menu,
   X,
   ArrowRight,
-  House,
-  Layers,
-  BriefcaseBusiness,
-  Users,
-  Newspaper,
 } from "lucide-react";
 import { cn } from "../utils/cn";
 import { ButtonLink } from "./button-link";
@@ -38,78 +33,6 @@ import {
   BRAND_WATERMARK_TYPEWRITER_CONFIG,
   runHeadlineWaveTypewriter,
 } from "../utils/typewriter";
-
-export interface TabletRailItem {
-  label: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-export const tabletRailNav: TabletRailItem[] = [
-  { label: "Home", href: "/", icon: House },
-  { label: "Solutions", href: "/solutions", icon: Layers },
-  { label: "Work", href: "/work", icon: BriefcaseBusiness },
-  { label: "About", href: "/about", icon: Users },
-  { label: "Insights", href: "/insights", icon: Newspaper },
-];
-
-export const TabletNavigationRail: React.FC = () => {
-  const pathname = usePathname();
-
-  return (
-    <aside
-      aria-label="Tablet Navigation"
-      className="hidden md:flex lg:hidden fixed top-[72px] left-0 bottom-0 w-[72px] bg-white/95 backdrop-blur-md border-r border-[#e4e4e7] z-40 flex-col items-center justify-between py-6 fz-tablet-rail select-none"
-    >
-      <div className="w-6 h-6" aria-hidden="true" />
-
-      <nav className="my-auto flex flex-col items-center gap-4 sm:gap-5 w-full px-2" aria-label="Tablet navigation links">
-        {tabletRailNav.map((item) => {
-          const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-label={item.label}
-              aria-current={isActive ? "page" : undefined}
-              className={cn(
-                "group relative flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] focus-visible:ring-offset-2",
-                isActive
-                  ? "bg-[#fafafa] text-[#e11d48] font-semibold shadow-xs"
-                  : "text-[#71717a] hover:text-[#0a0a0a] hover:bg-[#f4f4f5]"
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute -left-2 top-1/2 -translate-y-1/2 w-1 rounded-r-full bg-[#e11d48] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  isActive ? "h-6 opacity-100" : "h-0 opacity-0 pointer-events-none"
-                )}
-              />
-              <Icon className="w-5 h-5 stroke-[1.75] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
-              <span
-                role="tooltip"
-                className="absolute left-[calc(100%+12px)] top-1/2 -translate-y-1/2 z-50 px-2.5 py-1 bg-[#0a0a0a] text-white text-xs font-medium font-sans tracking-normal rounded-md shadow-lg whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-focus-visible:opacity-100 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-[#0a0a0a] rotate-45 pointer-events-none"
-                />
-              </span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="flex flex-col items-center justify-center w-6 h-6 py-2" aria-hidden="true">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48]" />
-      </div>
-    </aside>
-  );
-};
 
 export const Navigation: React.FC = () => {
   const pathname = usePathname();

@@ -120,6 +120,8 @@ export interface InteractiveDarkListProps<T> {
   surface?: ShowcaseSurface;
   /** Surface palette when a row is active ("white" or "crimsonSilver" on dark; "crimson" on light) */
   activeTheme?: DarkShowcaseActiveTheme;
+  /** Bypass default IntersectionObserver Reveal wrapper when a parent GSAP timeline orchestrates row motion */
+  disableReveal?: boolean;
   renderRow: (item: T, index: number, isActive: boolean) => React.ReactNode;
 }
 
@@ -138,6 +140,7 @@ export function InteractiveDarkList<T>({
   fullBleed = false,
   surface = "dark",
   activeTheme = "white",
+  disableReveal = false,
   renderRow,
 }: InteractiveDarkListProps<T>) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
@@ -190,20 +193,15 @@ export function InteractiveDarkList<T>({
       {items.map((item, idx) => {
         const isActive = activeIndex === idx;
         const inactiveBorder = surface === "light" ? "z-0 border-[#e4e4e7]" : "z-0 border-[#27272a]";
-        return (
-          <Reveal
-            key={getKey ? getKey(item, idx) : idx}
-            variant={revealVariant}
-            delay={idx + 1}
-            as="div"
-            className={cn(
-              "relative border-b transition-colors duration-300",
-              isActive ? "z-20 border-transparent" : inactiveBorder
-            )}
-          >
-            <div
-              data-tf-dark-row={rowTestIdPrefix ? `${rowTestIdPrefix}-${idx}` : undefined}
-              data-active={isActive ? "true" : "false"}
+        const rowBorderClass = cn(
+          "relative border-b transition-colors duration-300",
+          isActive ? "z-20 border-transparent" : inactiveBorder
+        );
+        const rowKey = getKey ? getKey(item, idx) : idx;
+        const innerContent = (
+          <div
+            data-tf-dark-row={rowTestIdPrefix ? `${rowTestIdPrefix}-${idx}` : undefined}
+            data-active={isActive ? "true" : "false"}
               tabIndex={0}
               onPointerDown={(e) => {
                 lastPointerTypeRef.current = e.pointerType || "mouse";
@@ -327,6 +325,23 @@ export function InteractiveDarkList<T>({
               )}
               {renderRow(item, idx, isActive)}
             </div>
+        );
+        if (disableReveal) {
+          return (
+            <div key={rowKey} data-tf-motion-row="true" className={rowBorderClass}>
+              {innerContent}
+            </div>
+          );
+        }
+        return (
+          <Reveal
+            key={rowKey}
+            variant={revealVariant}
+            delay={idx + 1}
+            as="div"
+            className={rowBorderClass}
+          >
+            {innerContent}
           </Reveal>
         );
       })}

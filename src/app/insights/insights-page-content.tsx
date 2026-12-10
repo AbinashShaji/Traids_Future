@@ -1,310 +1,772 @@
 /**
  * FILE: src/app/insights/insights-page-content.tsx
  *
- * Ground-up reconstruction of Insights Directory following FinZave architecture:
- * - Massive Outfit hero.
- * - Featured article card with 7/5 split and `rounded-3xl` container.
- * - Interactive category filter pills + search input.
- * - 3-column article cards with 16/10 cover images.
- * - Bi-weekly strategy letter newsletter subscription card.
- * - Zero dark mode: clean light mode.
+ * Triads Future Insights — Swiss-gallery editorial publication cohesive with
+ * the main website's crisp white paper, #fafafa surface shifts, #0a0a0a obsidian
+ * showcase index, 1px #e4e4e7 structural hairlines, and three-tone typography.
  */
 "use client";
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Search, Mail } from "lucide-react";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { ArrowRight, Search, X } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
-import { Button } from "../../components/button";
 import { ButtonLink } from "../../components/button-link";
 import { ImageWrapper } from "../../components/image-wrapper";
-import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
-import { Reveal } from "../../components/reveal";
-import { HeroSupport } from "../../components/hero-reveal";
-import { FilterChips } from "../../components/filter-chips";
-import { toast } from "sonner";
-import { type Article as BlogPost } from "@/mock/articles";
+import { FeaturedPerspectiveStage } from "../../components/featured-perspective-stage";
+import { useInsightsLandingMotion } from "../../hooks/use-insights-motion";
+import { INSIGHT_CATEGORIES, type Article as BlogPost } from "@/mock/articles";
+import { cn } from "../../utils/cn";
 
 interface InsightsPageContentProps {
   articles: BlogPost[];
 }
 
 export default function InsightsPageContent({ articles }: InsightsPageContentProps) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const pageRef = React.useRef<HTMLDivElement>(null);
+  const tablistRef = React.useRef<HTMLDivElement>(null);
+
   const [searchQuery, setSearchQuery] = React.useState("");
-  const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
-  const [email, setEmail] = React.useState("");
+
+  const paramCat = searchParams.get("category");
+  const selectedCategory =
+    paramCat && INSIGHT_CATEGORIES.includes(paramCat as (typeof INSIGHT_CATEGORIES)[number])
+      ? paramCat
+      : null;
+
+  const handleSelectCategory = (category: string | null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (category) {
+      params.set("category", category);
+    } else {
+      params.delete("category");
+    }
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  // Smoothly center active topic inside mobile horizontal rail without scrolling viewport vertically
+  React.useEffect(() => {
+    const rail = tablistRef.current;
+    if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+    const activeTab = rail.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!activeTab) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targetLeft =
+      activeTab.offsetLeft - Math.max(0, (rail.clientWidth - activeTab.offsetWidth) / 2);
+    rail.scrollTo({ left: Math.max(0, targetLeft), behavior: reduced ? "auto" : "smooth" });
+  }, [selectedCategory]);
 
   const categories = React.useMemo(
-    () => Array.from(new Set(articles.map((a) => a.category).filter(Boolean))) as string[],
+    () =>
+      INSIGHT_CATEGORIES.filter((cat) =>
+        articles.some((article) => article.category === cat)
+      ),
     [articles]
   );
-  const featuredArticle = React.useMemo(() => articles.find((a) => a.featured), [articles]);
+
+  const featuredArticle = React.useMemo(
+    () => articles.find((a) => a.featured) || articles[0],
+    [articles]
+  );
+
+  const isFilteredView = Boolean(selectedCategory || searchQuery.trim());
+
+  const searchMatchedArticles = React.useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return articles;
+    return articles.filter(
+      (article) =>
+        article.title.toLowerCase().includes(query) ||
+        article.excerpt.toLowerCase().includes(query) ||
+        article.quickSummary.toLowerCase().includes(query) ||
+        article.category.toLowerCase().includes(query) ||
+        article.tags.some((t) => t.toLowerCase().includes(query))
+    );
+  }, [articles, searchQuery]);
 
   const filteredArticles = React.useMemo(() => {
-    const query = searchQuery.toLowerCase();
-    return articles.filter((article) => {
-      const matchesSearch =
-        !query ||
-        article.title.toLowerCase().includes(query) ||
-        (article.excerpt?.toLowerCase() || "").includes(query) ||
-        (article.category?.toLowerCase() || "").includes(query);
+    if (!selectedCategory) return searchMatchedArticles;
+    return searchMatchedArticles.filter((article) => article.category === selectedCategory);
+  }, [searchMatchedArticles, selectedCategory]);
 
-      const matchesCategory = selectedCategory ? article.category === selectedCategory : true;
-      return matchesSearch && matchesCategory;
-    });
-  }, [articles, searchQuery, selectedCategory]);
+  const remaining = React.useMemo(
+    () => articles.filter((a) => !featuredArticle || a.id !== featuredArticle.id),
+    [articles, featuredArticle]
+  );
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes("@")) {
-      toast.error("Please enter a valid work email address.");
-      return;
-    }
-    toast.success("Thank you for subscribing to our perspectives.");
-    setEmail("");
-  };
+  const featuredPool = React.useMemo(() => {
+    if (isFilteredView) return filteredArticles;
+    return featuredArticle ? [featuredArticle, ...remaining] : articles;
+  }, [isFilteredView, filteredArticles, featuredArticle, remaining, articles]);
+
+  const duoArticles = remaining.slice(0, 2); // Perspectives 02-03
+  const playbookRows = remaining.slice(2, 8); // Perspectives 04-09 (Obsidian archive)
+  const featurePairArticles = remaining.slice(8, 10); // Perspectives 10-11
+  const archiveLedgerArticles = remaining.slice(10); // Perspectives 12-15
+
+  const filterKey = `${selectedCategory ?? "all"}:${searchQuery.trim().toLowerCase()}`;
+  useInsightsLandingMotion(pageRef, isFilteredView ? "filtered" : "all");
 
   return (
     <GlobalLayout>
-      {/* 1. HERO */}
-      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-white border-b border-[#e4e4e7] relative overflow-hidden">
-        {/* Subtle Ambient Radial Glow Orb matching FinZave forensic spec */}
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[800px] h-[500px] sm:h-[700px] md:h-[800px] bg-gradient-to-tr from-[#f4f4f5] to-white rounded-full blur-[100px] -z-10 opacity-60 pointer-events-none" 
-          aria-hidden="true" 
-        />
-
-        <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
-          <TypewriterHeroHeading
-            segments={[
-              {
-                text: "Insights for",
-                colorClass: "text-[#0a0a0a]",
-                asBlock: true,
-                className: "min-[360px]:whitespace-nowrap",
-              },
-              {
-                text: "business",
-                colorClass: "text-[#d4d4d8]",
-                asBlock: true,
-                className: "min-[360px]:whitespace-nowrap",
-              },
-              {
-                text: "growth.",
-                colorClass: "text-[#e11d48]",
-                asBlock: true,
-                className: "min-[360px]:whitespace-nowrap",
-              },
-            ]}
-            className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.95] mb-6 sm:mb-8 md:mb-10 max-w-5xl mx-auto"
+      <div ref={pageRef} className="w-full flex flex-col">
+        {/* 1. TRIADS FUTURE WHITE-GALLERY EDITORIAL MASTHEAD */}
+        <section className="relative bg-white border-b border-[#e4e4e7] pt-5 pb-6 sm:pt-10 sm:pb-11 lg:pt-12 lg:pb-12 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[760px] h-[480px] sm:h-[760px] bg-gradient-to-tr from-[#f4f4f5] to-white rounded-full blur-[100px] opacity-70"
           />
 
-          <HeroSupport delayMs={780} className="w-full">
-            <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
-              Articles, guides and perspectives on digital marketing, branding, search visibility and practical business automation.
-            </p>
-
-            <div className="flex justify-center">
-              <ButtonLink href="#articles" variant="primary" size="lg" className="w-auto min-w-[180px] sm:min-w-0">
-                Explore Articles
-              </ButtonLink>
+          <Container size="default" className="relative z-10">
+            <div
+              data-tf-ins-hero-bar="true"
+              className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-4 mb-4 sm:mb-7 border-b border-[#e4e4e7] text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#71717a]"
+            >
+              <span className="inline-flex items-center gap-2 text-[#0a0a0a] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48]" />
+                Triads Future // Journal
+              </span>
+              <span>
+                {articles.length} Perspectives &middot; {categories.length} Themes
+              </span>
             </div>
-          </HeroSupport>
-        </Container>
-      </section>
 
-      {/* 2. FEATURED ARTICLE (Clean Lined Layout - No Boxes) */}
-      {featuredArticle && (
-        <section className="py-20 md:py-28 bg-[#fafafa] border-b border-[#e4e4e7]">
-          <Container size="default">
-            <div className="border-t border-b border-[#e4e4e7] py-12 md:py-16">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
-                <Reveal variant="slideLeft" className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#e4e4e7]">
-                  <ImageWrapper
-                    src={featuredArticle.featuredImage || ""}
-                    alt={featuredArticle.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    containerClassName="w-full h-full border-none rounded-none"
-                    className="object-cover hover:scale-105 transition-transform duration-700"
-                  />
-                </Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 lg:gap-12 items-end">
+              <div className="lg:col-span-8">
+                <h1
+                  aria-label="Ideas beyond the ordinary."
+                  className="text-[2.15rem] min-[380px]:text-[2.45rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.98]"
+                >
+                  <span className="block overflow-hidden pb-0.5 sm:pb-1">
+                    <span data-tf-ins-hero-line="true" className="block will-change-transform">
+                      Ideas <span className="text-[#d4d4d8]">beyond the</span>
+                    </span>
+                  </span>
+                  <span className="block overflow-hidden pb-0.5 sm:pb-1 text-[#e11d48]">
+                    <span data-tf-ins-hero-line="true" className="block will-change-transform">
+                      ordinary.
+                    </span>
+                  </span>
+                </h1>
+              </div>
 
-                <Reveal variant="slideRight" delay={1} className="lg:col-span-5 flex flex-col gap-6">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48]">{featuredArticle.category}</span>
-                    <span className="w-1 h-1 rounded-full bg-[#d4d4d8]" />
-                    <span className="text-xs text-[#71717a] font-medium">{featuredArticle.readingTime} min read</span>
-                  </div>
-
-                  <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#0a0a0a] tracking-tight leading-tight">
-                    <Link href={`/insights/${featuredArticle.slug}`} className="hover:text-[#e11d48] transition-colors">
-                      {featuredArticle.title}
-                    </Link>
-                  </h2>
-
-                  <p className="text-base text-[#52525b] leading-relaxed">
-                    {featuredArticle.excerpt}
-                  </p>
-
-                  <div className="flex items-center justify-between border-t border-[#e4e4e7] pt-6 mt-2">
-                    <div>
-                      <cite className="text-sm font-bold text-[#0a0a0a] not-italic block">
-                        {featuredArticle.author}
-                      </cite>
-                      <span className="text-xs text-[#71717a]">{featuredArticle.authorRole}</span>
-                    </div>
-
-                    <ButtonLink href={`/insights/${featuredArticle.slug}`} variant="primary" size="sm">
-                      Read Guide <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                    </ButtonLink>
-                  </div>
-                </Reveal>
+              <div
+                data-tf-ins-hero-deck="true"
+                className="lg:col-span-4 lg:border-l border-l-2 lg:border-l border-[#e11d48] lg:border-[#e4e4e7] pl-3.5 sm:pl-5 lg:pl-8"
+              >
+                <p className="text-[13.5px] sm:text-sm lg:text-base text-[#52525b] leading-snug sm:leading-relaxed font-normal">
+                  Clear thinking on business evolution, branding, websites, search visibility, and
+                  practical automation—written for owners, not textbooks.
+                </p>
               </div>
             </div>
           </Container>
         </section>
-      )}
 
-      {/* 3. ARTICLES DIRECTORY (Clean Lined Layout - No Boxes) */}
-      <section id="articles" className="py-24 md:py-36 bg-white border-b border-[#e4e4e7]">
-        <Container size="default">
-          {/* Filter Bar & Search */}
-          <Reveal variant="slideLeft" className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-            <div className="flex flex-col gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a]">
-                Filter by Category
-              </span>
-              <FilterChips
-                items={categories}
-                selected={selectedCategory}
-                onSelect={setSelectedCategory}
-                allLabel="All Topics"
-              />
-            </div>
+        {/* 2. STICKY BORDERLESS EDITORIAL INDEX BAR (UNDERLINE TABS + INLINE SEARCH) */}
+        <section
+          id="articles"
+          className="sticky top-[72px] z-30 bg-white/95 backdrop-blur-md border-b border-[#e4e4e7]"
+        >
+          <Container size="default">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 lg:gap-6">
+              {/* Mobile/Tablet Search + Filter Count Row OR Desktop Right-Aligned Search */}
+              <div className="order-1 lg:order-2 flex items-center justify-between gap-3 pt-2.5 lg:pt-0 lg:w-44 xl:w-52 shrink-0 border-b border-[#e4e4e7] focus-within:border-[#0a0a0a] transition-colors">
+                <div className="relative flex-1 flex items-center">
+                  <Search
+                    className="w-4 h-4 text-[#71717a] absolute left-0 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="insights-search"
+                    type="text"
+                    aria-label="Search perspectives"
+                    placeholder="Search perspectives..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full h-9 sm:h-10 pl-6 pr-7 bg-transparent text-xs sm:text-sm text-[#0a0a0a] placeholder:text-[#a1a1aa] outline-none"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      aria-label="Clear search"
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-0 p-1.5 text-[#71717a] hover:text-[#0a0a0a] cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
 
-            <div className="w-full md:w-80 flex flex-col gap-2">
-              <label htmlFor="search-input" className="text-xs font-semibold uppercase tracking-wider text-[#71717a]">
-                Search Articles
-              </label>
-              <div className="relative">
-                <input
-                  id="search-input"
-                  type="text"
-                  placeholder="Search practical guides..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#e4e4e7] bg-white text-sm text-[#0a0a0a] focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a] outline-none shadow-sm transition-all"
+                {isFilteredView && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      handleSelectCategory(null);
+                    }}
+                    className="lg:hidden text-[10.5px] font-mono uppercase tracking-[0.14em] text-[#e11d48] whitespace-nowrap py-1.5 cursor-pointer"
+                  >
+                    Reset ({filteredArticles.length})
+                  </button>
+                )}
+              </div>
+
+              {/* Borderless Underline Topic Navigation */}
+              <div className="order-2 lg:order-1 relative -mx-4 px-4 sm:mx-0 sm:px-0 min-w-0 flex-1">
+                <div
+                  ref={tablistRef}
+                  role="tablist"
+                  aria-label="Perspective categories"
+                  className="flex md:flex-wrap items-center gap-5 md:gap-5 lg:gap-4 xl:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pr-6 md:pr-0"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={!selectedCategory}
+                    onClick={() => handleSelectCategory(null)}
+                    className={cn(
+                      "relative inline-flex items-baseline gap-1.5 min-h-[44px] py-2.5 text-xs sm:text-[13px] whitespace-nowrap shrink-0 snap-start transition-colors cursor-pointer",
+                      !selectedCategory
+                        ? "font-bold text-[#0a0a0a] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#e11d48]"
+                        : "font-medium text-[#71717a] hover:text-[#0a0a0a]"
+                    )}
+                  >
+                    <span>All</span>
+                    <span
+                      className={cn(
+                        "font-mono text-[10.5px] tabular-nums",
+                        !selectedCategory ? "text-[#e11d48]" : "text-[#a1a1aa]"
+                      )}
+                    >
+                      {searchMatchedArticles.length}
+                    </span>
+                  </button>
+
+                  {categories.map((cat) => {
+                    const isActive = selectedCategory === cat;
+                    const catCount = searchMatchedArticles.filter(
+                      (article) => article.category === cat
+                    ).length;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => handleSelectCategory(isActive ? null : cat)}
+                        className={cn(
+                          "relative inline-flex items-baseline gap-1.5 min-h-[44px] py-2.5 text-xs sm:text-[13px] whitespace-nowrap shrink-0 snap-start transition-colors cursor-pointer",
+                          isActive
+                            ? "font-bold text-[#0a0a0a] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#e11d48]"
+                            : "font-medium text-[#71717a] hover:text-[#0a0a0a]"
+                        )}
+                      >
+                        <span>{cat}</span>
+                        <span
+                          className={cn(
+                            "font-mono text-[10.5px] tabular-nums",
+                            isActive ? "text-[#e11d48]" : "text-[#a1a1aa]"
+                          )}
+                        >
+                          {catCount}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white to-transparent md:hidden"
                 />
-                <Search className="w-4 h-4 text-[#71717a] absolute left-3.5 top-3.5" />
               </div>
             </div>
-          </Reveal>
+          </Container>
+        </section>
 
-          {/* Clean Lined Article List */}
-          {filteredArticles.length === 0 ? (
-            <div className="text-center py-20 border-t border-b border-[#e4e4e7]">
-              <p className="text-base text-[#71717a] mb-4">No guides found matching your search.</p>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory(null);
-                }}
-              >
-                Reset Filters
-              </Button>
-            </div>
-          ) : (
-            <div className="border-t border-[#e4e4e7] divide-y divide-[#e4e4e7]">
-              {filteredArticles.map((article, idx) => (
-                <Reveal key={article.id} variant="fadeUp" delay={idx % 3 + 1}>
-                  <div
-                    className="py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start hover:bg-[#fafafa]/80 transition-colors px-4 -mx-4 rounded-xl"
+        {/* 3. ASYMMETRIC FEATURE SPREAD (CATEGORY & SEARCH SYNCHRONIZED) */}
+        {featuredPool.length > 0 && (
+          <section className="bg-white py-6 sm:py-10 lg:py-12 border-b border-[#e4e4e7]">
+            <Container size="default">
+              <FeaturedPerspectiveStage
+                key={filterKey}
+                articles={featuredPool}
+                activeFilterLabel={selectedCategory}
+                rotationMs={5500}
+              />
+            </Container>
+          </section>
+        )}
+
+        {/* 4. FILTERED DISCOVERY ARCHIVE OR 3-ACT EDITORIAL PUBLICATION */}
+        {isFilteredView ? (
+          <section className="py-8 sm:py-14 bg-[#fafafa] border-b border-[#e4e4e7]">
+            <Container size="default">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-2 border-b border-[#e4e4e7]">
+                <p className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[#52525b]">
+                  Showing {filteredArticles.length}{" "}
+                  {filteredArticles.length === 1 ? "perspective" : "perspectives"}
+                  {selectedCategory ? ` in ${selectedCategory}` : ""}
+                  {searchQuery.trim() ? ` matching “${searchQuery.trim()}”` : ""}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    handleSelectCategory(null);
+                  }}
+                  className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#e11d48] hover:underline cursor-pointer"
+                >
+                  View Full Publication
+                </button>
+              </div>
+
+              {filteredArticles.length === 0 ? (
+                <div
+                  data-tf-ins-empty="true"
+                  className="py-14 sm:py-20 px-5 text-center border-b border-[#e4e4e7] bg-white"
+                >
+                  <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#e11d48] mb-2">
+                    No Results Found
+                  </p>
+                  <p className="text-sm sm:text-base text-[#52525b] max-w-md mx-auto mb-6">
+                    No perspectives matched your current filter
+                    {searchQuery.trim() ? ` for “${searchQuery.trim()}”` : ""}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      handleSelectCategory(null);
+                    }}
+                    className="px-6 py-3 min-h-[44px] bg-[#0a0a0a] text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#e11d48] transition-colors cursor-pointer"
                   >
-                    <div className="md:col-span-3 aspect-[16/10] relative overflow-hidden rounded-xl border border-[#e4e4e7]">
-                      <ImageWrapper
-                        src={article.featuredImage || ""}
-                        alt={article.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 25vw"
-                        containerClassName="w-full h-full border-none rounded-none"
-                        className="object-cover hover:scale-105 transition-transform duration-700"
-                      />
-                    </div>
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                <div className="divide-y divide-[#e4e4e7] bg-white border-b border-[#e4e4e7]">
+                  {filteredArticles.map((article) => (
+                    <article
+                      key={article.id}
+                      data-tf-ins-card={article.slug}
+                      className="group px-4 sm:px-6 py-5 sm:py-7 hover:bg-[#fafafa]/80 transition-colors"
+                    >
+                      <div className="grid grid-cols-[1fr_88px] md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center">
+                        <div className="md:col-span-1 hidden md:block">
+                          <span className="text-base font-mono font-bold text-[#a1a1aa] group-hover:text-[#e11d48] transition-colors">
+                            {article.number}
+                          </span>
+                        </div>
 
-                    <div className="md:col-span-6 flex flex-col gap-2.5">
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48]">{article.category}</span>
-                        <span className="w-1 h-1 rounded-full bg-[#d4d4d8]" />
-                        <span className="text-xs text-[#71717a] font-medium">{article.readingTime} min read</span>
+                        <div className="col-start-1 row-start-1 md:col-start-2 md:col-span-7 flex flex-col gap-1.5 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-[0.14em]">
+                            <span className="md:hidden font-bold text-[#a1a1aa]">
+                              {article.number}
+                            </span>
+                            <span className="font-bold text-[#e11d48]">{article.category}</span>
+                            <span className="text-[#d4d4d8]">&middot;</span>
+                            <span className="text-[#71717a]">{article.readingTime} min read</span>
+                          </div>
+                          <h3 className="text-base sm:text-xl md:text-2xl font-bold text-[#0a0a0a] tracking-tight leading-snug">
+                            <Link
+                              href={`/insights/${article.slug}`}
+                              className="hover:text-[#e11d48] transition-colors"
+                            >
+                              {article.title}
+                            </Link>
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#52525b] leading-relaxed line-clamp-2 max-w-2xl">
+                            {article.excerpt}
+                          </p>
+                          <div className="pt-1">
+                            <Link
+                              href={`/insights/${article.slug}`}
+                              className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#0a0a0a] group-hover:text-[#e11d48] inline-flex items-center gap-1.5 transition-colors"
+                            >
+                              Read Perspective <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
+                        </div>
+
+                        <Link
+                          href={`/insights/${article.slug}`}
+                          aria-label={`Read perspective: ${article.title}`}
+                          className="col-start-2 row-start-1 md:col-start-9 md:col-span-4 relative w-[88px] h-[72px] md:w-full md:h-auto md:aspect-[16/10] overflow-hidden border border-[#e4e4e7] bg-[#fafafa] block shrink-0"
+                        >
+                          <div className="absolute inset-0">
+                            <ImageWrapper
+                              src={article.coverImage}
+                              alt={article.imageAlt}
+                              fill
+                              sizes="(max-width: 768px) 120px, 33vw"
+                              containerClassName="w-full h-full border-none rounded-none"
+                              className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                            />
+                          </div>
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </Container>
+          </section>
+        ) : (
+          <>
+            {/* ACT I — CURATED PERSPECTIVES: CENTERED HAIRLINE SPLIT (Perspectives 02–03) */}
+            <section className="bg-[#fafafa] border-b border-[#e4e4e7]">
+              <Container size="default">
+                <div className="py-5 sm:py-7 border-b border-[#e4e4e7] flex items-center justify-between gap-4">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#e11d48]">
+                    Selected Dispatches
+                  </span>
+                  <span className="text-[11px] font-mono text-[#71717a]">02 — 03</span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e4e4e7]">
+                  {duoArticles.map((article, idx) => (
+                    <article
+                      key={article.id}
+                      data-tf-ins-duo-card="true"
+                      data-tf-ins-card={article.slug}
+                      className={cn(
+                        "group py-8 sm:py-11 flex flex-col justify-between gap-4 sm:gap-5",
+                        idx === 0 ? "md:pr-8 lg:pr-12" : "md:pl-8 lg:pl-12"
+                      )}
+                    >
+                      <div className="flex flex-col gap-3.5 sm:gap-4">
+                        <Link
+                          href={`/insights/${article.slug}`}
+                          className="relative aspect-[16/10] w-full overflow-hidden border border-[#e4e4e7] bg-white block"
+                        >
+                          <div className="absolute inset-0">
+                            <ImageWrapper
+                              src={article.coverImage}
+                              alt={article.imageAlt}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 48vw"
+                              containerClassName="w-full h-full border-none rounded-none"
+                              className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                            />
+                          </div>
+                        </Link>
+
+                        <div className="flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.14em] pt-0.5">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-[#a1a1aa]">{article.number}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleSelectCategory(article.category)}
+                              className="font-bold text-[#e11d48] hover:underline cursor-pointer"
+                            >
+                              {article.category}
+                            </button>
+                          </div>
+                          <span className="text-[#71717a]">{article.readingTime} min read</span>
+                        </div>
+
+                        <h2 className="text-xl sm:text-2xl lg:text-[1.75rem] font-bold text-[#0a0a0a] tracking-tight leading-[1.2]">
+                          <Link
+                            href={`/insights/${article.slug}`}
+                            className="hover:text-[#e11d48] transition-colors"
+                          >
+                            {article.title}
+                          </Link>
+                        </h2>
+
+                        <p className="text-sm sm:text-[15px] text-[#52525b] leading-relaxed">
+                          {article.excerpt}
+                        </p>
                       </div>
 
-                      <h3 className="text-xl md:text-2xl font-bold text-[#0a0a0a] tracking-tight leading-snug">
-                        <Link href={`/insights/${article.slug}`} className="hover:text-[#e11d48] transition-colors">
-                          {article.title}
+                      <div className="pt-2">
+                        <Link
+                          href={`/insights/${article.slug}`}
+                          className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 py-1"
+                        >
+                          <span>Read Perspective</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
-                      </h3>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </Container>
+            </section>
 
-                      <p className="text-sm text-[#52525b] leading-relaxed line-clamp-2">
-                        {article.excerpt}
-                      </p>
-                    </div>
-
-                    <div className="md:col-span-3 flex md:flex-col items-center md:items-end justify-between md:justify-center gap-4 h-full md:text-right pt-2 md:pt-0">
-                      <span className="text-xs text-[#71717a]">{article.author}</span>
-                      <ButtonLink href={`/insights/${article.slug}`} variant="outline" size="sm" className="text-xs">
-                        Read Guide →
-                      </ButtonLink>
-                    </div>
+            {/* ACT II — ESSENTIAL PLAYBOOKS: OBSIDIAN INTERACTIVE EDITORIAL INDEX (Perspectives 04–09) */}
+            <section className="py-12 sm:py-20 bg-[#0a0a0a] text-white">
+              <Container size="default">
+                <div className="flex flex-wrap items-end justify-between gap-4 pb-5 sm:pb-6 mb-2 border-b border-[#27272a]">
+                  <div>
+                    <p className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#e11d48] mb-1.5">
+                      Essential Playbooks
+                    </p>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+                      Web, Data, Automation &amp; Growth.
+                    </h2>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </Container>
-      </section>
-
-      {/* 4. NEWSLETTER SUBSCRIPTION (Clean Lined Section - No Box Cards) */}
-      <section className="py-24 md:py-36 bg-[#fafafa]">
-        <Container size="default">
-          <Reveal variant="fadeUp">
-            <div className="border-t border-b border-[#e4e4e7] py-14 md:py-20">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center max-w-4xl mx-auto">
-                <div className="lg:col-span-6 flex flex-col gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#e11d48]/10 flex items-center justify-center text-[#e11d48] mb-1">
-                    <Mail className="w-5 h-5 stroke-[2]" />
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#0a0a0a]">
-                    Practical marketing and growth perspectives in your inbox.
-                  </h3>
-                  <p className="text-sm text-[#52525b] leading-relaxed">
-                    Join business owners and marketing leaders who read our updates on digital strategy, creative execution, and automation. Zero spam. Unsubscribe anytime.
-                  </p>
+                  <span className="text-xs font-mono text-[#71717a]">04 — 09</span>
                 </div>
 
-                <div className="lg:col-span-6">
-                  <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="email"
-                      required
-                      placeholder="Enter your work email address"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="flex-1 px-4 py-3 rounded-full border border-[#e4e4e7] bg-white text-sm text-[#0a0a0a] focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a] outline-none shadow-sm transition-all"
-                    />
-                    <Button variant="primary" type="submit" size="md" className="whitespace-nowrap px-7">
-                      Subscribe
-                    </Button>
-                  </form>
+                <div className="divide-y divide-[#27272a]">
+                  {playbookRows.map((article) => (
+                    <article
+                      key={article.id}
+                      data-tf-ins-row="true"
+                      data-tf-ins-card={article.slug}
+                      className="group relative pl-3 sm:pl-4 pr-1 py-5 sm:py-8 grid grid-cols-[1fr_84px] md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center border-l-2 border-transparent hover:border-[#e11d48] hover:bg-white/[0.025] transition-colors"
+                    >
+                      <div className="md:col-span-1 hidden md:block">
+                        <span className="text-base font-mono font-bold text-[#71717a] group-hover:text-[#e11d48] transition-colors">
+                          {article.number}
+                        </span>
+                      </div>
+
+                      <div className="md:col-span-7 flex flex-col gap-1.5 sm:gap-2 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-[0.14em]">
+                          <span className="md:hidden font-bold text-[#e11d48]">
+                            {article.number}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleSelectCategory(article.category)}
+                            className="font-bold text-[#ff4d6d] hover:underline text-left cursor-pointer"
+                          >
+                            {article.category}
+                          </button>
+                          <span className="text-[#3f3f46]">&middot;</span>
+                          <span className="text-[#a1a1aa]">{article.readingTime} min read</span>
+                        </div>
+
+                        <h3 className="text-[16px] sm:text-xl md:text-2xl font-bold text-white tracking-tight leading-snug">
+                          <Link
+                            href={`/insights/${article.slug}`}
+                            className="group-hover:text-white/90 hover:text-[#ff4d6d] transition-colors"
+                          >
+                            {article.title}
+                          </Link>
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed line-clamp-2 max-w-2xl">
+                          {article.excerpt}
+                        </p>
+                      </div>
+
+                      <Link
+                        href={`/insights/${article.slug}`}
+                        aria-label={`Read perspective: ${article.title}`}
+                        className="md:col-span-4 relative w-[84px] h-[68px] md:w-full md:h-auto md:aspect-[16/9] overflow-hidden border border-[#27272a] bg-[#18181b] block shrink-0"
+                      >
+                        <div className="absolute inset-0">
+                          <ImageWrapper
+                            src={article.coverImage}
+                            alt={article.imageAlt}
+                            fill
+                            sizes="(max-width: 768px) 100px, 33vw"
+                            containerClassName="w-full h-full border-none rounded-none bg-[#18181b]"
+                            className="object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
+                          />
+                        </div>
+                      </Link>
+                    </article>
+                  ))}
                 </div>
+              </Container>
+            </section>
+
+            {/* ACT III — CUSTOMER VALUE & TOMORROW: FEATURE PAIR + ARCHITECTURAL LEDGER (Perspectives 10–15) */}
+            <section className="py-12 sm:py-20 bg-white border-b border-[#e4e4e7]">
+              <Container size="default">
+                <div className="flex flex-wrap items-end justify-between gap-4 pb-5 sm:pb-6 mb-8 sm:mb-10 border-b border-[#e4e4e7]">
+                  <div>
+                    <p className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#e11d48] mb-1.5">
+                      Visibility &amp; Customer Value
+                    </p>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a]">
+                      Being Found, Earned Trust &amp; What Comes Next.
+                    </h2>
+                  </div>
+                  <span className="text-xs font-mono text-[#71717a]">10 — 15</span>
+                </div>
+
+                {/* Top Editorial Feature Duet (10–11) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pb-10 sm:pb-12 border-b border-[#e4e4e7]">
+                  {featurePairArticles.map((article) => (
+                    <article
+                      key={article.id}
+                      data-tf-ins-duo-card="true"
+                      data-tf-ins-card={article.slug}
+                      className="group flex flex-col justify-between gap-4"
+                    >
+                      <div className="flex flex-col gap-3.5">
+                        <Link
+                          href={`/insights/${article.slug}`}
+                          className="relative aspect-[16/10] w-full overflow-hidden border border-[#e4e4e7] bg-[#fafafa] block"
+                        >
+                          <div className="absolute inset-0">
+                            <ImageWrapper
+                              src={article.coverImage}
+                              alt={article.imageAlt}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 48vw"
+                              containerClassName="w-full h-full border-none rounded-none"
+                              className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                            />
+                          </div>
+                        </Link>
+
+                        <div className="flex items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.14em]">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-[#a1a1aa]">{article.number}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleSelectCategory(article.category)}
+                              className="font-bold text-[#e11d48] hover:underline cursor-pointer"
+                            >
+                              {article.category}
+                            </button>
+                          </div>
+                          <span className="text-[#71717a]">{article.readingTime} min read</span>
+                        </div>
+
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#0a0a0a] tracking-tight leading-snug">
+                          <Link
+                            href={`/insights/${article.slug}`}
+                            className="hover:text-[#e11d48] transition-colors"
+                          >
+                            {article.title}
+                          </Link>
+                        </h3>
+
+                        <p className="text-sm text-[#52525b] leading-relaxed line-clamp-2">
+                          {article.excerpt}
+                        </p>
+                      </div>
+
+                      <Link
+                        href={`/insights/${article.slug}`}
+                        className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 pt-1"
+                      >
+                        <span>Read Perspective</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </article>
+                  ))}
+                </div>
+
+                {/* Hairline 2x2 Archive Ledger (12–15) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 border-b border-[#e4e4e7]">
+                  {archiveLedgerArticles.map((article, idx) => (
+                    <article
+                      key={article.id}
+                      data-tf-ins-closing-card="true"
+                      data-tf-ins-card={article.slug}
+                      className={cn(
+                        "group py-6 sm:py-8 grid grid-cols-[80px_1fr] sm:grid-cols-[140px_1fr] gap-4 sm:gap-5 items-start",
+                        idx % 2 === 0 ? "md:pr-8 lg:pr-10 md:border-r md:border-[#e4e4e7]" : "md:pl-8 lg:pl-10",
+                        idx >= 2 ? "md:border-t md:border-[#e4e4e7]" : ""
+                      )}
+                    >
+                      <Link
+                        href={`/insights/${article.slug}`}
+                        className="relative w-[80px] h-[66px] sm:w-[140px] sm:h-[104px] shrink-0 overflow-hidden border border-[#e4e4e7] bg-[#fafafa] block"
+                      >
+                        <div className="absolute inset-0">
+                          <ImageWrapper
+                            src={article.coverImage}
+                            alt={article.imageAlt}
+                            fill
+                            sizes="(max-width: 640px) 100px, 160px"
+                            containerClassName="w-full h-full border-none rounded-none"
+                            className="object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-out"
+                          />
+                        </div>
+                      </Link>
+
+                      <div className="flex flex-col gap-1.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-[0.14em]">
+                          <span className="font-bold text-[#a1a1aa]">{article.number}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleSelectCategory(article.category)}
+                            className="font-bold text-[#e11d48] hover:underline text-left cursor-pointer"
+                          >
+                            {article.category}
+                          </button>
+                          <span className="text-[#71717a]">&middot; {article.readingTime}m</span>
+                        </div>
+
+                        <h3 className="text-[15.5px] sm:text-lg font-bold text-[#0a0a0a] tracking-tight leading-snug">
+                          <Link
+                            href={`/insights/${article.slug}`}
+                            className="hover:text-[#e11d48] transition-colors"
+                          >
+                            {article.title}
+                          </Link>
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-[#52525b] leading-relaxed line-clamp-2">
+                          {article.excerpt}
+                        </p>
+
+                        <Link
+                          href={`/insights/${article.slug}`}
+                          className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1 pt-0.5"
+                        >
+                          <span>Read Perspective</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </Container>
+            </section>
+          </>
+        )}
+
+        {/* 5. MINIMAL CONVERSATION BRIDGE */}
+        <section className="py-12 sm:py-20 bg-[#fafafa]">
+          <Container size="default">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#e11d48] mb-2">
+                  Put Ideas to Work
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a]">
+                  Want help applying this to your business?
+                </h2>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
+                <ButtonLink
+                  href="/contact"
+                  variant="primary"
+                  size="md"
+                  className="w-full sm:w-auto justify-center"
+                >
+                  Start a Conversation
+                </ButtonLink>
+                <ButtonLink
+                  href="/solutions"
+                  variant="outline"
+                  size="md"
+                  className="w-full sm:w-auto justify-center"
+                >
+                  Explore Capabilities
+                </ButtonLink>
               </div>
             </div>
-          </Reveal>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      </div>
     </GlobalLayout>
   );
 }

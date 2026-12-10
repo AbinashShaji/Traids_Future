@@ -1,22 +1,17 @@
 "use client";
 
 import * as React from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MessageCircle } from "lucide-react";
 import { Container } from "./container";
 import { ButtonLink } from "./button-link";
 import { getButtonClassNames } from "./button-variants";
-import {
-  renderSegmentedTypewriterWords,
-  runMechanicalTypewriterWords,
-} from "../utils/typewriter";
 
 const CTA_HEADING_1 = "Ready to Make Your";
 const CTA_HEADING_2 = "Next Move?";
 const CTA_BODY_COPY =
-  "Tell us where your business is today and where you want to go. We’ll help you explore the right next steps.";
-
-const CTA_HEADING_WORDS_1 = CTA_HEADING_1.split(" ");
-const CTA_HEADING_WORDS_2 = CTA_HEADING_2.split(" ");
+  "Share where your business stands today—we’ll map the right next steps.";
 
 interface ClosingCtaSectionProps {
   whatsappUrl: string;
@@ -26,144 +21,104 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
   whatsappUrl,
 }) => {
   const sectionRef = React.useRef<HTMLElement>(null);
-  const h1CharRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
-  const h2CharRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
-  const bodyRef = React.useRef<HTMLParagraphElement>(null);
-
-  const hasStartedRef = React.useRef(false);
-  const hasCompletedRef = React.useRef(false);
 
   React.useEffect(() => {
     const sectionEl = sectionRef.current;
-    const bodyEl = bodyRef.current;
-    if (!sectionEl || hasCompletedRef.current) return;
+    if (!sectionEl) return;
 
-    const headingChars = [...h1CharRefs.current, ...h2CharRefs.current];
+    gsap.registerPlugin(ScrollTrigger);
 
-    const revealAllImmediately = () => {
-      for (const el of headingChars) {
-        if (el) {
-          el.style.opacity = "1";
-          el.style.clipPath = "none";
-        }
-      }
-      if (bodyEl) {
-        bodyEl.setAttribute("data-reveal-state", "visible");
-      }
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const orb = sectionEl.querySelector("[data-tf-cta-orb]");
+    const lines = sectionEl.querySelectorAll("[data-tf-cta-line]");
+    const body = sectionEl.querySelector("[data-tf-cta-body]");
+    const actions = sectionEl.querySelector("[data-tf-cta-actions]");
+
+    const revealImmediately = () => {
+      gsap.set([orb, ...Array.from(lines), body, actions].filter(Boolean), {
+        clearProps: "transform,opacity",
+      });
       sectionEl.setAttribute("data-tf-cta-state", "done");
-      hasStartedRef.current = true;
-      hasCompletedRef.current = true;
     };
 
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      revealAllImmediately();
+    if (reducedMotionQuery.matches) {
+      revealImmediately();
       return;
     }
 
-    if (!("IntersectionObserver" in window)) {
-      revealAllImmediately();
-      return;
-    }
-
-    let cancelled = false;
-    const timers = new Set<ReturnType<typeof setTimeout>>();
-    const activeAnimations = new Set<{ stop: () => void }>();
-
-    // Arm the body copy with the global `.fz-reveal-wrap` system so it stays hidden
-    // until the CTA heading typewriter sequence has 100% completed.
-    if (bodyEl) {
-      bodyEl.setAttribute("data-reveal-state", "armed");
-    }
-    sectionEl.setAttribute("data-tf-cta-state", "armed");
-
-    const sleep = (ms: number) =>
-      new Promise<void>((resolve) => {
-        const t = setTimeout(() => {
-          timers.delete(t);
-          resolve();
-        }, ms);
-        timers.add(t);
-      });
-
-    const startSequence = async () => {
-      if (hasStartedRef.current || hasCompletedRef.current || cancelled) return;
-      hasStartedRef.current = true;
-      sectionEl.setAttribute("data-tf-cta-state", "typing-heading");
-
-      const sharedOptions = {
-        charDuration: 0.04,
-        baseStepMs: 75,
-        spacePauseMs: 45,
-        punctPauseMs: 190,
-        isCancelled: () => cancelled,
-        registerAnim: (anim: { stop: () => void }) => activeAnimations.add(anim),
-        unregisterAnim: (anim: { stop: () => void }) => activeAnimations.delete(anim),
-        sleep,
-      };
-
-      await sleep(120);
-      if (cancelled) return;
-
-      await runMechanicalTypewriterWords(CTA_HEADING_WORDS_1, h1CharRefs, {
-        ...sharedOptions,
-        bottomClipPx: 14,
-      });
-      if (cancelled) return;
-
-      await sleep(160);
-      if (cancelled) return;
-
-      await runMechanicalTypewriterWords(CTA_HEADING_WORDS_2, h2CharRefs, {
-        ...sharedOptions,
-        bottomClipPx: 14,
-      });
-      if (cancelled) return;
-
-      // Brief clean pause so heading finishes crisply before body reveal begins
-      await sleep(120);
-      if (cancelled) return;
-
-      if (bodyEl) {
-        bodyEl.setAttribute("data-reveal-state", "visible");
-      }
-      sectionEl.setAttribute("data-tf-cta-state", "done");
-      hasCompletedRef.current = true;
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && !hasStartedRef.current && !hasCompletedRef.current) {
-            observer.disconnect();
-            void startSequence();
-            break;
-          }
-        }
-      },
+    const mm = gsap.matchMedia();
+    mm.add(
       {
-        threshold: 0.22,
-        rootMargin: "0px 0px -40px 0px",
+        isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)",
+      },
+      (context) => {
+        const isMobile = Boolean(context.conditions?.isMobile);
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionEl,
+            start: isMobile ? "top 86%" : "top 80%",
+            end: "bottom 15%",
+            toggleActions: "play none none reverse",
+            invalidateOnRefresh: true,
+          },
+          onStart: () => sectionEl.setAttribute("data-tf-cta-state", "entering"),
+          onComplete: () => sectionEl.setAttribute("data-tf-cta-state", "done"),
+          onReverseComplete: () => sectionEl.setAttribute("data-tf-cta-state", "armed"),
+        });
+
+        if (orb) {
+          tl.fromTo(
+            orb,
+            { scale: 0.84, opacity: 0.35 },
+            { scale: 1.04, opacity: 1, duration: 0.9, ease: "power2.out" },
+            0
+          );
+        }
+        if (lines.length) {
+          tl.fromTo(
+            lines,
+            { yPercent: 108, opacity: 0.15 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: isMobile ? 0.62 : 0.72,
+              stagger: 0.1,
+              ease: "power4.out",
+            },
+            0.04
+          );
+        }
+        if (body) {
+          tl.fromTo(
+            body,
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.56, ease: "power3.out" },
+            0.24
+          );
+        }
+        if (actions) {
+          tl.fromTo(
+            actions,
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
+            0.34
+          );
+        }
       }
     );
 
-    observer.observe(sectionEl);
-
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-      timers.forEach((t) => clearTimeout(t));
-      timers.clear();
-      activeAnimations.forEach((anim) => {
-        if (typeof anim.stop === "function") anim.stop();
-      });
-      activeAnimations.clear();
-      // If React Strict Mode cleans up before completion, allow remount to restart cleanly
-      if (!hasCompletedRef.current) {
-        hasStartedRef.current = false;
+    const handleMotionChange = () => {
+      if (reducedMotionQuery.matches) {
+        mm.revert();
+        revealImmediately();
       }
+    };
+
+    reducedMotionQuery.addEventListener("change", handleMotionChange);
+    return () => {
+      reducedMotionQuery.removeEventListener("change", handleMotionChange);
+      mm.revert();
     };
   }, []);
 
@@ -172,43 +127,39 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
       ref={sectionRef}
       id="closing-cta"
       data-tf-closing-cta="true"
-      className="relative py-28 md:py-40 bg-white overflow-hidden"
+      className="relative py-24 md:py-36 lg:py-40 bg-white overflow-hidden"
     >
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] md:w-[700px] h-[300px] md:h-[400px] bg-gradient-to-tr from-[#e11d48]/5 to-transparent blur-[100px] pointer-events-none -z-0" />
+      <div
+        data-tf-cta-orb="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] md:w-[740px] h-[280px] md:h-[420px] bg-gradient-to-tr from-[#e11d48]/10 via-[#e11d48]/5 to-transparent blur-[100px] pointer-events-none -z-0"
+      />
       <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
         <div className="flex flex-col items-center gap-6">
           <h2
             aria-label={`${CTA_HEADING_1} ${CTA_HEADING_2}`}
             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.08] max-w-2xl"
           >
-            <span className="block">
-              {renderSegmentedTypewriterWords(
-                CTA_HEADING_WORDS_1,
-                h1CharRefs,
-                "cta-h1",
-                "tf-cta-char tf-cta-h1-char",
-                undefined,
-                14
-              )}
+            <span className="block overflow-hidden pb-1">
+              <span data-tf-cta-line="true" className="block will-change-transform">
+                {CTA_HEADING_1}
+              </span>
             </span>
-            <span className="block text-[#e11d48]">
-              {renderSegmentedTypewriterWords(
-                CTA_HEADING_WORDS_2,
-                h2CharRefs,
-                "cta-h2",
-                "tf-cta-char tf-cta-h2-char",
-                undefined,
-                14
-              )}
+            <span className="block overflow-hidden pb-1 text-[#e11d48]">
+              <span data-tf-cta-line="true" className="block will-change-transform">
+                {CTA_HEADING_2}
+              </span>
             </span>
           </h2>
           <p
-            ref={bodyRef}
-            className="fz-reveal-wrap variant-fadeUp text-lg text-[#52525b] leading-relaxed max-w-xl font-normal"
+            data-tf-cta-body="true"
+            className="text-base sm:text-lg text-[#52525b] leading-relaxed max-w-lg font-normal"
           >
             {CTA_BODY_COPY}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto">
+          <div
+            data-tf-cta-actions="true"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto pt-1"
+          >
             <ButtonLink
               href="/contact"
               variant="primary"

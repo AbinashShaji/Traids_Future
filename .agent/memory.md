@@ -2103,3 +2103,37 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
 
 
 
+
+---
+
+## 58. Phase 58 — Code Quality Audit, Dead-Code Cleanup & Performance Validation
+
+- **Scope & Constraints**:
+  - Preserved all UI designs, routes (`22` `page.tsx` routes / `42` build targets), content, responsive layout, approved animations (`CinematicPreloader`, `HeroSection`, GSAP `ScrollTrigger` timelines), and original client assets (`public/brand/client logo/*`, `docs/*.pdf`).
+
+- **Architecture & Conventions Verified**:
+  - **Runtime Stack**: Next.js `16.3.8` (App Router / Turbopack), React `19.2.4`, TypeScript `^5` (`strict: true`), Tailwind CSS v4 (`@tailwindcss/postcss@^4.3.3` via `src/app/globals.css`), GSAP `^3.15.1` (`ScrollTrigger` + `gsap.matchMedia()`), Framer Motion `^12.40.0`, React Hook Form `^7.80.0` + Zod `^4.4.3`, Sonner `^2.0.7`, Lucide React `^1.21.0`, local `outfit-variable-latin.woff2`.
+  - **Data Architecture**: Zero runtime DB/API routes; Server Components fetch typed in-memory datasets (`src/mock/*`) through `"use server"` facades (`src/actions/*`), while CRM/CMS write actions remain `[MOCK]` no-ops and `getSession()` returns `null`.
+
+- **Actual Cleanup & Performance Changes Implemented**:
+  - `src/components/navigation.tsx`: Removed unused `TabletNavigationRail`, `tabletRailNav`, `TabletRailItem`, and its 5 unused Lucide icon imports (`House`, `Layers`, `BriefcaseBusiness`, `Users`, `Newspaper`), verified `0` references across `src/` and `tests/` (`tests/routes-and-metadata.test.mjs` imports `tabletNav` from `src/mock/navigation.ts`, left intact).
+  - `src/app/globals.css`: Removed unused `.fz-scroll-num.is-active` selector (retaining `.fz-scroll-num[data-active="true"]` used by `ScrollObserver`), unused `.fz-tablet-rail` / `@keyframes fzTabletRailIn` rules, and the reduced-motion `.fz-tablet-rail` override.
+  - `src/components/brand-assets.ts`: Removed dead export `BRAND_COMPLETE_LOGO_PATH` (`0` references) and narrowed `BRAND_WORDMARK_PATH` to module scope.
+  - `src/app/page.tsx` & `src/app/home-page-content.tsx`:
+    - Removed unused `getFeaturedTestimonials()` and `getFeaturedArticle()` server calls and unused props (`featuredTestimonials`, `featuredArticle`, `projects`, `testimonials`) from `Home` -> `HomePageContent`.
+    - Replaced runtime `getHomeInsights` import from `@/mock/articles` in `"use client"` `HomePageContent` with type-only `import type { Article as BlogPost } from "@/mock/articles"`, keeping the full 15-article corpus out of the `/` client JS bundle.
+    - Removed `loading="eager"` on below-the-fold `#latest-insights` homepage cards (`src/app/home-page-content.tsx`).
+  - `src/app/insights/insights-page-content.tsx`: Removed `loading="eager"` from below-the-fold article cards (`Act I`, `Act II`, `Act III`, and filtered list rows) while retaining `priority` on `FeaturedPerspectiveStage` above the fold and `loading="eager"` inside `TrustedClientsSection` marquee.
+
+- **Validation Commands & Results**:
+  - `npx tsc --noEmit`: **PASS** (`exit 0`, 0 errors)
+  - `npm run lint` (`eslint`): **PASS** (`exit 0`, 0 errors, 0 warnings)
+  - `npm test` (`node --test --experimental-strip-types tests/*.test.mjs`): **PASS** (`18/18` passing in `691.1ms`, `exit 0`)
+  - `npm run build` (`next build`): **PASS** (`Compiled successfully in 20.5s`, TypeScript `10.9s`, `42/42` static/SSG routes built cleanly, `exit 0`)
+
+- **Remaining Verified Technical Debt & Observations**:
+  - `src/mock/settings.ts`: `phone` and `whatsapp` remain `""` pending client confirmation; `FloatingContactOrb` and `/contact` rely on fallback behavior until populated.
+  - `src/app/(cms)/dashboard/*`: Unprotected admin routes (`(cms)/layout.tsx` does not check `getSession()`, `/login` is absent, mutation Server Actions are `[MOCK]` no-ops, 5 subpages show `"coming soon..."`, and `dashboard/page.tsx` shows hardcoded mock counts).
+  - `src/components/global-layout.tsx`: Retains `md:pl-[72px] lg:pl-0` left padding from the earlier `TabletNavigationRail` (left untouched to preserve existing tablet layout).
+  - `.env`: Retains unused `DATABASE_URL` and `JWT_SECRET` from earlier DB prototyping.
+  - Stale documentation (`docs/ARCHITECTURE.md`, `docs/FINAL_REPORT.md`, `docs/SECURITY.md`, `REQUIREMENTS.md`) predates GSAP/Insights/Clients updates and still cites removed or outdated architecture details.

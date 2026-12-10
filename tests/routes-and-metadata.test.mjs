@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 
 import robotsGenerator from "../src/app/robots.ts";
 import { solutions } from "../src/mock/solutions.ts";
@@ -50,14 +52,43 @@ test("dynamic projects: every project has valid slug, non-empty title, industry,
   }
 });
 
-test("dynamic articles: every article has valid slug, title, category, and readingTime", () => {
-  assert.ok(articles.length >= 3, "Must have at least 3 insights articles");
+test("dynamic articles: all 15 PDF-derived insights exist with valid SEO, unique images, and categories", () => {
+  assert.equal(articles.length, 15, "Must have all 15 client-approved insights articles");
+
+  const slugs = new Set();
+  const images = new Set();
+  const categoryCounts = new Map();
+
   for (const article of articles) {
     assert.ok(article.id, "Article missing id");
-    assert.ok(article.slug && article.slug.length > 3, `Invalid slug for ${article.id}`);
-    assert.ok(article.title && article.title.length > 5, `Invalid title for ${article.id}`);
+    assert.ok(article.slug && article.slug.length > 5, `Invalid slug for ${article.id}`);
+    assert.ok(!slugs.has(article.slug), `Duplicate slug: ${article.slug}`);
+    slugs.add(article.slug);
+
+    assert.ok(article.title && article.title.length > 10, `Invalid title for ${article.id}`);
     assert.ok(article.category, `Missing category for ${article.id}`);
-    assert.ok(typeof article.readingTime === "number" && article.readingTime > 0, `Missing readingTime for ${article.id}`);
+    categoryCounts.set(article.category, (categoryCounts.get(article.category) || 0) + 1);
+
+    assert.ok(article.excerpt && article.excerpt.length > 30, `Invalid excerpt for ${article.id}`);
+    assert.ok(article.quickSummary && article.quickSummary.length > 20, `Missing quickSummary for ${article.id}`);
+    assert.ok(Array.isArray(article.intro) && article.intro.length >= 2, `Missing structured intro for ${article.id}`);
+    assert.ok(Array.isArray(article.sections) && article.sections.length >= 2, `Missing developed sections for ${article.id}`);
+    assert.ok(article.conclusion && article.conclusion.length > 30, `Missing conclusion for ${article.id}`);
+
+    assert.ok(article.featuredImage && article.featuredImage.startsWith("/images/insights/"), `Invalid featuredImage for ${article.id}`);
+    assert.ok(fs.existsSync(path.join(process.cwd(), "public", article.featuredImage)), `Missing local image file on disk for ${article.id}`);
+    assert.ok(article.sourceImageUrl && article.sourceImageUrl.startsWith("https://"), `Missing sourceImageUrl for ${article.id}`);
+    assert.ok(!images.has(article.featuredImage), `Duplicate image used on ${article.id}`);
+    images.add(article.featuredImage);
+
+    assert.ok(article.imageAlt && article.imageAlt.length > 10, `Missing alt text for ${article.id}`);
+    assert.ok(article.seoTitle && article.seoTitle.endsWith("Insights"), `Expected clean seoTitle suffix for ${article.id}`);
+    assert.ok(article.seoDescription && article.seoDescription.length > 40, `Missing seoDescription for ${article.id}`);
+    assert.ok(typeof article.readingTime === "number" && article.readingTime >= 2, `Invalid readingTime for ${article.id}`);
+  }
+
+  for (const [cat, count] of categoryCounts.entries()) {
+    assert.ok(count >= 2, `Category '${cat}' must not be an isolated single-article category`);
   }
 });
 
