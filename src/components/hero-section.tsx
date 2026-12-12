@@ -3,8 +3,10 @@
  *
  * Triads Future — Homepage Hero Section
  *
- * - Displays all hero headline lines, body copy, and CTA buttons immediately with zero entrance delays.
- * - Preserves only the locked-width rotating last word loop on the third headline line ("Growth." -> "Impact." -> "Progress." -> "Success.").
+ * - Renders the 3-line headline as solid crisp typography at rest on all devices.
+ * - Enables interactive per-letter particle disintegration on tablet/desktop hover
+ *   and smoothly morphs the 3rd-line rotating word while preserving static HTML
+ *   fallbacks for mobile (<768px) and reduced-motion preferences.
  */
 "use client";
 
@@ -13,11 +15,25 @@ import Link from "next/link";
 import { animate } from "framer-motion";
 import { Container } from "./container";
 import { ButtonLink } from "./button-link";
+import {
+  HeroParticleCanvas,
+  type ParticleStaticWordSpec,
+} from "./hero-particle-canvas";
 import { cn } from "../utils/cn";
 import { usePreloader } from "../providers/preloader-context";
 
 // ——— Rotating Words List (Preserved) ———————————————————————————
 const ROTATING_WORDS = ["Growth.", "Impact.", "Progress.", "Success."];
+
+const PARTICLE_STATIC_WORDS: readonly ParticleStaticWordSpec[] = [
+  { id: "build", text: "Build", color: "#0a0a0a" },
+  { id: "brands", text: "Brands.", color: "#0a0a0a" },
+  { id: "create", text: "Create", color: "#d4d4d8" },
+  { id: "possibilities", text: "Possibilities.", color: "#d4d4d8" },
+  { id: "make", text: "Make", color: "#d4d4d8" },
+];
+
+const ROTATING_WORD_COLOR = "#e11d48";
 
 const SUPPORTING_COPY =
   "We help businesses move forward with strategic marketing, compelling content, stronger branding and digital experiences built to turn attention into opportunity.";
@@ -31,14 +47,58 @@ export const HeroSection: React.FC = () => {
   } = usePreloader();
 
   const containerRef = React.useRef<HTMLElement>(null);
+  const headlineRef = React.useRef<HTMLHeadingElement>(null);
+  const staticTokenRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
   const stableSlotRef = React.useRef<HTMLSpanElement>(null);
   const typewriterRef = React.useRef<HTMLSpanElement>(null);
+  const rotatingWordSpanRef = React.useRef<HTMLSpanElement>(null);
   const measureRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
+  const variantMeasureRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
   const measuredWidthsRef = React.useRef<number[]>([]);
   const activeIndexRef = React.useRef(0);
   const isHoldingRef = React.useRef(true);
 
   const [displayedWord, setDisplayedWord] = React.useState(ROTATING_WORDS[0]);
+  const [particleSupported, setParticleSupported] = React.useState(false);
+  const [allowCursorRepel, setAllowCursorRepel] = React.useState(false);
+
+  const particleActive = particleSupported;
+
+  const handleParticleWordChange = React.useCallback((nextWord: string) => {
+    const idx = ROTATING_WORDS.indexOf(nextWord);
+    if (idx !== -1) activeIndexRef.current = idx;
+    setDisplayedWord(nextWord);
+  }, []);
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+    const finePointerQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    );
+
+    const evaluateCapabilities = () => {
+      const desktopOrTablet = window.innerWidth >= 768;
+      const reduced = reducedMotionQuery.matches;
+      setParticleSupported(desktopOrTablet && !reduced);
+      setAllowCursorRepel(finePointerQuery.matches && !reduced);
+    };
+
+    const rafId = window.requestAnimationFrame(evaluateCapabilities);
+    reducedMotionQuery.addEventListener("change", evaluateCapabilities);
+    finePointerQuery.addEventListener("change", evaluateCapabilities);
+    window.addEventListener("resize", evaluateCapabilities, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      reducedMotionQuery.removeEventListener("change", evaluateCapabilities);
+      finePointerQuery.removeEventListener("change", evaluateCapabilities);
+      window.removeEventListener("resize", evaluateCapabilities);
+    };
+  }, []);
 
   const measureWidths = React.useCallback(() => {
     const rotatingWidths: number[] = [];
@@ -105,13 +165,16 @@ export const HeroSection: React.FC = () => {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reducedMotion) {
+    if (reducedMotion || particleActive) {
       if (typewriterRef.current) {
         typewriterRef.current.style.width = "auto";
         typewriterRef.current.style.opacity = "1";
       }
       return;
     }
+
+    isHoldingRef.current = true;
+    measureWidths();
 
     let cancelled = false;
     const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -208,7 +271,14 @@ export const HeroSection: React.FC = () => {
       });
       activeAnimations.clear();
     };
-  }, [heroReady, measureWidths, setNavLinksReady, setNavCtaReady, setSequenceComplete]);
+  }, [
+    heroReady,
+    particleActive,
+    measureWidths,
+    setNavLinksReady,
+    setNavCtaReady,
+    setSequenceComplete,
+  ]);
 
   // Fluid responsive typographic scale using CSS clamp() (preserved verbatim)
   const typographyClass =
@@ -271,33 +341,103 @@ export const HeroSection: React.FC = () => {
         ))}
       </div>
 
+      {/* Exact H1-tracked measurement spans for per-character Range sampling of rotating words */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute top-0 left-0 -z-50 invisible pointer-events-none opacity-0 whitespace-nowrap",
+          typographyClass
+        )}
+      >
+        {ROTATING_WORDS.map((word, index) => (
+          <span
+            key={`variant-${word}`}
+            ref={(el) => {
+              variantMeasureRefs.current[index] = el;
+            }}
+            className="inline-block"
+          >
+            {word}
+          </span>
+        ))}
+      </div>
+
       <Container
         size="wide"
         className="tf-hero-handoff-stage will-change-transform text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8"
       >
-        {/* 1. Three-Line Hero Headline (immediately visible + rotating final word on line 3) */}
+        {/* 1. Three-Line Hero Headline (solid HTML at rest; per-letter particle disintegration on hover) */}
         <h1
+          ref={headlineRef}
           className={cn(
             typographyClass,
-            "text-[#0a0a0a] mb-5 sm:mb-6 md:mb-8 w-full max-w-full md:max-w-7xl mx-auto flex flex-col items-center"
+            "relative text-[#0a0a0a] mb-5 sm:mb-6 md:mb-8 w-full max-w-full md:max-w-7xl mx-auto flex flex-col items-center"
           )}
           aria-label="Build Brands. Create Possibilities. Make Growth."
         >
+          <HeroParticleCanvas
+            active={particleActive}
+            heroReady={heroReady}
+            allowCursorRepel={allowCursorRepel}
+            sectionRef={containerRef}
+            headlineRef={headlineRef}
+            staticTokenRefs={staticTokenRefs}
+            staticWords={PARTICLE_STATIC_WORDS}
+            rotatingSlotRef={stableSlotRef}
+            rotatingWordSpanRef={rotatingWordSpanRef}
+            rotatingVariantMeasureRefs={variantMeasureRefs}
+            rotatingWords={ROTATING_WORDS}
+            rotatingWordColor={ROTATING_WORD_COLOR}
+            onRotatingWordChange={handleParticleWordChange}
+            onBeforeSample={measureWidths}
+          />
+
           {/* Headline 1: Black (#0a0a0a) */}
           <span className="tf-hero-line-1 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-[#0a0a0a]">
-            <span>Build</span>
-            <span>Brands.</span>
+            <span
+              ref={(el) => {
+                staticTokenRefs.current[0] = el;
+              }}
+            >
+              Build
+            </span>
+            <span
+              ref={(el) => {
+                staticTokenRefs.current[1] = el;
+              }}
+            >
+              Brands.
+            </span>
           </span>
 
           {/* Headline 2: Light grey (#d4d4d8) */}
           <span className="tf-hero-line-2 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-[#d4d4d8]">
-            <span>Create</span>
-            <span>Possibilities.</span>
+            <span
+              ref={(el) => {
+                staticTokenRefs.current[2] = el;
+              }}
+            >
+              Create
+            </span>
+            <span
+              ref={(el) => {
+                staticTokenRefs.current[3] = el;
+              }}
+            >
+              Possibilities.
+            </span>
           </span>
 
           {/* Headline 3: Static "Make" (#d4d4d8) + Locked-width crimson rotating word */}
           <span className="tf-hero-line-3 flex flex-nowrap items-baseline justify-center whitespace-nowrap max-w-full">
-            <span className="text-[#d4d4d8] mr-[0.22em] shrink-0">Make</span>
+            <span
+              ref={(el) => {
+                staticTokenRefs.current[4] = el;
+              }}
+              className="text-[#d4d4d8] mr-[0.22em] shrink-0"
+            >
+              Make
+            </span>
 
             <span
               ref={stableSlotRef}
@@ -307,7 +447,9 @@ export const HeroSection: React.FC = () => {
                 ref={typewriterRef}
                 className="tf-hero-word-clip inline-block overflow-hidden whitespace-nowrap align-baseline text-[#e11d48]"
               >
-                <span className="inline-block pr-0.5">{displayedWord}</span>
+                <span ref={rotatingWordSpanRef} className="inline-block pr-0.5">
+                  {displayedWord}
+                </span>
               </span>
             </span>
           </span>
