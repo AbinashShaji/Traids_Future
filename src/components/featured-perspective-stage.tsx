@@ -268,7 +268,7 @@ export function FeaturedPerspectiveStage({
           <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] shrink-0" aria-hidden="true" />
           <span className="text-[#0a0a0a] font-bold shrink-0">
             <span className="sm:hidden">Featured</span>
-            <span className="hidden sm:inline">Lead Perspective</span>
+            <span className="hidden sm:inline">Featured Article</span>
           </span>
           {activeFilterLabel && (
             <>
@@ -300,7 +300,7 @@ export function FeaturedPerspectiveStage({
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Previous featured perspective"
+                aria-label="Previous featured article"
                 className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center border border-[#e4e4e7] bg-white text-[#52525b] hover:text-[#0a0a0a] hover:border-[#0a0a0a] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -308,7 +308,7 @@ export function FeaturedPerspectiveStage({
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="Next featured perspective"
+                aria-label="Next featured article"
                 className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center border border-[#e4e4e7] bg-white text-[#52525b] hover:text-[#0a0a0a] hover:border-[#0a0a0a] transition-colors cursor-pointer"
               >
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -344,7 +344,7 @@ export function FeaturedPerspectiveStage({
             <Link
               href={`/insights/${activeArticle.slug}`}
               className="group block relative w-full h-full"
-              aria-label={`Read featured perspective: ${activeArticle.title}`}
+              aria-label={`Read featured article: ${activeArticle.title}`}
             >
               <div ref={zoomRef} className="w-full h-full absolute inset-0">
                 <Image
@@ -365,7 +365,7 @@ export function FeaturedPerspectiveStage({
               data-tf-stage-anim="meta"
               className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-mono uppercase tracking-[0.16em]"
             >
-              <span className="font-bold text-[#71717a]">Perspective {activeArticle.number}</span>
+              <span className="font-bold text-[#71717a]">Article {activeArticle.number}</span>
               <span className="text-[#d4d4d8]" aria-hidden="true">
                 /
               </span>
@@ -403,7 +403,7 @@ export function FeaturedPerspectiveStage({
                 href={`/insights/${activeArticle.slug}`}
                 className="group inline-flex items-center gap-2 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0a0a0a] hover:text-[#e11d48] transition-colors"
               >
-                <span>Read Perspective</span>
+                <span>Read Article</span>
                 <ArrowRight
                   className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -427,7 +427,7 @@ export function FeaturedPerspectiveStage({
                 <span className="text-[11px] font-mono text-[#a1a1aa]">Select to preview</span>
               </div>
 
-              <div className="divide-y divide-[#e4e4e7]" aria-label="Featured perspectives index">
+              <div className="divide-y divide-[#e4e4e7]" aria-label="Featured articles index">
                 {previewItems.map(({ article, index }) => {
                   const isCurrent = index === safeIndex;
                   return (

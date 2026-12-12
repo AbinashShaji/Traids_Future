@@ -28,37 +28,37 @@ const coreValues = [
   {
     num: "01",
     title: "Purpose",
-    description: "Work with a clear objective. Every marketing activity, creative asset, and campaign connects directly to measurable business goals.",
+    description: "Every campaign and creative piece serves a clear business goal.",
     icon: Compass,
   },
   {
     num: "02",
     title: "Creativity",
-    description: "Find fresh ways to communicate. Ensure design and content are clear, memorable, distinctive, and relevant to your target audience.",
+    description: "Clear, memorable work designed to stand out with your audience.",
     icon: Sparkles,
   },
   {
     num: "03",
     title: "Integrity",
-    description: "Be completely honest about scope, timelines, deliverables, and outcomes. Transparent communication from first consultation onwards.",
+    description: "Honest scopes, realistic timelines, and clear expectations from day one.",
     icon: ShieldCheck,
   },
   {
     num: "04",
     title: "Collaboration",
-    description: "Work closely with clients and their teams. We operate as an integrated digital growth partner understanding your daily business reality.",
+    description: "We work closely with your team to fit your business reality.",
     icon: Users,
   },
   {
     num: "05",
     title: "Adaptability",
-    description: "Learn, test, and improve. Continuous review of campaign performance and audience feedback to refine and strengthen our approach.",
+    description: "We review performance regularly and refine what needs improving.",
     icon: RefreshCw,
   },
   {
     num: "06",
     title: "Impact",
-    description: "Focus on work contributing to business goals. We prioritize strategic activities that build visibility, generate qualified leads, and support sales growth.",
+    description: "Focus on work that builds visibility, brings enquiries, and supports sales.",
     icon: TrendingUp,
   },
 ];
@@ -93,7 +93,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
 
           <HeroSupport delayMs={820} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
-              Triads Future is a digital marketing and creative agency focused on helping businesses build a stronger presence, communicate their value and create growth opportunities.
+              A digital marketing and creative agency helping businesses stand out and grow.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
@@ -120,10 +120,10 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                 Meaningful growth starts with understanding.
               </h2>
               <p className="text-base sm:text-lg text-[#0a0a0a] font-medium leading-relaxed">
-                Every business has its own audience, challenges, strengths and ambitions. Our approach is to understand these factors before recommending creative or marketing activity.
+                Every business has its own audience, goals, and constraints. We study those first.
               </p>
               <p className="text-sm sm:text-base text-[#71717a] leading-relaxed">
-                From content and campaigns to branding and digital platforms, we work to create connected solutions that support the bigger business objective. We combine creative thinking with practical execution. Whether your business needs to improve its social media presence, launch a targeted campaign, strengthen its brand identity, build a website or develop a lead-generation approach, Triads Future helps bring the pieces together.
+                From branding and content to websites and ads, we connect every channel into one practical growth plan.
               </p>
               <div className="pt-2">
                 <Link 
@@ -163,7 +163,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   Our Mission
                 </p>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0a0a0a]">
-                  To help businesses grow through thoughtful strategy, creative communication and practical digital solutions that create value for brands and their customers.
+                  Help businesses grow with clear strategy, strong creative work, and practical digital tools.
                 </h3>
               </div>
 
@@ -172,7 +172,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   Our Vision
                 </p>
                 <p className="text-base sm:text-lg text-[#52525b] leading-relaxed">
-                  To become a trusted growth partner for businesses—known for combining creativity, technology and strategic thinking to create lasting digital impact.
+                  Be a trusted growth partner known for creativity, smart technology, and real results.
                 </p>
               </div>
 
@@ -194,7 +194,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
               Our Core Values
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
-              The principles guiding every campaign and relationship.
+              The principles behind our work.
             </h2>
           </Reveal>
 
@@ -246,7 +246,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
           members={teamMembers}
           eyebrow="The People Behind the Work"
           heading="Strategy, creative direction and hands-on execution."
-          subheading="Based in Thiruvananthapuram, Kerala, we work closely with business founders and marketing leaders to build distinct brands and measurable growth pathways."
+          subheading="Based in Thiruvananthapuram, Kerala, working directly with founders and teams to grow their brands."
         />
       </section>
 
@@ -259,10 +259,10 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                 Common Questions
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0a0a0a]">
-                Straight answers to what clients ask most.
+                Straight answers to common questions.
               </h2>
               <p className="text-base text-[#71717a] leading-relaxed">
-                Clear details on how we approach marketing strategy, manage social media and ad spend, guarantee transparency, and support your growth.
+                How we plan campaigns, manage budgets, and measure results.
               </p>
               <div className="pt-2">
                 <ButtonLink href="/contact" variant="primary" size="md">
@@ -293,10 +293,10 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
               Start A Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
-              Ready to take your digital presence forward?
+              Ready to move your business forward?
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
-              Tell us about your business goals and where you want to go. We’ll help you explore the right marketing and creative combination.
+              Share your goals. We&apos;ll help map the right next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">

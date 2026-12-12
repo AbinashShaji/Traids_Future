@@ -120,7 +120,7 @@ export function PerspectiveMobileReadingBar({ articleNumber, sections }: SharedP
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0a0a0a] hover:text-[#e11d48] transition-colors py-1.5 shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>All Perspectives</span>
+              <span>All Articles</span>
             </Link>
             <span className="text-[#d4d4d8] hidden sm:inline" aria-hidden="true">
               /
@@ -171,7 +171,7 @@ export function PerspectiveMobileReadingBar({ articleNumber, sections }: SharedP
         {isOpen && (
           <nav
             id="perspective-mobile-outline"
-            aria-label="In this perspective"
+            aria-label="In this article"
             className="border-t border-[#e4e4e7] py-3 pb-4 bg-white max-h-[65vh] overflow-y-auto"
           >
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -249,7 +249,7 @@ export function PerspectiveDesktopOutline({ sections }: { sections: PerspectiveO
     <div className="hidden lg:flex flex-col gap-5 border-t border-[#e4e4e7] pt-6">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#71717a]">
-          In This Perspective
+          In This Article
         </span>
         <button
           type="button"
@@ -270,7 +270,7 @@ export function PerspectiveDesktopOutline({ sections }: { sections: PerspectiveO
         </button>
       </div>
 
-      <nav aria-label="Perspective sections">
+      <nav aria-label="Article sections">
         <ul className="divide-y divide-[#e4e4e7] border-t border-b border-[#e4e4e7]">
           {outlineItems.map((item) => {
             const isActive = item.id === activeId;

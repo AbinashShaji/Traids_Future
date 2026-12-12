@@ -2137,3 +2137,129 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `src/components/global-layout.tsx`: Retains `md:pl-[72px] lg:pl-0` left padding from the earlier `TabletNavigationRail` (left untouched to preserve existing tablet layout).
   - `.env`: Retains unused `DATABASE_URL` and `JWT_SECRET` from earlier DB prototyping.
   - Stale documentation (`docs/ARCHITECTURE.md`, `docs/FINAL_REPORT.md`, `docs/SECURITY.md`, `REQUIREMENTS.md`) predates GSAP/Insights/Clients updates and still cites removed or outdated architecture details.
+
+---
+
+## 59. Phase 59 — Insights Terminology, Article Breadcrumb, Newsletter UI & Footer Redesign
+
+- **Scope & Approved Constraints**:
+  - Applied updates exclusively across Insights, individual article views, homepage Insights preview labels, global settings/actions, tests, and the Footer without modifying approved Hero, preloader, or unrelated sections.
+  - Preserved strict factual boundaries: zero fake newsletter success states, zero invented social handles, and zero invented contact numbers.
+
+- **Implemented Changes**:
+  - **Newsletter Action & Reusable Form (`src/actions/newsletter.ts`, `src/components/newsletter-subscribe-form.tsx`)**:
+    - Implemented shared client/server Zod email validation (`light` surface for `/insights`, `dark` surface for `Footer`).
+    - Wired `subscribeToNewsletter` to read `NEWSLETTER_WEBHOOK_URL` or `FORMSPREE_ENDPOINT` when present; while unconfigured, returns `{ ok: false, status: "unconfigured" }` and renders an explicit inline status notice with direct `mailto:contact@triadsfuture.com` fallback instead of simulating a subscription.
+  - **Insights Bottom Banner (`src/app/insights/insights-page-content.tsx`)**:
+    - Replaced the `"Put Ideas to Work"` bottom CTA band (and unused `ButtonLink` import) with the `"Newsletter Dispatch"` subscription section powered by `<NewsletterSubscribeForm variant="light" />`.
+  - **Article Terminology (`Perspective(s)` -> `Article(s)`)**:
+    - Replaced user-facing `"Perspective"` / `"Perspectives"` labels, search placeholders, category tablist aria-labels, featured stage headings, reading rail labels, homepage preview labels (`home-page-content.tsx`), and page metadata (`insights/page.tsx`, `insights/[slug]/page.tsx`) with `"Article"` / `"Articles"`.
+  - **Article Top Breadcrumb (`src/app/insights/[slug]/page.tsx`)**:
+    - Removed `<ArrowLeft />` and the back-navigation `<Link href="/insights">` from the top article header, replacing it with a non-navigational semantic `<nav aria-label="Breadcrumb"><ol>` retaining `"Insights"` and `article.category`.
+  - **Footer Redesign (`src/components/footer.tsx`, `src/mock/settings.ts`)**:
+    - Integrated `<NewsletterSubscribeForm variant="dark" />` into an editorial top band, aligned Service anchor links to exact IDs in `src/mock/solutions.ts` (`#search-engine-optimization`, `#branding-creative-design`, `#website-design-development`, `#ai-business-automation`), removed duplicate `About Us`, `FAQ`, `Privacy`, `Terms`, and duplicate email links, and exposed verified `contact@triadsfuture.com` + `linkedin` while keeping `instagram`, `x`, and `whatsapp` hidden while empty `""` in `src/mock/settings.ts`.
+  - **Tests (`tests/newsletter-and-settings.test.mjs`)**: Added unit tests verifying Zod invalid-email rejection, honest unconfigured newsletter status, verified empty/populated `settings` contact fields, terminology replacement, and top breadcrumb update.
+
+- **Remaining Integration Dependencies (External / Client-Supplied)**:
+  - Set `NEWSLETTER_WEBHOOK_URL` or `FORMSPREE_ENDPOINT` (or integrate Resend Audience API) in `.env.local` / Vercel before live newsletter submissions activate.
+  - Populate `settings.socials.instagram`, `settings.socials.x`, and `settings.whatsapp` in `src/mock/settings.ts` once verified URLs/numbers are approved by the client to reveal those Footer buttons automatically.
+
+---
+
+## 60. Phase 60 — Minimal Studio Footer Redesign & Compact Newsletter Integration
+
+- **Design Diagnosis & Direction**:
+  - Replaced the previous tall 3-tier footer (with 9 individual service sitemap links and multi-column duplication) with a compact two-row dark monolith studio layout (`bg-[#0a0a0a]`, hairline `#18181b` separators, crimson `#e11d48` mono accents, flush transition without excess top margin).
+  - **Left Column (`lg:col-span-5`)**: Brand mark, single-sentence agency positioning, direct verified `mailto:contact@triadsfuture.com` contact link, and agency location (`Thiruvananthapuram, Kerala, India`).
+  - **Right Column (`lg:col-span-7`)**: Compact single-row primary navigation (`Services`, `Work`, `About`, `Insights`, `Contact`), verified social channels (`LinkedIn`, with `Instagram`, `X`, and `WhatsApp` staying conditionally hidden while `""` in `src/mock/settings.ts`), and an inline bottom-border newsletter form (`<NewsletterSubscribeForm variant="dark" compact />`).
+  - **Colophon Bar**: Copyright notice, `Privacy Policy`, `Terms & Conditions`, and a reduced-motion-safe `Back to top` button (`window.scrollTo`).
+
+- **Motion & Performance (`src/components/footer.tsx`, `src/components/newsletter-subscribe-form.tsx`, `src/app/globals.css`)**:
+  - Added subtle GSAP `ScrollTrigger` stagger entrance (`once: true`, `clearProps: "transform,opacity"`) gated on `prefers-reduced-motion: reduce`, alongside `[data-tf-footer-reveal]` reduced-motion overrides in `src/app/globals.css`.
+  - Extended `NewsletterSubscribeForm` with `compact?: boolean` for the underline dark footer variant (`border-b border-[#27272a]` focus crimson accent) while preserving the full hairline box layout on `/insights`.
+
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors)
+  - `npm run lint` (`eslint`): **PASS** (`0` errors, `0` warnings)
+  - `npm test` (`node --test --experimental-strip-types tests/*.test.mjs`): **PASS** (`22/22` tests passing in `835.9ms`)
+  - `npm run build` (`next build`): **PASS** (`42/42` static/SSG routes built cleanly)
+  - Live SSR route audit against `next start` (`/` through `/contact`, `/insights`, `/insights/[slug]`): Verified `HTTP 200` on all tested routes, `0` duplicate `href` entries in `<footer>`, valid `<nav aria-label="Breadcrumb">` without top back-arrow, and active newsletter form markup (`browser` headless visual verification could not attach because Chrome remote debugging `DevToolsActivePort` was unavailable).
+
+---
+
+## 61. Phase 61 — Ultra-Compact Footer Simplification & Social Channel Registry
+
+- **Problems Addressed**:
+  - Trimmed vertical height and outer whitespace further (`pt-8 pb-5 sm:pt-10 sm:pb-6`, tight 6/6 desktop split).
+  - Removed LinkedIn completely from Footer and `footerSocials` configuration (`src/mock/settings.ts`).
+  - Removed excess GSAP ScrollTrigger boilerplate from `src/components/footer.tsx` in favor of native CSS transitions (`fz-link-underline`, directional micro-transforms) and reduced-motion-safe `window.scrollTo`.
+
+- **Central Social Configuration (`src/mock/settings.ts`)**:
+  - Defined `FooterSocialEntry` and `footerSocials` for **Instagram**, **X**, and **WhatsApp** (`url: ""` pending verified client links), updating `settings.socials` to `{ instagram: "", x: "", whatsapp: "" }`.
+  - Unverified entries render non-clickable (`<span aria-disabled="true">`) with zero placeholder `#` hrefs; pasting verified URLs into `src/mock/settings.ts` activates live external links automatically.
+
+- **Compact Footer Structure (`src/components/footer.tsx`)**:
+  - **Left**: Compact `BrandMark`, single-line agency positioning (`Digital marketing, branding, web development & practical automation.`), verified `mailto:contact@triadsfuture.com`, and `Instagram / X / WhatsApp` channels.
+  - **Right**: Clean 5-link horizontal navigation (`Services`, `Work`, `About`, `Insights`, `Contact`) and compact underline newsletter form (`<NewsletterSubscribeForm variant="dark" compact />`).
+  - **Colophon**: Copyright + Thiruvananthapuram location, `Privacy Policy`, `Terms & Conditions`, and `Top` scroll trigger.
+
+---
+
+## 62. Phase 62 — Restored Reference Navigation & Complete Wordmark (`https://triads-future-one.vercel.app/`)
+
+- **Root Cause & Reference Findings**:
+  - Compared live HTML/CSS of `https://triads-future-one.vercel.app/` directly against Git commit `9f3506c` (`navigation.tsx`, `brand-mark.tsx`, `globals.css`) and current `HEAD`.
+  - Confirmed `https://triads-future-one.vercel.app/` renders a single clean wordmark SVG (`viewBox="736 497 2026 530"`, `preserveAspectRatio="xMinYMid meet"`) inside `BrandMark` paired with the sticky 72px header, centered desktop navigation (`desktopNav`), `Book a Strategy Call` CTA pill, mobile hamburger drawer (`md:hidden`), and the fixed 72px left `TabletNavigationRail` (`hidden md:flex lg:hidden`, matching `global-layout.tsx`'s `md:pl-[72px] lg:pl-0`).
+  - The later `e8ad6fa` glyph-sliced `BRAND_WORDMARK_GLYPHS` flex box inside `brand-mark.tsx` introduced nested `aspectRatio` flex sizing that could truncate `"TRIADS FUTURE"` down to `"TRIADS FU"`, and `TabletNavigationRail` had been dropped even though `global-layout.tsx` still reserved `72px` tablet padding.
+
+- **Implemented Changes**:
+  - `src/components/brand-assets.ts`: Re-exported `BRAND_WORDMARK_PATH` while retaining `BRAND_WORDMARK_DIVIDER_PATH` and `BRAND_WORDMARK_GLYPHS` used by `CinematicPreloader`.
+  - `src/components/brand-mark.tsx`: Restored the single-SVG wordmark `<svg viewBox="736 497 2026 530" preserveAspectRatio="xMinYMid meet">` with explicit non-clipping container widths (`w-[185px] sm:w-[198px] md:w-[202px] lg:w-[206px]` in full state; `w-[34px] sm:w-[38px]` on scroll collapse) and crimson hover/focus transitions.
+  - `src/components/navigation.tsx`: Restored the reference `<Navigation />` and `<TabletNavigationRail />` layout, active-route crimson underline (`.fz-underline-hover-red`), mobile menu drawer, and `Book a Strategy Call` CTA while cleanly removing `html[data-tf-nav]` once `usePreloader().navLinksReady` becomes `true`.
+  - `src/app/globals.css`: Restored `@keyframes fzTabletRailIn`, `.fz-tablet-rail`, and its `prefers-reduced-motion` override.
+
+
+---
+
+## 63. Phase 63 — Persistent Scrolled Header Wordmark, Footer Truncation Fix & Drawer Polish
+
+- **Root Cause Verified via Headless Chrome Inspection (`https://triads-future-one.vercel.app/` vs `localhost:3000`)**:
+  - Passing `compact={isScrolled}` (`scrollY > 28`) in `Navigation` collapsed the header `BrandMark` to triangle-only whenever the page scrolled down.
+  - Passing `className="w-[144px] sm:w-[156px]"` in `src/components/footer.tsx` constrained `<BrandMark asLink />` below the full wordmark width (~196px on desktop), clipping `"TRIADS FUTURE"` inside `overflow-hidden`.
+  - `<BrandMark asLink />` inside `Footer`'s `flex-col` container lacked `w-fit self-start`, stretching the anchor box across the full column width.
+  - Mobile `#mobile-nav-drawer` (`bg-white/95 backdrop-blur-md`) allowed underlying page display headings to bleed faintly behind navigation items.
+
+- **Implemented Changes**:
+  - `src/components/navigation.tsx`: Passed `compact={false}` to `<BrandMark asLink={false} variant="full" compact={false} />` so the complete `[triangle] | TRIADS FUTURE` wordmark remains visible at all scroll positions on Desktop, Tablet, and Mobile; updated `#mobile-nav-drawer` background from `bg-white/95 backdrop-blur-md` to solid `bg-white` for crisp legibility over page headings.
+  - `src/components/brand-mark.tsx`: Added explicit non-shrinking wordmark dimensions (`h-[34px] sm:h-[38px] w-[130px] sm:w-[146px] shrink-0`), removed constraining container widths when `!compact`, and added `w-fit self-start` to `<Link>` when `asLink` is enabled.
+  - `src/components/footer.tsx`: Removed `className="w-[144px] sm:w-[156px]"` from `<BrandMark />` so the complete `TRIADS FUTURE` wordmark renders untruncated on both Desktop (`146px` SVG / `196px` link) and Mobile (`130px` SVG / `174px` link).
+
+- **Verified Visual Results (Headless Chrome CDP across `/` post-preloader, `/solutions`, `/contact`)**:
+  - `1440x900` Desktop (`/` at `y=0` after preloader exit, `/` scrolled `y=500`, `/contact` Footer): Sticky `72px` header stays pinned (`hdrTop: 0`), complete `TRIADS FUTURE` wordmark (`hdrWmW: 146`), Footer wordmark complete (`ftrWmW: 146`, `ftrLinkW: 196`), `overflowX: false`.
+  - `768x1024` Tablet (`/solutions`): Complete `TRIADS FUTURE` header + `Book a Strategy Call` CTA + active crimson `TabletNavigationRail` (`railVisible: true`, `overflowX: false`).
+  - `390x844` Mobile (`/contact` Footer & `/solutions` open drawer): Complete `TRIADS FUTURE` in Header & Footer (`hdrWmW: 130`, `ftrWmW: 130`, `ftrLinkW: 174`), solid readable drawer, `overflowX: false`.
+
+
+---
+
+## 64. Phase 64 — Futuristic Architectural Studio Footer Redesign
+
+- **External Inspiration & Design Direction**:
+  - Studied minimal dark studio footers from **Basement Studio**, **Bakken & Bæck**, **Rejouice**, and **Locomotive** to replace boxed SaaS card patterns with a straightforward, futuristic three-zone obsidian (`#060608`) architecture aligned with Triads Future's identity.
+- **Implemented Changes (`src/components/footer.tsx`, `src/components/newsletter-subscribe-form.tsx`)**:
+  - **Studio Thesis & Direct Contact (Left)**: Replaced the previous small description with a bold direct statement (*"Engineered to make an **impact**, drive **progress**, and build **lasting success**."*) paired with a typographic `contact@triadsfuture.com` arrow-lift link.
+  - **Open Architectural Grid & Icon-Only Social Nodes (Right)**: Replaced `"INSTAGRAM"`, `"X"`, and `"WHATSAPP"` text strings with crisp circular vector icon sockets (`instagram`, `x`, `whatsapp` via `SocialChannelIcon`, using accessible `sr-only` labels without `aria-disabled` lint warnings) beside `NAVIGATE` links (`Services`, `Work`, `About`, `Insights`, `Contact`), plus an open hairline `Article Updates` (`NewsletterSubscribeForm` `compact` single-row layout across desktop and mobile).
+  - **Atmospheric Depth & Brand Anchor Sign-Off**: Added a subtle centered crimson horizon border sheen, static radial depth lighting, an intersecting Triads triangle watermark (`BRAND_MARK_PATH`, `3.5%` opacity) anchored at the lower-right desktop margin, and the full untruncated `BrandMark` sign-off paired with `© 2026 Triads Future`, `Privacy Policy`, and `Terms & Conditions` (with `lg:pr-16` orb clearance and `Top` button removed).
+
+
+---
+
+## 65. Phase 65 — Original `/about` Layout Preserved & Interactive Bordered Profile-Card Founder Showcase
+
+- **About Page Restoration (`src/app/about/about-page-content.tsx`, `src/app/about/page.tsx`)**:
+  - Restored the original `/about` page layout, copy, typography, values grid, FAQ accordion, and CTA architecture verbatim to `HEAD`.
+
+- **Interactive Two-Column Founder Showcase (`src/components/team-showcase.tsx`, `src/mock/team.ts`, `src/app/globals.css`)**:
+  - Mapped all verified portraits in `/public/brand/Founders/` strictly by filename (`Abin G Achankunju.jpeg`, `Rizwan Salim.jpeg`, `Sreejil J Kumar.jpeg`) with `"Core Member"` designation for every member, concise quotes, and grounded contribution descriptions (avoiding unverified biographical claims or achievements).
+  - **Left Column (`ProfileCard`)**: Preserved the bordered architectural profile card (`border-[#e4e4e7] bg-[#fafafa] aspect-[4/5]`) with `<TriadMark />`, `Thiruvananthapuram, Kerala`, circular `object-cover object-top` portrait (plus automatic initials-circle fallback on `onError` or missing `image`), centered name + `Core Member`, and bottom card bar.
+  - **Right Column**: Displays `CORE MEMBER` label, bold member name, italic quote, border-separated contribution paragraphs, and minimal underline index tabs (`01`–`03`) + Prev/Next controls with `.fz-spotlight-enter` reduced-motion-safe transition.

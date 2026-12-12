@@ -787,7 +787,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                     data-tf-insights-eyebrow="true"
                     className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2"
                   >
-                    Insights &amp; Perspectives
+                    Insights &amp; Articles
                   </p>
                   <h2
                     aria-label="Ideas That Move Businesses Forward."
@@ -871,7 +871,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                         href={`/insights/${article.slug}`}
                         className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5"
                       >
-                        <span>Read Perspective</span>
+                        <span>Read Article</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </Link>
                     </div>

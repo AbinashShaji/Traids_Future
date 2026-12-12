@@ -1,11 +1,11 @@
 /**
  * FILE: src/mock/team.ts
  *
- * Leadership and team members for Triads Future.
- * Source of truth: Triads_Future_Website_Content_Development_Brief.pdf (Section 01, 04, 05)
- *
+ * Verified core members for Triads Future mapped directly from assets in
+ * /public/brand/Founders/.
  * Location context: Thiruvananthapuram, Kerala, India.
- * Mandate: Real team profiles only; never publish invented profiles.
+ * Note: Quotes and contribution summaries are concise studio descriptions
+ * avoiding unverified biographical claims, qualifications, or achievements.
  */
 
 export interface TeamSocialLinks {
@@ -35,24 +35,55 @@ export interface TeamMember {
 
 export const teamMembers: TeamMember[] = [
   {
-    id: "abinash-shaji",
-    name: "Abinash Shaji",
-    role: "Founder & Growth Director",
-    label: "Founder / Strategy",
-    statement: "Helping businesses grow through thoughtful strategy, creative communication and practical digital solutions.",
+    id: "abin-g-achankunju",
+    name: "Abin G Achankunju",
+    role: "Core Member",
+    label: "Core Member",
+    statement:
+      "Clear strategy starts with listening closely to what a business actually needs to solve.",
     bio: [
-      "Founded Triads Future in Thiruvananthapuram, Kerala, to provide growing businesses with a trusted, connected digital growth partner.",
-      "Leads marketing strategy, creative direction, and digital solutions, helping brands reach the right audience and turn digital attention into meaningful business opportunities.",
+      "Contributes to brand direction, marketing alignment, and client growth planning at Triads Future.",
+      "Works closely with businesses to connect positioning, creative communication, and measurable outreach.",
     ],
-    socialLinks: {
-      linkedin: "https://linkedin.com/company/triadsfuture",
-    },
-    linkedin: "https://linkedin.com/company/triadsfuture",
+    image: "/brand/Founders/Abin G Achankunju.jpeg",
     order: 1,
     featured: true,
     status: "active",
-    location: "Thiruvananthapuram, Kerala, India",
-    department: "Executive Leadership",
+    location: "Thiruvananthapuram, Kerala",
+  },
+  {
+    id: "rizwan-salim",
+    name: "Rizwan Salim",
+    role: "Core Member",
+    label: "Core Member",
+    statement:
+      "When brand direction, web experience, and campaigns connect smoothly, growth becomes consistent.",
+    bio: [
+      "Contributes across digital campaign execution, audience communication, and performance planning.",
+      "Helps align creative assets and digital channels toward clear customer engagement and enquiries.",
+    ],
+    image: "/brand/Founders/Rizwan Salim.jpeg",
+    order: 2,
+    featured: false,
+    status: "active",
+    location: "Thiruvananthapuram, Kerala",
+  },
+  {
+    id: "sreejil-j-kumar",
+    name: "Sreejil J Kumar",
+    role: "Core Member",
+    label: "Core Member",
+    statement:
+      "Thoughtful design and practical digital systems remove friction for both brands and customers.",
+    bio: [
+      "Contributes across visual design, web development, and practical digital workflows.",
+      "Helps bring creative craft and connected technical delivery together across client projects.",
+    ],
+    image: "/brand/Founders/Sreejil J Kumar.jpeg",
+    order: 3,
+    featured: false,
+    status: "active",
+    location: "Thiruvananthapuram, Kerala",
   },
 ];
 

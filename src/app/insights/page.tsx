@@ -11,7 +11,7 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://triadsfuture.com")
 export const metadata: Metadata = {
   title: "Insights — Ideas Beyond The Ordinary",
   description:
-    "Explore 15 practical editorial perspectives from Triads Future covering business evolution, branding, high-converting websites, SEO, customer experience, and practical AI automation.",
+    "Explore 15 practical editorial articles from Triads Future covering business evolution, branding, high-converting websites, SEO, customer experience, and practical AI automation.",
   alternates: {
     canonical: `${siteUrl}/insights`,
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/insights`,
     title: "Insights — Ideas Beyond The Ordinary | Triads Future",
     description:
-      "Practical editorial perspectives on business growth, branding, digital presence, SEO, customer experience, and automation.",
+      "Practical editorial articles on business growth, branding, digital presence, SEO, customer experience, and automation.",
     siteName: settings.siteName,
   },
 };

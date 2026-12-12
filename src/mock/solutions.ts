@@ -23,9 +23,9 @@ export const solutions: Solution[] = [
     title: "Digital Marketing Strategy",
     tagline: "Marketing built around your business goals.",
     description:
-      "We develop digital marketing plans that bring your brand, audience, content and campaign objectives into alignment. Rather than treating every channel separately, we help identify the right priorities and build a practical approach for improving visibility, engagement and enquiries.",
+      "We build clear marketing plans uniting your brand, audience, and campaign goals.",
     businessValue:
-      "An aligned digital strategy eliminates wasted marketing spend, connects channels into one coherent ecosystem, and drives measurable commercial inquiries.",
+      "Cuts wasted spend by focusing your channels on qualified business enquiries.",
     services: [
       "Marketing strategy development",
       "Audience research & persona mapping",
@@ -34,7 +34,7 @@ export const solutions: Solution[] = [
       "Marketing review & audits",
       "Performance reporting & KPIs",
     ],
-    idealFor: "Businesses wanting a clear, objective-driven marketing roadmap rather than random activities.",
+    idealFor: "Businesses seeking a structured plan instead of disconnected activities.",
     ctaText: "Build My Marketing Plan",
     icon: "Compass",
   },
@@ -43,9 +43,9 @@ export const solutions: Solution[] = [
     title: "Social Media Marketing & Management",
     tagline: "Make your social presence purposeful and consistent.",
     description:
-      "We help brands plan, create and manage social media content that communicates their value, builds audience connection and supports business objectives.",
+      "We plan, create, and manage purposeful social content across Instagram, LinkedIn, and Facebook.",
     businessValue:
-      "Consistent, strategic social content builds brand trust, engages local and regional audiences, and turns social attention into business opportunities.",
+      "Builds steady brand trust and keeps your audience engaged without daily effort from your team.",
     services: [
       "Platform strategy (Instagram, LinkedIn, Facebook)",
       "Monthly content calendar planning",
@@ -54,7 +54,7 @@ export const solutions: Solution[] = [
       "Reels & short-form video concepts",
       "Publishing coordination & community support",
     ],
-    idealFor: "Brands wanting an active, authentic social presence without the daily burden of content creation.",
+    idealFor: "Brands wanting a consistent social presence without managing it in-house.",
     ctaText: "Improve My Social Media",
     icon: "Users",
   },
@@ -63,9 +63,9 @@ export const solutions: Solution[] = [
     title: "Performance Advertising",
     tagline: "Reach the right audience. Turn attention into action.",
     description:
-      "Paid campaigns can help businesses reach targeted audiences and create measurable pathways to enquiries, sales or other conversion goals. We plan, launch and optimize advertising campaigns based on objectives, audiences, creative and available data.",
+      "We plan, launch, and optimize targeted Meta and Google ad campaigns focused on conversions.",
     businessValue:
-      "Targeted ad campaigns generate immediate qualified enquiries with clear separation between media spend and agency management.",
+      "Drives qualified enquiries faster, with transparent separation between ad spend and management.",
     services: [
       "Campaign strategy & audience targeting",
       "Creative ad direction & visual assets",
@@ -74,7 +74,7 @@ export const solutions: Solution[] = [
       "Budget pacing & landing-page alignment",
       "Campaign monitoring & transparent reporting",
     ],
-    idealFor: "Businesses looking to generate qualified customer leads and measurable return on advertising spend.",
+    idealFor: "Businesses ready to generate leads and measurable returns from paid ads.",
     ctaText: "Discuss My Ad Campaign",
     icon: "Target",
   },
@@ -83,9 +83,9 @@ export const solutions: Solution[] = [
     title: "Search Engine Optimization (SEO)",
     tagline: "Help customers find your business when they search.",
     description:
-      "We improve the foundations of search visibility through keyword research, content direction, on-page optimization and technical recommendations. SEO is a long-term process designed to strengthen organic discoverability when customers search for your products or services.",
+      "We strengthen search visibility through keyword mapping, on-page structure, and technical improvements.",
     businessValue:
-      "Sustainable organic search visibility establishes local and regional discoverability without continuous per-click costs.",
+      "Helps local and regional customers find your business organically over time.",
     services: [
       "Keyword research & search intent mapping",
       "On-page SEO & structural optimization",
@@ -94,7 +94,7 @@ export const solutions: Solution[] = [
       "Local SEO & Google Business Profile optimization",
       "Technical audit recommendations & reporting",
     ],
-    idealFor: "Companies seeking long-term discoverability for high-intent search queries in Kerala and beyond.",
+    idealFor: "Companies wanting steady search demand without relying only on paid clicks.",
     ctaText: "Improve My Search Visibility",
     icon: "Search",
   },
@@ -103,9 +103,9 @@ export const solutions: Solution[] = [
     title: "Content Marketing & Video Production",
     tagline: "Content that tells your story and gives people a reason to care.",
     description:
-      "We develop content ideas and creative assets that help brands communicate, educate, entertain and connect with audiences across digital platforms.",
+      "We plan and produce brand videos, reels, and clear copy tailored for digital platforms.",
     businessValue:
-      "Authentic video and tailored content communicate craftsmanship and value far more persuasively than generic stock marketing.",
+      "Shows your products and craftsmanship clearly so audiences connect with your brand.",
     services: [
       "Content strategy & narrative planning",
       "Persuasive copywriting & article drafting",
@@ -114,7 +114,7 @@ export const solutions: Solution[] = [
       "Video editing & visual post-production",
       "Multi-platform creative adaptations",
     ],
-    idealFor: "Businesses needing engaging video storytelling, factory walkthroughs, and compelling visual content.",
+    idealFor: "Businesses needing reels, product showcases, or clear storytelling.",
     ctaText: "Create My Content Plan",
     icon: "Video",
   },
@@ -123,9 +123,9 @@ export const solutions: Solution[] = [
     title: "Branding & Creative Design",
     tagline: "Build a brand people recognize—and remember.",
     description:
-      "We help businesses create or refine their visual identity and marketing communication so their brand looks consistent, feels distinctive and communicates clearly.",
+      "We shape visual identities, logos, and brand systems so your business looks distinctive everywhere.",
     businessValue:
-      "A distinctive visual brand establishes immediate credibility, sets you apart from competitors, and commands higher commercial trust.",
+      "Builds immediate recognition and earns stronger trust from prospective customers.",
     services: [
       "Brand direction & visual strategy",
       "Logo design & brand mark creation",
@@ -134,7 +134,7 @@ export const solutions: Solution[] = [
       "Social media templates & digital assets",
       "Campaign graphics & promotional materials",
     ],
-    idealFor: "Startups establishing a new identity or established businesses modernizing their brand presentation.",
+    idealFor: "New ventures launching cleanly or established brands updating their look.",
     ctaText: "Build My Brand",
     icon: "Palette",
   },
@@ -143,9 +143,9 @@ export const solutions: Solution[] = [
     title: "Website Design & Development",
     tagline: "A website that represents your business and supports action.",
     description:
-      "We design and develop responsive websites that explain your services, strengthen trust, provide a better user experience and guide visitors toward enquiries or other actions.",
+      "We design and build fast, responsive websites structured to guide visitors toward enquiries.",
     businessValue:
-      "A fast, modern website serves as your primary 24/7 digital asset, turning visitors into qualified consultation enquiries.",
+      "Turns your website into a reliable digital storefront that builds trust 24/7.",
     services: [
       "Website planning & sitemap architecture",
       "UI/UX wireframing & responsive design",
@@ -154,7 +154,7 @@ export const solutions: Solution[] = [
       "Lead capture forms & WhatsApp action integration",
       "Basic on-page SEO, speed testing & launch support",
     ],
-    idealFor: "Companies needing a modern, conversion-focused website that genuinely reflects the quality of their work.",
+    idealFor: "Businesses needing a modern, fast website that turns visits into leads.",
     ctaText: "Start My Website",
     icon: "Monitor",
   },
@@ -163,9 +163,9 @@ export const solutions: Solution[] = [
     title: "Lead Generation & Business Development",
     tagline: "Turn interest into a structured opportunity.",
     description:
-      "We help businesses create clearer lead-generation pathways, improve outreach and organize the steps between discovery, enquiry and follow-up.",
+      "We organize lead capture paths, landing offers, and follow-up flows from first click to enquiry.",
     businessValue:
-      "Clear enquiry pathways eliminate lost leads, shorten buying cycles, and convert digital interest into confirmed business relationships.",
+      "Prevents lost enquiries and creates a repeatable path from interest to conversation.",
     services: [
       "Lead generation strategy & funnel mapping",
       "Offer formulation & CTA planning",
@@ -174,7 +174,7 @@ export const solutions: Solution[] = [
       "Outreach content & messaging frameworks",
       "Follow-up workflow & pipeline reporting",
     ],
-    idealFor: "Businesses wanting structured, dependable ways to capture and nurture client enquiries.",
+    idealFor: "Teams wanting structured, predictable ways to capture and track leads.",
     ctaText: "Grow My Pipeline",
     icon: "TrendingUp",
   },
@@ -183,9 +183,9 @@ export const solutions: Solution[] = [
     title: "AI & Business Automation",
     tagline: "Reduce repetitive work. Make business processes smarter.",
     description:
-      "We explore practical automation opportunities and implement workflows that reduce manual tasks, organize information and help teams respond more efficiently.",
+      "We build practical workflows that connect enquiries, notifications, and CRM handoffs.",
     businessValue:
-      "Practical automation speeds up customer response times, eliminates manual data handling, and lets your team focus on business growth.",
+      "Reduces repetitive manual work and helps your team reply to leads faster.",
     services: [
       "Workflow discovery & automation roadmap",
       "Customer enquiry routing & automated notifications",
@@ -194,7 +194,7 @@ export const solutions: Solution[] = [
       "Reporting & analytics automation",
       "AI-assisted content & customer-response workflows",
     ],
-    idealFor: "Growing teams wanting to streamline enquiry management and daily operational handoffs.",
+    idealFor: "Growing teams looking to simplify enquiry handling and daily follow-ups.",
     ctaText: "Explore Automation",
     icon: "Cpu",
   },

@@ -62,7 +62,7 @@ export default function SolutionsPage() {
 
           <HeroSupport delayMs={1020} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
-              From building your identity to creating campaigns and conversion-focused digital experiences, we bring the pieces of your growth journey together.
+              Branding, marketing, websites, and automation—connected to move your business forward.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
@@ -85,10 +85,10 @@ export default function SolutionsPage() {
               What We Offer
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
-              Services shaped around what your business actually needs.
+              Services built around your needs.
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] mt-4 leading-relaxed">
-              Every business starts at a different stage. Whether you need a full marketing rollout or focused help in one area, we create solutions that make sense for where you are and where you want to go.
+              Choose a full marketing rollout or focused support in one area. We match the scope to your stage.
             </p>
           </Reveal>
 
@@ -171,7 +171,7 @@ export default function SolutionsPage() {
                             How We Work
                           </span>
                           <p className="text-sm font-medium text-[#0a0a0a]">
-                            Transparent communication, structured milestones, and regular progress reviews.
+                            Clear milestones, honest scope, and regular progress reviews.
                           </p>
                         </div>
                       </div>
@@ -204,7 +204,7 @@ export default function SolutionsPage() {
               Where most growing businesses get stuck.
             </h2>
             <p className="text-base text-[#71717a] mt-3">
-              If your marketing feels scattered, your social media isn&apos;t driving inquiries, or your website is losing visitors, we fix the gaps.
+              Scattered marketing, quiet social channels, or slow websites cost enquiries. We fix those gaps.
             </p>
           </Reveal>
 
@@ -213,26 +213,26 @@ export default function SolutionsPage() {
               {
                 id: "01",
                 label: "Disconnected Marketing",
-                problem: "Running disjointed ads, sporadic social posts, and unoptimized campaigns without a unified strategy.",
-                solution: "A single cohesive growth roadmap connecting your brand, messaging, advertising, and lead capture.",
+                problem: "Ads and social posts running without a shared strategy.",
+                solution: "One cohesive plan linking messaging, campaigns, and lead capture.",
               },
               {
                 id: "02",
                 label: "Inconsistent Social Presence",
-                problem: "Posting content randomly without commercial intent, resulting in low reach and zero business impact.",
-                solution: "Structured content pillars, high-retention video production, and intentional audience nurturing.",
+                problem: "Random posting with low reach and few business enquiries.",
+                solution: "Consistent content themes and short video built for your audience.",
               },
               {
                 id: "03",
                 label: "Low Website Inquiries",
-                problem: "Websites that look outdated, load slowly, or fail to convert visitors into genuine business inquiries.",
-                solution: "Fast, conversion-focused websites with clear calls-to-action, high trust factors, and clean mobile UI.",
+                problem: "Slow or outdated sites that lose visitors before they contact you.",
+                solution: "Fast, mobile-ready pages designed around clear calls to action.",
               },
               {
                 id: "04",
                 label: "Wasted Advertising Spend",
-                problem: "Spending money on ads that generate empty clicks and unqualified impressions without delivering real sales leads.",
-                solution: "Targeted Meta and Google campaigns optimized for conversion, lead quality, and measurable return on ad spend.",
+                problem: "Ad spend going to empty clicks instead of qualified leads.",
+                solution: "Targeted Meta and Google campaigns tuned for real enquiries.",
               },
             ].map((item, idx) => (
               <Reveal key={item.id} variant="fadeUp" delay={idx + 1} className="h-full">
@@ -267,10 +267,10 @@ export default function SolutionsPage() {
               Start A Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
-              Ready to make your next move?
+              Ready for your next step?
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
-              Tell us about your business, what you want to improve, and what you&apos;re planning. We will help you explore the right next steps.
+              Share what you want to improve. We will help plan the right starting point.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">

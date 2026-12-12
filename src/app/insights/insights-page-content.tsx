@@ -13,9 +13,9 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { ArrowRight, Search, X } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
-import { ButtonLink } from "../../components/button-link";
 import { ImageWrapper } from "../../components/image-wrapper";
 import { FeaturedPerspectiveStage } from "../../components/featured-perspective-stage";
+import { NewsletterSubscribeForm } from "../../components/newsletter-subscribe-form";
 import { useInsightsLandingMotion } from "../../hooks/use-insights-motion";
 import { INSIGHT_CATEGORIES, type Article as BlogPost } from "@/mock/articles";
 import { cn } from "../../utils/cn";
@@ -105,10 +105,10 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
     return featuredArticle ? [featuredArticle, ...remaining] : articles;
   }, [isFilteredView, filteredArticles, featuredArticle, remaining, articles]);
 
-  const duoArticles = remaining.slice(0, 2); // Perspectives 02-03
-  const playbookRows = remaining.slice(2, 8); // Perspectives 04-09 (Obsidian archive)
-  const featurePairArticles = remaining.slice(8, 10); // Perspectives 10-11
-  const archiveLedgerArticles = remaining.slice(10); // Perspectives 12-15
+  const duoArticles = remaining.slice(0, 2); // Articles 02-03
+  const playbookRows = remaining.slice(2, 8); // Articles 04-09 (Obsidian archive)
+  const featurePairArticles = remaining.slice(8, 10); // Articles 10-11
+  const archiveLedgerArticles = remaining.slice(10); // Articles 12-15
 
   const filterKey = `${selectedCategory ?? "all"}:${searchQuery.trim().toLowerCase()}`;
   useInsightsLandingMotion(pageRef, isFilteredView ? "filtered" : "all");
@@ -133,7 +133,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                 Triads Future // Journal
               </span>
               <span>
-                {articles.length} Perspectives &middot; {categories.length} Themes
+                {articles.length} Articles &middot; {categories.length} Themes
               </span>
             </div>
 
@@ -186,8 +186,8 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                   <input
                     id="insights-search"
                     type="text"
-                    aria-label="Search perspectives"
-                    placeholder="Search perspectives..."
+                    aria-label="Search articles"
+                    placeholder="Search articles..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full h-9 sm:h-10 pl-6 pr-7 bg-transparent text-xs sm:text-sm text-[#0a0a0a] placeholder:text-[#a1a1aa] outline-none"
@@ -223,7 +223,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                 <div
                   ref={tablistRef}
                   role="tablist"
-                  aria-label="Perspective categories"
+                  aria-label="Article categories"
                   className="flex md:flex-wrap items-center gap-5 md:gap-5 lg:gap-4 xl:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pr-6 md:pr-0"
                 >
                   <button
@@ -311,7 +311,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-2 border-b border-[#e4e4e7]">
                 <p className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[#52525b]">
                   Showing {filteredArticles.length}{" "}
-                  {filteredArticles.length === 1 ? "perspective" : "perspectives"}
+                  {filteredArticles.length === 1 ? "article" : "articles"}
                   {selectedCategory ? ` in ${selectedCategory}` : ""}
                   {searchQuery.trim() ? ` matching “${searchQuery.trim()}”` : ""}
                 </p>
@@ -336,7 +336,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                     No Results Found
                   </p>
                   <p className="text-sm sm:text-base text-[#52525b] max-w-md mx-auto mb-6">
-                    No perspectives matched your current filter
+                    No articles matched your current filter
                     {searchQuery.trim() ? ` for “${searchQuery.trim()}”` : ""}.
                   </p>
                   <button
@@ -390,14 +390,14 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                               href={`/insights/${article.slug}`}
                               className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#0a0a0a] group-hover:text-[#e11d48] inline-flex items-center gap-1.5 transition-colors"
                             >
-                              Read Perspective <ArrowRight className="w-3.5 h-3.5" />
+                              Read Article <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
                           </div>
                         </div>
 
                         <Link
                           href={`/insights/${article.slug}`}
-                          aria-label={`Read perspective: ${article.title}`}
+                          aria-label={`Read article: ${article.title}`}
                           className="col-start-2 row-start-1 md:col-start-9 md:col-span-4 relative w-[88px] h-[72px] md:w-full md:h-auto md:aspect-[16/10] overflow-hidden border border-[#e4e4e7] bg-[#fafafa] block shrink-0"
                         >
                           <div className="absolute inset-0">
@@ -420,7 +420,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
           </section>
         ) : (
           <>
-            {/* ACT I — CURATED PERSPECTIVES: CENTERED HAIRLINE SPLIT (Perspectives 02–03) */}
+            {/* ACT I — CURATED ARTICLES: CENTERED HAIRLINE SPLIT (Articles 02–03) */}
             <section className="bg-[#fafafa] border-b border-[#e4e4e7]">
               <Container size="default">
                 <div className="py-5 sm:py-7 border-b border-[#e4e4e7] flex items-center justify-between gap-4">
@@ -491,7 +491,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                           href={`/insights/${article.slug}`}
                           className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 py-1"
                         >
-                          <span>Read Perspective</span>
+                          <span>Read Article</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
                       </div>
@@ -501,7 +501,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
               </Container>
             </section>
 
-            {/* ACT II — ESSENTIAL PLAYBOOKS: OBSIDIAN INTERACTIVE EDITORIAL INDEX (Perspectives 04–09) */}
+            {/* ACT II — ESSENTIAL PLAYBOOKS: OBSIDIAN INTERACTIVE EDITORIAL INDEX (Articles 04–09) */}
             <section className="py-12 sm:py-20 bg-[#0a0a0a] text-white">
               <Container size="default">
                 <div className="flex flex-wrap items-end justify-between gap-4 pb-5 sm:pb-6 mb-2 border-b border-[#27272a]">
@@ -562,7 +562,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
 
                       <Link
                         href={`/insights/${article.slug}`}
-                        aria-label={`Read perspective: ${article.title}`}
+                        aria-label={`Read article: ${article.title}`}
                         className="md:col-span-4 relative w-[84px] h-[68px] md:w-full md:h-auto md:aspect-[16/9] overflow-hidden border border-[#27272a] bg-[#18181b] block shrink-0"
                       >
                         <div className="absolute inset-0">
@@ -582,7 +582,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
               </Container>
             </section>
 
-            {/* ACT III — CUSTOMER VALUE & TOMORROW: FEATURE PAIR + ARCHITECTURAL LEDGER (Perspectives 10–15) */}
+            {/* ACT III — CUSTOMER VALUE & TOMORROW: FEATURE PAIR + ARCHITECTURAL LEDGER (Articles 10–15) */}
             <section className="py-12 sm:py-20 bg-white border-b border-[#e4e4e7]">
               <Container size="default">
                 <div className="flex flex-wrap items-end justify-between gap-4 pb-5 sm:pb-6 mb-8 sm:mb-10 border-b border-[#e4e4e7]">
@@ -655,7 +655,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                         href={`/insights/${article.slug}`}
                         className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 pt-1"
                       >
-                        <span>Read Perspective</span>
+                        <span>Read Article</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                       </Link>
                     </article>
@@ -721,7 +721,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                           href={`/insights/${article.slug}`}
                           className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1 pt-0.5"
                         >
-                          <span>Read Perspective</span>
+                          <span>Read Article</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                         </Link>
                       </div>
@@ -733,35 +733,36 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
           </>
         )}
 
-        {/* 5. MINIMAL CONVERSATION BRIDGE */}
-        <section className="py-12 sm:py-20 bg-[#fafafa]">
+        {/* 5. EDITORIAL NEWSLETTER SUBSCRIPTION SECTION */}
+        <section
+          aria-labelledby="insights-newsletter-heading"
+          className="py-14 sm:py-20 bg-[#fafafa] border-b border-[#e4e4e7]"
+        >
           <Container size="default">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div>
-                <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#e11d48] mb-2">
-                  Put Ideas to Work
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6 flex flex-col gap-3">
+                <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#e11d48]">
+                  Newsletter Dispatch
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a]">
-                  Want help applying this to your business?
+                <h2
+                  id="insights-newsletter-heading"
+                  className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0a0a0a] leading-[1.12]"
+                >
+                  New articles, delivered when published.
                 </h2>
+                <p className="text-sm sm:text-base text-[#52525b] leading-relaxed max-w-xl">
+                  Subscribe with your email to receive practical Triads Future articles on branding,
+                  websites, search visibility, and business automation.
+                </p>
               </div>
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
-                <ButtonLink
-                  href="/contact"
-                  variant="primary"
-                  size="md"
-                  className="w-full sm:w-auto justify-center"
-                >
-                  Start a Conversation
-                </ButtonLink>
-                <ButtonLink
-                  href="/solutions"
-                  variant="outline"
-                  size="md"
-                  className="w-full sm:w-auto justify-center"
-                >
-                  Explore Capabilities
-                </ButtonLink>
+
+              <div className="lg:col-span-6 lg:border-l lg:border-[#e4e4e7] lg:pl-10">
+                <NewsletterSubscribeForm
+                  variant="light"
+                  idPrefix="insights-newsletter"
+                  submitLabel="Subscribe"
+                  placeholder="Enter your work email address"
+                />
               </div>
             </div>
           </Container>

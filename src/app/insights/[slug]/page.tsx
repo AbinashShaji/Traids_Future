@@ -43,7 +43,7 @@ export async function generateMetadata({
   const article = await getInsightBySlug(resolvedParams.slug);
   if (!article) {
     return {
-      title: "Perspective Not Found",
+      title: "Article Not Found",
     };
   }
 
@@ -149,27 +149,20 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               data-tf-art-meta="true"
               className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-5 sm:mb-7 border-b border-[#e4e4e7] text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-[#71717a]"
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href="/insights"
-                  className="inline-flex items-center gap-1.5 text-[#0a0a0a] font-semibold hover:text-[#e11d48] transition-colors py-1"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                  Insights
-                </Link>
-                <span className="text-[#d4d4d8]" aria-hidden="true">
-                  /
-                </span>
-                <Link
-                  href={`/insights?category=${encodeURIComponent(article.category)}`}
-                  className="text-[#e11d48] font-bold hover:underline py-1"
-                >
-                  {article.category}
-                </Link>
-              </div>
+              <nav aria-label="Breadcrumb">
+                <ol className="flex flex-wrap items-center gap-2">
+                  <li className="text-[#52525b] font-semibold">Insights</li>
+                  <li className="text-[#d4d4d8]" aria-hidden="true">
+                    /
+                  </li>
+                  <li className="text-[#e11d48] font-bold" aria-current="page">
+                    {article.category}
+                  </li>
+                </ol>
+              </nav>
 
               <div className="flex items-center gap-2.5">
-                <span className="text-[#0a0a0a] font-bold">Perspective {article.number}</span>
+                <span className="text-[#0a0a0a] font-bold">Article {article.number}</span>
                 <span className="text-[#d4d4d8]" aria-hidden="true">
                   &middot;
                 </span>
@@ -388,7 +381,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
           </Container>
         </article>
 
-        {/* 4. SEQUENTIAL PREVIOUS / NEXT PERSPECTIVE NAVIGATION */}
+        {/* 4. SEQUENTIAL PREVIOUS / NEXT ARTICLE NAVIGATION */}
         <section className="bg-white border-b border-[#e4e4e7]">
           <Container size="default">
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#e4e4e7]">
@@ -397,7 +390,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                   <Link href={`/insights/${adjacent.prev.slug}`} className="group block py-1">
                     <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#71717a] inline-flex items-center gap-1.5 mb-1.5">
                       <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-                      Previous Perspective ({adjacent.prev.number})
+                      Previous Article ({adjacent.prev.number})
                     </span>
                     <p className="text-base sm:text-lg font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
                       {adjacent.prev.title}
@@ -420,7 +413,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                 {adjacent.next ? (
                   <Link href={`/insights/${adjacent.next.slug}`} className="group block py-1">
                     <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#71717a] inline-flex items-center gap-1.5 md:justify-end mb-1.5">
-                      Next Perspective ({adjacent.next.number})
+                      Next Article ({adjacent.next.number})
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
                     <p className="text-base sm:text-lg font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
@@ -434,7 +427,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                     <p className="text-base sm:text-lg font-bold text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors">
-                      Browse All 15 Perspectives
+                      Browse All 15 Articles
                     </p>
                   </Link>
                 )}
@@ -443,7 +436,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
           </Container>
         </section>
 
-        {/* 5. CONTINUE READING (2 CURATED PERSPECTIVES) */}
+        {/* 5. CONTINUE READING (2 CURATED ARTICLES) */}
         {relatedArticles.length > 0 && (
           <section className="py-12 sm:py-20 bg-[#fafafa] border-b border-[#e4e4e7]">
             <Container size="default">
@@ -455,7 +448,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                   href="/insights"
                   className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#0a0a0a] hover:text-[#e11d48] transition-colors inline-flex items-center gap-1"
                 >
-                  All Perspectives <ArrowRight className="w-3.5 h-3.5" />
+                  All Articles <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
@@ -509,7 +502,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                       href={`/insights/${rel.slug}`}
                       className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 pt-2"
                     >
-                      <span>Read Perspective</span>
+                      <span>Read Article</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                     </Link>
                   </article>

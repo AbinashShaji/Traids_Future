@@ -21,9 +21,8 @@ export const settings = {
   businessHours: "Monday – Friday, 9:00 AM – 6:00 PM IST",
   socials: {
     instagram: "",
-    facebook: "",
-    linkedin: "https://linkedin.com/company/triadsfuture",
-    youtube: "",
+    x: "",
+    whatsapp: "",
   },
   seo: {
     defaultTitle: "Triads Future | Digital Marketing & Creative Growth Agency in Kerala",
@@ -45,3 +44,34 @@ export const settings = {
     ],
   },
 };
+
+export interface FooterSocialEntry {
+  id: "instagram" | "x" | "whatsapp";
+  label: string;
+  /** Leave empty until the verified URL is approved. Empty entries render non-clickable. */
+  url: string;
+}
+
+/**
+ * Central configuration for Footer social channels (Instagram, X, WhatsApp).
+ * Add verified live URLs here when available to activate clickable footer links automatically.
+ */
+export const footerSocials: readonly FooterSocialEntry[] = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    url: settings.socials.instagram,
+  },
+  {
+    id: "x",
+    label: "X",
+    url: settings.socials.x,
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    url: settings.socials.whatsapp || (settings.whatsapp.replace(/[^0-9]/g, "")
+      ? `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(settings.whatsappPrefilledMessage)}`
+      : ""),
+  },
+];

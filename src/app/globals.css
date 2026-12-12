@@ -305,6 +305,27 @@ html.js-ready .fz-word-reveal {
   animation: fzDrawerIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ——— 6b. Tablet Navigation Rail Entrance ———————————————————
+   Scoped entrance slide & fade for left icon rail at tablet widths (768px - 1023px).
+   220ms duration with cubic-bezier(0.22, 1, 0.36, 1). Stable during scroll. */
+
+@keyframes fzTabletRailIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fz-tablet-rail {
+  animation: fzTabletRailIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
 /* ——— 7. Sliding Crimson Underline (Navigation & Text Links) ——
    Handled separately above in .fz-link-underline / .fz-underline-hover */
 
@@ -351,6 +372,13 @@ html.js-ready .fz-word-reveal {
 
   /* Drawer — show immediately */
   .fz-drawer-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Tablet rail — show immediately */
+  .fz-tablet-rail {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -636,4 +664,56 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
 .tf-marquee-root:focus-within .tf-marquee-track,
 .tf-marquee-root:active .tf-marquee-track {
   animation-play-state: paused;
+}
+
+/* ——— 13. Dark Form Autofill Override ——————————————————————————————— */
+
+.tf-dark-autofill,
+.tf-dark-surface-autofill {
+  color-scheme: dark;
+}
+
+.tf-dark-autofill:-webkit-autofill,
+.tf-dark-autofill:-webkit-autofill:hover,
+.tf-dark-autofill:-webkit-autofill:focus,
+.tf-dark-autofill:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px #060608 inset !important;
+  box-shadow: 0 0 0 1000px #060608 inset !important;
+  transition: background-color 999999s ease-out 0s;
+}
+
+.tf-dark-surface-autofill:-webkit-autofill,
+.tf-dark-surface-autofill:-webkit-autofill:hover,
+.tf-dark-surface-autofill:-webkit-autofill:focus,
+.tf-dark-surface-autofill:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px #141417 inset !important;
+  box-shadow: 0 0 0 1000px #141417 inset !important;
+  transition: background-color 999999s ease-out 0s;
+}
+
+/* ——— 14. Single-Member Spotlight Transition ————————————————————————— */
+
+@keyframes fzSpotlightEnter {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fz-spotlight-enter {
+  animation: fzSpotlightEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-spotlight-enter {
+    animation: none !important;
+  }
 }
