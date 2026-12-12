@@ -8,7 +8,7 @@ import { solutions } from "../src/mock/solutions.ts";
 import { projects } from "../src/mock/projects.ts";
 import { articles } from "../src/mock/articles.ts";
 import { settings } from "../src/mock/settings.ts";
-import { desktopNav, tabletNav } from "../src/mock/navigation.ts";
+import { desktopNav, mobileDrawerNav, mobileNav, tabletNav } from "../src/mock/navigation.ts";
 
 test("robots generator: permits indexing of public routes and shields internal paths", () => {
   const robots = robotsGenerator();
@@ -120,15 +120,23 @@ test("settings dataset: business contact information and SEO fallback configurat
   assert.ok(settings.description.length > 20);
 });
 
-test("navigation datasets: desktop and tablet menus contain valid routes and labels", () => {
-  const expectedRoutes = ["/", "/solutions", "/work", "/about", "/insights"];
+test("navigation datasets: desktop, mobile and tablet menus contain valid routes and labels", () => {
+  const expectedDesktopRoutes = ["/", "/solutions", "/work", "/about", "/insights"];
   assert.equal(desktopNav.length, 5);
-  for (const route of expectedRoutes) {
+  for (const route of expectedDesktopRoutes) {
     const desktopItem = desktopNav.find((item) => item.href === route);
     assert.ok(desktopItem, `desktopNav missing route ${route}`);
     assert.ok(desktopItem.label.length > 0, `desktopNav label empty for ${route}`);
+  }
 
-    const tabletItem = tabletNav.find((item) => item.href === route);
-    assert.ok(tabletItem, `tabletNav missing route ${route}`);
+  assert.equal(mobileDrawerNav.length, 5);
+  for (const route of expectedDesktopRoutes) {
+    const mobileItem = mobileDrawerNav.find((item) => item.href === route);
+    assert.ok(mobileItem, `mobileDrawerNav missing route ${route}`);
+  }
+
+  for (const route of ["/", "/solutions", "/work", "/about", "/insights", "/contact"]) {
+    assert.ok(tabletNav.find((item) => item.href === route), `tabletNav missing route ${route}`);
+    assert.ok(mobileNav.find((item) => item.href === route), `mobileNav missing route ${route}`);
   }
 });

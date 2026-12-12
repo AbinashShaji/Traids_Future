@@ -28,7 +28,7 @@ import {
 import { cn } from "../utils/cn";
 import { ButtonLink } from "./button-link";
 import { BrandMark } from "./brand-mark";
-import { desktopNav } from "../mock/navigation";
+import { desktopNav, mobileDrawerNav } from "../mock/navigation";
 import { usePreloader } from "../providers/preloader-context";
 
 export interface TabletRailItem {
@@ -114,10 +114,67 @@ export const TabletNavigationRail: React.FC = () => {
   );
 };
 
+function isHeaderOverDarkSurface(probeY = 36): boolean {
+  if (typeof document === "undefined") return false;
+  const candidates = document.querySelectorAll<HTMLElement>(
+    "main section, main [data-tf-dark-surface], footer"
+  );
+
+  let activeSurface: HTMLElement | null = null;
+  let activeHasDarkBg = false;
+
+  for (const el of candidates) {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > probeY || rect.bottom <= probeY) continue;
+
+    const bg = window.getComputedStyle(el).backgroundColor;
+    const match = bg.match(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\s*\)/);
+    if (!match) continue;
+    const alpha = match[4] !== undefined ? Number.parseFloat(match[4]) : 1;
+    if (alpha <= 0.35) continue;
+
+    const r = Number.parseInt(match[1], 10);
+    const g = Number.parseInt(match[2], 10);
+    const b = Number.parseInt(match[3], 10);
+    const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+
+    activeSurface = el;
+    activeHasDarkBg = luminance < 128;
+  }
+
+  if (!activeSurface) return false;
+
+  const rect = activeSurface.getBoundingClientRect();
+  const progressInSection = rect.height > 0 ? (probeY - rect.top) / rect.height : 0;
+
+  if (activeHasDarkBg) {
+    const lightVeil = activeSurface.querySelector<HTMLElement>(
+      '[data-tf-about-veil="true"], [data-tf-capabilities-veil="true"]'
+    );
+    if (lightVeil && progressInSection > 0.45) {
+      const veilOpacity = Number.parseFloat(window.getComputedStyle(lightVeil).opacity || "0");
+      if (veilOpacity > 0.55) return false;
+    }
+    return true;
+  }
+
+  const darkVeil = activeSurface.querySelector<HTMLElement>(
+    '[data-tf-hero-veil="true"], [data-tf-who-veil="true"]'
+  );
+  if (darkVeil && progressInSection > 0.45) {
+    const veilOpacity = Number.parseFloat(window.getComputedStyle(darkVeil).opacity || "0");
+    if (veilOpacity > 0.55) return true;
+  }
+
+  return false;
+}
+
 export const Navigation: React.FC = () => {
   const pathname = usePathname();
   const { navLinksReady } = usePreloader();
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const [isNavHidden, setIsNavHidden] = React.useState(false);
+  const [isOverDark, setIsOverDark] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -127,18 +184,63 @@ export const Navigation: React.FC = () => {
   }, [navLinksReady]);
 
   React.useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
+    let rafId = 0;
+    let lastScrollY = Math.max(0, window.scrollY);
+    let directionAnchorY = lastScrollY;
+    const HIDE_START_Y = 72;
+    const DIRECTION_DELTA_PX = 14;
+
+    const syncScrollState = () => {
+      rafId = 0;
+      const scrollY = Math.max(0, window.scrollY);
       setIsScrolled((prev) => {
         if (!prev && scrollY > 28) return true;
         if (prev && scrollY < 12) return false;
         return prev;
       });
+
+      if (scrollY <= 12) {
+        setIsNavHidden(false);
+        directionAnchorY = scrollY;
+      } else {
+        const step = scrollY - lastScrollY;
+        if (step > 0) {
+          if (directionAnchorY > lastScrollY) {
+            directionAnchorY = lastScrollY;
+          }
+          if (scrollY > HIDE_START_Y && scrollY - directionAnchorY >= DIRECTION_DELTA_PX) {
+            setIsNavHidden(true);
+            directionAnchorY = scrollY;
+          }
+        } else if (step < 0) {
+          if (directionAnchorY < lastScrollY) {
+            directionAnchorY = lastScrollY;
+          }
+          if (directionAnchorY - scrollY >= DIRECTION_DELTA_PX || scrollY <= HIDE_START_Y) {
+            setIsNavHidden(false);
+            directionAnchorY = scrollY;
+          }
+        }
+      }
+
+      lastScrollY = scrollY;
+      setIsOverDark(scrollY > 12 ? isHeaderOverDarkSurface(36) : false);
     };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    const scheduleSync = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(syncScrollState);
+    };
+
+    syncScrollState();
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+    };
+  }, [pathname]);
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -159,14 +261,23 @@ export const Navigation: React.FC = () => {
     };
   }, [mobileMenuOpen]);
 
+  const isTransparentScrolled = isScrolled && !mobileMenuOpen;
+  const useLightForeground = isTransparentScrolled && isOverDark;
+  const shouldHideHeader = isNavHidden && !mobileMenuOpen;
+
   return (
     <>
       <header
         className={cn(
-          "tf-nav-shell sticky top-0 left-0 right-0 z-50 w-full h-[72px] transition-all duration-300 px-5 sm:px-6 md:px-8 lg:px-10 flex items-center",
-          isScrolled || mobileMenuOpen
-            ? "glass-panel shadow-sm bg-white/90 backdrop-blur-md border-b border-[#e4e4e7]"
-            : "bg-white/80 backdrop-blur-sm border-b border-[#e4e4e7]/60"
+          "tf-nav-shell sticky top-0 left-0 right-0 z-50 w-full h-[72px] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none px-5 sm:px-6 md:px-8 lg:px-10 flex items-center",
+          shouldHideHeader
+            ? "-translate-y-full pointer-events-none focus-within:translate-y-0 focus-within:pointer-events-auto"
+            : "translate-y-0",
+          mobileMenuOpen
+            ? "glass-panel shadow-sm bg-white/95 backdrop-blur-md border-b border-[#e4e4e7]"
+            : isTransparentScrolled
+              ? "bg-transparent border-b border-transparent shadow-none"
+              : "bg-white/80 backdrop-blur-sm border-b border-[#e4e4e7]/60"
         )}
       >
         <div className="relative w-full max-w-[1400px] mx-auto flex items-center justify-between">
@@ -177,7 +288,19 @@ export const Navigation: React.FC = () => {
               className="group inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] rounded-md"
               aria-label="Triads Future Home"
             >
-              <BrandMark asLink={false} variant="full" compact={false} />
+              <BrandMark
+                asLink={false}
+                variant="full"
+                compact={isScrolled}
+                inverted={useLightForeground}
+                className={
+                  isTransparentScrolled
+                    ? useLightForeground
+                      ? "drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)]"
+                      : "drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]"
+                    : undefined
+                }
+              />
             </Link>
           </div>
 
@@ -194,9 +317,21 @@ export const Navigation: React.FC = () => {
                   href={item.href}
                   className={cn(
                     "font-sans text-sm tracking-normal transition-colors duration-200 fz-underline-hover py-1",
-                    isActive
-                      ? "text-[#0a0a0a] font-semibold active fz-underline-hover-red"
-                      : "font-medium text-[#71717a] hover:text-[#0a0a0a]"
+                    useLightForeground
+                      ? isActive
+                        ? "text-white font-semibold active fz-underline-hover-red [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]"
+                        : "font-medium text-white/80 hover:text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]"
+                      : isActive
+                        ? cn(
+                            "text-[#0a0a0a] font-semibold active fz-underline-hover-red",
+                            isTransparentScrolled && "[text-shadow:0_1px_12px_rgba(255,255,255,0.92)]"
+                          )
+                        : cn(
+                            "font-medium hover:text-[#0a0a0a]",
+                            isTransparentScrolled
+                              ? "text-[#52525b] [text-shadow:0_1px_12px_rgba(255,255,255,0.92)]"
+                              : "text-[#71717a]"
+                          )
                   )}
                 >
                   {item.label}
@@ -211,7 +346,10 @@ export const Navigation: React.FC = () => {
               href="/contact"
               variant="primary"
               size="md"
-              className="px-5 py-2.5 text-sm font-medium"
+              className={cn(
+                "px-5 py-2.5 text-sm font-medium",
+                useLightForeground && "border-white/30 shadow-[0_4px_18px_rgba(0,0,0,0.45)]"
+              )}
             >
               Book a Strategy Call
             </ButtonLink>
@@ -221,7 +359,15 @@ export const Navigation: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-[#0a0a0a] hover:bg-[#f4f4f5] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0a0a0a]"
+            className={cn(
+              "md:hidden p-2 rounded-xl transition-colors focus:outline-none focus:ring-2",
+              useLightForeground
+                ? "text-white hover:bg-white/10 focus:ring-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]"
+                : cn(
+                    "text-[#0a0a0a] hover:bg-[#f4f4f5] focus:ring-[#0a0a0a]",
+                    isTransparentScrolled && "drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]"
+                  )
+            )}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
@@ -241,7 +387,7 @@ export const Navigation: React.FC = () => {
             className="md:hidden fixed top-[72px] left-0 right-0 bg-white border-b border-[#e4e4e7] p-6 shadow-xl flex flex-col gap-4 fz-drawer-enter z-50 max-h-[calc(100vh-72px)] overflow-y-auto"
           >
             <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
-              {desktopNav.map((item) => {
+              {mobileDrawerNav.map((item) => {
                 const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <Link

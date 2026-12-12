@@ -96,10 +96,10 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   ) : (
     <div
       className={cn(
-        "relative shrink-0 flex items-center transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        "relative shrink-0 flex items-center overflow-hidden transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         compact
-          ? "w-[34px] sm:w-[38px] overflow-hidden"
-          : "w-auto overflow-visible"
+          ? "w-[34px] sm:w-[38px]"
+          : "w-[178px] sm:w-[200px]"
       )}
     >
       {/* 1. Anchored Triangle Symbol */}
@@ -108,10 +108,10 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* 2. Wordmark (divider line + complete TRIADS FUTURE wordmark) */}
       <div
         className={cn(
-          "shrink-0 flex items-center h-[34px] sm:h-[38px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          "shrink-0 flex items-center h-[34px] sm:h-[38px] overflow-hidden transition-[max-width,opacity,margin] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           compact
-            ? "max-w-0 overflow-hidden opacity-0 pointer-events-none invisible ml-0"
-            : "opacity-100 translate-x-0 ml-2.5 sm:ml-3 visible"
+            ? "max-w-0 opacity-0 pointer-events-none ml-0"
+            : "max-w-[136px] sm:max-w-[152px] opacity-100 translate-x-0 ml-2.5 sm:ml-3"
         )}
       >
         <svg

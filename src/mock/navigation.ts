@@ -40,6 +40,9 @@ export const mobileNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Primary links rendered inside the mobile navigation drawer (Book a Strategy Call CTA covers /contact).
+export const mobileDrawerNav: NavItem[] = mobileNav.filter((item) => item.href !== "/contact");
+
 // Menu items shown in the footer layout.
 export const footerNav: NavItem[] = [
   { label: "Home", href: "/" },
