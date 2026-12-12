@@ -16,15 +16,11 @@ export const PRELOADER_CURTAIN_EASE: [number, number, number, number] = [0.76, 0
 
 type PreloaderPhase =
   | "stage1-logo"
-  | "stage2-welcome-in"
-  | "stage3-welcome-reverse"
   | "stage4-wordmark-in"
   | "stage4-wordmark-reverse"
   | "stage5-center-triangle"
   | "stage6-expand"
   | "reduced";
-
-const WELCOME_LETTERS = Array.from("WELCOME");
 
 const emptySubscribe = () => () => { };
 
@@ -86,7 +82,6 @@ export const CinematicPreloader: React.FC = () => {
   const hasCompletedRef = React.useRef(false);
   const hasReleasedHeroRef = React.useRef(false);
   const assetsReadyPromiseRef = React.useRef<Promise<void> | null>(null);
-  const welcomeCharRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
   const wordmarkCharRefs = React.useRef<(HTMLSpanElement | null)[]>([]);
 
   // Stage 6 single retained triangle expansion refs & Framer MotionValue
@@ -165,7 +160,7 @@ export const CinematicPreloader: React.FC = () => {
     }
   });
 
-  // Coordinated 6-stage master slow-motion timeline
+  // Coordinated master slow-motion timeline
   React.useEffect(() => {
     if (!isClient || hasCompletedRef.current) return;
 
@@ -219,23 +214,17 @@ export const CinematicPreloader: React.FC = () => {
     };
 
     // STAGE 1 (0ms -> 1450ms): Centered white triangle reveal & hold on #0A0A0A black (unchanged)
-    // STAGE 2 (1450ms -> 4250ms): Triangle glides left + `WELCOME` letter-by-letter (~1.3s) + mandatory 1.05s hold
-    scheduleAt(1450, () => setPhase("stage2-welcome-in"));
+    // WORDMARK IN (1450ms -> 5350ms): Triangle glides left + Triads Future wordmark reveals letter-by-letter (2.12s) + hold
+    scheduleAt(1450, () => setPhase("stage4-wordmark-in"));
 
-    // STAGE 3 (4250ms -> 6150ms): Triangle stationary on left; `WELCOME` hides letter-by-letter in reverse order
-    scheduleAt(4250, () => setPhase("stage3-welcome-reverse"));
+    // WORDMARK REVERSE (5350ms -> 7850ms): Triangle stationary on left; wordmark hides in exact reverse letter-by-letter order
+    scheduleAt(5350, () => setPhase("stage4-wordmark-reverse"));
 
-    // STAGE 4a (6150ms -> 9750ms): Original Triads Future wordmark reveals letter-by-letter (2.12s) + mandatory 1.05s hold
-    scheduleAt(6150, () => setPhase("stage4-wordmark-in"));
+    // CENTER TRIANGLE (7850ms -> 9850ms): Only retained triangle moves smoothly back to exact viewport center
+    scheduleAt(7850, () => setPhase("stage5-center-triangle"));
 
-    // STAGE 4b (9750ms -> 12250ms): Triangle stationary on left; wordmark hides in exact reverse letter-by-letter order
-    scheduleAt(9750, () => setPhase("stage4-wordmark-reverse"));
-
-    // STAGE 5 (12250ms -> 14250ms): Only retained triangle moves smoothly back to exact viewport center
-    scheduleAt(12250, () => setPhase("stage5-center-triangle"));
-
-    // STAGE 6 (14250ms -> ~17350ms): Same centered triangle expands beyond viewport bounds revealing homepage hero
-    scheduleAt(14250, () => {
+    // EXPAND (9850ms -> ~12950ms): Same centered triangle expands beyond viewport bounds revealing homepage hero
+    scheduleAt(9850, () => {
       Promise.race([
         assetsReadyPromiseRef.current || Promise.resolve(),
         new Promise<void>((resolve) => setTimeout(resolve, 400)),
@@ -247,7 +236,7 @@ export const CinematicPreloader: React.FC = () => {
     });
 
     // Failsafe guarantees homepage becomes interactive cleanly
-    scheduleAt(20000, () => completePreloader(false));
+    scheduleAt(15500, () => completePreloader(false));
 
     return () => {
       cancelled = true;
@@ -269,39 +258,13 @@ export const CinematicPreloader: React.FC = () => {
     completePreloader,
   ]);
 
-  // Run forward and exact reverse letter-by-letter typewriter effects across Stages 2, 3, and 4
+  // Run forward and exact reverse letter-by-letter typewriter effects for the brand wordmark
   React.useEffect(() => {
     let cancelled = false;
     const activeAnims = new Set<{ stop: () => void }>();
     let timer: ReturnType<typeof setTimeout> | null = null;
 
-    if (phase === "stage2-welcome-in") {
-      timer = setTimeout(() => {
-        if (cancelled) return;
-        void runHeadlineWaveTypewriter(welcomeCharRefs.current, {
-          stepSec: 0.16,
-          charDurationSec: 0.36,
-          bottomClearancePx: 8,
-          ease: "easeInOut",
-          isCancelled: () => cancelled,
-          registerAnim: (anim) => activeAnims.add(anim),
-          unregisterAnim: (anim) => activeAnims.delete(anim),
-        });
-      }, 420);
-    } else if (phase === "stage3-welcome-reverse") {
-      timer = setTimeout(() => {
-        if (cancelled) return;
-        void runReverseHeadlineWaveTypewriter(welcomeCharRefs.current, {
-          stepSec: 0.16,
-          charDurationSec: 0.36,
-          bottomClearancePx: 8,
-          ease: "easeInOut",
-          isCancelled: () => cancelled,
-          registerAnim: (anim) => activeAnims.add(anim),
-          unregisterAnim: (anim) => activeAnims.delete(anim),
-        });
-      }, 60);
-    } else if (phase === "stage4-wordmark-in") {
+    if (phase === "stage4-wordmark-in") {
       timer = setTimeout(() => {
         if (cancelled) return;
         void runHeadlineWaveTypewriter(wordmarkCharRefs.current, {
@@ -313,7 +276,7 @@ export const CinematicPreloader: React.FC = () => {
           registerAnim: (anim) => activeAnims.add(anim),
           unregisterAnim: (anim) => activeAnims.delete(anim),
         });
-      }, 120);
+      }, 420);
     } else if (phase === "stage4-wordmark-reverse") {
       timer = setTimeout(() => {
         if (cancelled) return;
@@ -369,16 +332,13 @@ export const CinematicPreloader: React.FC = () => {
     return null;
   }
 
-  // Keep lockup expanded across Stages 2, 3, and 4 so left triangle never shifts during text changes
+  // Keep lockup expanded while the wordmark reveals and hides in reverse
   const isLockupExpanded =
-    phase === "stage2-welcome-in" ||
-    phase === "stage3-welcome-reverse" ||
     phase === "stage4-wordmark-in" ||
     phase === "stage4-wordmark-reverse";
 
   const showSeparator = isLockupExpanded;
-  const isStage2Or3 = phase === "stage2-welcome-in" || phase === "stage3-welcome-reverse";
-  const isStage4 = phase === "stage4-wordmark-in" || phase === "stage4-wordmark-reverse";
+  const isStage4 = isLockupExpanded;
   const isExpanding = phase === "stage6-expand";
 
   return (
@@ -459,32 +419,7 @@ export const CinematicPreloader: React.FC = () => {
               />
 
               <div className="relative flex-1 h-full flex items-center">
-                {/* STAGE 2 & 3: WELCOME Forward & Exact Reverse Letter-by-Letter */}
-                <div
-                  data-tf-preloader-welcome="true"
-                  style={{ opacity: isStage2Or3 ? 1 : 0 }}
-                  className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap"
-                >
-                  <span
-                    data-tf-preloader-welcome-text="true"
-                    className="font-normal uppercase text-white text-[18px] sm:text-[23px] md:text-[27px] tracking-[0.26em] sm:tracking-[0.3em] leading-none"
-                  >
-                    {WELCOME_LETTERS.map((ch, idx) => (
-                      <span
-                        key={`welcome-char-${idx}`}
-                        ref={(el) => {
-                          welcomeCharRefs.current[idx] = el;
-                        }}
-                        className="tf-preloader-welcome-char inline-block"
-                        style={{ opacity: 0, clipPath: "inset(0 100% -8px 0)" }}
-                      >
-                        {ch}
-                      </span>
-                    ))}
-                  </span>
-                </div>
-
-                {/* STAGE 4: Complete Original Triads Future Wordmark Forward & Exact Reverse Letter-by-Letter */}
+                {/* Complete Original Triads Future Wordmark Forward & Exact Reverse Letter-by-Letter */}
                 <div
                   data-tf-preloader-wordmark="true"
                   style={{
