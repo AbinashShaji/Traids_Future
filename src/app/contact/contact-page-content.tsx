@@ -13,7 +13,7 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Mail, Clock, Calendar, Check, ArrowRight } from "lucide-react";
+import { Mail, Phone, Clock, Calendar, Check, ArrowRight } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { FormInput } from "../../components/form-input";
@@ -153,6 +153,18 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                   </div>
                   <span>{settings.email}</span>
                 </a>
+
+                {settings.phone && (
+                  <a
+                    href={settings.phoneHref}
+                    className="text-sm font-semibold text-[#0a0a0a] hover:text-[#e11d48] transition-colors flex items-center gap-3 group"
+                  >
+                    <div className="w-9 h-9 rounded-full bg-white border border-[#e4e4e7] flex items-center justify-center text-[#e11d48] group-hover:border-[#e11d48] transition-colors">
+                      <Phone className="w-4 h-4 stroke-[2]" />
+                    </div>
+                    <span>{settings.phone}</span>
+                  </a>
+                )}
 
                 <div className="flex items-center gap-3 text-xs text-[#71717a] pt-1">
                   <Clock className="w-4 h-4 text-[#71717a] shrink-0 stroke-[2]" />

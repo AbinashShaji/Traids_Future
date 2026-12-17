@@ -59,6 +59,8 @@ interface BuiltWord {
   pStart: number;
   pEnd: number;
   hasBroken: boolean;
+  /** Draws 1 final solid sprite frame right as DOM HTML unmasks so zero gap can occur */
+  commitClearFrames: number;
 }
 
 interface VariantGlyphSample {
@@ -92,10 +94,36 @@ interface BuiltScene {
   wordParticleBudget: number;
 }
 
+export const HERO_SHAKE_CONFIG = {
+  /** Linear acceleration threshold (m/s^2, gravity removed) catching slight intentional wrist shakes */
+  accelerationThreshold: 3.6,
+  /** Secondary single-impulse threshold when opposing directional reversal isn't present */
+  singleImpulseThreshold: 6.2,
+  /** Upper linear acceleration reference (m/s^2) mapping to max intensity 1.0 */
+  maxAccelerationReference: 26.0,
+  /** Distinct acceleration peaks required inside pattern window so walking/handling won't trigger */
+  requiredPeaks: 2,
+  /** Time window (ms) for deliberate peaks to constitute a shake */
+  patternWindowMs: 480,
+  /** Sliding window (ms) over which shake intensity is computed */
+  intensityWindowMs: 340,
+  /** Minimum gap (ms) separating distinct peak readings */
+  minPeakIntervalMs: 55,
+  /** Cooldown (ms) between consecutive shake bursts */
+  cooldownMs: 320,
+  /** Acceleration below this magnitude (m/s^2) counts toward stillness */
+  stillThreshold: 1.55,
+  /** Consecutive stillness duration (ms) before headline reconstructs */
+  stillHoldMs: 280,
+  /** Maximum scatter duration (ms) failsafe before forcing reconstruction */
+  maxScatterDurationMs: 2400,
+} as const;
+
 interface HeroParticleCanvasProps {
   active: boolean;
   heroReady: boolean;
   allowCursorRepel: boolean;
+  allowShakeScatter: boolean;
   sectionRef: React.RefObject<HTMLElement | null>;
   headlineRef: React.RefObject<HTMLHeadingElement | null>;
   staticTokenRefs: React.MutableRefObject<(HTMLSpanElement | null)[]>;
@@ -425,14 +453,14 @@ function buildHeadlineScene(
       : -0.05 * fontSizePx;
   const fontCss = `${fontWeight} ${fontSizePx}px ${fontFamily}`;
 
-  const padX = clamp(Math.round(window.innerWidth * 0.14), 110, 240);
-  const padY = clamp(Math.round(window.innerHeight * 0.14), 90, 200);
+  const padX = clamp(Math.round(window.innerWidth * 0.14), 90, 240);
+  const padY = clamp(Math.round(window.innerHeight * 0.16), 96, 210);
   const width = Math.ceil(h1Rect.width + padX * 2);
   const height = Math.ceil(h1Rect.height + padY * 2);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  // Clean per-letter particle density (~120–240 pts/letter on desktop)
-  const stepCss = clamp(fontSizePx / 34, 2.15, 3.05);
+  // Calibrated particle density across mobile (~1.38px step) to desktop (~3.05px step)
+  const stepCss = clamp(fontSizePx / 26, 1.38, 3.05);
 
   const probeCanvas = document.createElement("canvas");
   const probeCtx = probeCanvas.getContext("2d");
@@ -521,6 +549,7 @@ function buildHeadlineScene(
       pStart: wordStart,
       pEnd: staticPoints.length,
       hasBroken: false,
+      commitClearFrames: 0,
     });
   }
 
@@ -629,6 +658,7 @@ function buildHeadlineScene(
     pStart: staticPoints.length,
     pEnd: staticPoints.length + wordParticleBudget,
     hasBroken: false,
+    commitClearFrames: 0,
   };
 
   return {
@@ -651,6 +681,7 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
   active,
   heroReady,
   allowCursorRepel,
+  allowShakeScatter,
   sectionRef,
   headlineRef,
   staticTokenRefs,
@@ -666,16 +697,21 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
   const allowCursorRef = React.useRef(allowCursorRepel);
+  const allowShakeRef = React.useRef(allowShakeScatter);
   const heroReadyRef = React.useRef(heroReady);
   const onWordChangeRef = React.useRef(onRotatingWordChange);
   const onBeforeSampleRef = React.useRef(onBeforeSample);
   const startRotateCycleRef = React.useRef<(() => void) | null>(null);
+  const shakeImpulseHandlerRef = React.useRef<
+    ((ax: number, ay: number, normalizedIntensity: number, still: boolean) => void) | null
+  >(null);
 
   React.useEffect(() => {
     allowCursorRef.current = allowCursorRepel;
+    allowShakeRef.current = allowShakeScatter;
     onWordChangeRef.current = onRotatingWordChange;
     onBeforeSampleRef.current = onBeforeSample;
-  }, [allowCursorRepel, onRotatingWordChange, onBeforeSample]);
+  }, [allowCursorRepel, allowShakeScatter, onRotatingWordChange, onBeforeSample]);
 
   React.useEffect(() => {
     if (!active) return;
@@ -723,6 +759,13 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
     let wordMorphElapsed = 0;
     const MORPH_OUT_DURATION = 0.48;
     const MORPH_IN_DURATION = 0.72;
+
+    // Mobile full-headline shake physics state
+    let shakePhase: "idle" | "scattering" | "returning" = "idle";
+    let shakeStartedMs = 0;
+    let lastHighMotionMs = 0;
+    let targetShakeIntensity = 0;
+    let smoothedShakeIntensity = 0;
 
     // Pointer tracking with segment swipe interpolation
     let pointerActive = false;
@@ -927,6 +970,117 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
       }
     };
 
+    /** Scatter all 3 headline lines proportionally to normalized shake intensity [0.12..1.0] */
+    const triggerHeadlineShakeScatter = (
+      ax: number,
+      ay: number,
+      intensity: number
+    ) => {
+      if (!scene || !allowShakeRef.current) return;
+
+      const clampedIntensity = clamp(intensity, 0.12, 1.0);
+      const isAlreadyScattering = shakePhase === "scattering";
+
+      // Smoothly ramp intensity when escalating mid-shake rather than jumping abruptly
+      targetShakeIntensity = isAlreadyScattering
+        ? Math.max(targetShakeIntensity, clampedIntensity)
+        : clampedIntensity;
+      if (!isAlreadyScattering) {
+        smoothedShakeIntensity = clamp(clampedIntensity * 0.78, 0.1, 0.9);
+      }
+
+      const hCx = scene.width * 0.5;
+      const hCy = scene.height * 0.5;
+
+      // Perceptual intensity mapping: slight (~0.14) -> subtle puff, moderate (~0.4) -> medium scatter, strong (0.8+) -> wide burst
+      const intensityCurve = Math.pow(clampedIntensity, 1.05);
+      const minScale = clamp(Math.max(scene.width, scene.height) * 0.0065, 2.0, 4.2);
+      const maxScale = clamp(Math.max(scene.width, scene.height) * 0.044, 13.5, 23.0);
+      const speedRange = minScale + (maxScale - minScale) * intensityCurve;
+
+      const biasLen = Math.hypot(ax, ay) || 1;
+      const biasStrength = 0.22 + 2.9 * intensityCurve;
+      const biasX = (ax / biasLen) * biasStrength;
+      const biasY = (ay / biasLen) * biasStrength;
+
+      const wasMidMorph = wordMorphState !== "idle";
+      if (wasMidMorph) {
+        wordMorphState = "idle";
+        wordMorphElapsed = 0;
+        if (wordHoldTimer) clearTimeout(wordHoldTimer);
+      }
+
+      shakePhase = "scattering";
+      const now = performance.now();
+      if (!isAlreadyScattering) {
+        shakeStartedMs = now;
+      }
+      lastHighMotionMs = now;
+
+      for (let wIdx = 0; wIdx < words.length; wIdx++) {
+        const word = words[wIdx];
+        word.hasBroken = true;
+        word.commitClearFrames = 0;
+        setDomWordMasked(word, true);
+
+        for (let gIdx = 0; gIdx < word.glyphs.length; gIdx++) {
+          const gl = word.glyphs[gIdx];
+          const wasIdle = !gl.broken && !wasMidMorph;
+          gl.broken = true;
+          gl.hovered = false;
+          gl.returning = false;
+          gl.returnElapsed = 0;
+          gl.solidOpacity = 0;
+
+          for (let i = gl.pStart; i < gl.pEnd; i++) {
+            if (wasIdle) {
+              posX[i] = targetX[i];
+              posY[i] = targetY[i];
+            }
+            pAlpha[i] = pTargetAlpha[i] > 0 ? 1 : 0;
+            if (pAlpha[i] <= 0) continue;
+
+            const r1 = hash01(i * 31 + Math.round(now));
+            const r2 = hash01(i * 37 + Math.round(clampedIntensity * 100));
+            const r3 = hash01(i * 43 + 11);
+
+            const dxCenter = targetX[i] - hCx;
+            const dyCenter = targetY[i] - hCy;
+            const centerLen = Math.hypot(dxCenter, dyCenter) || 1;
+
+            const spreadAngle =
+              Math.atan2(dyCenter / centerLen, dxCenter / centerLen) +
+              (r1 - 0.5) * (2.2 + clampedIntensity * 1.8);
+            const speed = speedRange * (0.4 + r2 * 1.2);
+
+            // Blend smoothly on repeated shakes instead of velocity resets
+            const carry = isAlreadyScattering ? 0.65 : 0.25;
+            const impulseFactor = isAlreadyScattering ? 0.72 : 1.0;
+
+            velX[i] = clamp(
+              velX[i] * carry +
+                (Math.cos(spreadAngle) * speed + biasX * (0.45 + r3)) *
+                  impulseFactor,
+              -25,
+              25
+            );
+            velY[i] = clamp(
+              velY[i] * carry +
+                (Math.sin(spreadAngle) * speed + biasY * (0.45 + r3)) *
+                  impulseFactor,
+              -23,
+              23
+            );
+          }
+        }
+      }
+
+      if (wasMidMorph) {
+        scheduleWordHoldTimer();
+      }
+      wakeLoop();
+    };
+
     const scheduleWordHoldTimer = () => {
       if (wordHoldTimer) clearTimeout(wordHoldTimer);
       if (disposed || !scene || rotatingWords.length < 2) return;
@@ -941,6 +1095,23 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
         const rotWord = scene.rotatingSlotWord;
         const rotStart = scene.staticPoints.length;
         const budget = scene.wordParticleBudget;
+
+        // If mobile shake scatter is active, update rotating targets seamlessly without stopping scatter
+        if (shakePhase === "scattering") {
+          const nextIdx = (currentWordIdx + 1) % rotatingWords.length;
+          currentWordIdx = nextIdx;
+          onWordChangeRef.current(rotatingWords[nextIdx]);
+          assignVariantTargets(nextIdx, false);
+          for (let g = 0; g < rotWord.glyphs.length; g++) {
+            rotWord.glyphs[g].broken = true;
+            rotWord.glyphs[g].returning = false;
+            rotWord.glyphs[g].solidOpacity = 0;
+          }
+          rotWord.hasBroken = true;
+          setDomWordMasked(rotWord, true);
+          scheduleWordHoldTimer();
+          return;
+        }
 
         setDomWordMasked(rotWord, true);
         rotWord.hasBroken = true;
@@ -994,18 +1165,47 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
 
       let anyActiveAnimation = false;
 
+      // Transition from mobile shake scatter -> smooth reconstruction once phone rests still
+      if (shakePhase === "scattering") {
+        // Smoothly interpolate shake intensity envelope to avoid jarring jumps
+        smoothedShakeIntensity +=
+          (targetShakeIntensity - smoothedShakeIntensity) * Math.min(1, dt * 10);
+
+        const stillNow =
+          !allowShakeRef.current ||
+          nowMs - lastHighMotionMs >= HERO_SHAKE_CONFIG.stillHoldMs ||
+          nowMs - shakeStartedMs >= HERO_SHAKE_CONFIG.maxScatterDurationMs;
+
+        if (stillNow) {
+          shakePhase = "returning";
+          for (let wIdx = 0; wIdx < words.length; wIdx++) {
+            for (let gIdx = 0; gIdx < words[wIdx].glyphs.length; gIdx++) {
+              const gl = words[wIdx].glyphs[gIdx];
+              if (gl.broken) {
+                gl.hovered = false;
+                gl.returning = true;
+                gl.returnElapsed = 0;
+              }
+            }
+          }
+        }
+      }
+
       // 1. Update cursor hits across words & per-letter states
-      const cursorInteractive = allowCursorRef.current && pointerActive;
+      const cursorInteractive =
+        allowCursorRef.current && pointerActive && shakePhase === "idle";
       for (let wIdx = 0; wIdx < words.length; wIdx++) {
         const word = words[wIdx];
-        // During rotating word morph, skip cursor hit logic on rotating word slot
-        const skipHoverCheck = word.isRotating && wordMorphState !== "idle";
+        // During rotating word morph or active shake scattering, preserve physics freely
+        const skipHoverCheck =
+          (word.isRotating && wordMorphState !== "idle") ||
+          shakePhase === "scattering";
 
         let wordHasAnyBroken = false;
 
         for (let gIdx = 0; gIdx < word.glyphs.length; gIdx++) {
           const glyph = word.glyphs[gIdx];
-          if (!skipHoverCheck) {
+          if (!skipHoverCheck && shakePhase === "idle") {
             const segAx = hasPrevPointer ? prevPointerX : currPointerX;
             const segAy = hasPrevPointer ? prevPointerY : currPointerY;
 
@@ -1053,7 +1253,74 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
           let maxDistSq = 0;
           let maxSpeedSq = 0;
 
-          if (glyph.hovered) {
+          if (shakePhase === "scattering") {
+            // Intensity-governed dispersion envelope with smooth momentum & air deceleration
+            const dragCoeff = 0.875 + smoothedShakeIntensity * 0.05;
+            const airDrag = Math.pow(dragCoeff, dt60);
+            const swirlAmp = (0.02 + smoothedShakeIntensity * 0.06) * dt60;
+            const baseRadiusLimit = clamp(
+              scene.fontSizePx * (0.62 + smoothedShakeIntensity * 4.25),
+              20,
+              Math.max(scene.width, scene.height) * 0.44
+            );
+            const minX = 12;
+            const maxX = scene.width - 12;
+            const minY = 12;
+            const maxY = scene.height - 12;
+
+            for (let i = glyph.pStart; i < glyph.pEnd; i++) {
+              if (pTargetAlpha[i] <= 0) {
+                pAlpha[i] = 0;
+                continue;
+              }
+              const driftX = Math.sin(nowMs * 0.004 + i * 0.37) * swirlAmp;
+              const driftY = Math.cos(nowMs * 0.0036 + i * 0.29) * swirlAmp;
+
+              let vx = (velX[i] + driftX) * airDrag;
+              let vy = (velY[i] + driftY) * airDrag;
+
+              let nextX = posX[i] + vx * dt60;
+              let nextY = posY[i] + vy * dt60;
+
+              // Gently tether particle excursion cleanly within its intensity-scaled envelope
+              const pRadiusLimit =
+                baseRadiusLimit * (0.68 + hash01(i * 17 + 9) * 0.56);
+              const dispX = nextX - targetX[i];
+              const dispY = nextY - targetY[i];
+              const dispDist = Math.hypot(dispX, dispY);
+              if (dispDist > pRadiusLimit && dispDist > 0.01) {
+                const excess = dispDist - pRadiusLimit;
+                const pullBack = Math.min(excess, excess * 0.25 * dt60);
+                const nx = dispX / dispDist;
+                const ny = dispY / dispDist;
+                nextX -= nx * pullBack;
+                nextY -= ny * pullBack;
+                vx *= 0.72;
+                vy *= 0.72;
+              }
+
+              if (nextX < minX) {
+                nextX = minX;
+                vx = Math.abs(vx) * 0.35;
+              } else if (nextX > maxX) {
+                nextX = maxX;
+                vx = -Math.abs(vx) * 0.35;
+              }
+              if (nextY < minY) {
+                nextY = minY;
+                vy = Math.abs(vy) * 0.35;
+              } else if (nextY > maxY) {
+                nextY = maxY;
+                vy = -Math.abs(vy) * 0.35;
+              }
+
+              velX[i] = vx;
+              velY[i] = vy;
+              posX[i] = nextX;
+              posY[i] = nextY;
+              pAlpha[i] = 1;
+            }
+          } else if (glyph.hovered) {
             // Keep glyph fragmented & gently floating around cursor
             const floatRadius = clamp(scene.fontSizePx * 0.65, 40, 82);
             for (let i = glyph.pStart; i < glyph.pEnd; i++) {
@@ -1086,26 +1353,29 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
           } else {
             // Reconstruct smoothly back to exact target typography coordinates
             glyph.returnElapsed += dt;
+            const forceSnapStart = 0.42 + smoothedShakeIntensity * 0.34;
+            const returnDeadline = 1.02 + smoothedShakeIntensity * 0.65;
             const forceSnapBlend =
-              glyph.returnElapsed > 0.72
-                ? clamp((glyph.returnElapsed - 0.72) / 0.62, 0, 1)
+              glyph.returnElapsed > forceSnapStart
+                ? clamp((glyph.returnElapsed - forceSnapStart) / 0.48, 0, 1)
                 : 0;
 
             for (let i = glyph.pStart; i < glyph.pEnd; i++) {
               const dx = targetX[i] - posX[i];
               const dy = targetY[i] - posY[i];
 
-              const pVar = 0.86 + hash01(i * 7 + 1) * 0.34;
-              const k = 0.068 * pVar;
-              const curl = (hash01(i * 5 + 2) - 0.5) * 0.018;
+              const pVar = 0.88 + hash01(i * 7 + 1) * 0.32;
+              const k = 0.072 * pVar;
+              const curl = (hash01(i * 5 + 2) - 0.5) * 0.016;
 
               const ax = (dx * k - dy * curl) * dt60;
               const ay = (dy * k + dx * curl) * dt60;
 
               velX[i] = (velX[i] + ax) * springDamping;
               velY[i] = (velY[i] + ay) * springDamping;
-              posX[i] += velX[i] * dt60 + dx * forceSnapBlend * 0.35;
-              posY[i] += velY[i] * dt60 + dy * forceSnapBlend * 0.35;
+              posX[i] += velX[i] * dt60 + dx * forceSnapBlend * 0.4;
+              posY[i] += velY[i] * dt60 + dy * forceSnapBlend * 0.4;
+              pAlpha[i] = pTargetAlpha[i] > 0 ? 1 : 0;
 
               const remDx = targetX[i] - posX[i];
               const remDy = targetY[i] - posY[i];
@@ -1115,17 +1385,9 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
               if (spSq > maxSpeedSq) maxSpeedSq = spSq;
             }
 
-            const nearHome = maxDistSq < 18 && maxSpeedSq < 0.85;
-            if (nearHome || glyph.returnElapsed >= 1.35) {
-              glyph.solidOpacity = Math.min(1, glyph.solidOpacity + dt * 8.5);
-              for (let i = glyph.pStart; i < glyph.pEnd; i++) {
-                posX[i] = posX[i] + (targetX[i] - posX[i]) * Math.min(1, dt * 14);
-                posY[i] = posY[i] + (targetY[i] - posY[i]) * Math.min(1, dt * 14);
-                pAlpha[i] = 1 - glyph.solidOpacity;
-              }
-            }
-
-            if (glyph.solidOpacity >= 0.99 || glyph.returnElapsed >= 1.48) {
+            // Lock cleanly into crisp solid typography the instant particles reach home
+            const nearHome = maxDistSq < 10 && maxSpeedSq < 0.72;
+            if (nearHome || glyph.returnElapsed >= returnDeadline) {
               glyph.broken = false;
               glyph.returning = false;
               glyph.returnElapsed = 0;
@@ -1141,8 +1403,32 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
           }
         }
 
+        const wasWordBroken = word.hasBroken;
         word.hasBroken = wordHasAnyBroken;
-        setDomWordMasked(word, wordHasAnyBroken || (word.isRotating && wordMorphState !== "idle"));
+        const shouldMaskDom =
+          wordHasAnyBroken || (word.isRotating && wordMorphState !== "idle");
+
+        // Seamless atomic handoff: unmask solid HTML first, keeping sprite overlay for 1 frame before clearing
+        setDomWordMasked(word, shouldMaskDom);
+        if (wasWordBroken && !shouldMaskDom) {
+          word.commitClearFrames = 1;
+          anyActiveAnimation = true;
+        }
+      }
+
+      if (shakePhase === "returning") {
+        let anyWordBroken = false;
+        for (let wIdx = 0; wIdx < words.length; wIdx++) {
+          if (words[wIdx].hasBroken) {
+            anyWordBroken = true;
+            break;
+          }
+        }
+        if (!anyWordBroken) {
+          shakePhase = "idle";
+          targetShakeIntensity = 0;
+          smoothedShakeIntensity = 0;
+        }
       }
 
       // Sync pointer trail point for next frame
@@ -1229,6 +1515,8 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
             pAlpha[idx] = 0;
           }
           setDomWordMasked(rotWord, false);
+          rotWord.commitClearFrames = 1;
+          anyActiveAnimation = true;
           scheduleWordHoldTimer();
         }
       }
@@ -1240,13 +1528,18 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
       for (let wIdx = 0; wIdx < words.length; wIdx++) {
         const word = words[wIdx];
         const isMorphingRot = word.isRotating && wordMorphState !== "idle";
-        if (!word.hasBroken && !isMorphingRot) continue;
+        const isCommittingClear = word.commitClearFrames > 0;
+        if (!word.hasBroken && !isMorphingRot && !isCommittingClear) continue;
 
-        // Draw crisp sprite slices for all intact / semi-reconstructed letters of this active word
+        if (isCommittingClear) {
+          word.commitClearFrames -= 1;
+        }
+
+        // Draw crisp sprite slices for all intact glyphs (and full word on commit handoff frame)
         if (!isMorphingRot && word.sprite.width > 0) {
           for (let g = 0; g < word.glyphs.length; g++) {
             const gl = word.glyphs[g];
-            if (gl.solidOpacity <= 0.02) continue;
+            if (!isCommittingClear && gl.solidOpacity <= 0.02) continue;
 
             const sliceLeftCss = Math.max(word.spriteLeft, gl.box.cutLeft);
             const sliceRightCss = Math.min(
@@ -1256,9 +1549,19 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
             const sliceW = sliceRightCss - sliceLeftCss;
             if (sliceW <= 0.2) continue;
 
-            const sx = (sliceLeftCss - word.spriteLeft) * scene.dpr;
-            const sw = sliceW * scene.dpr;
-            ctx.globalAlpha = gl.solidOpacity;
+            const sx = clamp(
+              Math.floor((sliceLeftCss - word.spriteLeft) * scene.dpr),
+              0,
+              Math.max(0, word.sprite.width - 1)
+            );
+            const sw = clamp(
+              Math.ceil(sliceW * scene.dpr),
+              0,
+              word.sprite.width - sx
+            );
+            if (sw <= 0) continue;
+
+            ctx.globalAlpha = isCommittingClear ? 1 : gl.solidOpacity;
             ctx.drawImage(
               word.sprite,
               sx,
@@ -1273,12 +1576,28 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
           }
         }
 
-        // Draw active particles only for broken letters or active word morph
+        // Batched crisp circular particle rendering for active broken words/morph
         ctx.fillStyle = word.color;
         if (isMorphingRot) {
-          for (let i = word.pStart; i < word.pEnd; i++) {
+          const rotStart = word.pStart;
+          const rotEnd = word.pEnd;
+          ctx.beginPath();
+          let hasSolidBatch = false;
+          for (let i = rotStart; i < rotEnd; i++) {
             const alpha = pAlpha[i];
-            if (alpha <= 0.01) continue;
+            if (alpha < 0.95) continue;
+            const r = pBaseSize[i] * 0.56;
+            ctx.moveTo(posX[i] + r, posY[i]);
+            ctx.arc(posX[i], posY[i], r, 0, Math.PI * 2);
+            hasSolidBatch = true;
+          }
+          if (hasSolidBatch) {
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          }
+          for (let i = rotStart; i < rotEnd; i++) {
+            const alpha = pAlpha[i];
+            if (alpha <= 0.01 || alpha >= 0.95) continue;
             const r = pBaseSize[i] * 0.56;
             ctx.globalAlpha = alpha;
             ctx.beginPath();
@@ -1286,18 +1605,38 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
             ctx.fill();
           }
         } else {
+          ctx.beginPath();
+          let hasFullAlphaGlyph = false;
           for (let g = 0; g < word.glyphs.length; g++) {
             const gl = word.glyphs[g];
-            if (!gl.broken) continue;
+            if (!gl.broken || gl.solidOpacity > 0.04) continue;
             for (let i = gl.pStart; i < gl.pEnd; i++) {
-              const alpha = pAlpha[i];
-              if (alpha <= 0.01) continue;
+              if (pAlpha[i] <= 0.01) continue;
               const r = pBaseSize[i] * 0.56;
-              ctx.globalAlpha = alpha;
-              ctx.beginPath();
+              ctx.moveTo(posX[i] + r, posY[i]);
               ctx.arc(posX[i], posY[i], r, 0, Math.PI * 2);
-              ctx.fill();
+              hasFullAlphaGlyph = true;
             }
+          }
+          if (hasFullAlphaGlyph) {
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          }
+
+          for (let g = 0; g < word.glyphs.length; g++) {
+            const gl = word.glyphs[g];
+            if (!gl.broken || gl.solidOpacity <= 0.04) continue;
+            const fadeAlpha = Math.max(0, 1 - gl.solidOpacity);
+            if (fadeAlpha <= 0.01) continue;
+            ctx.beginPath();
+            for (let i = gl.pStart; i < gl.pEnd; i++) {
+              if (pTargetAlpha[i] <= 0) continue;
+              const r = pBaseSize[i] * 0.56;
+              ctx.moveTo(posX[i] + r, posY[i]);
+              ctx.arc(posX[i], posY[i], r, 0, Math.PI * 2);
+            }
+            ctx.globalAlpha = fadeAlpha;
+            ctx.fill();
           }
         }
       }
@@ -1332,11 +1671,27 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
       );
       if (!built) return;
 
+      const domWordIdx = rotatingWords.indexOf(
+        (rotWordSpanEl.textContent || "").trim()
+      );
+      if (domWordIdx !== -1) {
+        currentWordIdx = domWordIdx;
+      }
+
       applyBuiltScene(built);
 
       startRotateCycleRef.current = () => {
         if (!disposed && heroReadyRef.current && wordMorphState === "idle") {
           scheduleWordHoldTimer();
+        }
+      };
+      shakeImpulseHandlerRef.current = (ax, ay, normalizedIntensity, isStill) => {
+        if (disposed || !scene || !heroReadyRef.current) return;
+        if (!isStill) {
+          lastHighMotionMs = performance.now();
+        }
+        if (normalizedIntensity > 0) {
+          triggerHeadlineShakeScatter(ax, ay, normalizedIntensity);
         }
       };
       if (heroReadyRef.current) {
@@ -1374,6 +1729,9 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
         window.cancelAnimationFrame(rafId);
         rafId = null;
       }
+      shakePhase = "idle";
+      targetShakeIntensity = 0;
+      smoothedShakeIntensity = 0;
       pointerActive = false;
       hasPrevPointer = false;
       prevPointerX = -9999;
@@ -1385,6 +1743,7 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
 
       for (let w = 0; w < words.length; w++) {
         words[w].hasBroken = false;
+        words[w].commitClearFrames = 0;
         for (let g = 0; g < words[w].glyphs.length; g++) {
           const gl = words[w].glyphs[g];
           gl.broken = false;
@@ -1457,7 +1816,14 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
             rotatingWordColor
           );
           if (built) {
-            applyBuiltScene(built);
+            const domWordIdx = rotatingWords.indexOf(
+        (rotWordSpanEl.textContent || "").trim()
+      );
+      if (domWordIdx !== -1) {
+        currentWordIdx = domWordIdx;
+      }
+
+      applyBuiltScene(built);
             if (heroReadyRef.current) {
               scheduleWordHoldTimer();
             }
@@ -1497,6 +1863,7 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
     return () => {
       disposed = true;
       startRotateCycleRef.current = null;
+      shakeImpulseHandlerRef.current = null;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (wordHoldTimer) clearTimeout(wordHoldTimer);
       if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
@@ -1527,6 +1894,171 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
       startRotateCycleRef.current?.();
     }
   }, [active, heroReady]);
+
+  // Mobile DeviceMotion shake detection (active strictly on shake-capable touch devices)
+  React.useEffect(() => {
+    if (!active || !allowShakeScatter) return;
+    if (typeof window === "undefined" || typeof window.DeviceMotionEvent === "undefined") {
+      return;
+    }
+
+    let gravInitialized = false;
+    let gravX = 0;
+    let gravY = 0;
+    let gravZ = 9.81;
+
+    let filteredMag = 0;
+    let peakCount = 0;
+    let firstPeakMs = 0;
+    let lastPeakMs = 0;
+    let lastPeakDirX = 0;
+    let lastPeakDirY = 0;
+    let lastTriggerMs = 0;
+    const recentSamples: Array<{ t: number; mag: number }> = [];
+
+    const handleDeviceMotion = (event: DeviceMotionEvent) => {
+      if (document.hidden || !heroReadyRef.current) return;
+
+      let linX = 0;
+      let linY = 0;
+      let linZ = 0;
+
+      const accel = event.acceleration;
+      if (
+        accel &&
+        typeof accel.x === "number" &&
+        typeof accel.y === "number" &&
+        typeof accel.z === "number" &&
+        Number.isFinite(accel.x) &&
+        Number.isFinite(accel.y) &&
+        Number.isFinite(accel.z)
+      ) {
+        linX = accel.x;
+        linY = accel.y;
+        linZ = accel.z;
+      } else {
+        const accelG = event.accelerationIncludingGravity;
+        if (
+          !accelG ||
+          typeof accelG.x !== "number" ||
+          typeof accelG.y !== "number" ||
+          typeof accelG.z !== "number" ||
+          !Number.isFinite(accelG.x) ||
+          !Number.isFinite(accelG.y) ||
+          !Number.isFinite(accelG.z)
+        ) {
+          return;
+        }
+
+        if (!gravInitialized) {
+          gravX = accelG.x;
+          gravY = accelG.y;
+          gravZ = accelG.z;
+          gravInitialized = true;
+          return;
+        }
+
+        // Gentle low-pass gravity isolation preserves quick 2.5–7Hz wrist shake frequencies
+        gravX = 0.92 * gravX + 0.08 * accelG.x;
+        gravY = 0.92 * gravY + 0.08 * accelG.y;
+        gravZ = 0.92 * gravZ + 0.08 * accelG.z;
+        linX = accelG.x - gravX;
+        linY = accelG.y - gravY;
+        linZ = accelG.z - gravZ;
+      }
+
+      const rawMag = Math.sqrt(linX * linX + linY * linY + linZ * linZ);
+      // Deadzone stationary jitter while smoothly tracking gentle-to-strong wrist shakes
+      const cleanMag = rawMag < 0.55 ? 0 : rawMag;
+      filteredMag = filteredMag === 0 ? cleanMag : filteredMag * 0.35 + cleanMag * 0.65;
+      const effectiveMag = Math.max(filteredMag, cleanMag * 0.92);
+      const now = performance.now();
+
+      recentSamples.push({ t: now, mag: effectiveMag });
+      while (
+        recentSamples.length > 0 &&
+        now - recentSamples[0].t > HERO_SHAKE_CONFIG.intensityWindowMs
+      ) {
+        recentSamples.shift();
+      }
+
+      if (effectiveMag >= HERO_SHAKE_CONFIG.accelerationThreshold) {
+        const dtPeak = now - lastPeakMs;
+        const gapOk = dtPeak >= HERO_SHAKE_CONFIG.minPeakIntervalMs;
+        const reversed =
+          dtPeak >= 35 &&
+          (lastPeakDirX !== 0 || lastPeakDirY !== 0) &&
+          linX * lastPeakDirX + linY * lastPeakDirY < -0.1;
+
+        if (gapOk || reversed) {
+          if (now - firstPeakMs > HERO_SHAKE_CONFIG.patternWindowMs) {
+            peakCount = 1;
+            firstPeakMs = now;
+          } else {
+            peakCount += 1;
+          }
+          lastPeakMs = now;
+          lastPeakDirX = linX;
+          lastPeakDirY = linY;
+
+          // Compute rolling window peak + RMS blend so brief sensor spikes map accurately to real intensity
+          let windowPeak = effectiveMag;
+          let sumSq = 0;
+          for (let s = 0; s < recentSamples.length; s++) {
+            const sm = recentSamples[s].mag;
+            if (sm > windowPeak) windowPeak = sm;
+            sumSq += sm * sm;
+          }
+          const windowRms = Math.sqrt(sumSq / Math.max(1, recentSamples.length));
+          const blendedAccel = windowPeak * 0.65 + windowRms * 0.55;
+
+          const intentionalPattern =
+            peakCount >= HERO_SHAKE_CONFIG.requiredPeaks ||
+            blendedAccel >= HERO_SHAKE_CONFIG.singleImpulseThreshold;
+
+          if (
+            intentionalPattern &&
+            now - lastTriggerMs >= HERO_SHAKE_CONFIG.cooldownMs
+          ) {
+            lastTriggerMs = now;
+            peakCount = 0;
+
+            const span = Math.max(
+              1,
+              HERO_SHAKE_CONFIG.maxAccelerationReference -
+                HERO_SHAKE_CONFIG.accelerationThreshold
+            );
+            const rawNorm = clamp(
+              (blendedAccel - HERO_SHAKE_CONFIG.accelerationThreshold) / span,
+              0,
+              1
+            );
+            const normalizedIntensity = clamp(
+              0.12 + Math.pow(rawNorm, 0.78) * 0.88,
+              0.12,
+              1.0
+            );
+
+            shakeImpulseHandlerRef.current?.(
+              linX,
+              linY,
+              normalizedIntensity,
+              false
+            );
+            return;
+          }
+        }
+        shakeImpulseHandlerRef.current?.(linX, linY, 0, false);
+      } else if (effectiveMag >= HERO_SHAKE_CONFIG.stillThreshold) {
+        shakeImpulseHandlerRef.current?.(linX, linY, 0, false);
+      }
+    };
+
+    window.addEventListener("devicemotion", handleDeviceMotion, { passive: true });
+    return () => {
+      window.removeEventListener("devicemotion", handleDeviceMotion);
+    };
+  }, [active, allowShakeScatter]);
 
   if (!active) return null;
 

@@ -3,7 +3,7 @@
 import { z } from "zod";
 
 const FALLBACK_CONTACT_EMAIL =
-  process.env.CONTACT_NOTIFICATION_EMAIL?.trim() || "contact@triadsfuture.com";
+  process.env.CONTACT_NOTIFICATION_EMAIL?.trim() || "info@triadsfuture.com";
 
 const newsletterEmailSchema = z
   .string()

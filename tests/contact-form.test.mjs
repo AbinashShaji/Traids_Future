@@ -81,7 +81,7 @@ test("query-parameter prefill: correctly populates initial consultation interest
 });
 
 test("mailto URI builder: formats transparent inquiry mailto correctly without fake submission", () => {
-  const targetEmail = "contact@triadsfuture.com";
+  const targetEmail = "info@triadsfuture.com";
   const data = {
     name: "Jane Smith",
     phone: "555-123-4567",
@@ -100,7 +100,7 @@ test("mailto URI builder: formats transparent inquiry mailto correctly without f
   );
   const mailtoUri = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
 
-  assert.ok(mailtoUri.startsWith("mailto:contact@triadsfuture.com?subject="));
+  assert.ok(mailtoUri.startsWith("mailto:info@triadsfuture.com?subject="));
   assert.ok(mailtoUri.includes(encodeURIComponent("Strategy Consultation Request — Jane Smith")));
   assert.ok(mailtoUri.includes(encodeURIComponent("Smith & Co")));
 });

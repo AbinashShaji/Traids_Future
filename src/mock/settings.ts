@@ -14,9 +14,10 @@ export const settings = {
   description:
     "A digital marketing and creative agency helping businesses grow through strategy, content, branding, web development and smart automation.",
   location: "Thiruvananthapuram, Kerala, India",
-  email: "contact@triadsfuture.com",
-  phone: "", // To be confirmed with client before public release
-  whatsapp: "", // To be confirmed with client before public release
+  email: "info@triadsfuture.com",
+  phone: "91886 10273",
+  phoneHref: "tel:+919188610273",
+  whatsapp: "919188610273",
   whatsappPrefilledMessage: "Hi Triads Future, I'm interested in your services. I'd like to discuss how you can help my business.",
   businessHours: "Monday – Friday, 9:00 AM – 6:00 PM IST",
   socials: {

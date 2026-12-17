@@ -10,7 +10,9 @@
 import * as React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Check, Quote } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, Check, Quote } from "lucide-react";
 import { GlobalLayout } from "../../../components/global-layout";
 import { Container } from "../../../components/container";
 import { ButtonLink } from "../../../components/button-link";
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
     };
   }
   return {
-    title: `${project.title} — Triads Future`,
+    title: `${project.clientName} — ${project.serviceCategory || project.industry} | Triads Future`,
     description: project.summary,
   };
 }
@@ -68,12 +70,14 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         <Container size="default" className="relative z-10 px-4 sm:px-6 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-8 flex flex-col gap-6">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48]">
-                  {project.clientName}
+                  {project.serviceCategory || project.industry}
                 </span>
                 <span className="w-1 h-1 rounded-full bg-[#d4d4d8]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a]">{project.industry}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a]">
+                  {project.clientName}
+                </span>
               </div>
 
               <WordReveal
@@ -103,25 +107,27 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </Container>
       </section>
 
-      {/* 2. RESULTS METRICS BANNER (Clean Light Contrast Band) */}
-      <section className="py-16 md:py-20 bg-[#fafafa] border-b border-[#e4e4e7]">
-        <Container size="default">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-            {((project.results as {metric: string, value: string}[]) || []).map((result, idx) => (
-              <Reveal key={idx} variant="fadeUp" delay={idx + 1}>
-                <div className="flex flex-col gap-1 border-l-2 border-[#e11d48] pl-4">
-                  <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0a0a0a] tracking-tight">
-                    {result.value}
-                  </span>
-                  <span className="text-xs font-semibold tracking-wider text-[#71717a] uppercase mt-1">
-                    {result.metric}
-                  </span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {/* 2. RESULTS METRICS BANNER (Rendered only when verified results exist) */}
+      {Array.isArray(project.results) && project.results.length > 0 && (
+        <section className="py-16 md:py-20 bg-[#fafafa] border-b border-[#e4e4e7]">
+          <Container size="default">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+              {project.results.map((result, idx) => (
+                <Reveal key={idx} variant="fadeUp" delay={idx + 1}>
+                  <div className="flex flex-col gap-1 border-l-2 border-[#e11d48] pl-4">
+                    <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0a0a0a] tracking-tight">
+                      {result.value}
+                    </span>
+                    <span className="text-xs font-semibold tracking-wider text-[#71717a] uppercase mt-1">
+                      {result.metric}
+                    </span>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* 3. CASE STUDY NARRATIVE (Clean 12-Col Split) */}
       <section className="py-20 md:py-32 bg-white border-b border-[#e4e4e7]">
@@ -130,6 +136,18 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             {/* Sidebar Context */}
             <Reveal variant="slideLeft" className="lg:col-span-4 flex flex-col gap-8 lg:sticky lg:top-28">
               <div className="border-b border-[#e4e4e7] pb-6">
+                {project.brandLogo && (
+                  <div className="mb-5 p-4 bg-[#fafafa] border border-[#e4e4e7] inline-flex items-center justify-center">
+                    <Image
+                      src={project.brandLogo}
+                      alt={`${project.clientName} logo`}
+                      width={180}
+                      height={72}
+                      unoptimized
+                      className="max-h-12 w-auto object-contain"
+                    />
+                  </div>
+                )}
                 <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider block mb-1">
                   Client
                 </span>
@@ -137,13 +155,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   {project.clientName}
                 </p>
                 <p className="text-sm text-[#71717a] mt-1">
-                  Sector: {project.industry}
+                  Service: {project.serviceCategory || project.industry}
                 </p>
               </div>
 
               <div>
                 <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider block mb-3">
-                  Scope & Solutions
+                  Focus Areas
                 </span>
                 <ul className="space-y-2.5">
                   {project.tags.map((tag, idx) => (
@@ -154,20 +172,94 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   ))}
                 </ul>
               </div>
+
+              {project.relatedSolutionId && (
+                <div className="border-t border-[#e4e4e7] pt-6">
+                  <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider block mb-2">
+                    Related Service
+                  </span>
+                  <Link
+                    href={`/solutions#${project.relatedSolutionId}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0a0a0a] hover:text-[#e11d48] transition-colors"
+                  >
+                    <span>Explore {project.serviceCategory || project.industry}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              )}
             </Reveal>
 
             {/* Narrative Editorial Sections */}
             <Reveal variant="slideRight" delay={1} className="lg:col-span-8 divide-y divide-[#e4e4e7]">
-              {((project.narrativeSections as {title: string, body: string}[]) || []).map((sec, idx) => (
-                <div key={idx} className="py-10 first:pt-0 last:pb-0 flex flex-col gap-4">
-                  <h2 className="text-2xl md:text-3xl font-bold text-[#0a0a0a]">
-                    {sec.title}
-                  </h2>
-                  <p className="text-base md:text-lg text-[#71717a] leading-relaxed whitespace-pre-line font-normal">
-                    {sec.body}
-                  </p>
-                </div>
-              ))}
+              {project.overview && Array.isArray(project.challenges) && project.challenges.length > 0 && Array.isArray(project.deliverables) && project.deliverables.length > 0 ? (
+                <>
+                  <div className="py-10 first:pt-0 flex flex-col gap-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#0a0a0a]">
+                      Client Overview
+                    </h2>
+                    <p className="text-base md:text-lg text-[#52525b] leading-relaxed font-normal">
+                      {project.overview}
+                    </p>
+                  </div>
+
+                  <div className="py-10 flex flex-col gap-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#0a0a0a]">
+                      Key Challenges
+                    </h2>
+                    <ul className="space-y-3">
+                      {project.challenges.map((challenge, idx) => (
+                        <li key={idx} className="flex items-start gap-3 text-base md:text-lg text-[#52525b] leading-relaxed">
+                          <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#e11d48] shrink-0" />
+                          <span>{challenge}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="py-10 flex flex-col gap-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#0a0a0a]">
+                      Our Approach
+                    </h2>
+                    <p className="text-base md:text-lg text-[#52525b] leading-relaxed font-normal">
+                      {project.strategy}
+                    </p>
+                  </div>
+
+                  <div className="py-10 flex flex-col gap-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#0a0a0a]">
+                      What Triads Future Delivered
+                    </h2>
+                    <ul className="space-y-3">
+                      {project.deliverables.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-3 text-base md:text-lg text-[#52525b] leading-relaxed">
+                          <Check className="w-4 h-4 text-[#e11d48] mt-1.5 shrink-0 stroke-[2.5]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="py-10 last:pb-0 flex flex-col gap-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#0a0a0a]">
+                      Outcome
+                    </h2>
+                    <p className="text-base md:text-lg text-[#52525b] leading-relaxed font-normal">
+                      {project.outcome}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                ((project.narrativeSections as {title: string, body: string}[]) || []).map((sec, idx) => (
+                  <div key={idx} className="py-10 first:pt-0 last:pb-0 flex flex-col gap-4">
+                    <h2 className="text-2xl md:text-3xl font-bold text-[#0a0a0a]">
+                      {sec.title}
+                    </h2>
+                    <p className="text-base md:text-lg text-[#71717a] leading-relaxed whitespace-pre-line font-normal">
+                      {sec.body}
+                    </p>
+                  </div>
+                ))
+              )}
             </Reveal>
           </div>
         </Container>
@@ -251,13 +343,18 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               Start A Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
-              Ready to move your brand forward?
+              Have a similar challenge? Let&apos;s talk.
             </h2>
             <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
               Tell us about your business, what you want to improve, and what you&apos;re planning. We will help you explore the right next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-              <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
+              <ButtonLink
+                href={`/contact?interest=${encodeURIComponent(project.serviceCategory || project.industry)}`}
+                variant="primary"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
                 Let&apos;s Talk About Your Project
               </ButtonLink>
               <ButtonLink href="/work" variant="outline" size="lg" className="w-full sm:w-auto">

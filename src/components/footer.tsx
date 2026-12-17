@@ -135,6 +135,18 @@ export const Footer: React.FC = () => {
                   aria-hidden="true"
                 />
               </a>
+              {settings.phone && (
+                <a
+                  href={settings.phoneHref}
+                  className="group inline-flex items-center gap-2.5 text-sm sm:text-base font-medium tracking-tight text-[#d4d4d8] hover:text-[#e11d48] transition-colors fz-link-underline py-0.5"
+                >
+                  <span>{settings.phone}</span>
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#e11d48] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
             </div>
           </div>
 

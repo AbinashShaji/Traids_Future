@@ -15,7 +15,7 @@ import { ArrowRight } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { ButtonLink } from "../../components/button-link";
-import { ImageWrapper } from "../../components/image-wrapper";
+import { ProjectVisual } from "../../components/project-visual";
 import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
@@ -66,7 +66,7 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
 
           <HeroSupport delayMs={540} className="w-full">
             <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
-              Explore selected work that shows how strategy, creativity and execution come together. Each project explains the challenge, the approach and the work delivered.
+              Every business has a different challenge. We bring strategy, creativity and technology together to build solutions that move brands forward.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
@@ -134,7 +134,7 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
               items={industries}
               selected={selectedIndustry}
               onSelect={setSelectedIndustry}
-              allLabel="All Industries"
+              allLabel="All Services"
             />
           </Reveal>
 
@@ -151,14 +151,11 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
                 >
                   {/* Image Frame (16/10) */}
                   <div className={`lg:col-span-6 relative aspect-[16/10] w-full overflow-hidden border border-[#e4e4e7] bg-[#fafafa] ${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                    <Link href={`/work/${project.slug}`}>
-                      <ImageWrapper
-                        src={project.coverImage || ""}
-                        alt={project.title}
-                        fill
+                    <Link href={`/work/${project.slug}`} className="block w-full h-full">
+                      <ProjectVisual
+                        project={project}
+                        index={index}
                         sizes="(max-width: 1024px) 100vw, 50vw"
-                        containerClassName="w-full h-full border-none rounded-none"
-                        className="object-cover hover:scale-105 transition-transform duration-500"
                       />
                     </Link>
                   </div>
@@ -181,15 +178,30 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
                       {project.summary}
                     </p>
 
-                    {/* Results Grid */}
-                    <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#e4e4e7]">
-                      {((Array.isArray(project.results) ? project.results : []) as {metric: string, value: string}[]).map((res, rIdx) => (
-                        <div key={rIdx} className="flex flex-col">
-                          <span className="text-2xl md:text-3xl font-bold text-[#0a0a0a] tracking-tight">{res.value}</span>
-                          <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a] mt-0.5">{res.metric}</span>
-                        </div>
-                      ))}
-                    </div>
+                    {/* Verified Results or Key Deliverables Preview */}
+                    {Array.isArray(project.results) && project.results.length > 0 ? (
+                      <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#e4e4e7]">
+                        {project.results.map((res, rIdx) => (
+                          <div key={rIdx} className="flex flex-col">
+                            <span className="text-2xl md:text-3xl font-bold text-[#0a0a0a] tracking-tight">{res.value}</span>
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a] mt-0.5">{res.metric}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : project.deliverables && project.deliverables.length > 0 ? (
+                      <div className="py-4 border-y border-[#e4e4e7]">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#71717a] block mb-2">
+                          Key Deliverables
+                        </span>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                          {project.deliverables.slice(0, 2).map((item, dIdx) => (
+                            <li key={dIdx} className="text-xs sm:text-sm font-medium text-[#0a0a0a] leading-snug">
+                              • {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
 
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag, tIdx) => (
@@ -201,7 +213,7 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
 
                     <div className="pt-2">
                       <ButtonLink href={`/work/${project.slug}`} variant="primary" size="md">
-                        Read Project Story <ArrowRight className="w-4 h-4 ml-1.5" />
+                        View Case Study <ArrowRight className="w-4 h-4 ml-1.5" />
                       </ButtonLink>
                     </div>
                   </div>

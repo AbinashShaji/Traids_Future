@@ -252,8 +252,16 @@ export const FloatingContactOrb: React.FC = () => {
   // Safe Phone link using real configured settings
   const phoneTarget = React.useMemo(() => {
     const rawPhone = (settings as Record<string, unknown>).phone as string | undefined;
+    const rawPhoneHref = (settings as Record<string, unknown>).phoneHref as string | undefined;
     if (rawPhone && rawPhone.trim().length > 0) {
-      return { href: `tel:${rawPhone.replace(/\s+/g, "")}`, isTel: true, label: rawPhone };
+      const digits = rawPhone.replace(/[^0-9]/g, "");
+      const fallbackHref =
+        digits.length === 10 ? `tel:+91${digits}` : `tel:${rawPhone.replace(/\s+/g, "")}`;
+      return {
+        href: rawPhoneHref && rawPhoneHref.trim().length > 0 ? rawPhoneHref : fallbackHref,
+        isTel: true,
+        label: rawPhone,
+      };
     }
     return { href: "/contact", isTel: false, label: "Schedule Consultation" };
   }, []);

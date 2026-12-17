@@ -69,9 +69,9 @@ export function ProjectForm({
           {/* Narrative Section */}
           <div className="bg-white border border-gray-200 p-6 sm:p-8 rounded-xl shadow-sm space-y-6">
             <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-100 pb-4">Case Study Narrative</h2>
-            <FormTextarea label="The Challenge" name="challenge" defaultValue={initialData?.narrativeSections?.find((s) => s.title === "The Challenge")?.body} rows={5} />
-            <FormTextarea label="The Strategy" name="strategy" defaultValue={initialData?.narrativeSections?.find((s) => s.title === "The Strategy")?.body} rows={5} />
-            <FormTextarea label="The Technical Solution" name="solution" defaultValue={initialData?.narrativeSections?.find((s) => s.title === "The Technical Solution")?.body} rows={5} />
+            <FormTextarea label="The Challenge" name="challenge" defaultValue={initialData?.challenge || initialData?.narrativeSections?.find((s) => s.title === "The Challenge")?.body} rows={5} />
+            <FormTextarea label="The Strategy" name="strategy" defaultValue={initialData?.strategy || initialData?.narrativeSections?.find((s) => s.title === "The Strategy")?.body} rows={5} />
+            <FormTextarea label="The Technical Solution" name="solution" defaultValue={initialData?.solution || initialData?.narrativeSections?.find((s) => s.title === "The Technical Solution")?.body} rows={5} />
           </div>
 
           {/* Results Section */}

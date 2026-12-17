@@ -32,6 +32,7 @@ import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading"
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { solutions } from "../../mock/solutions";
+import { projects } from "../../mock/projects";
 
 export const metadata: Metadata = {
   title: "Services — Triads Future | Digital Marketing & Creative Agency",
@@ -95,6 +96,7 @@ export default function SolutionsPage() {
           <div className="divide-y divide-[#e4e4e7] border-t border-b border-[#e4e4e7]">
             {solutions.map((sol, index) => {
               const Icon = serviceIcons[index % serviceIcons.length];
+              const relatedProject = projects.find((p) => p.relatedSolutionId === sol.id);
               return (
                 <Reveal 
                   key={sol.id} 
@@ -178,10 +180,15 @@ export default function SolutionsPage() {
 
                       <div className="pt-2">
                         <Link 
-                          href="/work" 
+                          href={relatedProject ? `/work/${relatedProject.slug}` : "/work"} 
                           className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 fz-link-underline"
                         >
-                          <span>See our work in action</span> <ArrowRight className="w-3.5 h-3.5" />
+                          <span>
+                            {relatedProject
+                              ? `See case study: ${relatedProject.clientName}`
+                              : "See our work in action"}
+                          </span>{" "}
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>

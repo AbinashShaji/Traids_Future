@@ -59,10 +59,40 @@ export const HeroSection: React.FC = () => {
   const isHoldingRef = React.useRef(true);
 
   const [displayedWord, setDisplayedWord] = React.useState(ROTATING_WORDS[0]);
-  const [particleSupported, setParticleSupported] = React.useState(false);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
   const [allowCursorRepel, setAllowCursorRepel] = React.useState(false);
+  const [shakeContextEligible, setShakeContextEligible] = React.useState(false);
+  const [needsIosPrompt, setNeedsIosPrompt] = React.useState(false);
+  const [iosPermissionDecision, setIosPermissionDecision] = React.useState<
+    "pending" | "granted" | "denied"
+  >("pending");
 
-  const particleActive = particleSupported;
+  const allowShakeScatter =
+    shakeContextEligible &&
+    (!needsIosPrompt || iosPermissionDecision === "granted");
+  const particleActive = !reducedMotion && (allowCursorRepel || allowShakeScatter);
+  const showShakeEnableControl =
+    shakeContextEligible && needsIosPrompt && iosPermissionDecision === "pending";
+
+  const handleEnableShake = React.useCallback(async () => {
+    if (typeof window === "undefined") return;
+    type DeviceMotionPermissionConstructor = typeof DeviceMotionEvent & {
+      requestPermission?: () => Promise<"granted" | "denied">;
+    };
+    const dm = window.DeviceMotionEvent as
+      | DeviceMotionPermissionConstructor
+      | undefined;
+    if (!dm || typeof dm.requestPermission !== "function") {
+      setIosPermissionDecision("granted");
+      return;
+    }
+    try {
+      const result = await dm.requestPermission();
+      setIosPermissionDecision(result === "granted" ? "granted" : "denied");
+    } catch {
+      setIosPermissionDecision("denied");
+    }
+  }, []);
 
   const handleParticleWordChange = React.useCallback((nextWord: string) => {
     const idx = ROTATING_WORDS.indexOf(nextWord);
@@ -73,6 +103,10 @@ export const HeroSection: React.FC = () => {
   React.useEffect(() => {
     if (typeof window === "undefined") return;
 
+    type DeviceMotionPermissionConstructor = typeof DeviceMotionEvent & {
+      requestPermission?: () => Promise<"granted" | "denied">;
+    };
+
     const reducedMotionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
@@ -81,10 +115,23 @@ export const HeroSection: React.FC = () => {
     );
 
     const evaluateCapabilities = () => {
-      const desktopOrTablet = window.innerWidth >= 768;
       const reduced = reducedMotionQuery.matches;
-      setParticleSupported(desktopOrTablet && !reduced);
-      setAllowCursorRepel(finePointerQuery.matches && !reduced);
+      const desktopOrTablet = window.innerWidth >= 768;
+      const finePointer = finePointerQuery.matches;
+      const mobileOrTouch = window.innerWidth < 768 || !finePointer;
+      const hasDeviceMotion =
+        typeof window.DeviceMotionEvent !== "undefined" &&
+        window.isSecureContext;
+      const dmCtor = hasDeviceMotion
+        ? (window.DeviceMotionEvent as DeviceMotionPermissionConstructor)
+        : undefined;
+      const requiresIosPermission =
+        typeof dmCtor?.requestPermission === "function";
+
+      setReducedMotion(reduced);
+      setAllowCursorRepel(desktopOrTablet && finePointer && !reduced);
+      setShakeContextEligible(mobileOrTouch && !reduced && hasDeviceMotion);
+      setNeedsIosPrompt(requiresIosPermission);
     };
 
     const rafId = window.requestAnimationFrame(evaluateCapabilities);
@@ -379,6 +426,7 @@ export const HeroSection: React.FC = () => {
             active={particleActive}
             heroReady={heroReady}
             allowCursorRepel={allowCursorRepel}
+            allowShakeScatter={allowShakeScatter}
             sectionRef={containerRef}
             headlineRef={headlineRef}
             staticTokenRefs={staticTokenRefs}
@@ -481,6 +529,16 @@ export const HeroSection: React.FC = () => {
             </Link>
           </div>
         </div>
+
+        {showShakeEnableControl && (
+          <button
+            type="button"
+            onClick={handleEnableShake}
+            className="tf-hero-stage-item mt-5 text-[11px] font-medium tracking-wide text-[#71717a] hover:text-[#0a0a0a] underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            Enable shake interaction
+          </button>
+        )}
       </Container>
     </section>
   );

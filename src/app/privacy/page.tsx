@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
+import { settings } from "../../mock/settings";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Triads Future",
@@ -61,8 +62,8 @@ export default function PrivacyPage() {
               <h2 className="text-xl md:text-2xl font-bold text-[#0a0a0a]">5. Contact Us</h2>
               <p>
                 For privacy-related enquiries or data requests, contact us directly at{" "}
-                <a href="mailto:contact@triadsfuture.com" className="text-[#0a0a0a] font-medium underline hover:text-[#e11d48]">
-                  contact@triadsfuture.com
+                <a href={`mailto:${settings.email}`} className="text-[#0a0a0a] font-medium underline hover:text-[#e11d48]">
+                  {settings.email}
                 </a>.
               </p>
             </section>

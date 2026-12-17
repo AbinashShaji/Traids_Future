@@ -41,14 +41,44 @@ test("route inventory: all primary marketing and legal routes are defined and ac
   assert.ok(staticUrls.includes(`${baseUrl}/contact`));
 });
 
-test("dynamic projects: every project has valid slug, non-empty title, industry, and summary", () => {
-  assert.ok(projects.length >= 3, "Must have at least 3 featured case study projects");
+test("dynamic projects: all 8 client case studies exist with verified service categories and no fabricated testimonials", () => {
+  assert.equal(projects.length, 8, "Must have all 8 client case study projects from developer brief");
+  const expectedClients = [
+    "Ambience Interior Factory",
+    "Morespace Interior",
+    "Shaft Tech Repairs",
+    "NJ Neobles",
+    "NJ Fitness Fusion",
+    "Biki Spa LM Villa",
+    "Mughalgo",
+    "Zequa",
+  ];
+  assert.deepEqual(
+    projects.map((p) => p.clientName),
+    expectedClients
+  );
+
+  const slugs = new Set();
   for (const project of projects) {
     assert.ok(project.id, "Project missing id");
     assert.ok(project.slug && project.slug.length > 3, `Invalid slug for ${project.id}`);
+    assert.ok(!slugs.has(project.slug), `Duplicate slug: ${project.slug}`);
+    slugs.add(project.slug);
     assert.ok(project.title && project.title.length > 5, `Invalid title for ${project.id}`);
     assert.ok(project.summary && project.summary.length > 15, `Invalid summary for ${project.id}`);
+    assert.ok(project.serviceCategory, `Missing serviceCategory for ${project.id}`);
     assert.ok(project.industry, `Missing industry for ${project.id}`);
+    assert.ok(Array.isArray(project.challenges) && project.challenges.length >= 3, `Missing challenges for ${project.id}`);
+    assert.ok(Array.isArray(project.deliverables) && project.deliverables.length >= 3, `Missing deliverables for ${project.id}`);
+    assert.ok(project.outcome && project.outcome.length > 20, `Missing outcome for ${project.id}`);
+    assert.equal(project.testimonialId, undefined, `Must not attach unverified testimonial on ${project.id}`);
+    assert.deepEqual(project.results, [], `Must not invent numeric metrics on ${project.id}`);
+    if (project.brandLogo) {
+      assert.ok(
+        fs.existsSync(path.join(process.cwd(), "public", project.brandLogo)),
+        `Missing brandLogo file on disk for ${project.id}: ${project.brandLogo}`
+      );
+    }
   }
 });
 
@@ -115,7 +145,10 @@ test("solutions dataset: 9 approved services exist with business values and serv
 });
 
 test("settings dataset: business contact information and SEO fallback configuration exist", () => {
-  assert.equal(settings.email, "contact@triadsfuture.com");
+  assert.equal(settings.email, "info@triadsfuture.com");
+  assert.equal(settings.phone, "91886 10273");
+  assert.equal(settings.phoneHref, "tel:+919188610273");
+  assert.equal(settings.whatsapp, "919188610273");
   assert.equal(settings.siteName, "Triads Future");
   assert.ok(settings.description.length > 20);
 });

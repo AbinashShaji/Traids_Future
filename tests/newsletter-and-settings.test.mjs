@@ -26,16 +26,18 @@ test("newsletter subscription: reports disabled delivery honestly without faking
     const res = await subscribeToNewsletter("founder@example.com");
     assert.equal(res.ok, false);
     assert.equal(res.status, "unconfigured");
-    assert.ok(res.message.includes("contact@triadsfuture.com"));
+    assert.ok(res.message.includes("info@triadsfuture.com"));
   } finally {
     if (prevWebhook !== undefined) process.env.NEWSLETTER_WEBHOOK_URL = prevWebhook;
     if (prevFormspree !== undefined) process.env.FORMSPREE_ENDPOINT = prevFormspree;
   }
 });
 
-test("settings contact details: verified email exists and unverified social handles remain empty", () => {
-  assert.equal(settings.email, "contact@triadsfuture.com");
-  assert.equal(settings.whatsapp, "");
+test("settings contact details: official email, phone, and WhatsApp links match approved contact details while Instagram/X stay empty", () => {
+  assert.equal(settings.email, "info@triadsfuture.com");
+  assert.equal(settings.phone, "91886 10273");
+  assert.equal(settings.phoneHref, "tel:+919188610273");
+  assert.equal(settings.whatsapp, "919188610273");
   assert.equal(settings.socials.instagram, "");
   assert.equal(settings.socials.x, "");
   assert.equal(settings.socials.whatsapp, "");
@@ -44,7 +46,11 @@ test("settings contact details: verified email exists and unverified social hand
     ["Instagram", "X", "WhatsApp"]
   );
   for (const s of footerSocials) {
-    assert.equal(s.url, "", `Expected unverified ${s.label} URL to remain empty`);
+    if (s.id === "whatsapp") {
+      assert.ok(s.url.startsWith("https://wa.me/919188610273?text="));
+    } else {
+      assert.equal(s.url, "", `Expected unverified ${s.label} URL to remain empty`);
+    }
   }
 });
 

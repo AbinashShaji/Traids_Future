@@ -25,6 +25,7 @@ import {
 import { Container } from "../components/container";
 import { ButtonLink } from "../components/button-link";
 import { ImageWrapper } from "../components/image-wrapper";
+import { ProjectVisual } from "../components/project-visual";
 import { GlobalLayout } from "../components/global-layout";
 import { HeroSection } from "../components/hero-section";
 import {
@@ -693,13 +694,10 @@ export default function HomePageContent(props: HomePageContentProps) {
                           data-tf-work-parallax="true"
                           className="relative -top-[8%] w-full h-[116%]"
                         >
-                          <ImageWrapper
-                            src={project.coverImage || ""}
-                            alt={project.title}
-                            fill
+                          <ProjectVisual
+                            project={project}
+                            index={idx}
                             sizes="(max-width: 1024px) 100vw, 50vw"
-                            containerClassName="w-full h-full border-none rounded-none"
-                            className="object-cover hover:scale-105 transition-transform duration-500"
                           />
                         </div>
                       </div>
@@ -739,18 +737,12 @@ export default function HomePageContent(props: HomePageContentProps) {
                       {project.summary}
                     </p>
 
-                    <div
-                      data-tf-work-meta="true"
-                      className="grid grid-cols-2 gap-4 py-4 border-y border-[#e4e4e7]"
-                    >
-                      {(
-                        (Array.isArray(project.results) ? project.results : []) as {
-                          metric: string;
-                          value: string;
-                        }[]
-                      )
-                        .slice(0, 2)
-                        .map((res, rIdx) => (
+                    {Array.isArray(project.results) && project.results.length > 0 ? (
+                      <div
+                        data-tf-work-meta="true"
+                        className="grid grid-cols-2 gap-4 py-4 border-y border-[#e4e4e7]"
+                      >
+                        {project.results.slice(0, 2).map((res, rIdx) => (
                           <div key={rIdx} className="flex flex-col">
                             <span className="text-xl sm:text-2xl font-bold text-[#0a0a0a] tracking-tight">
                               {res.value}
@@ -760,11 +752,31 @@ export default function HomePageContent(props: HomePageContentProps) {
                             </span>
                           </div>
                         ))}
-                    </div>
+                      </div>
+                    ) : project.deliverables && project.deliverables.length > 0 ? (
+                      <div
+                        data-tf-work-meta="true"
+                        className="py-3.5 border-y border-[#e4e4e7]"
+                      >
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#71717a] block mb-2">
+                          Key Deliverables
+                        </span>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                          {project.deliverables.slice(0, 2).map((item, dIdx) => (
+                            <li
+                              key={dIdx}
+                              className="text-xs sm:text-sm font-medium text-[#0a0a0a] leading-snug"
+                            >
+                              • {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
 
                     <div data-tf-work-meta="true" className="pt-1 sm:pt-2">
                       <ButtonLink href={`/work/${project.slug}`} variant="primary" size="md">
-                        Read Project Story <ArrowRight className="w-4 h-4 ml-1.5" />
+                        View Case Study <ArrowRight className="w-4 h-4 ml-1.5" />
                       </ButtonLink>
                     </div>
                   </div>
