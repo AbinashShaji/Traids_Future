@@ -19,7 +19,7 @@ import * as React from "react";
 import Link from "next/link";
 import { MessageCircle, Mail, Phone, X, MessageSquare, ArrowUpRight } from "lucide-react";
 import { cn } from "../utils/cn";
-import { settings } from "../mock/settings";
+import { getWhatsAppUrl, settings } from "../mock/settings";
 import { usePreloader } from "../providers/preloader-context";
 
 const ORB_SIZE = 52; // 52px width and height
@@ -230,18 +230,7 @@ export const FloatingContactOrb: React.FC = () => {
   };
 
   // Safe WhatsApp link using real configured settings
-  const whatsappUrl = React.useMemo(() => {
-    const rawNumber = (settings as Record<string, unknown>).whatsapp as string | undefined;
-    const msg = encodeURIComponent(
-      settings.whatsappPrefilledMessage ||
-        "Hello Triads Future, I am interested in discussing your digital marketing and creative services."
-    );
-    if (rawNumber && rawNumber.trim().length > 0) {
-      const clean = rawNumber.replace(/[^0-9]/g, "");
-      return `https://wa.me/${clean}?text=${msg}`;
-    }
-    return `https://wa.me/?text=${msg}`;
-  }, []);
+  const whatsappUrl = React.useMemo(() => getWhatsAppUrl(), []);
 
   // Safe Email link using real configured settings
   const emailUrl = React.useMemo(() => {

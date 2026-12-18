@@ -18,11 +18,12 @@ export const settings = {
   phone: "91886 10273",
   phoneHref: "tel:+919188610273",
   whatsapp: "919188610273",
+  whatsappHref: "https://wa.me/919188610273",
   whatsappPrefilledMessage: "Hi Triads Future, I'm interested in your services. I'd like to discuss how you can help my business.",
   businessHours: "Monday – Friday, 9:00 AM – 6:00 PM IST",
   socials: {
-    instagram: "",
-    x: "",
+    instagram:
+      "https://www.instagram.com/triadsfuture?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==",
     whatsapp: "",
   },
   seo: {
@@ -47,14 +48,29 @@ export const settings = {
 };
 
 export interface FooterSocialEntry {
-  id: "instagram" | "x" | "whatsapp";
+  id: "instagram" | "whatsapp";
   label: string;
   /** Leave empty until the verified URL is approved. Empty entries render non-clickable. */
   url: string;
 }
 
 /**
- * Central configuration for Footer social channels (Instagram, X, WhatsApp).
+ * Builds the official Triads Future WhatsApp URL from the shared configuration,
+ * preserving URL-encoded message text when provided.
+ */
+export function getWhatsAppUrl(
+  message: string = settings.whatsappPrefilledMessage
+): string {
+  const cleanNumber = settings.whatsapp.replace(/[^0-9]/g, "");
+  const baseUrl = cleanNumber ? `https://wa.me/${cleanNumber}` : settings.whatsappHref;
+  const trimmedMessage = message.trim();
+  return trimmedMessage
+    ? `${baseUrl}?text=${encodeURIComponent(trimmedMessage)}`
+    : baseUrl;
+}
+
+/**
+ * Central configuration for Footer social channels (Instagram, WhatsApp).
  * Add verified live URLs here when available to activate clickable footer links automatically.
  */
 export const footerSocials: readonly FooterSocialEntry[] = [
@@ -64,15 +80,8 @@ export const footerSocials: readonly FooterSocialEntry[] = [
     url: settings.socials.instagram,
   },
   {
-    id: "x",
-    label: "X",
-    url: settings.socials.x,
-  },
-  {
     id: "whatsapp",
     label: "WhatsApp",
-    url: settings.socials.whatsapp || (settings.whatsapp.replace(/[^0-9]/g, "")
-      ? `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(settings.whatsappPrefilledMessage)}`
-      : ""),
+    url: settings.socials.whatsapp || (settings.whatsapp.replace(/[^0-9]/g, "") ? getWhatsAppUrl() : ""),
   },
 ];

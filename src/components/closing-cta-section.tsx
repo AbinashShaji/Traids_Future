@@ -7,6 +7,7 @@ import { MessageCircle } from "lucide-react";
 import { Container } from "./container";
 import { ButtonLink } from "./button-link";
 import { getButtonClassNames } from "./button-variants";
+import { getWhatsAppUrl } from "@/mock/settings";
 
 const CTA_HEADING_1 = "Ready to Make Your";
 const CTA_HEADING_2 = "Next Move?";
@@ -14,11 +15,11 @@ const CTA_BODY_COPY =
   "Share where your business stands today—we’ll map the right next steps.";
 
 interface ClosingCtaSectionProps {
-  whatsappUrl: string;
+  whatsappUrl?: string;
 }
 
 export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
-  whatsappUrl,
+  whatsappUrl = getWhatsAppUrl(),
 }) => {
   const sectionRef = React.useRef<HTMLElement>(null);
 

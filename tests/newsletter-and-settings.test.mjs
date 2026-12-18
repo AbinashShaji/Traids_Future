@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { subscribeToNewsletter } from "../src/actions/newsletter.ts";
-import { footerSocials, settings } from "../src/mock/settings.ts";
+import { footerSocials, getWhatsAppUrl, settings } from "../src/mock/settings.ts";
 
 test("newsletter subscription: rejects empty or invalid email addresses", async () => {
   const emptyRes = await subscribeToNewsletter("");
@@ -16,7 +16,7 @@ test("newsletter subscription: rejects empty or invalid email addresses", async 
   assert.equal(invalidRes.status, "error");
 });
 
-test("newsletter subscription: reports disabled delivery honestly without faking success when unconfigured", async () => {
+test("newsletter subscription: displays maintenance notice without faking success when unconfigured", async () => {
   const prevWebhook = process.env.NEWSLETTER_WEBHOOK_URL;
   const prevFormspree = process.env.FORMSPREE_ENDPOINT;
   delete process.env.NEWSLETTER_WEBHOOK_URL;
@@ -26,40 +26,62 @@ test("newsletter subscription: reports disabled delivery honestly without faking
     const res = await subscribeToNewsletter("founder@example.com");
     assert.equal(res.ok, false);
     assert.equal(res.status, "unconfigured");
-    assert.ok(res.message.includes("info@triadsfuture.com"));
+    assert.equal(
+      res.message,
+      "Newsletter subscription is currently undergoing maintenance. We'll be back soon!"
+    );
+
+    const formSrc = fs.readFileSync(
+      path.join(process.cwd(), "src/components/newsletter-subscribe-form.tsx"),
+      "utf8"
+    );
+    assert.ok(formSrc.includes("For more information or enquiries, contact us at:"));
+    assert.ok(formSrc.includes("href={`mailto:${settings.email}`}"));
+    assert.ok(!formSrc.includes("Article Updates Request"));
   } finally {
     if (prevWebhook !== undefined) process.env.NEWSLETTER_WEBHOOK_URL = prevWebhook;
     if (prevFormspree !== undefined) process.env.FORMSPREE_ENDPOINT = prevFormspree;
   }
 });
 
-test("settings contact details: official email, phone, and WhatsApp links match approved contact details while Instagram/X stay empty", () => {
+test("settings contact details: official email, phone, WhatsApp, and Instagram links match approved details", () => {
   assert.equal(settings.email, "info@triadsfuture.com");
   assert.equal(settings.phone, "91886 10273");
   assert.equal(settings.phoneHref, "tel:+919188610273");
   assert.equal(settings.whatsapp, "919188610273");
-  assert.equal(settings.socials.instagram, "");
-  assert.equal(settings.socials.x, "");
+  assert.equal(settings.whatsappHref, "https://wa.me/919188610273");
+  assert.equal(
+    getWhatsAppUrl(),
+    `https://wa.me/919188610273?text=${encodeURIComponent(settings.whatsappPrefilledMessage)}`
+  );
+  assert.equal(
+    settings.socials.instagram,
+    "https://www.instagram.com/triadsfuture?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+  );
   assert.equal(settings.socials.whatsapp, "");
   assert.deepEqual(
     footerSocials.map((s) => s.label),
-    ["Instagram", "X", "WhatsApp"]
+    ["Instagram", "WhatsApp"]
   );
   for (const s of footerSocials) {
     if (s.id === "whatsapp") {
       assert.ok(s.url.startsWith("https://wa.me/919188610273?text="));
-    } else {
-      assert.equal(s.url, "", `Expected unverified ${s.label} URL to remain empty`);
+    } else if (s.id === "instagram") {
+      assert.equal(
+        s.url,
+        "https://www.instagram.com/triadsfuture?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+      );
     }
   }
 });
 
-test("footer rules: removes LinkedIn completely and keeps only Instagram, X, WhatsApp, Email, and core nav", () => {
+test("footer rules: removes LinkedIn and X completely and keeps Instagram, WhatsApp, Email, and core nav", () => {
   const footerSrc = fs.readFileSync(
     path.join(process.cwd(), "src/components/footer.tsx"),
     "utf8"
   );
   assert.ok(!footerSrc.toLowerCase().includes("linkedin"));
+  assert.ok(!footerSrc.includes('case "x"'));
   assert.ok(footerSrc.includes("footerSocials"));
   assert.ok(footerSrc.includes("NewsletterSubscribeForm"));
   assert.ok(footerSrc.includes('href="/privacy"'));

@@ -205,15 +205,18 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
           <div className="min-w-0">
             <p>{feedback}</p>
             {status === "unconfigured" && (
-              <a
-                href={`mailto:${settings.email}?subject=${encodeURIComponent("Triads Future — Article Updates Request")}`}
-                className={cn(
-                  "inline-flex items-center gap-1 mt-1 font-mono font-bold uppercase tracking-[0.12em] underline underline-offset-4 hover:text-[#e11d48] transition-colors",
-                  isDark ? "text-white" : "text-[#0a0a0a]"
-                )}
-              >
-                Email {settings.email}
-              </a>
+              <p className="mt-1">
+                For more information or enquiries, contact us at:{" "}
+                <a
+                  href={`mailto:${settings.email}`}
+                  className={cn(
+                    "inline-block font-semibold underline underline-offset-4 hover:text-[#e11d48] transition-colors break-all",
+                    isDark ? "text-white" : "text-[#0a0a0a]"
+                  )}
+                >
+                  {settings.email}
+                </a>
+              </p>
             )}
           </div>
         </div>

@@ -2,9 +2,6 @@
 
 import { z } from "zod";
 
-const FALLBACK_CONTACT_EMAIL =
-  process.env.CONTACT_NOTIFICATION_EMAIL?.trim() || "info@triadsfuture.com";
-
 const newsletterEmailSchema = z
   .string()
   .trim()
@@ -79,6 +76,7 @@ export async function subscribeToNewsletter(
   return {
     ok: false,
     status: "unconfigured",
-    message: `Automated email notifications are currently disabled until a newsletter delivery service is configured. Reach out to ${FALLBACK_CONTACT_EMAIL} directly to request updates.`,
+    message:
+      "Newsletter subscription is currently undergoing maintenance. We'll be back soon!",
   };
 }

@@ -40,7 +40,7 @@ import { useHomepageMotion } from "../hooks/use-homepage-motion";
 import { cn } from "../utils/cn";
 import { type Project } from "@/mock/projects";
 import { type Article as BlogPost } from "@/mock/articles";
-import { settings } from "@/mock/settings";
+import { getWhatsAppUrl } from "@/mock/settings";
 
 interface HomePageContentProps {
   featuredProjects?: Project[];
@@ -50,9 +50,7 @@ interface HomePageContentProps {
 export default function HomePageContent(props: HomePageContentProps) {
   const projects = props.featuredProjects || [];
   const homeArticles = props.articles || [];
-  const whatsappUrl = settings.whatsapp
-    ? `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(settings.whatsappPrefilledMessage)}`
-    : `https://wa.me/?text=${encodeURIComponent(settings.whatsappPrefilledMessage)}`;
+  const whatsappUrl = getWhatsAppUrl();
 
   const sectionsRootRef = React.useRef<HTMLDivElement>(null);
   useSectionPolarityTransitions(sectionsRootRef);
