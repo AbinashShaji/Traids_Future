@@ -36,15 +36,15 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         className={cn(
           "card relative overflow-hidden rounded-3xl p-6 md:p-8",
-          // FinZave Architectural Base
-          "bg-white",
-          "border border-[#e4e4e7] shadow-sm",
+          // Pure Black Surface with Subtle Blue Border Depth
+          "bg-[#000000] text-white",
+          "border border-[#142B59]/55 shadow-[0_8px_30px_-10px_rgba(6,75,255,0.16)]",
           "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
           // Hover State
           hoverEffect && [
             "cursor-pointer group",
             "hover:-translate-y-1",
-            "hover:border-[#0a0a0a] hover:shadow-md",
+            "hover:border-[#1677FF]/70 hover:bg-[#064BFF]/[0.06] hover:shadow-[0_14px_36px_-8px_rgba(6,75,255,0.32)]",
           ],
           className
         )}

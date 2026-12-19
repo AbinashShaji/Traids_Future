@@ -60,21 +60,21 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full bg-[#060608] text-white border-t border-white/[0.08] overflow-hidden">
-      {/* Razor Crimson Horizon Trace */}
+    <footer className="relative w-full bg-[#000000] text-white border-t border-white/[0.08] overflow-hidden">
+      {/* Electric Blue Horizon Trace */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[82%] max-w-[880px] h-px bg-gradient-to-r from-transparent via-[#e11d48]/70 to-transparent"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[82%] max-w-[880px] h-px bg-gradient-to-r from-transparent via-[#1677FF]/80 to-transparent"
       />
 
-      {/* Organic Atmospheric Lighting (Zero Heavy Blur Filters) */}
+      {/* Organic Atmospheric Blue Lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage: [
-            "radial-gradient(ellipse 620px 340px at 85% 0%, rgba(225,29,72,0.095), transparent 72%)",
-            "radial-gradient(ellipse 520px 300px at 10% 100%, rgba(255,255,255,0.035), transparent 70%)",
+            "radial-gradient(ellipse 640px 340px at 85% 0%, rgba(6,75,255,0.14), transparent 72%)",
+            "radial-gradient(ellipse 520px 300px at 10% 100%, rgba(0,183,255,0.06), transparent 70%)",
           ].join(", "),
         }}
       />
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-6 flex flex-col justify-between gap-7">
             <div className="flex flex-col gap-3.5">
               <div className="inline-flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.22em] text-[#a1a1aa]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48]" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] shadow-[0_0_8px_rgba(0,183,255,0.85)]" aria-hidden="true" />
                 <span>Triads Future &middot; Studio</span>
               </div>
 
@@ -105,7 +105,7 @@ export const Footer: React.FC = () => {
                 <span className="text-white">impact</span>, drive{" "}
                 <span className="text-white">progress</span>, and build{" "}
                 <span className="text-white">lasting success</span>
-                <span className="text-[#e11d48]">.</span>
+                <span className="text-[#1677FF]">.</span>
               </h2>
             </div>
 
@@ -115,22 +115,22 @@ export const Footer: React.FC = () => {
               </span>
               <a
                 href={`mailto:${settings.email}`}
-                className="group inline-flex items-center gap-2.5 text-base sm:text-lg font-medium tracking-tight text-white hover:text-[#e11d48] transition-colors fz-link-underline py-0.5"
+                className="group inline-flex items-center gap-2.5 text-base sm:text-lg font-medium tracking-tight text-white hover:text-[#00B7FF] transition-colors fz-link-underline py-0.5"
               >
                 <span>{settings.email}</span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#e11d48] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 text-[#1677FF] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </a>
               {settings.phone && (
                 <a
                   href={settings.phoneHref}
-                  className="group inline-flex items-center gap-2.5 text-sm sm:text-base font-medium tracking-tight text-[#d4d4d8] hover:text-[#e11d48] transition-colors fz-link-underline py-0.5"
+                  className="group inline-flex items-center gap-2.5 text-sm sm:text-base font-medium tracking-tight text-[#d4d4d8] hover:text-[#00B7FF] transition-colors fz-link-underline py-0.5"
                 >
                   <span>{settings.phone}</span>
                   <ArrowUpRight
-                    className="w-3.5 h-3.5 text-[#e11d48] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="w-3.5 h-3.5 text-[#1677FF] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -180,7 +180,7 @@ export const Footer: React.FC = () => {
                         rel="noopener noreferrer"
                         aria-label={channel.label}
                         title={channel.label}
-                        className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-[#e4e4e7] hover:text-white hover:border-[#e11d48] hover:bg-[#e11d48]/15 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
+                        className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-[#e4e4e7] hover:text-white hover:border-[#1677FF] hover:bg-[#064BFF]/20 hover:shadow-[0_0_16px_-2px_rgba(6,75,255,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]"
                       >
                         <SocialChannelIcon id={channel.id} />
                       </a>
@@ -202,7 +202,7 @@ export const Footer: React.FC = () => {
             {/* Borderless Hairline Newsletter Dispatches */}
             <div className="flex flex-col gap-2 pt-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[10.5px] font-mono font-semibold uppercase tracking-[0.2em] text-[#e11d48]">
+                <span className="text-[10.5px] font-mono font-semibold uppercase tracking-[0.2em] text-[#1677FF]">
                   Article Updates
                 </span>
                 <span className="text-[11px] text-[#71717a]">

@@ -34,9 +34,9 @@ export const TriadMark: React.FC<TriadMarkProps> = ({
       aria-hidden="true"
       {...props}
     >
-      <span className="bg-[#0a0a0a] opacity-35" />
-      <span className="bg-[#0a0a0a] opacity-65" />
-      <span className="bg-[#0a0a0a] opacity-100" />
+      <span className="bg-white opacity-35" />
+      <span className="bg-white opacity-65" />
+      <span className="bg-[#1677FF] opacity-100" />
     </span>
   );
 };
@@ -62,7 +62,7 @@ export const TriadPanel: React.FC<{
   return (
     <div
       className={cn(
-        "fz-triad-panel relative border-t border-b border-[#e4e4e7] py-8 md:py-10 bg-transparent",
+        "fz-triad-panel relative border-t border-b border-white/[0.1] py-8 md:py-10 bg-transparent",
         className
       )}
     >
@@ -70,22 +70,22 @@ export const TriadPanel: React.FC<{
         {steps.map((step, idx) => (
           <div key={idx} className="flex items-center gap-5">
             <div
-              className="fz-triad-bar-track h-1.5 w-[22%] rounded-full bg-[#e4e4e7] overflow-hidden relative shrink-0"
+              className="fz-triad-bar-track h-1.5 w-[22%] rounded-full bg-white/[0.1] overflow-hidden relative shrink-0"
               aria-hidden="true"
             >
               <div
                 className={cn(
                   "h-full w-full rounded-full origin-left fz-triad-bar-fill",
                   `fz-triad-bar-fill-${idx}`,
-                  idx === 2 ? "bg-[#e11d48]" : cn("bg-[#0a0a0a]", opacities[idx])
+                  idx === 2 ? "bg-gradient-to-r from-[#064BFF] via-[#1677FF] to-[#00B7FF]" : cn("bg-white", opacities[idx])
                 )}
               />
             </div>
-            <div className="font-sans text-sm font-semibold text-[#0a0a0a]">
-              <span className={idx === 2 ? "text-[#e11d48] font-bold" : ""}>
+            <div className="font-sans text-sm font-semibold text-white">
+              <span className={idx === 2 ? "text-[#1677FF] font-bold" : ""}>
                 {step.title}
               </span>
-              <small className="block font-normal text-[#71717a] text-xs mt-0.5">
+              <small className="block font-normal text-[#a1a1aa] text-xs mt-0.5">
                 {step.subtitle}
               </small>
             </div>

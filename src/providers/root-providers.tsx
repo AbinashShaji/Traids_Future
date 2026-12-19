@@ -19,30 +19,37 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import { Toaster } from "sonner";
 import { ScrollObserver } from "../components/scroll-observer";
 import { PreloaderProvider } from "./preloader-context";
 import { CinematicPreloader } from "../components/cinematic-preloader";
+import { Navigation } from "../components/navigation";
 
 export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const pathname = usePathname();
+  const isCms = pathname?.startsWith("/dashboard");
+
   return (
     <PreloaderProvider>
       <CinematicPreloader />
       <ScrollObserver />
+      {!isCms && <Navigation />}
       {children}
       <Toaster
-        position="bottom-right"
-        toastOptions={{
-          style: {
-            background: "#ffffff",
-            color: "#0a0a0a",
-            border: "1px solid #e4e4e7",
-            borderRadius: "12px",
-            fontFamily: "var(--font-outfit), system-ui, sans-serif",
-            fontSize: "14px",
-          },
-        }}
-      />
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: "#000000",
+              color: "#ffffff",
+              border: "1px solid rgba(22, 119, 255, 0.35)",
+              boxShadow: "0 12px 36px -8px rgba(6, 75, 255, 0.32)",
+              borderRadius: "12px",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
+              fontSize: "14px",
+            },
+          }}
+        />
     </PreloaderProvider>
   );
 };

@@ -351,11 +351,11 @@ export const CinematicPreloader: React.FC = () => {
         isExpanding ? "pointer-events-none" : "pointer-events-auto"
       )}
     >
-      {/* Pure Black (#0A0A0A) Backdrop dissolving seamlessly alongside Stage 6 triangle zoom */}
+      {/* Pure Black (#000000) Backdrop dissolving seamlessly alongside Stage 6 triangle zoom */}
       <div
         ref={backdropRef}
         data-tf-preloader-backdrop="true"
-        className="fixed inset-0 bg-[#0a0a0a] pointer-events-none"
+        className="fixed inset-0 bg-[#000000] pointer-events-none"
       />
 
       {/* Single Persistent Composition: Retained Original White Triangle + Right Text Track */}

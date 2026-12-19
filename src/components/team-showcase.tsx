@@ -53,17 +53,21 @@ function ProfileCard({
   const showPhoto = Boolean(member.image) && !imageFailed;
 
   return (
-    <div className="w-full relative overflow-hidden border border-[#e4e4e7] bg-[#fafafa] flex flex-col justify-between p-6 sm:p-8 aspect-[4/5]">
-      <div className="flex items-center justify-between gap-2">
+    <div className="w-full relative overflow-hidden border border-[#142B59]/75 bg-[#000000] flex flex-col justify-between p-6 sm:p-8 aspect-[4/5] shadow-[0_12px_36px_-12px_rgba(6,75,255,0.25)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(6,75,255,0.16)_0%,rgba(0,183,255,0.04)_45%,transparent_72%)]"
+      />
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <TriadMark size="sm" />
-        <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[#71717a] text-right">
+        <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[#a1a1aa] text-right">
           {member.location || "Thiruvananthapuram, Kerala"}
         </span>
       </div>
 
-      <div className="flex flex-col items-center justify-center my-auto py-4 sm:py-6">
+      <div className="relative z-10 flex flex-col items-center justify-center my-auto py-4 sm:py-6">
         {showPhoto && member.image ? (
-          <div className="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full overflow-hidden border border-[#e4e4e7] bg-white mb-5 shrink-0">
+          <div className="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full overflow-hidden border border-[#1677FF]/45 bg-[#000000] mb-5 shrink-0 shadow-[0_0_24px_-6px_rgba(6,75,255,0.35)]">
             <Image
               src={member.image}
               alt={`${member.name} — ${member.role}`}
@@ -74,22 +78,22 @@ function ProfileCard({
             />
           </div>
         ) : (
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-[#e4e4e7] bg-white flex items-center justify-center mb-5 shrink-0">
-            <span className="font-sans text-2xl sm:text-3xl font-bold text-[#0a0a0a]">
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-[#142B59] bg-[#000000] flex items-center justify-center mb-5 shrink-0">
+            <span className="font-sans text-2xl sm:text-3xl font-bold text-white">
               {initials}
             </span>
           </div>
         )}
 
-        <span className="font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#0a0a0a] text-center">
+        <span className="font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider text-white text-center">
           {member.name}
         </span>
-        <span className="font-sans text-[11px] text-[#71717a] mt-1 text-center">
+        <span className="font-sans text-[11px] text-[#00B7FF] mt-1 text-center">
           {member.role}
         </span>
       </div>
 
-      <div className="pt-3 border-t border-[#e4e4e7] flex items-center justify-between font-sans text-[11px] text-[#71717a]">
+      <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between font-sans text-[11px] text-[#a1a1aa]">
         <span>Triads Future</span>
         <span>{member.role}</span>
       </div>
@@ -153,7 +157,7 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
                 {heading}
               </SectionHeading>
               {subheading && (
-                <p className="font-sans text-[#71717a] text-base md:text-lg leading-relaxed mt-4">
+                <p className="font-sans text-[#D4D4D8] text-base md:text-lg leading-relaxed mt-4">
                   {subheading}
                 </p>
               )}
@@ -164,18 +168,18 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
         {/* Empty State */}
         {activeMembers.length === 0 || !currentMember ? (
           <Reveal variant="fadeUp">
-            <div className="border-t border-b border-[#e4e4e7] py-14 text-center max-w-2xl mx-auto flex flex-col items-center gap-4">
+            <div className="border-t border-b border-white/[0.08] py-14 text-center max-w-2xl mx-auto flex flex-col items-center gap-4">
               <TriadMark size="md" />
-              <h3 className="font-sans text-xl md:text-2xl font-bold text-[#0a0a0a]">
+              <h3 className="font-sans text-xl md:text-2xl font-bold text-white">
                 Meet the people behind the work.
               </h3>
-              <p className="font-sans text-[#71717a] text-base leading-relaxed max-w-md">
+              <p className="font-sans text-[#D4D4D8] text-base leading-relaxed max-w-md">
                 Our team information is currently being updated. Connect directly with our leadership to learn more.
               </p>
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-widest text-[#0a0a0a] hover:text-[#e11d48] transition-colors"
+                  className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-widest text-white hover:text-[#00B7FF] transition-colors"
                 >
                   <span>Talk to us</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -186,7 +190,7 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
         ) : (
           <Reveal variant="fadeUp">
             {/* Reference Two-Column Composition */}
-            <div className="border-t border-b border-[#e4e4e7] py-12 md:py-16">
+            <div className="border-t border-b border-white/[0.08] py-12 md:py-16">
               <div
                 key={currentMember.id}
                 role="tabpanel"
@@ -205,20 +209,20 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
                 {/* Right 7 Columns: Role, Name, Quote, Contribution & Minimal Switcher */}
                 <div className="lg:col-span-7 flex flex-col gap-5">
                   <div>
-                    <span className="font-sans text-xs font-semibold uppercase tracking-widest text-[#e11d48] block mb-2">
+                    <span className="font-sans text-xs font-semibold uppercase tracking-widest text-[#1677FF] block mb-2">
                       {currentMember.label || currentMember.role}
                     </span>
-                    <h3 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0a0a0a] tracking-tight">
+                    <h3 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
                       {currentMember.name}
                     </h3>
                     {currentMember.statement && (
-                      <p className="font-sans italic text-base sm:text-lg text-[#52525b] leading-snug mt-2">
+                      <p className="font-sans italic text-base sm:text-lg text-[#D4D4D8] leading-snug mt-2">
                         &ldquo;{currentMember.statement}&rdquo;
                       </p>
                     )}
                   </div>
 
-                  <div className="space-y-4 font-sans text-sm sm:text-base text-[#71717a] leading-relaxed border-t border-[#e4e4e7] pt-5">
+                  <div className="space-y-4 font-sans text-sm sm:text-base text-[#a1a1aa] leading-relaxed border-t border-white/[0.08] pt-5">
                     {Array.isArray(currentMember.bio) ? (
                       currentMember.bio.map((para, idx) => (
                         <p key={idx}>{para}</p>
@@ -230,7 +234,7 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
 
                   {/* Minimal Member Switcher */}
                   {activeMembers.length > 1 && (
-                    <div className="pt-5 mt-1 border-t border-[#e4e4e7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="pt-5 mt-1 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div
                         role="tablist"
                         aria-label="Core members"
@@ -247,16 +251,16 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
                               onClick={() => setSelectedIndex(idx)}
                               onKeyDown={(e) => handleKeyDown(e, idx)}
                               className={cn(
-                                "inline-flex items-center gap-1.5 py-1 text-xs font-semibold tracking-tight border-b-2 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] motion-reduce:transition-none",
+                                "inline-flex items-center gap-1.5 py-1 text-xs font-semibold tracking-tight border-b-2 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] motion-reduce:transition-none",
                                 isSelected
-                                  ? "border-[#e11d48] text-[#0a0a0a]"
-                                  : "border-transparent text-[#71717a] hover:text-[#0a0a0a]"
+                                  ? "border-[#1677FF] text-white"
+                                  : "border-transparent text-[#a1a1aa] hover:text-white"
                               )}
                             >
                               <span
                                 className={cn(
                                   "font-mono text-[10px]",
-                                  isSelected ? "text-[#e11d48]" : "text-[#a1a1aa]"
+                                  isSelected ? "text-[#00B7FF]" : "text-[#71717a]"
                                 )}
                               >
                                 0{idx + 1}
@@ -269,14 +273,14 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
 
                       <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
                         <span className="font-mono text-[11px] tracking-widest text-[#71717a]">
-                          <span className="text-[#0a0a0a] font-semibold">0{safeIndex + 1}</span> / 0{activeMembers.length}
+                          <span className="text-white font-semibold">0{safeIndex + 1}</span> / 0{activeMembers.length}
                         </span>
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={handlePrev}
                             aria-label="Previous core member"
-                            className="w-8 h-8 border border-[#e4e4e7] bg-white hover:border-[#e11d48] hover:text-[#e11d48] text-[#0a0a0a] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
+                            className="w-8 h-8 border border-[#142B59]/80 bg-[#000000] hover:border-[#1677FF] hover:bg-[#064BFF]/15 hover:text-[#00B7FF] text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]"
                           >
                             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
@@ -284,7 +288,7 @@ export const TeamShowcase: React.FC<TeamShowcaseProps> = ({
                             type="button"
                             onClick={handleNext}
                             aria-label="Next core member"
-                            className="w-8 h-8 border border-[#e4e4e7] bg-white hover:border-[#e11d48] hover:text-[#e11d48] text-[#0a0a0a] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]"
+                            className="w-8 h-8 border border-[#142B59]/80 bg-[#000000] hover:border-[#1677FF] hover:bg-[#064BFF]/15 hover:text-[#00B7FF] text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]"
                           >
                             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>

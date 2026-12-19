@@ -29,7 +29,7 @@ export const ImageWrapper: React.FC<ImageWrapperProps> = ({
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-[#f4f4f5] border border-[#e4e4e7] rounded-3xl flex items-center justify-center",
+        "relative overflow-hidden bg-[#000000] border border-white/[0.1] rounded-3xl flex items-center justify-center",
         containerClassName
       )}
     >

@@ -259,23 +259,23 @@ export function FeaturedPerspectiveStage({
       onTouchStart={engageManualHold}
       className="w-full"
     >
-      {/* Clean hairline spread header + subtle crimson rotation track */}
-      <div className="relative flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[#e4e4e7]">
+      {/* Clean hairline spread header + electric-blue rotation track */}
+      <div className="relative flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-white/[0.1]">
         <div
           data-tf-featured-badge="true"
           className="flex items-center gap-2 text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.16em] min-w-0"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] shrink-0" aria-hidden="true" />
-          <span className="text-[#0a0a0a] font-bold shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] shrink-0" aria-hidden="true" />
+          <span className="text-white font-bold shrink-0">
             <span className="sm:hidden">Featured</span>
             <span className="hidden sm:inline">Featured Article</span>
           </span>
           {activeFilterLabel && (
             <>
-              <span className="text-[#d4d4d8] shrink-0" aria-hidden="true">
+              <span className="text-[#52525b] shrink-0" aria-hidden="true">
                 /
               </span>
-              <span className="text-[#e11d48] font-semibold truncate">{activeFilterLabel}</span>
+              <span className="text-[#00B7FF] font-semibold truncate">{activeFilterLabel}</span>
             </>
           )}
         </div>
@@ -291,7 +291,7 @@ export function FeaturedPerspectiveStage({
           )}
           <span
             data-tf-featured-counter="true"
-            className="text-[11px] font-mono font-semibold tabular-nums tracking-[0.14em] text-[#0a0a0a]"
+            className="text-[11px] font-mono font-semibold tabular-nums tracking-[0.14em] text-white"
           >
             {String(safeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </span>
@@ -301,7 +301,7 @@ export function FeaturedPerspectiveStage({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous featured article"
-                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center border border-[#e4e4e7] bg-white text-[#52525b] hover:text-[#0a0a0a] hover:border-[#0a0a0a] transition-colors cursor-pointer"
+                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center border border-[#142B59]/80 bg-[#000000] text-[#D4D4D8] hover:text-white hover:border-[#1677FF] hover:bg-[#064BFF]/15 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -309,7 +309,7 @@ export function FeaturedPerspectiveStage({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next featured article"
-                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center border border-[#e4e4e7] bg-white text-[#52525b] hover:text-[#0a0a0a] hover:border-[#0a0a0a] transition-colors cursor-pointer"
+                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center border border-[#142B59]/80 bg-[#000000] text-[#D4D4D8] hover:text-white hover:border-[#1677FF] hover:bg-[#064BFF]/15 transition-colors cursor-pointer"
               >
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -325,7 +325,7 @@ export function FeaturedPerspectiveStage({
           <div
             ref={progressRef}
             data-tf-featured-progress="true"
-            className="h-full w-full bg-[#e11d48] origin-left"
+            className="h-full w-full bg-gradient-to-r from-[#064BFF] via-[#1677FF] to-[#00B7FF] origin-left"
             style={{
               transform: count <= 1 || isReducedMotion ? "scaleX(1)" : "scaleX(0)",
             }}
@@ -339,7 +339,7 @@ export function FeaturedPerspectiveStage({
         <article className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
           <div
             ref={mediaRef}
-            className="relative aspect-[16/10] w-full overflow-hidden border border-[#e4e4e7] bg-[#fafafa]"
+            className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.12] bg-[#000000]"
           >
             <Link
               href={`/insights/${activeArticle.slug}`}
@@ -365,24 +365,24 @@ export function FeaturedPerspectiveStage({
               data-tf-stage-anim="meta"
               className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-mono uppercase tracking-[0.16em]"
             >
-              <span className="font-bold text-[#71717a]">Article {activeArticle.number}</span>
-              <span className="text-[#d4d4d8]" aria-hidden="true">
+              <span className="font-bold text-[#a1a1aa]">Article {activeArticle.number}</span>
+              <span className="text-[#52525b]" aria-hidden="true">
                 /
               </span>
-              <span className="font-bold text-[#e11d48]">{activeArticle.category}</span>
-              <span className="text-[#d4d4d8]" aria-hidden="true">
+              <span className="font-bold text-[#00B7FF]">{activeArticle.category}</span>
+              <span className="text-[#52525b]" aria-hidden="true">
                 /
               </span>
-              <span className="text-[#71717a]">{activeArticle.readingTime} min read</span>
+              <span className="text-[#a1a1aa]">{activeArticle.readingTime} min read</span>
             </div>
 
             <h2
               data-tf-stage-anim="title"
-              className="text-[1.5rem] sm:text-3xl lg:text-[2.25rem] font-bold tracking-tight text-[#0a0a0a] leading-[1.13]"
+              className="text-[1.5rem] sm:text-3xl lg:text-[2.25rem] font-bold tracking-tight text-white leading-[1.13]"
             >
               <Link
                 href={`/insights/${activeArticle.slug}`}
-                className="hover:text-[#e11d48] transition-colors"
+                className="hover:text-[#00B7FF] transition-colors"
               >
                 {activeArticle.title}
               </Link>
@@ -390,18 +390,18 @@ export function FeaturedPerspectiveStage({
 
             <p
               data-tf-stage-anim="excerpt"
-              className="text-[14.5px] sm:text-base lg:text-[17px] text-[#52525b] leading-relaxed max-w-2xl"
+              className="text-[14.5px] sm:text-base lg:text-[17px] text-[#D4D4D8] leading-relaxed max-w-2xl"
             >
               {activeArticle.excerpt}
             </p>
 
             <div
               data-tf-stage-anim="cta"
-              className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#e4e4e7]/70"
+              className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08]"
             >
               <Link
                 href={`/insights/${activeArticle.slug}`}
-                className="group inline-flex items-center gap-2 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0a0a0a] hover:text-[#e11d48] transition-colors"
+                className="group inline-flex items-center gap-2 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white hover:text-[#00B7FF] transition-colors"
               >
                 <span>Read Article</span>
                 <ArrowRight
@@ -417,17 +417,17 @@ export function FeaturedPerspectiveStage({
         </article>
 
         {/* Right 5 Columns: Hairline Companion Edition Index OR Single-Story Context */}
-        <aside className="lg:col-span-5 lg:border-l lg:border-[#e4e4e7] lg:pl-8 xl:pl-10 flex flex-col">
+        <aside className="lg:col-span-5 lg:border-l lg:border-white/[0.1] lg:pl-8 xl:pl-10 flex flex-col">
           {previewItems.length > 1 ? (
             <>
-              <div className="flex items-center justify-between pb-3 border-b border-[#e4e4e7]">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#71717a]">
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.1]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#a1a1aa]">
                   {activeFilterLabel ? `In ${activeFilterLabel}` : "Edition Highlights"}
                 </span>
-                <span className="text-[11px] font-mono text-[#a1a1aa]">Select to preview</span>
+                <span className="text-[11px] font-mono text-[#71717a]">Select to preview</span>
               </div>
 
-              <div className="divide-y divide-[#e4e4e7]" aria-label="Featured articles index">
+              <div className="divide-y divide-white/[0.08]" aria-label="Featured articles index">
                 {previewItems.map(({ article, index }) => {
                   const isCurrent = index === safeIndex;
                   return (
@@ -439,27 +439,27 @@ export function FeaturedPerspectiveStage({
                       onClick={() => handleSelectPreview(index)}
                       className={cn(
                         "group relative w-full text-left py-4 sm:py-4.5 pl-3.5 pr-1 transition-colors cursor-pointer grid grid-cols-[1fr_72px] gap-3.5 items-center",
-                        isCurrent ? "bg-[#fafafa]" : "hover:bg-[#fafafa]/70"
+                        isCurrent ? "bg-[#064BFF]/[0.12]" : "hover:bg-[#064BFF]/[0.06]"
                       )}
                     >
                       <span
                         aria-hidden="true"
                         className={cn(
                           "absolute left-0 top-3 bottom-3 w-[2px] transition-colors",
-                          isCurrent ? "bg-[#e11d48]" : "bg-transparent group-hover:bg-[#d4d4d8]"
+                          isCurrent ? "bg-gradient-to-b from-[#064BFF] to-[#00B7FF]" : "bg-transparent group-hover:bg-[#142B59]"
                         )}
                       />
 
                       <div className="flex flex-col gap-1 min-w-0">
                         <div className="flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.14em]">
-                          <span className={isCurrent ? "font-bold text-[#e11d48]" : "text-[#a1a1aa]"}>
+                          <span className={isCurrent ? "font-bold text-[#00B7FF]" : "text-[#71717a]"}>
                             {article.number}
                           </span>
-                          <span className="text-[#d4d4d8]" aria-hidden="true">
+                          <span className="text-[#52525b]" aria-hidden="true">
                             &middot;
                           </span>
-                          <span className="text-[#71717a] truncate">{article.category}</span>
-                          <span className="text-[#71717a] shrink-0">
+                          <span className="text-[#a1a1aa] truncate">{article.category}</span>
+                          <span className="text-[#a1a1aa] shrink-0">
                             &middot; {article.readingTime}m
                           </span>
                         </div>
@@ -467,15 +467,15 @@ export function FeaturedPerspectiveStage({
                           className={cn(
                             "text-sm sm:text-[15px] font-bold leading-snug line-clamp-2 transition-colors",
                             isCurrent
-                              ? "text-[#0a0a0a]"
-                              : "text-[#3f3f46] group-hover:text-[#0a0a0a]"
+                              ? "text-white"
+                              : "text-[#D4D4D8] group-hover:text-white"
                           )}
                         >
                           {article.title}
                         </p>
                       </div>
 
-                      <div className="relative w-[72px] h-[54px] overflow-hidden border border-[#e4e4e7] bg-[#fafafa] shrink-0">
+                      <div className="relative w-[72px] h-[54px] overflow-hidden border border-white/[0.12] bg-[#000000] shrink-0">
                         <Image
                           src={article.coverImage}
                           alt={article.imageAlt}
@@ -490,28 +490,28 @@ export function FeaturedPerspectiveStage({
               </div>
             </>
           ) : (
-            <div className="flex flex-col gap-5 py-2 border-t lg:border-t-0 border-[#e4e4e7]">
-              <div className="border-l-2 border-[#e11d48] pl-4 py-1">
-                <span className="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#e11d48] block mb-1.5">
+            <div className="flex flex-col gap-5 py-2 border-t lg:border-t-0 border-white/[0.1]">
+              <div className="border-l-2 border-[#1677FF] pl-4 py-1">
+                <span className="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#00B7FF] block mb-1.5">
                   The Short Version
                 </span>
-                <p className="text-sm sm:text-base text-[#0a0a0a] font-medium leading-relaxed">
+                <p className="text-sm sm:text-base text-white font-medium leading-relaxed">
                   {activeArticle.quickSummary}
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#e4e4e7] flex flex-col gap-2">
-                <span className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#71717a]">
+              <div className="pt-4 border-t border-white/[0.1] flex flex-col gap-2">
+                <span className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#a1a1aa]">
                   Related Capability
                 </span>
-                <p className="text-sm font-bold text-[#0a0a0a]">
+                <p className="text-sm font-bold text-white">
                   {activeArticle.relatedService.label}
                 </p>
-                <p className="text-xs sm:text-sm text-[#52525b] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">
                   {activeArticle.relatedService.description}
                 </p>
                 <Link
                   href={activeArticle.relatedService.href}
-                  className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#e11d48] hover:underline"
+                  className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#00B7FF] hover:underline"
                 >
                   Explore Solution <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>

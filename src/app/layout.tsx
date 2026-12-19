@@ -87,11 +87,11 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${outfit.className} min-h-full flex flex-col bg-white text-[#0a0a0a] selection:bg-[#e11d48] selection:text-white`}
+        className={`${outfit.className} min-h-full flex flex-col bg-[#000000] text-white selection:bg-[#064BFF] selection:text-white`}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#0a0a0a] focus:text-white focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#e11d48] text-xs font-semibold uppercase tracking-wider"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#000000] focus:text-white focus:border focus:border-[#1677FF] focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#1677FF] text-xs font-semibold uppercase tracking-wider"
         >
           Skip to main content
         </a>

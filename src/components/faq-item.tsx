@@ -27,7 +27,7 @@ export const FAQItem: React.FC<FAQItemProps> = ({
   return (
     <div
       className={cn(
-        "border-b border-[#e4e4e7] bg-transparent transition-all duration-300",
+        "border-b border-white/[0.1] bg-transparent transition-all duration-300",
         className
       )}
     >
@@ -35,15 +35,15 @@ export const FAQItem: React.FC<FAQItemProps> = ({
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full py-5 flex items-center justify-between gap-4 text-left font-sans font-semibold transition-colors focus:outline-none"
+        className="w-full py-5 flex items-center justify-between gap-4 text-left font-sans font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]"
       >
-        <span className={cn("text-base md:text-lg leading-snug transition-colors", isOpen ? "text-[#e11d48]" : "text-[#0a0a0a] hover:text-[#e11d48]")}>
+        <span className={cn("text-base md:text-lg leading-snug transition-colors", isOpen ? "text-[#1677FF]" : "text-white hover:text-[#00B7FF]")}>
           {faq.question}
         </span>
         <ChevronDown
           className={cn(
             "w-5 h-5 transition-transform duration-300 shrink-0",
-            isOpen ? "rotate-180 text-[#e11d48]" : "text-[#71717a]"
+            isOpen ? "rotate-180 text-[#00B7FF]" : "text-[#a1a1aa]"
           )}
         />
       </button>
@@ -56,7 +56,7 @@ export const FAQItem: React.FC<FAQItemProps> = ({
         )}
       >
         <div className="overflow-hidden">
-          <div className="pb-6 font-sans text-sm sm:text-base text-[#71717a] leading-relaxed">
+          <div className="pb-6 font-sans text-sm sm:text-base text-[#d4d4d8] leading-relaxed">
             {faq.answer}
           </div>
         </div>

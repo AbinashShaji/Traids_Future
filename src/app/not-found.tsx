@@ -13,25 +13,25 @@ import { ButtonLink } from "../components/button-link";
 export default function NotFound() {
   return (
     <GlobalLayout>
-      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-white relative overflow-hidden">
-        {/* Subtle Ambient Radial Glow Orb matching FinZave forensic spec */}
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[800px] h-[500px] sm:h-[700px] md:h-[800px] bg-gradient-to-tr from-[#f4f4f5] to-white rounded-full blur-[100px] -z-10 opacity-60 pointer-events-none" 
-          aria-hidden="true" 
+      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-[#000000] text-white relative overflow-hidden">
+        {/* Subtle Electric-Blue Ambient Radial Lighting */}
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[820px] h-[500px] sm:h-[700px] md:h-[820px] bg-[radial-gradient(circle,rgba(6,75,255,0.16)_0%,rgba(0,183,255,0.05)_45%,transparent_72%)] rounded-full blur-[90px] z-0 pointer-events-none"
+          aria-hidden="true"
         />
 
         <Container className="max-w-3xl text-center flex flex-col items-center gap-6 my-auto relative z-10 px-4 sm:px-6 md:px-8">
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
             Page Not Found
           </p>
 
-          <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-[#0a0a0a] leading-[1.02]">
+          <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-white leading-[1.02]">
             <span className="block sm:inline">This page </span>
-            <span className="block sm:inline">could not </span>
-            <span className="block">be found</span>
+            <span className="block sm:inline text-[#D4D4D8]">could not </span>
+            <span className="block text-[#1677FF]">be found</span>
           </h1>
-          
-          <p className="text-[#52525b] text-sm sm:text-base md:text-lg leading-relaxed max-w-md font-normal">
+
+          <p className="text-[#D4D4D8] text-sm sm:text-base md:text-lg leading-relaxed max-w-md font-normal">
             The page you are looking for does not exist, was moved, or is no longer available. You can navigate back using the links below.
           </p>
 

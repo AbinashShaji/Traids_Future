@@ -26,14 +26,14 @@ import { usePreloader } from "../providers/preloader-context";
 const ROTATING_WORDS = ["Growth.", "Impact.", "Progress.", "Success."];
 
 const PARTICLE_STATIC_WORDS: readonly ParticleStaticWordSpec[] = [
-  { id: "build", text: "Build", color: "#0a0a0a" },
-  { id: "brands", text: "Brands.", color: "#0a0a0a" },
-  { id: "create", text: "Create", color: "#d4d4d8" },
-  { id: "possibilities", text: "Possibilities.", color: "#d4d4d8" },
-  { id: "make", text: "Make", color: "#d4d4d8" },
+  { id: "build", text: "Build", color: "#ffffff" },
+  { id: "brands", text: "Brands.", color: "#ffffff" },
+  { id: "create", text: "Create", color: "#71717a" },
+  { id: "possibilities", text: "Possibilities.", color: "#71717a" },
+  { id: "make", text: "Make", color: "#71717a" },
 ];
 
-const ROTATING_WORD_COLOR = "#e11d48";
+const ROTATING_WORD_COLOR = "#1677ff";
 
 const SUPPORTING_COPY =
   "We help businesses move forward with strategic marketing, compelling content, stronger branding and digital experiences built to turn attention into opportunity.";
@@ -335,35 +335,35 @@ export const HeroSection: React.FC = () => {
     <section
       ref={containerRef}
       data-tf-hero-section="true"
-      className="relative min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-center py-12 sm:py-16 md:py-24 bg-white overflow-hidden select-none"
+      className="relative min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-center py-12 sm:py-16 md:py-24 bg-[#000000] overflow-hidden select-none"
       aria-label="Introduction — Triads Future"
     >
-      {/* Subtle ambient background */}
+      {/* Subtle atmospheric electric-blue ambient lighting */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[800px] md:w-[1000px] h-[500px] sm:h-[700px] bg-gradient-to-tr from-[#fafafa] via-white to-transparent rounded-full blur-[120px] -z-10 opacity-70 pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] sm:w-[880px] md:w-[1120px] h-[460px] sm:h-[640px] bg-[radial-gradient(ellipse_at_center,rgba(6,75,255,0.18)_0%,rgba(0,183,255,0.06)_48%,transparent_75%)] rounded-full blur-[110px] pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Base 1px Hero hairline divider — naturally covered once Obsidian wash takes over */}
+      {/* Base 1px Hero hairline divider */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-[#e4e4e7] z-[1]"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-white/[0.08] z-[1]"
       />
 
-      {/* Obsidian Luminance Polarity Wash — smoothly bridges White Hero floor into #0A0A0A About */}
+      {/* Polarity Wash — smoothly transitions Pure Black Hero floor into next pure-black section */}
       <div
         aria-hidden="true"
         data-tf-hero-veil="true"
         style={{ opacity: 0 }}
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#0a0a0a]/80 via-45% to-[#0a0a0a] to-78% will-change-[opacity]"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#000000]/85 via-45% to-[#000000] to-78% will-change-[opacity]"
       />
 
-      {/* Transient mid-scroll Crimson accent trace (auto-vanishes before transition settles) */}
+      {/* Transient mid-scroll Electric Blue horizon trace */}
       <div
         aria-hidden="true"
         data-tf-hero-horizon="true"
         style={{ opacity: 0, transform: "scaleX(0)", visibility: "hidden" }}
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] z-[3] origin-center bg-gradient-to-r from-transparent via-[#e11d48]/70 to-transparent will-change-[transform,opacity]"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] z-[3] origin-center bg-gradient-to-r from-transparent via-[#1677FF]/80 to-transparent will-change-[transform,opacity]"
       />
 
       {/* Hidden measurement container matching exact h1 letter-spacing & typography */}
@@ -418,7 +418,7 @@ export const HeroSection: React.FC = () => {
           ref={headlineRef}
           className={cn(
             typographyClass,
-            "relative text-[#0a0a0a] mb-5 sm:mb-6 md:mb-8 w-full max-w-full md:max-w-7xl mx-auto flex flex-col items-center"
+            "relative text-white mb-5 sm:mb-6 md:mb-8 w-full max-w-full md:max-w-7xl mx-auto flex flex-col items-center"
           )}
           aria-label="Build Brands. Create Possibilities. Make Growth."
         >
@@ -440,8 +440,8 @@ export const HeroSection: React.FC = () => {
             onBeforeSample={measureWidths}
           />
 
-          {/* Headline 1: Black (#0a0a0a) */}
-          <span className="tf-hero-line-1 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-[#0a0a0a]">
+          {/* Headline 1: Pure White (#FFFFFF) */}
+          <span className="tf-hero-line-1 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-white">
             <span
               ref={(el) => {
                 staticTokenRefs.current[0] = el;
@@ -458,8 +458,8 @@ export const HeroSection: React.FC = () => {
             </span>
           </span>
 
-          {/* Headline 2: Light grey (#d4d4d8) */}
-          <span className="tf-hero-line-2 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-[#d4d4d8]">
+          {/* Headline 2: Muted Graphite (#71717A) */}
+          <span className="tf-hero-line-2 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-[#71717a]">
             <span
               ref={(el) => {
                 staticTokenRefs.current[2] = el;
@@ -476,13 +476,13 @@ export const HeroSection: React.FC = () => {
             </span>
           </span>
 
-          {/* Headline 3: Static "Make" (#d4d4d8) + Locked-width crimson rotating word */}
+          {/* Headline 3: Static "Make" (#71717A) + Locked-width electric blue rotating word */}
           <span className="tf-hero-line-3 flex flex-nowrap items-baseline justify-center whitespace-nowrap max-w-full">
             <span
               ref={(el) => {
                 staticTokenRefs.current[4] = el;
               }}
-              className="text-[#d4d4d8] mr-[0.22em] shrink-0"
+              className="text-[#71717a] mr-[0.22em] shrink-0"
             >
               Make
             </span>
@@ -493,7 +493,7 @@ export const HeroSection: React.FC = () => {
             >
               <span
                 ref={typewriterRef}
-                className="tf-hero-word-clip inline-block overflow-hidden whitespace-nowrap align-baseline text-[#e11d48]"
+                className="tf-hero-word-clip inline-block overflow-hidden whitespace-nowrap align-baseline text-[#1677FF] drop-shadow-[0_0_24px_rgba(6,75,255,0.45)]"
               >
                 <span ref={rotatingWordSpanRef} className="inline-block pr-0.5">
                   {displayedWord}
@@ -504,7 +504,7 @@ export const HeroSection: React.FC = () => {
         </h1>
 
         {/* 2. Supporting Body Copy (immediately visible) */}
-        <p className="tf-hero-desc tf-hero-stage-item text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-[320px] sm:max-w-[460px] md:max-w-xl lg:max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
+        <p className="tf-hero-desc tf-hero-stage-item text-sm sm:text-base md:text-lg text-[#d4d4d8] font-normal max-w-[320px] sm:max-w-[460px] md:max-w-xl lg:max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
           {SUPPORTING_COPY}
         </p>
 
@@ -523,7 +523,7 @@ export const HeroSection: React.FC = () => {
           <div className="tf-hero-cta-2 tf-hero-stage-item">
             <Link
               href="/solutions"
-              className="fz-link-underline text-sm sm:text-base md:text-lg font-medium text-[#0a0a0a] hover:text-[#e11d48] transition-colors py-2 px-2 inline-flex items-center"
+              className="fz-link-underline text-sm sm:text-base md:text-lg font-medium text-white hover:text-[#00B7FF] transition-colors py-2 px-2 inline-flex items-center"
             >
               Explore Our Services
             </Link>
@@ -534,7 +534,7 @@ export const HeroSection: React.FC = () => {
           <button
             type="button"
             onClick={handleEnableShake}
-            className="tf-hero-stage-item mt-5 text-[11px] font-medium tracking-wide text-[#71717a] hover:text-[#0a0a0a] underline underline-offset-4 transition-colors cursor-pointer"
+            className="tf-hero-stage-item mt-5 text-[11px] font-medium tracking-wide text-[#a1a1aa] hover:text-[#00B7FF] underline underline-offset-4 transition-colors cursor-pointer"
           >
             Enable shake interaction
           </button>

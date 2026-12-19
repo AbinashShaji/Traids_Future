@@ -117,7 +117,7 @@ function MarqueeTrack({
           key={`${ariaHidden ? "clone" : "primary"}-${logo.id}`}
           data-tf-client-logo={ariaHidden ? undefined : logo.id}
           tabIndex={ariaHidden ? undefined : 0}
-          className="group relative flex items-center justify-center shrink-0 select-none outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]/40 rounded-sm px-1"
+          className="group relative flex items-center justify-center shrink-0 select-none outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]/60 rounded-xl px-4 py-2.5 bg-white/[0.96] border border-[#142B59]/45 shadow-[0_4px_16px_-4px_rgba(6,75,255,0.16)]"
         >
           <Image
             src={logo.src}
@@ -128,7 +128,7 @@ function MarqueeTrack({
             loading="eager"
             draggable={false}
             className={cn(
-              "w-auto object-contain opacity-85 transition-[opacity,transform,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:scale-[1.04] group-focus-visible:opacity-100 motion-reduce:transition-none",
+              "w-auto object-contain opacity-90 transition-[opacity,transform,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:scale-[1.04] group-focus-visible:opacity-100 motion-reduce:transition-none",
               logo.sizeClassName
             )}
           />
@@ -143,21 +143,25 @@ export const TrustedClientsSection: React.FC = () => {
     <section
       id="trusted-clients"
       aria-labelledby="trusted-clients-heading"
-      className="relative py-16 sm:py-20 md:py-24 bg-white border-b border-[#e4e4e7] overflow-hidden"
+      className="relative py-16 sm:py-20 md:py-24 bg-[#000000] border-b border-white/[0.08] overflow-hidden"
     >
-      <Container size="default">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[280px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.12)_0%,rgba(0,183,255,0.03)_50%,transparent_75%)] blur-3xl z-0"
+      />
+      <Container size="default" className="relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 mb-10 sm:mb-12">
           <div>
             <p
               data-tf-clients-eyebrow="true"
-              className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2"
+              className="text-sm font-semibold uppercase tracking-wider text-[#1677FF] mb-2"
             >
               Partnerships
             </p>
             <h2
               id="trusted-clients-heading"
               aria-label="Trusted Clients"
-              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white"
             >
               <span className="block overflow-hidden pb-1">
                 <span data-tf-clients-heading="true" className="block will-change-transform">
@@ -169,7 +173,7 @@ export const TrustedClientsSection: React.FC = () => {
 
           <p
             data-tf-clients-intro="true"
-            className="text-sm sm:text-base text-[#52525b] leading-relaxed max-w-md md:text-right"
+            className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed max-w-md md:text-right"
           >
             Businesses across industries partnering with us for strategy, identity, and sustained
             digital growth.
@@ -178,27 +182,27 @@ export const TrustedClientsSection: React.FC = () => {
 
         <div
           data-tf-clients-rule="true"
-          className="h-px w-full bg-[#e4e4e7] mb-10 sm:mb-12"
+          className="h-px w-full bg-white/[0.08] mb-10 sm:mb-12"
         />
       </Container>
 
-      {/* Seamless GPU-composited horizontal logo marquee with edge fade masks */}
+      {/* Seamless GPU-composited horizontal logo marquee with dark edge fade masks */}
       <div
         data-tf-clients-marquee="true"
         className="tf-marquee-root relative w-full overflow-hidden py-3 sm:py-4"
         role="region"
         aria-label="Trusted client brand logos"
       >
-        {/* Soft white edge gradients matching pure white section background */}
+        {/* Pure black edge gradients matching #000000 section background */}
         <div
           aria-hidden="true"
           data-tf-marquee-fade="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 md:w-32 bg-gradient-to-r from-white via-white/85 to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 md:w-32 bg-gradient-to-r from-[#000000] via-[#000000]/85 to-transparent z-10"
         />
         <div
           aria-hidden="true"
           data-tf-marquee-fade="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 md:w-32 bg-gradient-to-l from-white via-white/85 to-transparent z-10"
+          className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 md:w-32 bg-gradient-to-l from-[#000000] via-[#000000]/85 to-transparent z-10"
         />
 
         <div className="tf-marquee-track flex w-max items-center will-change-transform">

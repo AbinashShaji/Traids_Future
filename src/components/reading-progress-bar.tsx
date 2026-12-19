@@ -50,7 +50,7 @@ export function ReadingProgressBar() {
       <div
         ref={barRef}
         style={{ transform: "scaleX(0)" }}
-        className="h-full w-full origin-left bg-[#e11d48] will-change-transform"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#064BFF] via-[#1677FF] to-[#00B7FF] will-change-transform"
       />
     </div>
   );

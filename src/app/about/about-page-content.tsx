@@ -74,25 +74,25 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
   return (
     <GlobalLayout>
       {/* 1. HERO (PDF Section 04 - About Page Headline & Opening Copy) */}
-      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-white border-b border-[#e4e4e7] relative overflow-hidden">
-        {/* Subtle Ambient Radial Glow Orb */}
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[800px] h-[500px] sm:h-[700px] md:h-[800px] bg-gradient-to-tr from-[#f4f4f5] to-white rounded-full blur-[100px] -z-10 opacity-60 pointer-events-none" 
-          aria-hidden="true" 
+      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-[#000000] text-white border-b border-white/[0.08] relative overflow-hidden">
+        {/* Subtle Electric-Blue Ambient Radial Lighting */}
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[820px] h-[500px] sm:h-[700px] md:h-[820px] bg-[radial-gradient(circle,rgba(6,75,255,0.16)_0%,rgba(0,183,255,0.05)_45%,transparent_72%)] rounded-full blur-[90px] z-0 pointer-events-none"
+          aria-hidden="true"
         />
 
         <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
           <TypewriterHeroHeading
             segments={[
-              { text: "We Help", colorClass: "text-[#0a0a0a]" },
-              { text: "Businesses Move", colorClass: "text-[#d4d4d8]" },
-              { text: "Forward.", colorClass: "text-[#e11d48]" },
+              { text: "We Help", colorClass: "text-white" },
+              { text: "Businesses Move", colorClass: "text-[#71717a]" },
+              { text: "Forward.", colorClass: "text-[#1677FF]" },
             ]}
-            className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.98] mb-5 sm:mb-6 md:mb-8 max-w-5xl mx-auto"
+            className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem] font-bold tracking-tighter text-white leading-[0.98] mb-5 sm:mb-6 md:mb-8 max-w-5xl mx-auto"
           />
 
           <HeroSupport delayMs={820} className="w-full">
-            <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
+            <p className="text-sm sm:text-base md:text-lg text-[#D4D4D8] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
               A digital marketing and creative agency helping businesses stand out and grow.
             </p>
 
@@ -109,33 +109,37 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       </section>
 
       {/* 2. AGENCY STORY & APPROACH (PDF Section 04 - Long Copy & Approach) */}
-      <section id="our-approach" className="py-20 md:py-32 bg-[#fafafa] border-b border-[#e4e4e7] scroll-mt-24">
-        <Container size="default">
+      <section id="our-approach" className="relative py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-24 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-10 left-[-8%] w-[480px] h-[300px] rounded-full bg-[radial-gradient(circle,rgba(6,75,255,0.1)_0%,transparent_72%)] blur-3xl z-0"
+        />
+        <Container size="default" className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal variant="slideLeft" className="lg:col-span-6 flex flex-col gap-5">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
                 Our Philosophy
               </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a] leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
                 Meaningful growth starts with understanding.
               </h2>
-              <p className="text-base sm:text-lg text-[#0a0a0a] font-medium leading-relaxed">
+              <p className="text-base sm:text-lg text-white font-medium leading-relaxed">
                 Every business has its own audience, goals, and constraints. We study those first.
               </p>
-              <p className="text-sm sm:text-base text-[#71717a] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
                 From branding and content to websites and ads, we connect every channel into one practical growth plan.
               </p>
               <div className="pt-2">
-                <Link 
-                  href="/work" 
-                  className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 fz-link-underline"
+                <Link
+                  href="/work"
+                  className="text-xs font-semibold uppercase tracking-wider text-white hover:text-[#00B7FF] transition-colors inline-flex items-center gap-1.5 fz-link-underline"
                 >
                   <span>Explore selected work</span> <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </Reveal>
 
-            <Reveal variant="slideRight" delay={1} className="lg:col-span-6 aspect-[4/3] relative overflow-hidden border border-[#e4e4e7] bg-white rounded-2xl">
+            <Reveal variant="slideRight" delay={1} className="lg:col-span-6 aspect-[4/3] relative overflow-hidden border border-white/[0.12] bg-[#000000] rounded-2xl">
               <ImageWrapper
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80"
                 alt="Strategic digital marketing and creative planning session"
@@ -150,7 +154,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       </section>
 
       {/* 3. MISSION, VISION & TRIAD MODEL (PDF Section 04 - Mission & Vision) */}
-      <section className="py-20 md:py-32 bg-white border-b border-[#e4e4e7]">
+      <section className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08]">
         <Container size="default">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal variant="slideLeft" className="lg:col-span-6">
@@ -159,19 +163,19 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
 
             <Reveal variant="slideRight" delay={1} className="lg:col-span-6 flex flex-col gap-6">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
                   Our Mission
                 </p>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0a0a0a]">
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                   Help businesses grow with clear strategy, strong creative work, and practical digital tools.
                 </h3>
               </div>
 
-              <div className="border-t border-[#e4e4e7] pt-6">
-                <p className="text-sm font-semibold uppercase tracking-wider text-[#71717a] mb-2">
+              <div className="border-t border-white/[0.1] pt-6">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#1677FF] mb-2">
                   Our Vision
                 </p>
-                <p className="text-base sm:text-lg text-[#52525b] leading-relaxed">
+                <p className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed">
                   Be a trusted growth partner known for creativity, smart technology, and real results.
                 </p>
               </div>
@@ -187,18 +191,22 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       </section>
 
       {/* 4. VALUES & COMMITMENTS (PDF Section 04 - Values) */}
-      <section className="py-20 md:py-32 bg-[#fafafa] border-b border-[#e4e4e7]">
-        <Container size="default">
+      <section className="relative py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-[8%] w-[460px] h-[280px] rounded-full bg-[radial-gradient(circle,rgba(0,183,255,0.07)_0%,transparent_72%)] blur-3xl z-0"
+        />
+        <Container size="default" className="relative z-10">
           <Reveal variant="slideLeft" className="max-w-2xl mb-12">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               Our Core Values
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
               The principles behind our work.
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-b border-[#e4e4e7]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-b border-white/[0.1]">
             {coreValues.map((v, idx) => {
               const Icon = v.icon;
               return (
@@ -207,7 +215,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   variant="fadeUp"
                   delay={(idx % 3) + 1}
                   className={cn(
-                    "py-7 pl-0 pr-0 flex flex-col gap-2.5 border-[#e4e4e7]",
+                    "py-7 pl-0 pr-0 flex flex-col gap-2.5 border-white/[0.08]",
                     idx < 5 && "border-b",
                     idx % 2 === 0
                       ? "md:py-8 md:pl-0 md:pr-7 md:border-r"
@@ -222,15 +230,15 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#e11d48] fz-scroll-num">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-[#1677FF] fz-scroll-num">
                       Value {v.num}
                     </span>
-                    <Icon className="w-4 h-4 text-[#71717a] shrink-0" aria-hidden="true" />
+                    <Icon className="w-4 h-4 text-[#00B7FF] shrink-0" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg font-bold text-[#0a0a0a] tracking-tight">
+                  <h3 className="text-lg font-bold text-white tracking-tight">
                     {v.title}
                   </h3>
-                  <p className="text-sm text-[#71717a] leading-relaxed">
+                  <p className="text-sm text-[#D4D4D8] leading-relaxed">
                     {v.description}
                   </p>
                 </Reveal>
@@ -241,7 +249,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       </section>
 
       {/* 5. TEAM & LEADERSHIP (PDF Section 04 & 05 - The People Behind the Work) */}
-      <section className="py-20 md:py-32 bg-white border-b border-[#e4e4e7]">
+      <section className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08]">
         <TeamShowcase
           members={teamMembers}
           eyebrow="The People Behind the Work"
@@ -251,17 +259,17 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       </section>
 
       {/* 6. FAQ ACCORDION (PDF Section 11 - FAQ Content) */}
-      <section id="faq" className="py-20 md:py-32 bg-[#fafafa] border-b border-[#e4e4e7] scroll-mt-24">
+      <section id="faq" className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-24">
         <Container size="default">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <Reveal variant="slideLeft" className="lg:col-span-5 flex flex-col gap-5">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
                 Common Questions
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0a0a0a]">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 Straight answers to common questions.
               </h2>
-              <p className="text-base text-[#71717a] leading-relaxed">
+              <p className="text-base text-[#D4D4D8] leading-relaxed">
                 How we plan campaigns, manage budgets, and measure results.
               </p>
               <div className="pt-2">
@@ -286,16 +294,20 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       </section>
 
       {/* 7. FINAL CTA */}
-      <section className="py-24 md:py-36 bg-white">
-        <Container size="narrow" className="text-center flex flex-col items-center">
+      <section className="relative py-24 md:py-36 bg-[#000000] text-white overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.14)_0%,transparent_72%)] blur-3xl z-0"
+        />
+        <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
           <Reveal variant="fadeUp" className="flex flex-col items-center text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-3">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-3">
               Start A Conversation
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] max-w-2xl mb-6">
               Ready to move your business forward?
             </h2>
-            <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
+            <p className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-xl font-normal mb-10">
               Share your goals. We&apos;ll help map the right next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">

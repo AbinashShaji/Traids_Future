@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  /* FinZave Strict Color System */
-  --fz-black: #0a0a0a;
+  /* Triads Future Pure Black & Electric Blue Color System */
+  --tf-bg-deep: #000000;
+  --tf-bg-pure: #000000;
+  --tf-surface: #000000;
+  --tf-surface-elevated: #000000;
+  --tf-text-primary: #ffffff;
+  --tf-text-secondary: #d4d4d8;
+  --tf-text-muted: #a1a1aa;
+  --tf-blue-electric: #064bff;
+  --tf-blue-bright: #1677ff;
+  --tf-blue-cyan: #00b7ff;
+  --tf-blue-muted: #142b59;
+  --tf-border-subtle: rgba(255, 255, 255, 0.08);
+  --tf-border-blue: rgba(20, 43, 89, 0.72);
+  --tf-gradient-blue: linear-gradient(135deg, #064bff 0%, #1677ff 52%, #00b7ff 100%);
+  --tf-ambient-blue: radial-gradient(ellipse 68% 58% at 50% 0%, rgba(6, 75, 255, 0.14) 0%, rgba(22, 119, 255, 0.06) 42%, rgba(0, 183, 255, 0.02) 64%, transparent 78%);
+
+  /* Legacy Variable Aliases (Remapped to Pure Black & Electric Blue) */
+  --fz-black: #000000;
   --fz-white: #ffffff;
-  --fz-gray-50: #fafafa;
-  --fz-gray-100: #f4f4f5;
-  --fz-gray-200: #e4e4e7;
-  --fz-gray-300: #d4d4d8;
+  --fz-gray-50: #000000;
+  --fz-gray-100: #000000;
+  --fz-gray-200: #142b59;
+  --fz-gray-300: #142b59;
   --fz-gray-400: #a1a1aa;
-  --fz-gray-500: #71717a;
-  --fz-gray-600: #52525b;
-  --fz-gray-700: #3f3f46;
-  --fz-gray-800: #27272a;
-  --fz-gray-900: #18181b;
-  --fz-red: #e11d48;
-  --fz-red-hover: #be123c;
+  --fz-gray-500: #a1a1aa;
+  --fz-gray-600: #d4d4d8;
+  --fz-gray-700: #d4d4d8;
+  --fz-gray-800: #000000;
+  --fz-gray-900: #000000;
+  --fz-red: #064bff;
+  --fz-red-hover: #1677ff;
 
   /* Semantic Aliases */
-  --background: var(--fz-white);
-  --foreground: var(--fz-black);
-  --border: var(--fz-gray-200);
+  --background: var(--tf-bg-pure);
+  --foreground: var(--tf-text-primary);
+  --border: var(--tf-border-subtle);
 
   /* Typography */
   --font-sans: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -54,20 +71,29 @@
 }
 
 @theme {
-  --color-fz-black: #0a0a0a;
+  --color-tf-deep: #000000;
+  --color-tf-pure: #000000;
+  --color-tf-surface: #000000;
+  --color-tf-elevated: #000000;
+  --color-tf-blue: #064bff;
+  --color-tf-blue-bright: #1677ff;
+  --color-tf-blue-cyan: #00b7ff;
+  --color-tf-blue-muted: #142b59;
+
+  --color-fz-black: #000000;
   --color-fz-white: #ffffff;
-  --color-fz-gray-50: #fafafa;
-  --color-fz-gray-100: #f4f4f5;
-  --color-fz-gray-200: #e4e4e7;
+  --color-fz-gray-50: #000000;
+  --color-fz-gray-100: #000000;
+  --color-fz-gray-200: #142b59;
   --color-fz-gray-300: #d4d4d8;
   --color-fz-gray-400: #a1a1aa;
-  --color-fz-gray-500: #71717a;
-  --color-fz-gray-600: #52525b;
-  --color-fz-gray-700: #3f3f46;
-  --color-fz-gray-800: #27272a;
-  --color-fz-gray-900: #18181b;
-  --color-fz-red: #e11d48;
-  --color-fz-red-hover: #be123c;
+  --color-fz-gray-500: #a1a1aa;
+  --color-fz-gray-600: #d4d4d8;
+  --color-fz-gray-700: #d4d4d8;
+  --color-fz-gray-800: #000000;
+  --color-fz-gray-900: #000000;
+  --color-fz-red: #064bff;
+  --color-fz-red-hover: #1677ff;
 
   --font-sans: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -79,15 +105,16 @@
 }
 
 html {
-  background-color: #ffffff;
-  color: #0a0a0a;
+  background-color: #000000;
+  color: #ffffff;
+  color-scheme: dark;
   font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #ffffff;
-  color: #0a0a0a;
+  background-color: #000000;
+  color: #ffffff;
   font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   margin: 0;
   padding: 0;
@@ -113,17 +140,34 @@ body {
   }
 }
 
-/* FinZave Glassmorphism Header */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--fz-gray-200);
+/* Electric-Blue Gradient Utilities */
+.tf-text-gradient-blue {
+  background: linear-gradient(90deg, #064bff 0%, #1677ff 52%, #00b7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Sliding Crimson Underline Interaction (.fz-link-underline, .fz-underline-hover) */
-.fz-link-underline,
-.fz-underline-hover {
+.tf-bg-gradient-blue {
+  background: linear-gradient(135deg, #064bff 0%, #1677ff 52%, #00b7ff 100%);
+}
+
+/* Subtle Atmospheric Electric-Blue Glows on Pure Black */
+.tf-ambient-mesh {
+  background-color: #000000;
+  background-image: var(--tf-ambient-blue);
+}
+
+/* Pure Black Glassmorphism Header */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Sliding Electric-Blue Gradient Underline Interaction (.fz-link-underline) */
+.fz-link-underline {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -131,42 +175,29 @@ body {
   transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.fz-link-underline::after,
-.fz-underline-hover::after {
+.fz-link-underline::after {
   content: '';
   position: absolute;
   bottom: -2px;
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: #e11d48;
+  background: linear-gradient(90deg, #064bff 0%, #1677ff 52%, #00b7ff 100%);
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fz-link-underline:hover::after,
-.fz-link-underline:focus-visible::after,
-.fz-underline-hover:hover::after,
-.fz-underline-hover:focus-visible::after,
-.fz-underline-hover.active::after {
+.fz-link-underline:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
 }
 
-.fz-link-underline:focus-visible,
-.fz-underline-hover:focus-visible {
-  outline: 2px solid #e11d48;
+.fz-link-underline:focus-visible {
+  outline: 2px solid #1677ff;
   outline-offset: 4px;
   border-radius: 2px;
-}
-
-.fz-underline-hover-red::after {
-  background-color: #e11d48 !important;
-}
-
-.tf-nav-link[data-nav-typing="true"]::after {
-  transform: scaleX(0) !important;
 }
 
 /* Triad Bar Signature Motif */
@@ -179,7 +210,7 @@ body {
 .triad-mark span {
   display: block;
   height: 3px;
-  background: #0a0a0a;
+  background: #ffffff;
   border-radius: 1px;
 }
 
@@ -284,52 +315,10 @@ html.js-ready .fz-word-reveal {
 }
 
 .fz-scroll-num[data-active="true"] {
-  color: #e11d48 !important;
+  color: #1677ff !important;
 }
 
-/* ——— 6. Mobile Navigation Drawer Entrance ——————————————————— */
-
-@keyframes fzDrawerIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fz-drawer-enter {
-  animation: fzDrawerIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* ——— 6b. Tablet Navigation Rail Entrance ———————————————————
-   Scoped entrance slide & fade for left icon rail at tablet widths (768px - 1023px).
-   220ms duration with cubic-bezier(0.22, 1, 0.36, 1). Stable during scroll. */
-
-@keyframes fzTabletRailIn {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.fz-tablet-rail {
-  animation: fzTabletRailIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
-}
-
-/* ——— 7. Sliding Crimson Underline (Navigation & Text Links) ——
-   Handled separately above in .fz-link-underline / .fz-underline-hover */
-
-/* ——— 8. Reduced-Motion Global Override ————————————————————— */
+/* ——— 7. Reduced-Motion Global Override ————————————————————— */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -370,20 +359,6 @@ html.js-ready .fz-word-reveal {
     animation: none !important;
   }
 
-  /* Drawer — show immediately */
-  .fz-drawer-enter {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* Tablet rail — show immediately */
-  .fz-tablet-rail {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   /* Triad indicator lines — show immediately */
   .fz-triad-bar-fill {
     transform: none !important;
@@ -404,7 +379,6 @@ html.js-ready .fz-word-reveal {
   .tf-hero-cta-1,
   .tf-hero-cta-2,
   .tf-nav-shell,
-  .tf-nav-char,
   .tf-hero-heading-char,
   [data-tf-motion-row="true"],
   [data-tf-about-eyebrow],
@@ -524,7 +498,7 @@ html[data-tf-preloader="active"] body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-color: #0a0a0a;
+  background-color: #000000;
   z-index: 9998;
   pointer-events: none;
 }
@@ -543,57 +517,53 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
    Zero layout shifts (transform: scaleX), pure CSS keyframes triggered
    by existing parent Reveal IntersectionObserver. */
 
-/* ——— 11. Active Row Subtle Liquid-Glass Text Refraction ————————————————— */
+/* ——— 11. Active Row Subtle Blue Specular Refraction ————————————————— */
 
 .tf-liquid-text-title {
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.96),
-    -0.3px -0.15px 0 rgba(56, 189, 248, 0.12),
-    0.3px 0.2px 0 rgba(225, 29, 72, 0.1),
-    0 3px 10px rgba(10, 10, 10, 0.05);
+    0 1px 10px rgba(6, 75, 255, 0.22),
+    -0.3px -0.15px 0 rgba(0, 183, 255, 0.2),
+    0.3px 0.2px 0 rgba(6, 75, 255, 0.16);
 }
 
 .tf-liquid-text-body {
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.94),
-    -0.25px 0 0 rgba(56, 189, 248, 0.08),
-    0.25px 0.15px 0 rgba(225, 29, 72, 0.07),
-    0 2px 6px rgba(10, 10, 10, 0.035);
+    0 1px 6px rgba(6, 75, 255, 0.12),
+    -0.25px 0 0 rgba(0, 183, 255, 0.14),
+    0.25px 0.15px 0 rgba(22, 119, 255, 0.1);
 }
 
 .tf-liquid-text-num {
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.96),
-    -0.35px 0 0 rgba(251, 113, 133, 0.2),
-    0.35px 0.25px 0 rgba(190, 18, 60, 0.16),
-    0 6px 14px rgba(225, 29, 72, 0.14);
+    0 -0.3px 0 rgba(0, 183, 255, 0.24),
+    0.35px 0.25px 0 rgba(6, 75, 255, 0.22),
+    0 6px 16px rgba(6, 75, 255, 0.35);
 }
 
 .tf-liquid-text-title-silver {
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.78),
-    -0.3px -0.15px 0 rgba(225, 29, 72, 0.15),
-    0.3px 0.2px 0 rgba(161, 161, 170, 0.22),
-    0 3px 10px rgba(10, 10, 10, 0.06);
+    0 1px 12px rgba(22, 119, 255, 0.25),
+    -0.3px -0.15px 0 rgba(0, 183, 255, 0.22),
+    0.3px 0.2px 0 rgba(212, 212, 216, 0.18);
 }
 
 .tf-liquid-text-body-silver {
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.72),
-    -0.25px 0 0 rgba(225, 29, 72, 0.1),
-    0.25px 0.15px 0 rgba(161, 161, 170, 0.18);
+    0 1px 8px rgba(6, 75, 255, 0.14),
+    -0.25px 0 0 rgba(0, 183, 255, 0.14),
+    0.25px 0.15px 0 rgba(212, 212, 216, 0.14);
 }
 
 .tf-liquid-text-crimson-title {
   text-shadow:
-    0 1px 0 rgba(136, 19, 55, 0.35),
-    0 3px 12px rgba(136, 19, 55, 0.22);
+    0 1px 14px rgba(0, 183, 255, 0.3),
+    0 3px 14px rgba(6, 75, 255, 0.28);
 }
 
 .tf-liquid-text-crimson-body {
   text-shadow:
-    0 1px 0 rgba(136, 19, 55, 0.24),
-    0 2px 6px rgba(136, 19, 55, 0.14);
+    0 1px 8px rgba(0, 183, 255, 0.2),
+    0 2px 8px rgba(6, 75, 255, 0.18);
 }
 
 @keyframes fzTriadLineProgress {
@@ -679,8 +649,8 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
 .tf-dark-autofill:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   caret-color: #ffffff !important;
-  -webkit-box-shadow: 0 0 0 1000px #060608 inset !important;
-  box-shadow: 0 0 0 1000px #060608 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #000000 inset !important;
+  box-shadow: 0 0 0 1000px #000000 inset !important;
   transition: background-color 999999s ease-out 0s;
 }
 
@@ -690,8 +660,8 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
 .tf-dark-surface-autofill:-webkit-autofill:active {
   -webkit-text-fill-color: #ffffff !important;
   caret-color: #ffffff !important;
-  -webkit-box-shadow: 0 0 0 1000px #141417 inset !important;
-  box-shadow: 0 0 0 1000px #141417 inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #000000 inset !important;
+  box-shadow: 0 0 0 1000px #000000 inset !important;
   transition: background-color 999999s ease-out 0s;
 }
 
@@ -702,6 +672,7 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
     opacity: 0.35;
     transform: translate3d(0, 6px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);

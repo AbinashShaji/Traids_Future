@@ -17,11 +17,11 @@ export interface FilterChipsProps {
 }
 
 const CHIP_BASE_CLASS =
-  "px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border cursor-pointer";
+  "px-4 py-2 rounded-tl-[6px] rounded-tr-[2px] rounded-br-[6px] rounded-bl-[2px] text-xs font-semibold tracking-wider uppercase transition-all duration-200 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]";
 const CHIP_ACTIVE_CLASS =
-  "bg-[#0a0a0a] text-white border-[#0a0a0a] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]";
+  "bg-[#064BFF] text-white border-[#1677FF] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),_0_4px_16px_-4px_rgba(6,75,255,0.5)]";
 const CHIP_IDLE_CLASS =
-  "bg-white/80 backdrop-blur-sm text-[#71717a] border-[#e4e4e7] hover:border-[#0a0a0a] hover:text-[#0a0a0a]";
+  "bg-[#000000] backdrop-blur-sm text-[#d4d4d8] border-[#142B59]/70 hover:border-[#1677FF]/80 hover:text-white hover:bg-[#064BFF]/15 hover:shadow-[0_4px_16px_-4px_rgba(6,75,255,0.32)]";
 
 export const FilterChips: React.FC<FilterChipsProps> = ({
   items,

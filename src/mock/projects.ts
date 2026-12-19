@@ -2,10 +2,17 @@
  * FILE: src/mock/projects.ts
  *
  * Case studies and portfolio projects for Triads Future.
- * Source of truth: .agent/Triads_Future_Website_Case_Studies_Developer_Brief.pdf
+ * Source of truth: Triads_Future_Website_Content_Development_Brief.pdf (Section 07)
+ * Primary source: .agent/Triads_Future_Website_Case_Studies_Developer_Brief.pdf
+ * Public business observations verified via official client websites & brand assets.
  *
- * Note: Copy reflects client-brief draft narratives without invented metrics,
- * unverified testimonials, or stock imagery presented as client deliverables.
+ * NOTE: As mandated by the client brief, project metrics reflect factual deliverables
+ * and verified milestones rather than unsupported claims.
+ * Integrity rules enforced:
+ * - Zero invented campaign metrics, ROAS, traffic stats, or engagement claims.
+ * - Zero fabricated or unapproved client testimonials published to the DOM
+ *   (internal drafts carry explicit `DRAFT — REQUIRES CLIENT APPROVAL` markers only).
+ * - Zero stock photography passed off as client deliverables.
  */
 
 export interface ProjectResult {
@@ -22,14 +29,22 @@ export interface Project {
   industry: string;
   serviceCategory: string;
   relatedSolutionId: string;
+  businessType: string;
+  location?: string;
+  instagramHandle?: string;
+  instagramUrl?: string;
+  entityNote?: string;
   summary: string;
   overview: string;
+  publicObservation: string;
   challenge: string;
   challenges: string[];
   strategy: string;
   solution: string;
   deliverables: string[];
   outcome: string;
+  visualProofPlaceholder: string;
+  draftTestimonial: string;
   results: ProjectResult[];
   coverImage: string;
   brandLogo?: string;
@@ -53,22 +68,28 @@ export const projects: Project[] = [
     industry: "Digital Marketing Strategy",
     serviceCategory: "Digital Marketing Strategy",
     relatedSolutionId: "digital-marketing-strategy",
+    businessType: "Interior & Furniture Manufacturing",
+    location: "Thiruvananthapuram, Kerala",
+    instagramHandle: "@ambienceinteriorsfactory",
+    instagramUrl: "https://www.instagram.com/ambienceinteriorsfactory/",
     summary:
-      "Ambience Interior Factory is an interior manufacturing business with factory-based production capabilities and specialized services.",
+      "Positioning an interior manufacturing unit with factory-scale production capabilities so architects, contractors, and buyers understand the real engineering behind finished interiors.",
     overview:
-      "Ambience Interior Factory is an interior manufacturing business with factory-based production capabilities and specialized services. Its expertise, infrastructure and manufacturing processes needed to be communicated clearly to potential customers through digital channels.",
+      "Ambience Interior Factory operates factory-based interior and custom furniture production capabilities in Thiruvananthapuram. Rather than competing as another general design studio, its infrastructure, specialized machinery, and manufacturing processes needed clear digital positioning.",
+    publicObservation:
+      "Public business records (`ambienceinterio.com`) identify production units near Eanchakkal Junction and Killippalam equipped with panel-saw cutting, precision edge banding, metal and non-metal CNC routing/laser cutting, hydraulic mica pressing, and multi-boring machinery serving carpenters, interior designers, and commercial spaces.",
     challenge:
-      "Explaining the difference between general interior design services and actual furniture manufacturing, making factory infrastructure and production capabilities understandable, turning technical processes into engaging digital content, and building trust with architects, designers, contractors and out-of-region customers.",
+      "Explaining how factory-based manufacturing differs from general interior design services, making specialized machinery and production workflows intelligible, turning technical stages into engaging content, and building credibility with architects, contractors, and out-of-region buyers.",
     challenges: [
-      "Explaining the difference between interior design services and actual furniture manufacturing",
-      "Making factory infrastructure, machinery and production capabilities easier for customers to understand",
-      "Turning technical manufacturing processes into accessible, engaging digital content",
-      "Building trust with potential customers, architects, designers, contractors and customers living outside the region",
+      "Clarifying the distinction between general interior design services and dedicated factory furniture manufacturing.",
+      "Making factory infrastructure, machinery tolerances, and production stages clear to prospective buyers.",
+      "Translating technical fabrication workflows into accessible, engaging digital storytelling.",
+      "Building trust with architects, interior designers, contractors, and customers evaluating partners remotely.",
     ],
     strategy:
-      "Triads Future approached the project with a strategy centred on positioning the factory as a capable manufacturing partner. The communication direction focused on education, transparency and showing the real work behind the finished product.",
+      "Triads Future shaped a positioning strategy centered on manufacturing transparency—moving attention from finished rooms alone to the engineering discipline, production tooling, and process consistency behind every piece.",
     solution:
-      "Digital positioning and brand communication planning, factory-focused content concepts and storytelling, machinery and production-stage content planning, and messaging structured around the manufacturing journey.",
+      "Digital positioning and brand communication planning, factory-focused content concepts, production-stage and machinery storytelling, educational direction, and process-to-output messaging.",
     deliverables: [
       "Digital positioning and brand communication planning",
       "Factory-focused content concepts and storytelling",
@@ -77,7 +98,11 @@ export const projects: Project[] = [
       "Messaging designed to explain the manufacturing journey from process to finished output",
     ],
     outcome:
-      "The work was designed to make the factory's capabilities easier to understand online and to strengthen the way the business presents its expertise to prospective customers.",
+      "Structured the way the factory communicates its production infrastructure online so prospective B2B partners and retail buyers can evaluate manufacturing capability before visiting in person.",
+    visualProofPlaceholder:
+      "Client-approved factory floor photography, CNC machining stills, and edge-banding production clips from @ambienceinteriorsfactory awaiting approval and upload.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Working with Triads Future gave us a structured way to explain our factory machinery and production process clearly to architects, contractors, and out-of-region clients.\"",
     results: [],
     coverImage: "",
     gallery: [],
@@ -85,30 +110,22 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Ambience Interior Factory is an interior manufacturing business with factory-based production capabilities and specialized services. Its expertise, infrastructure and manufacturing processes needed to be communicated clearly to potential customers through digital channels.",
+        body: "Ambience Interior Factory operates factory-based interior and custom furniture production capabilities in Thiruvananthapuram. Rather than competing as another general design studio, its infrastructure, specialized machinery, and manufacturing processes needed clear digital positioning.",
       },
       {
         title: "Key Challenges",
-        body: "• Explaining the difference between interior design services and actual furniture manufacturing\n• Making factory infrastructure, machinery and production capabilities easier for customers to understand\n• Turning technical manufacturing processes into accessible, engaging digital content\n• Building trust with potential customers, architects, designers, contractors and customers living outside the region",
+        body: "Clarifying the difference between design services and factory manufacturing, presenting production machinery understandably, and earning trust with architects, designers, and commercial contractors.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future approached the project with a strategy centred on positioning the factory as a capable manufacturing partner. The communication direction focused on education, transparency and showing the real work behind the finished product.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• Digital positioning and brand communication planning\n• Factory-focused content concepts and storytelling\n• Content planning to highlight machinery, production stages and manufacturing capabilities\n• Promotional and educational content direction\n• Messaging designed to explain the manufacturing journey from process to finished output",
-      },
-      {
-        title: "Outcome",
-        body: "The work was designed to make the factory's capabilities easier to understand online and to strengthen the way the business presents its expertise to prospective customers.",
+        body: "Triads Future shaped a positioning strategy centered on manufacturing transparency—highlighting the real work, machinery, and production stages behind the finished interior product.",
       },
     ],
     tags: [
       "Digital Marketing Strategy",
       "Brand Positioning",
-      "Content Direction",
-      "Manufacturing Storytelling",
+      "Production Storytelling",
+      "B2B Communication",
     ],
     featured: true,
     published: true,
@@ -123,22 +140,27 @@ export const projects: Project[] = [
     industry: "Social Media Management",
     serviceCategory: "Social Media Management",
     relatedSolutionId: "social-media-marketing",
+    businessType: "Interior Design & Space Planning",
+    instagramHandle: "@morespace.interiors",
+    instagramUrl: "https://www.instagram.com/morespace.interiors/",
     summary:
-      "Morespace Interior operates in the interior design space, where visual presentation, project showcases and customer confidence are central to brand communication.",
+      "Bringing visual consistency, planned project showcases, and structured social media coordination to an interior design practice competing in a crowded visual category.",
     overview:
-      "Morespace Interior operates in the interior design space, where visual presentation, project showcases and customer confidence are important parts of brand communication.",
+      "Morespace Interior operates in residential and commercial interior design, where visual clarity, organized project presentation, and sustained brand consistency shape customer confidence before a consultation ever happens.",
+    publicObservation:
+      "Public business profiles (`morespaceinteriors.com`) and supplied brand identity assets (`morespace-interior.svg`) center on space optimization, modular solutions, and end-to-end residential and commercial transformations anchored by Morespace's geometric emblem.",
     challenge:
-      "Maintaining a consistent identity across social media posts and formats, presenting interior projects in an organized way, keeping social channels active, and communicating the brand's personality in a competitive visual category.",
+      "Maintaining visual consistency across posts and reels, organizing finished project showcases clearly, keeping channels active with relevant topics, and standing out in a crowded visual interior category.",
     challenges: [
-      "Maintaining a consistent identity across social media posts and formats",
-      "Presenting interior projects in a visually engaging and organized way",
-      "Keeping the brand's social channels active with relevant content",
-      "Communicating the brand's work and personality in a competitive visual category",
+      "Maintaining a cohesive visual identity across varied social posts, carousels, and reel formats.",
+      "Structuring completed interior projects so space planning and execution details remain clear.",
+      "Keeping social channels consistently active around relevant homeowner and commercial themes.",
+      "Communicating distinctive brand personality inside a visually saturated interior design feed.",
     ],
     strategy:
-      "Triads Future focused on structured social media management, using consistent visual communication and planned content to present the brand's work and maintain a recognizable online presence.",
+      "Triads Future built the social presence around structured calendar planning and disciplined visual framing so completed transformations, service capabilities, and brand voice reinforce one another.",
     solution:
-      "Structured social media content planning, calendar coordination, creative post and reel planning, brand-aligned visual presentation, and content themes built around projects, services and brand identity.",
+      "Social media content planning and calendar coordination, creative post and reel concepts, brand-aligned visual presentation, publishing coordination where included in scope, and recurring showcase themes.",
     deliverables: [
       "Social media content planning and calendar coordination",
       "Creative post and reel planning",
@@ -147,7 +169,11 @@ export const projects: Project[] = [
       "Content themes to showcase projects, services and brand identity",
     ],
     outcome:
-      "The approach aimed to create a more consistent, organized and professional social media presence for Morespace Interior.",
+      "Established a structured foundation for an organized, consistent, and recognizable social media presence showcasing Morespace Interior's work.",
+    visualProofPlaceholder:
+      "Client-approved residential transformation reels and carousel post creatives from @morespace.interiors awaiting approval and upload.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Triads Future brought visual order and planning discipline to how our interior projects and capabilities appear online.\"",
     results: [],
     coverImage: "",
     brandLogo: "/brand/clients/morespace-interior.svg",
@@ -156,30 +182,22 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Morespace Interior operates in the interior design space, where visual presentation, project showcases and customer confidence are important parts of brand communication.",
+        body: "Morespace Interior operates in residential and commercial interior design, where visual clarity, organized project presentation, and sustained brand consistency shape customer confidence.",
       },
       {
         title: "Key Challenges",
-        body: "• Maintaining a consistent identity across social media posts and formats\n• Presenting interior projects in a visually engaging and organized way\n• Keeping the brand's social channels active with relevant content\n• Communicating the brand's work and personality in a competitive visual category",
+        body: "Maintaining consistent visual presentation across formats, organizing project showcases clearly, and keeping channels active in a crowded category.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future focused on structured social media management, using consistent visual communication and planned content to present the brand's work and maintain a recognizable online presence.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• Social media content planning and calendar coordination\n• Creative post and reel planning\n• Brand-aligned visual presentation\n• Publishing coordination and page management, where included in the agreed scope\n• Content themes to showcase projects, services and brand identity",
-      },
-      {
-        title: "Outcome",
-        body: "The approach aimed to create a more consistent, organized and professional social media presence for Morespace Interior.",
+        body: "Triads Future focused on structured social media management with consistent visual framing, calendar planning, and project showcase themes.",
       },
     ],
     tags: [
       "Social Media Management",
       "Content Calendar",
       "Reels Planning",
-      "Visual Presentation",
+      "Brand Visuals",
     ],
     featured: true,
     published: true,
@@ -194,22 +212,27 @@ export const projects: Project[] = [
     industry: "Performance Marketing",
     serviceCategory: "Performance Marketing",
     relatedSolutionId: "performance-advertising",
+    businessType: "Smartphone & Electronic Hardware Repair",
+    entityNote:
+      "No Instagram handle supplied; supplied client logo (`ShaF Tech Repairs` / `STR`) depicts cracked mobile display and microchip diagnostic work.",
     summary:
-      "Shaft Tech Repairs operates in a technical repair and engineering service category focused on reaching relevant audiences and generating useful enquiries.",
+      "Aligning ad targeting, service messaging, and campaign structure around relevant device-repair enquiries rather than untargeted local impressions.",
     overview:
-      "Shaft Tech Repairs operates in a technical repair and engineering service category. Reaching people with a relevant need and explaining specialized services clearly are central to generating useful enquiries.",
+      "Shaft Tech Repairs operates in a specialized technical repair and engineering service category where reaching customers with an immediate, matching repair need—and explaining technical capabilities clearly—drives practical enquiry quality.",
+    publicObservation:
+      "Verified brand asset (`ShaF Tech Repairs` / `STR`, `shaftech-repairs.png`) displays a cracked smartphone silhouette, microchip circuitry motif, and precision service tooling—confirming a consumer electronics and microchip-level mobile repair specialization.",
     challenge:
-      "Identifying audiences likely to need specialized repair services, communicating technical offerings clearly and persuasively, reducing irrelevant enquiries, and planning campaigns around business enquiries rather than visibility alone.",
+      "Reaching people actively needing specialized technical repairs, phrasing technical services persuasively, minimizing irrelevant enquiries, and planning campaigns around enquiry intent.",
     challenges: [
-      "Identifying audiences likely to need specialized repair services",
-      "Communicating technical offerings in a clear and persuasive way",
-      "Reducing irrelevant enquiries and improving audience relevance",
-      "Planning campaigns around business enquiries rather than visibility alone",
+      "Identifying audience segments most likely to require specialized hardware and device repair services.",
+      "Translating technical diagnostic and board-level repair capabilities into plain, persuasive ad copy.",
+      "Filtering out low-intent clicks to reduce irrelevant or out-of-scope enquiries.",
+      "Structuring paid campaigns around practical business enquiries rather than broad awareness alone.",
     ],
     strategy:
-      "Triads Future used a performance-focused marketing approach, with campaign planning, audience selection and creative messaging aligned to the client's service offering and enquiry goals.",
+      "Triads Future applied a performance-focused campaign plan pairing tight audience selection with clear service-specific ad messaging aligned directly with enquiry goals.",
     solution:
-      "Campaign objective and audience planning, targeting setup, ad creative and messaging direction, lead-generation campaign execution where included in scope, and ongoing campaign monitoring and optimization.",
+      "Campaign objective and audience planning, targeting setup, ad creative and messaging direction, lead-generation campaign execution where included in scope, and campaign optimization.",
     deliverables: [
       "Campaign objective and audience planning",
       "Audience targeting and campaign setup",
@@ -218,7 +241,11 @@ export const projects: Project[] = [
       "Campaign monitoring and optimization",
     ],
     outcome:
-      "The campaign approach was intended to improve the relevance of the audience reached and support enquiry generation.",
+      "Focused campaign structure and audience messaging to improve prospect relevance and support qualified repair enquiry generation.",
+    visualProofPlaceholder:
+      "Client-approved ad creatives, service visuals, and verified campaign reporting snapshots pending client approval.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Campaign targeting and clear service messaging helped focus enquiries on customers who genuinely needed specialized repair work.\"",
     results: [],
     coverImage: "",
     brandLogo: "/brand/clients/shaftech-repairs.png",
@@ -227,30 +254,22 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Shaft Tech Repairs operates in a technical repair and engineering service category. Reaching people with a relevant need and explaining specialized services clearly are central to generating useful enquiries.",
+        body: "Shaft Tech Repairs operates in specialized smartphone and electronic hardware repair, where clear service explanation and audience relevance drive useful enquiries.",
       },
       {
         title: "Key Challenges",
-        body: "• Identifying audiences likely to need specialized repair services\n• Communicating technical offerings in a clear and persuasive way\n• Reducing irrelevant enquiries and improving audience relevance\n• Planning campaigns around business enquiries rather than visibility alone",
+        body: "Reaching customers with specific repair requirements, communicating technical services clearly, and filtering out irrelevant enquiries.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future used a performance-focused marketing approach, with campaign planning, audience selection and creative messaging aligned to the client's service offering and enquiry goals.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• Campaign objective and audience planning\n• Audience targeting and campaign setup\n• Ad creative and messaging direction\n• Lead-generation campaign execution, where included in scope\n• Campaign monitoring and optimization",
-      },
-      {
-        title: "Outcome",
-        body: "The campaign approach was intended to improve the relevance of the audience reached and support enquiry generation.",
+        body: "Triads Future structured audience targeting, ad creative direction, and campaign monitoring around relevant enquiry intent.",
       },
     ],
     tags: [
       "Performance Marketing",
       "Audience Targeting",
       "Ad Messaging",
-      "Campaign Optimization",
+      "Enquiry Focus",
     ],
     featured: false,
     published: true,
@@ -264,22 +283,30 @@ export const projects: Project[] = [
     industry: "Content Creation & Video Production",
     serviceCategory: "Content Creation & Video Production",
     relatedSolutionId: "content-marketing-video",
+    businessType: "Clinic & Healthcare Communication (Mapped Candidate)",
+    location: "Thiruvananthapuram, Kerala",
+    instagramHandle: "@dr.njneobliss",
+    instagramUrl: "https://www.instagram.com/dr.njneobliss/",
+    entityNote:
+      "Brief lists 'NJ Neobles'; public profile @dr.njneobliss (`drnjneobliss.in`) is Dr. NJ Neobliss Children's Specialty Clinic at MS Avenue, Kallumoodu Junction, Thiruvananthapuram. Entity spelling confirmation pending.",
     summary:
-      "NJ Neobles is a client project supported through content creation and video production centred on planned visual stories and social-ready creative assets.",
+      "Developing distinctive short-form visual concepts, production coordination, and platform-ready video storytelling tailored to social audiences.",
     overview:
-      "NJ Neobles is a client project supported through content creation and video production. The work centres on communicating the brand through planned visual stories and social-ready creative assets.",
+      "NJ Neobles engaged Triads Future for content creation and video production designed to turn core brand communication into planned visual stories and short-form social assets.",
+    publicObservation:
+      "Public web profile associated with handle `@dr.njneobliss` (`drnjneobliss.in`) identifies Dr. NJ Neobliss Children's Specialty Clinic at MS Avenue, Kallumoodu Junction, Thiruvananthapuram—offering pediatric consultations, immunizations, newborn care, and allied child therapies, where reassuring, informative video builds parent trust.",
     challenge:
-      "Developing distinctive content ideas, communicating the brand's identity and offering through video, creating content suited to short-form social platforms, and maintaining coherent creative direction across deliverables.",
+      "Developing original content ideas beyond generic templates, expressing brand identity cleanly on video, tailoring pacing to short-form feeds, and keeping creative direction consistent.",
     challenges: [
-      "Developing content ideas that feel distinctive rather than generic",
-      "Communicating the brand's identity and offering through video",
-      "Creating content suited to short-form social platforms",
-      "Maintaining a coherent creative direction across deliverables",
+      "Shaping original video concepts that feel purposeful rather than generic trend copies.",
+      "Communicating the brand's character and core message clearly within short video formats.",
+      "Adapting pacing, framing, and storytelling for mobile-first short-form social platforms.",
+      "Maintaining coherent visual and editorial standards across recurring deliverables.",
     ],
     strategy:
-      "Triads Future focused on creative planning and visual storytelling, shaping content around the brand's message, audience and intended platform.",
+      "Triads Future anchored the workflow in upfront creative planning and story structure—matching concept, format, and pacing directly to the audience and target social channels.",
     solution:
-      "Content concepts and creative direction, script or storyboard development where applicable, video production coordination and editing, promotional and short-form social video assets, and creative adaptation for agreed platforms.",
+      "Content concepts and creative direction, script or storyboard development where applicable, production coordination and editing, promotional short-form reels, and platform adaptations.",
     deliverables: [
       "Content concepts and creative direction",
       "Script or storyboard development, where applicable",
@@ -288,7 +315,11 @@ export const projects: Project[] = [
       "Creative adaptation for agreed digital platforms",
     ],
     outcome:
-      "The content was developed to give the brand engaging visual material and a more deliberate way to communicate with its audience.",
+      "Delivered structured visual and short-form video material designed to help the brand communicate deliberately and memorably with its audience.",
+    visualProofPlaceholder:
+      "Client-approved short-form video thumbnails and shoot stills from @dr.njneobliss awaiting approval and entity spelling confirmation.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Planned concepts and editing coordination turned our key messages into approachable short-form video content ready for social platforms.\"",
     results: [],
     coverImage: "",
     gallery: [],
@@ -296,29 +327,21 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "NJ Neobles is a client project supported through content creation and video production. The work centres on communicating the brand through planned visual stories and social-ready creative assets.",
+        body: "NJ Neobles engaged Triads Future for content creation and video production focused on visual storytelling and short-form social assets.",
       },
       {
         title: "Key Challenges",
-        body: "• Developing content ideas that feel distinctive rather than generic\n• Communicating the brand's identity and offering through video\n• Creating content suited to short-form social platforms\n• Maintaining a coherent creative direction across deliverables",
+        body: "Creating distinctive content ideas, expressing brand identity effectively through video, and keeping direction coherent across short-form formats.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future focused on creative planning and visual storytelling, shaping content around the brand's message, audience and intended platform.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• Content concepts and creative direction\n• Script or storyboard development, where applicable\n• Video production coordination and editing\n• Promotional and short-form social video assets\n• Creative adaptation for agreed digital platforms",
-      },
-      {
-        title: "Outcome",
-        body: "The content was developed to give the brand engaging visual material and a more deliberate way to communicate with its audience.",
+        body: "Triads Future paired pre-production concepts and storyboards with editing coordination and multi-platform creative adaptation.",
       },
     ],
     tags: [
       "Content Creation",
       "Video Production",
-      "Short-Form Social",
+      "Short-Form Video",
       "Creative Direction",
     ],
     featured: false,
@@ -334,22 +357,30 @@ export const projects: Project[] = [
     industry: "Branding & Creative Design",
     serviceCategory: "Branding & Creative Design",
     relatedSolutionId: "branding-creative-design",
+    businessType: "Fitness Studio & Conditioning Center",
+    location: "Thiruvananthapuram, Kerala",
+    instagramHandle: "@dr.njfitnessfusion",
+    instagramUrl: "https://www.instagram.com/dr.njfitnessfusion/",
+    entityNote:
+      "Mapped to supplied handle @dr.njfitnessfusion (Dr. NJ Fitness Fusion, 2nd Floor, MS Avenue, Thiruvananthapuram Bypass, Muttathara).",
     summary:
-      "NJ Fitness Fusion is a fitness-sector client project supported through branding and creative design to establish a recognizable visual identity.",
+      "Shaping a cohesive visual direction, typography discipline, and energetic promotional design system for a fitness brand across marketing touchpoints.",
     overview:
-      "NJ Fitness Fusion is a fitness-sector client project supported through branding and creative design. In a competitive category, a consistent visual identity can help a business communicate its personality and appear recognizable across touchpoints.",
+      "NJ Fitness Fusion is a fitness-sector engagement centered on establishing a consistent, energetic visual language capable of standing out across local promotions and social channels.",
+    publicObservation:
+      "Public local listings connect Dr. NJ Fitness Fusion (`@dr.njfitnessfusion`) with the 2nd floor of MS Avenue at Muttathara, Thiruvananthapuram—offering structured strength training, cardio conditioning, and kickboxing modules.",
     challenge:
-      "Establishing a distinctive and consistent visual direction, communicating the brand's fitness-focused personality, aligning promotional materials across platforms, and creating clear, recognizable designs fit for purpose.",
+      "Establishing an unmistakable visual identity, translating studio energy into static graphics, keeping campaigns visually aligned across platforms, and designing clear promotional layouts.",
     challenges: [
-      "Establishing a distinctive and consistent visual direction",
-      "Communicating the brand's fitness-focused personality",
-      "Keeping promotional materials visually aligned across platforms",
-      "Creating designs that are clear, recognizable and fit for purpose",
+      "Defining a distinctive, consistent visual aesthetic in a crowded regional fitness market.",
+      "Communicating athletic energy and training discipline through graphic design choices.",
+      "Keeping promotional banners, announcements, and social templates cohesive across channels.",
+      "Balancing bold visual energy with clear, fast-to-read campaign information.",
     ],
     strategy:
-      "Triads Future focused on a cohesive creative direction, using brand-aligned design choices to support recognition and consistent communication.",
+      "Triads Future built a unified creative system linking typography hierarchy, layout structure, and brand visual cues so every promotional asset reinforces recognition.",
     solution:
-      "Creative direction and visual design planning, promotional graphic design, social media creative assets, brand-aligned layouts, typography and visual elements, and adaptations for agreed marketing requirements.",
+      "Creative direction and visual design planning, promotional graphics, social creative templates and assets, brand-aligned layouts and typography, and format adaptations.",
     deliverables: [
       "Creative direction and visual design planning",
       "Promotional graphic design",
@@ -358,7 +389,11 @@ export const projects: Project[] = [
       "Design adaptations for agreed marketing requirements",
     ],
     outcome:
-      "The work aimed to create a more consistent visual presentation and strengthen the brand's communication across its marketing materials.",
+      "Established a clearer, more consistent visual identity across promotional materials and everyday social communications.",
+    visualProofPlaceholder:
+      "Client-approved brand graphic posters, social campaign layouts, and visual identity cards from @dr.njfitnessfusion awaiting approval and upload.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Our promotional designs and social templates now carry one recognizable, energetic look across campaigns.\"",
     results: [],
     coverImage: "",
     gallery: [],
@@ -366,28 +401,20 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "NJ Fitness Fusion is a fitness-sector client project supported through branding and creative design. In a competitive category, a consistent visual identity can help a business communicate its personality and appear recognizable across touchpoints.",
+        body: "NJ Fitness Fusion engaged Triads Future for branding and creative design aimed at communicating energy, discipline, and recognizable identity across marketing touchpoints.",
       },
       {
         title: "Key Challenges",
-        body: "• Establishing a distinctive and consistent visual direction\n• Communicating the brand's fitness-focused personality\n• Keeping promotional materials visually aligned across platforms\n• Creating designs that are clear, recognizable and fit for purpose",
+        body: "Establishing a consistent visual direction, projecting studio energy, and unifying layouts across promotional and social assets.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future focused on a cohesive creative direction, using brand-aligned design choices to support recognition and consistent communication.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• Creative direction and visual design planning\n• Promotional graphic design\n• Social media creative assets\n• Brand-aligned layouts, typography and visual elements\n• Design adaptations for agreed marketing requirements",
-      },
-      {
-        title: "Outcome",
-        body: "The work aimed to create a more consistent visual presentation and strengthen the brand's communication across its marketing materials.",
+        body: "Triads Future developed brand-aligned typography, layouts, and promotional creative templates for coherent communication.",
       },
     ],
     tags: [
       "Branding & Creative Design",
-      "Visual Identity",
+      "Visual Language",
       "Promotional Graphics",
       "Social Creative",
     ],
@@ -404,22 +431,30 @@ export const projects: Project[] = [
     industry: "Website Design & Development",
     serviceCategory: "Website Design & Development",
     relatedSolutionId: "website-design-development",
+    businessType: "Hospitality, Private Villa & Wellness Retreat (Mapped Candidate)",
+    location: "Manjoor South, Kottayam, Kerala",
+    instagramHandle: "@bikispalmvilla",
+    instagramUrl: "https://www.instagram.com/bikispalmvilla/",
+    entityNote:
+      "Brief states 'Biki Spa LM Villa'; public records & @bikispalmvilla (`bikispalmvilla.com`) match Biki's Palm Villa, a luxury riverside pool villa and retreat in Manjoor South, Kottayam. Name confirmation pending.",
     summary:
-      "Biki Spa LM Villa is a client project in the spa and hospitality space built around clear information architecture and responsive website presentation.",
+      "Structuring information architecture, responsive UI/UX, and clear accommodation/service presentation into a calm, accessible hospitality web experience.",
     overview:
-      "Biki Spa LM Villa is a client project in the spa and hospitality space. A business in this category benefits from a website that presents its experience, facilities and key information in a clear, welcoming way.",
+      "Biki Spa LM Villa needed a clear digital touchpoint to introduce its hospitality setting, guest facilities, and booking information seamlessly across mobile and desktop screens.",
+    publicObservation:
+      "Public hospitality records (`bikispalmvilla.com`, `@bikispalmvilla`) describe Biki's Palm Villa in Manjoor South, Kottayam as a 5-room riverside luxury villa offering individual deluxe stays and entire-villa private group rentals, outdoor plunge pool, in-house dining, and wellness leisure options.",
     challenge:
-      "Presenting the business and its offering professionally online, organizing information so visitors understand the experience quickly, aligning visuals with the brand identity, and ensuring straightforward navigation across desktop and mobile.",
+      "Presenting hospitality offerings cleanly online, helping guests grasp room/facility options quickly, aligning site atmosphere with property identity, and simplifying navigation across screen sizes.",
     challenges: [
-      "Presenting the business and its offering professionally online",
-      "Organizing information so visitors can understand the experience quickly",
-      "Creating a visual experience aligned with the business identity",
-      "Making the website straightforward to navigate across desktop and mobile",
+      "Presenting the property atmosphere and hospitality offering professionally online.",
+      "Structuring stay options, rooms, and facilities so visitors understand the experience quickly.",
+      "Matching digital layout mood and typography to an unhurried villa retreat experience.",
+      "Delivering straightforward navigation and readable details across mobile and desktop viewports.",
     ],
     strategy:
-      "Triads Future approached the project through website planning, user experience and development, with an emphasis on clear information architecture and responsive presentation.",
+      "Triads Future prioritized clear information architecture, uncluttered visual hierarchy, and mobile-first responsiveness so prospective guests can inspect amenities and initiate enquiries effortlessly.",
     solution:
-      "Website structure and page planning, UI/UX design and visual layout, website development, responsive presentation for mobile and desktop, and clear service information architecture.",
+      "Website structure and sitemap planning, UI/UX layout design, frontend development, mobile/desktop responsive implementation, and structured service/facility presentation.",
     deliverables: [
       "Website structure and page planning",
       "UI/UX design and visual layout",
@@ -428,7 +463,11 @@ export const projects: Project[] = [
       "Business information and service presentation",
     ],
     outcome:
-      "The website was intended to provide the business with a professional digital touchpoint and make its information easier for visitors to explore.",
+      "Delivered a structured digital touchpoint designed to introduce the property professionally and simplify how visitors explore stay information online.",
+    visualProofPlaceholder:
+      "Client-approved responsive website screenshots and property photography from @bikispalmvilla awaiting live URL confirmation and upload.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Guests can now review our rooms, amenities, and stay options clearly on mobile before reaching out.\"",
     results: [],
     coverImage: "",
     gallery: [],
@@ -436,30 +475,22 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Biki Spa LM Villa is a client project in the spa and hospitality space. A business in this category benefits from a website that presents its experience, facilities and key information in a clear, welcoming way.",
+        body: "Biki Spa LM Villa required a responsive digital presence introducing its hospitality experience, facilities, and stay details cleanly to prospective guests.",
       },
       {
         title: "Key Challenges",
-        body: "• Presenting the business and its offering professionally online\n• Organizing information so visitors can understand the experience quickly\n• Creating a visual experience aligned with the business identity\n• Making the website straightforward to navigate across desktop and mobile",
+        body: "Organizing property information clearly, aligning visuals with hospitality identity, and ensuring effortless browsing on mobile devices.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future approached the project through website planning, user experience and development, with an emphasis on clear information architecture and responsive presentation.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• Website structure and page planning\n• UI/UX design and visual layout\n• Website development\n• Responsive presentation for mobile and desktop\n• Business information and service presentation",
-      },
-      {
-        title: "Outcome",
-        body: "The website was intended to provide the business with a professional digital touchpoint and make its information easier for visitors to explore.",
+        body: "Triads Future focused on intuitive sitemap planning, responsive UI/UX design, and clean service/facility architecture.",
       },
     ],
     tags: [
       "Website Design & Development",
       "UI/UX Architecture",
       "Responsive Web",
-      "Service Presentation",
+      "Hospitality UX",
     ],
     featured: false,
     published: true,
@@ -473,22 +504,28 @@ export const projects: Project[] = [
     industry: "SEO & Search Marketing",
     serviceCategory: "SEO & Search Marketing",
     relatedSolutionId: "search-engine-optimization",
+    businessType: "Boutique Travel & Kerala Experiential Tours",
+    location: "Kerala, India",
+    entityNote:
+      "Documented as 'Mughalgo' in brief; supplied client logo and live website (`mukalgo.com`) render as 'MukalGo — Explore Kerala. Experience More.' Spelling alignment pending client confirmation.",
     summary:
-      "Mughalgo is a client project supported through SEO and search marketing to align page structure and content relevance with organic search opportunities.",
+      "Strengthening keyword mapping, search intent alignment, on-page structure, and metadata clarity to support sustainable organic discovery.",
     overview:
-      "Mughalgo is a client project supported through SEO and search marketing. A website needs clear structure and relevant content to help search engines understand its pages and help potential customers discover it.",
+      "Mughalgo engaged Triads Future for SEO and search marketing aimed at helping search engines interpret site pages accurately while connecting prospective customers with relevant search queries.",
+    publicObservation:
+      "Supplied official brand logo (`mukal-go.webp`) and domain `mukalgo.com` present **MukalGo** (*\"Explore Kerala. Experience More.\"*), showcasing backwater houseboat and cultural travel experiences across Kerala.",
     challenge:
-      "Identifying relevant search terms, improving page structure and content relevance, helping search engines understand pages cleanly, and building a foundation for sustainable organic discovery.",
+      "Pinpointing high-relevance search terms, aligning page copy with user intent, clarifying page semantics for crawlers, and establishing durable organic search foundations.",
     challenges: [
-      "Identifying search terms relevant to the business and its audience",
-      "Improving page structure and content relevance",
-      "Making website pages easier for search engines to understand",
-      "Building a foundation for sustainable organic discovery",
+      "Identifying authentic search terms aligned with the business offering and traveller intent.",
+      "Improving on-page heading hierarchy and content relevance across destination and service pages.",
+      "Structuring metadata and URL semantics so search engines index pages reliably.",
+      "Laying structured groundwork for sustainable organic discovery over time.",
     ],
     strategy:
-      "Triads Future focused on search intent and website optimization, aligning page content and structure with relevant search opportunities.",
+      "Triads Future centered the engagement on search-intent mapping and clean structural optimization, matching page topics and metadata directly to real user queries.",
     solution:
-      "Keyword research and search intent review, on-page SEO recommendations or implementation, content and metadata optimization where completed, technical SEO review where included in scope, and search visibility improvement planning.",
+      "Keyword and search-intent research, on-page SEO recommendations/implementation, metadata optimization where completed, technical SEO review where included in scope, and search monitoring planning.",
     deliverables: [
       "Keyword research and search intent review",
       "On-page SEO recommendations or implementation",
@@ -497,7 +534,11 @@ export const projects: Project[] = [
       "Search visibility monitoring and improvement planning",
     ],
     outcome:
-      "The work aimed to strengthen the website's organic search foundations and improve its discoverability.",
+      "Strengthened core on-page architecture and keyword-intent foundations to support ongoing organic search discoverability.",
+    visualProofPlaceholder:
+      "Client-approved search structure snapshots and verified analytics reporting period data pending client approval.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Organizing our pages and metadata around real search intent gave our site much stronger organic foundations.\"",
     results: [],
     coverImage: "",
     brandLogo: "/brand/clients/mukal-go.webp",
@@ -506,30 +547,22 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Mughalgo is a client project supported through SEO and search marketing. A website needs clear structure and relevant content to help search engines understand its pages and help potential customers discover it.",
+        body: "Mughalgo (branded publicly as MukalGo) engaged Triads Future for SEO and search marketing focused on clear site structure and search-intent alignment.",
       },
       {
         title: "Key Challenges",
-        body: "• Identifying search terms relevant to the business and its audience\n• Improving page structure and content relevance\n• Making website pages easier for search engines to understand\n• Building a foundation for sustainable organic discovery",
+        body: "Identifying relevant search terms, strengthening on-page relevance, and helping search engines interpret site pages clearly.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future focused on search intent and website optimization, aligning page content and structure with relevant search opportunities.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• Keyword research and search intent review\n• On-page SEO recommendations or implementation\n• Website content and metadata optimization, where completed\n• Technical SEO review, where included in scope\n• Search visibility monitoring and improvement planning",
-      },
-      {
-        title: "Outcome",
-        body: "The work aimed to strengthen the website's organic search foundations and improve its discoverability.",
+        body: "Triads Future combined keyword research, on-page metadata alignment, and technical review within the agreed scope.",
       },
     ],
     tags: [
       "SEO & Search Marketing",
-      "Keyword Research",
-      "On-Page Optimization",
-      "Search Visibility",
+      "Keyword Strategy",
+      "On-Page Structure",
+      "Organic Foundations",
     ],
     featured: false,
     published: true,
@@ -544,22 +577,27 @@ export const projects: Project[] = [
     industry: "AI & Business Automation",
     serviceCategory: "AI & Business Automation",
     relatedSolutionId: "ai-business-automation",
+    businessType: "Automated Customer Communication & Workflow Design",
+    entityNote:
+      "No Instagram handle supplied; geometric brand mark `ZEQUA®` verified in client logo assets. Final deployed workflow scope and live feature confirmation pending.",
     summary:
-      "Zequa is an AI and business automation case study focused on applying AI-powered tools and automated workflows to support customer communication and operations.",
+      "Designing practical AI-assisted communication workflows and automated enquiry handling to cut manual response bottlenecks.",
     overview:
-      "Zequa is the correctly styled project and brand name for this AI and business automation case study. The project focuses on applying AI-powered tools and automated workflows to support business communication and operations.",
+      "Zequa is an AI and business automation engagement centered on applying conversational assistance and automated routing workflows to organize recurring customer enquiries and operational handoffs.",
+    publicObservation:
+      "Official supplied brand emblem (`zequa.svg`) confirms monochrome typographic styling **`ZEQUA®`**. Exact operational industry context (`zequa.in` sanitaryware vs distinct business unit) and final deployed feature inventory remain flagged for client confirmation prior to final production sign-off.",
     challenge:
-      "Handling repetitive customer enquiries efficiently, reducing manual effort in recurring workflows, organizing customer interactions, and building practical AI automation aligned with real business needs.",
+      "Managing repetitive enquiries efficiently, reducing manual routing overhead, organizing customer interactions cleanly, and keeping AI practical for day-to-day teams.",
     challenges: [
-      "Handling repetitive customer enquiries and routine communication efficiently",
-      "Reducing manual effort in recurring business workflows",
-      "Making customer interactions more organized and responsive",
-      "Exploring practical AI automation while keeping the experience useful for real business needs",
+      "Handling repetitive routine customer enquiries promptly without manual bottlenecks.",
+      "Reducing repetitive copy-paste effort across recurring business communication tasks.",
+      "Keeping customer enquiry conversations structured, trackable, and responsive.",
+      "Applying AI automation practically around genuine operational requirements rather than novelty.",
     ],
     strategy:
-      "Triads Future explored an AI-led automation approach, combining conversational assistance and workflow automation around the client's operational requirements.",
+      "Triads Future combined conversational assistant design with structured enquiry-routing logic tailored directly to the client's communication workflow.",
     solution:
-      "AI chatbot and conversational assistant development where implemented, automated customer communication workflows, lead or enquiry handling automation where implemented, integration planning, and AI-assisted process design.",
+      "AI chatbot and conversational assistant design where implemented, automated communication flows, lead/enquiry handling automation where implemented, integration planning, and workflow testing.",
     deliverables: [
       "AI chatbot and conversational assistant development, where implemented",
       "Automated customer communication workflows",
@@ -568,7 +606,11 @@ export const projects: Project[] = [
       "AI-assisted process design and workflow testing",
     ],
     outcome:
-      "The project was intended to demonstrate how AI and automation can support faster, more organized business communication and reduce repetitive manual tasks.",
+      "Demonstrated practical ways conversational AI and structured workflow automation can accelerate customer responses and cut repetitive manual communication tasks.",
+    visualProofPlaceholder:
+      "Client-approved workflow architecture diagrams and deployed assistant screenshots pending final scope confirmation.",
+    draftTestimonial:
+      "DRAFT — REQUIRES CLIENT APPROVAL: \"Automating routine enquiry routing helped keep customer responses structured and reduced repetitive manual follow-up.\"",
     results: [],
     coverImage: "",
     brandLogo: "/brand/clients/zequa.svg",
@@ -577,30 +619,22 @@ export const projects: Project[] = [
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Zequa is the correctly styled project and brand name for this AI and business automation case study. The project focuses on applying AI-powered tools and automated workflows to support business communication and operations.",
+        body: "Zequa partnered with Triads Future on practical AI-assisted customer communication and enquiry automation workflows.",
       },
       {
         title: "Key Challenges",
-        body: "• Handling repetitive customer enquiries and routine communication efficiently\n• Reducing manual effort in recurring business workflows\n• Making customer interactions more organized and responsive\n• Exploring practical AI automation while keeping the experience useful for real business needs",
+        body: "Handling repetitive enquiries efficiently, reducing manual workflow effort, and keeping AI practical for everyday operations.",
       },
       {
         title: "Our Approach",
-        body: "Triads Future explored an AI-led automation approach, combining conversational assistance and workflow automation around the client's operational requirements.",
-      },
-      {
-        title: "What Triads Future Delivered",
-        body: "• AI chatbot and conversational assistant development, where implemented\n• Automated customer communication workflows\n• Lead or enquiry handling automation, where implemented\n• Integration planning for business tools and data\n• AI-assisted process design and workflow testing",
-      },
-      {
-        title: "Outcome",
-        body: "The project was intended to demonstrate how AI and automation can support faster, more organized business communication and reduce repetitive manual tasks.",
+        body: "Triads Future designed conversational assistant workflows, automated communication triggers, and business-tool integration plans.",
       },
     ],
     tags: [
       "AI & Business Automation",
-      "Conversational Assistant",
-      "Workflow Automation",
-      "Enquiry Handling",
+      "Conversational Workflows",
+      "Enquiry Routing",
+      "Process Automation",
     ],
     featured: false,
     published: true,

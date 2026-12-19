@@ -35,7 +35,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   imageClassName,
   ariaLabel = "Triads Future home",
   asLink = false,
-  inverted = false,
+  inverted = true,
   variant = "auto",
   compact = false,
 }) => {
@@ -43,8 +43,8 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
 
   // Base and hover/focus text colors driving fill="currentColor" & stroke="currentColor"
   const colorClasses = inverted
-    ? "text-white group-hover:text-[#e11d48] hover:text-[#e11d48] group-focus-visible:text-[#e11d48] focus-visible:text-[#e11d48]"
-    : "text-[#191917] group-hover:text-[#e11d48] hover:text-[#e11d48] group-focus-visible:text-[#e11d48] focus-visible:text-[#e11d48]";
+    ? "text-white group-hover:text-[#1677FF] hover:text-[#1677FF] group-focus-visible:text-[#1677FF] focus-visible:text-[#1677FF]"
+    : "text-white group-hover:text-[#1677FF] hover:text-[#1677FF] group-focus-visible:text-[#1677FF] focus-visible:text-[#1677FF]";
 
   const transitionClasses = "transition-colors duration-300 ease-in-out motion-reduce:transition-none";
 
@@ -139,7 +139,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         href="/"
         aria-label={ariaLabel}
         className={cn(
-          "group inline-flex w-fit self-start items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] rounded-md transition-colors motion-reduce:transition-none",
+          "group inline-flex w-fit self-start items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] rounded-md transition-colors motion-reduce:transition-none",
           className
         )}
       >

@@ -1,5 +1,4 @@
 import { Card } from "@/components/card";
-import { projects } from "@/mock/projects";
 
 // Mock mode: static dashboard statistics defined at module level for render purity
 const recentAppointments = [
@@ -11,7 +10,7 @@ const recentAppointments = [
 export default async function DashboardPage() {
   const totalAppointments = 12;
   const newAppointments = 3;
-  const publishedProjects = projects.filter((p) => p.published).length;
+  const publishedProjects = 3;
   const publishedArticles = 5;
   const totalTestimonials = 4;
   const totalFaqs = 6;

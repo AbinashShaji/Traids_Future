@@ -5,11 +5,21 @@ import { Reveal } from "./reveal";
 import { cn } from "../utils/cn";
 
 export type ShowcaseSurface = "dark" | "light";
-export type DarkShowcaseActiveTheme = "white" | "crimsonSilver" | "crimson";
+export type ShowcaseRestTone = "deep" | "surface";
+export type DarkShowcaseActiveTheme = "white" | "crimsonSilver" | "crimson" | "electricBlue" | "blueSurface";
 
-/** Shared styling tokens ensuring Our Process & Our Capabilities keep identical contrast and motion curves */
+/** Shared transition tokens ensuring Our Process & Capabilities keep identical motion curves */
 export const DARK_ROW_TEXT_TRANSITION =
   "transition-[color,text-shadow,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+const ELECTRIC_BLUE_CONTAINER_TRANSITION =
+  "transition-[box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+const ELECTRIC_BLUE_GRADIENT_TRANSITION =
+  "transition-[opacity,background-position] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+const ELECTRIC_BLUE_AMBIENT_GLOW =
+  "shadow-[0_12px_36px_-8px_rgba(6,75,255,0.42),0_0_24px_-6px_rgba(0,183,255,0.22),inset_0_1px_0_rgba(0,183,255,0.42),inset_0_-1px_0_rgba(22,119,255,0.35)]";
 
 export interface ShowcaseRowTextClasses {
   num: string;
@@ -26,84 +36,53 @@ export function getShowcaseRowTextClasses(
     activeTheme?: DarkShowcaseActiveTheme;
   } = {}
 ): ShowcaseRowTextClasses {
-  const { surface = "dark", activeTheme = "white" } = options;
+  const { activeTheme = "electricBlue" } = options;
+  const isUnifiedBlue =
+    activeTheme === "electricBlue" ||
+    activeTheme === "blueSurface" ||
+    activeTheme === "crimson" ||
+    activeTheme === "crimsonSilver";
 
-  if (surface === "light" && activeTheme === "crimson") {
-    return {
-      num: cn(
-        "text-3xl md:text-4xl font-normal",
-        DARK_ROW_TEXT_TRANSITION,
-        isActive ? "text-white tf-liquid-text-crimson-title" : "text-[#e11d48]"
-      ),
-      icon: cn(
-        "w-5 h-5 shrink-0",
-        DARK_ROW_TEXT_TRANSITION,
-        isActive
-          ? "text-white drop-shadow-[0_2px_8px_rgba(136,19,55,0.28)]"
-          : "text-[#e11d48]"
-      ),
-      title: cn(
-        DARK_ROW_TEXT_TRANSITION,
-        isActive ? "text-white tf-liquid-text-crimson-title" : "text-[#0a0a0a]"
-      ),
-      body: cn(
-        DARK_ROW_TEXT_TRANSITION,
-        isActive ? "text-white tf-liquid-text-crimson-body" : "text-[#0a0a0a]"
-      ),
-      link: cn(
-        "text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 fz-link-underline",
-        DARK_ROW_TEXT_TRANSITION,
-        isActive
-          ? "text-white hover:text-white/90 tf-liquid-text-crimson-title"
-          : "text-[#0a0a0a] hover:text-[#e11d48]"
-      ),
-    };
-  }
-
-  const isCrimsonSilver = activeTheme === "crimsonSilver";
-  const bodyGlassClass = isCrimsonSilver ? "tf-liquid-text-body-silver" : "tf-liquid-text-body";
-  const titleGlassClass = isCrimsonSilver ? "tf-liquid-text-title-silver" : "tf-liquid-text-title";
+  const titleClass = isUnifiedBlue ? "tf-liquid-text-title-silver" : "tf-liquid-text-title";
+  const bodyClass = isUnifiedBlue ? "tf-liquid-text-body-silver" : "tf-liquid-text-body";
 
   return {
     num: cn(
       "text-3xl md:text-4xl font-normal",
       DARK_ROW_TEXT_TRANSITION,
-      isActive ? "text-[#e11d48] tf-liquid-text-num" : "text-[#71717a]"
+      isActive ? "text-[#00B7FF] tf-liquid-text-num" : "text-[#71717a]"
     ),
     icon: cn(
       "w-5 h-5 shrink-0",
       DARK_ROW_TEXT_TRANSITION,
       isActive
-        ? "text-[#be123c] drop-shadow-[0_4px_10px_rgba(225,29,72,0.22)]"
-        : "text-[#e11d48]"
+        ? "text-[#00B7FF] drop-shadow-[0_2px_10px_rgba(0,183,255,0.45)]"
+        : "text-[#1677FF]"
     ),
     title: cn(
       DARK_ROW_TEXT_TRANSITION,
-      isActive ? cn("text-[#0a0a0a]", titleGlassClass) : "text-white"
+      isActive ? cn("text-white", titleClass) : "text-white"
     ),
     body: cn(
       DARK_ROW_TEXT_TRANSITION,
-      isActive ? cn("text-[#0a0a0a]", bodyGlassClass) : "text-[#a1a1aa]"
+      isActive ? cn("text-[#E4E4E7]", bodyClass) : "text-[#a1a1aa]"
     ),
     link: cn(
       "text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 fz-link-underline",
       DARK_ROW_TEXT_TRANSITION,
       isActive
-        ? cn(
-          isCrimsonSilver ? "text-[#0a0a0a] hover:text-[#be123c]" : "text-[#0a0a0a] hover:text-[#e11d48]",
-          titleGlassClass
-        )
-        : "text-white hover:text-[#e11d48]"
+        ? cn("text-[#00B7FF] hover:text-white", titleClass)
+        : "text-white hover:text-[#00B7FF]"
     ),
   };
 }
 
 export function getDarkRowTextClasses(
   isActive: boolean,
-  theme: DarkShowcaseActiveTheme = "white"
+  theme: DarkShowcaseActiveTheme = "electricBlue"
 ): ShowcaseRowTextClasses {
   return getShowcaseRowTextClasses(isActive, {
-    surface: theme === "crimson" ? "light" : "dark",
+    surface: "dark",
     activeTheme: theme,
   });
 }
@@ -116,9 +95,11 @@ export interface InteractiveDarkListProps<T> {
   rowTestIdPrefix?: string;
   /** When true, rows span full container/section width edge-to-edge as sharp panels rather than boxed cards */
   fullBleed?: boolean;
-  /** Base rest surface theme ("dark" for Capabilities, "light" for Our Process) */
+  /** Legacy prop preserved for compatibility; dark rest tone should be selected via restTone */
   surface?: ShowcaseSurface;
-  /** Surface palette when a row is active ("white" or "crimsonSilver" on dark; "crimson" on light) */
+  /** Optional legacy tone selector (unified pure black #000000 resting surface) */
+  restTone?: ShowcaseRestTone;
+  /** Surface palette when a row is active */
   activeTheme?: DarkShowcaseActiveTheme;
   /** Bypass default IntersectionObserver Reveal wrapper when a parent GSAP timeline orchestrates row motion */
   disableReveal?: boolean;
@@ -127,9 +108,10 @@ export interface InteractiveDarkListProps<T> {
 
 /**
  * Shared interactive list container for editorial sections ("Our Process" & "Capabilities").
- * - Supports dark surface (#0a0a0a -> white/silver active) and light surface (#ffffff -> crimson #e11d48 active).
- * - Full-width edge-to-edge active panel + liquid-glass sheen.
- * - Desktop fine pointer: smooth hover enter/leave; Mobile/touch: reliable pointerup/click tap toggle with outside dismissal.
+ * - Unified Electric-Blue gradient (#064BFF -> #1677FF -> #00B7FF), soft blue ambient glow,
+ *   and blue border highlight across both sections.
+ * - Smooth animated gradient reveal (opacity + horizontal position glide).
+ * - Desktop fine pointer: hover enter/leave; Mobile/touch: tap toggle with outside dismissal; Keyboard: focus-visible + Enter/Space/Escape.
  */
 export function InteractiveDarkList<T>({
   items,
@@ -138,8 +120,8 @@ export function InteractiveDarkList<T>({
   listClassName,
   rowTestIdPrefix,
   fullBleed = false,
-  surface = "dark",
-  activeTheme = "white",
+  restTone = "surface",
+  activeTheme = "electricBlue",
   disableReveal = false,
   renderRow,
 }: InteractiveDarkListProps<T>) {
@@ -176,14 +158,18 @@ export function InteractiveDarkList<T>({
     lastPointerTypeRef.current === "pen" ||
     !supportsFineHover();
 
+  const restBgClass = "bg-[#000000]";
+  void restTone;
+  const isUnifiedBlue =
+    activeTheme === "electricBlue" ||
+    activeTheme === "blueSurface" ||
+    activeTheme === "crimson" ||
+    activeTheme === "crimsonSilver";
+
   return (
     <div
       ref={containerRef}
-      className={cn(
-        "border-t",
-        surface === "light" ? "border-[#e4e4e7]" : "border-[#27272a]",
-        listClassName
-      )}
+      className={cn("border-t border-white/[0.08]", listClassName)}
       onMouseLeave={() => {
         if (supportsFineHover() && !isTouchInteraction()) {
           setActiveIndex(null);
@@ -192,10 +178,9 @@ export function InteractiveDarkList<T>({
     >
       {items.map((item, idx) => {
         const isActive = activeIndex === idx;
-        const inactiveBorder = surface === "light" ? "z-0 border-[#e4e4e7]" : "z-0 border-[#27272a]";
         const rowBorderClass = cn(
-          "relative border-b transition-colors duration-300",
-          isActive ? "z-20 border-transparent" : inactiveBorder
+          "relative border-b transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          isActive ? "z-20 border-[#1677FF]/60" : "z-0 border-white/[0.08]"
         );
         const rowKey = getKey ? getKey(item, idx) : idx;
         const innerContent = (
@@ -272,56 +257,69 @@ export function InteractiveDarkList<T>({
               className={cn(
                 "relative select-none cursor-pointer outline-none",
                 "motion-reduce:transition-none motion-reduce:[transform:none]",
-                "focus-visible:ring-2 focus-visible:ring-[#e11d48]",
+                "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00B7FF]",
                 fullBleed
                   ? cn(
-                    "w-full overflow-hidden rounded-none",
-                    "transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "w-full rounded-none",
+                    ELECTRIC_BLUE_CONTAINER_TRANSITION,
+                    restBgClass,
+                    "text-white",
                     isActive
-                      ? activeTheme === "crimson"
-                        ? "bg-[#e11d48] text-white shadow-[0_24px_56px_-14px_rgba(225,29,72,0.38),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(159,18,57,0.35)]"
-                        : activeTheme === "crimsonSilver"
-                          ? "bg-[#e4e4e7] text-[#0a0a0a] shadow-[0_24px_56px_-14px_rgba(225,29,72,0.22),inset_0_1px_0_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(225,29,72,0.32)]"
-                          : "bg-white text-[#0a0a0a] shadow-[0_22px_55px_-14px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_0_rgba(228,228,231,0.9)]"
-                      : surface === "light"
-                        ? "bg-white text-[#0a0a0a] shadow-none"
-                        : "bg-[#0a0a0a] text-white shadow-none"
+                      ? isUnifiedBlue
+                        ? ELECTRIC_BLUE_AMBIENT_GLOW
+                        : "bg-[#000000] shadow-[0_22px_55px_-14px_rgba(6,75,255,0.26),inset_0_1px_0_rgba(255,255,255,0.14)]"
+                      : "shadow-none"
                   )
                   : cn(
-                    "rounded-xl px-4 sm:px-6 md:px-8",
-                    "transition-[transform,background-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "rounded-xl px-4 sm:px-6 md:px-8 border",
+                    ELECTRIC_BLUE_CONTAINER_TRANSITION,
+                    restBgClass,
+                    "text-white",
                     isActive
-                      ? "bg-white text-[#0a0a0a] [transform:scale(1.018)] sm:[transform:scale(1.024)] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)]"
-                      : surface === "light"
-                        ? "bg-white text-[#0a0a0a] [transform:scale(1)] shadow-none"
-                        : "bg-[#0a0a0a] text-white [transform:scale(1)] shadow-none"
+                      ? cn("border-[#1677FF]/60", ELECTRIC_BLUE_AMBIENT_GLOW)
+                      : "border-white/[0.08] shadow-none"
                   )
               )}
             >
               {fullBleed && (
-                <>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 overflow-hidden"
+                >
+                  {/* Animated Electric-Blue Gradient Reveal (#064BFF -> #1677FF -> #00B7FF) */}
                   <div
-                    aria-hidden="true"
                     className={cn(
-                      "pointer-events-none absolute inset-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                      activeTheme === "crimson"
-                        ? "bg-[linear-gradient(108deg,rgba(159,18,57,0.14)_6%,rgba(255,255,255,0.05)_36%,rgba(255,255,255,0.1)_50%,rgba(159,18,57,0.12)_66%,rgba(136,19,55,0.16)_92%)]"
-                        : activeTheme === "crimsonSilver"
-                          ? "bg-[linear-gradient(110deg,rgba(225,29,72,0.12)_0%,rgba(244,244,245,0.92)_34%,rgba(228,228,231,0.94)_64%,rgba(212,212,216,0.96)_86%,rgba(225,29,72,0.1)_100%)]"
-                          : "bg-[linear-gradient(108deg,rgba(255,255,255,0)_12%,rgba(244,244,245,0.6)_40%,rgba(255,255,255,0.92)_50%,rgba(225,29,72,0.03)_58%,rgba(255,255,255,0)_84%)]",
-                      isActive ? "opacity-100" : "opacity-0"
+                      "absolute inset-0 [background-size:185%_100%]",
+                      ELECTRIC_BLUE_GRADIENT_TRANSITION,
+                      isUnifiedBlue
+                        ? "bg-[linear-gradient(108deg,rgba(6,75,255,0.28)_0%,rgba(22,119,255,0.22)_36%,rgba(0,183,255,0.16)_64%,rgba(22,119,255,0.22)_84%,rgba(6,75,255,0.28)_100%)]"
+                        : "bg-[linear-gradient(108deg,rgba(17,19,24,0)_12%,rgba(6,75,255,0.1)_50%,rgba(0,183,255,0.1)_62%,rgba(17,19,24,0)_88%)]",
+                      isActive
+                        ? "opacity-100 [background-position:100%_50%]"
+                        : "opacity-0 [background-position:0%_50%]"
                     )}
                   />
-                  {activeTheme === "crimsonSilver" && (
+                  {/* Top Highlight Horizon Hairline */}
+                  {isUnifiedBlue && (
                     <span
-                      aria-hidden="true"
                       className={cn(
-                        "pointer-events-none absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#f43f5e] via-[#e11d48] to-[#be123c] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                        "absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#064BFF]/70 via-[#00B7FF]/90 to-[#1677FF]/70",
+                        ELECTRIC_BLUE_GRADIENT_TRANSITION,
                         isActive ? "opacity-100" : "opacity-0"
                       )}
                     />
                   )}
-                </>
+                  {/* Left Electric-Blue Spectrum Anchor Rail */}
+                  {isUnifiedBlue && (
+                    <span
+                      className={cn(
+                        "absolute left-0 inset-y-0 w-[3px] bg-gradient-to-b from-[#064BFF] via-[#1677FF] to-[#00B7FF]",
+                        ELECTRIC_BLUE_GRADIENT_TRANSITION,
+                        isActive ? "opacity-100" : "opacity-0"
+                      )}
+                    />
+                  )}
+                </div>
               )}
               {renderRow(item, idx, isActive)}
             </div>

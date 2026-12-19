@@ -32,7 +32,6 @@ import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading"
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { solutions } from "../../mock/solutions";
-import { projects } from "../../mock/projects";
 
 export const metadata: Metadata = {
   title: "Services — Triads Future | Digital Marketing & Creative Agency",
@@ -45,24 +44,24 @@ export default function SolutionsPage() {
   return (
     <GlobalLayout>
       {/* 1. HERO */}
-      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-white border-b border-[#e4e4e7] relative overflow-hidden">
-        {/* Subtle Ambient Radial Glow Orb matching FinZave forensic spec */}
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[800px] h-[500px] sm:h-[700px] md:h-[800px] bg-gradient-to-tr from-[#f4f4f5] to-white rounded-full blur-[100px] -z-10 opacity-60 pointer-events-none" 
-          aria-hidden="true" 
+      <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-[#000000] text-white border-b border-white/[0.08] relative overflow-hidden">
+        {/* Subtle Electric-Blue Ambient Radial Lighting */}
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[820px] h-[500px] sm:h-[700px] md:h-[820px] bg-[radial-gradient(circle,rgba(6,75,255,0.16)_0%,rgba(0,183,255,0.05)_45%,transparent_72%)] rounded-full blur-[90px] z-0 pointer-events-none"
+          aria-hidden="true"
         />
         <Container size="default" className="text-center flex flex-col items-center justify-center my-auto relative z-10 px-4 sm:px-6 md:px-8">
           <TypewriterHeroHeading
             segments={[
-              { text: "Everything your brand", colorClass: "text-[#0a0a0a]" },
-              { text: "needs to move", colorClass: "text-[#d4d4d8]" },
-              { text: "forward.", colorClass: "text-[#e11d48]" },
+              { text: "Everything your brand", colorClass: "text-white" },
+              { text: "needs to move", colorClass: "text-[#71717a]" },
+              { text: "forward.", colorClass: "text-[#1677FF]" },
             ]}
-            className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem] font-bold tracking-tighter text-[#0a0a0a] leading-[0.98] mb-5 sm:mb-6 md:mb-8 max-w-5xl mx-auto"
+            className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5.75rem] xl:text-[6.5rem] font-bold tracking-tighter text-white leading-[0.98] mb-5 sm:mb-6 md:mb-8 max-w-5xl mx-auto"
           />
 
           <HeroSupport delayMs={1020} className="w-full">
-            <p className="text-sm sm:text-base md:text-lg text-[#52525b] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
+            <p className="text-sm sm:text-base md:text-lg text-[#D4D4D8] font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10">
               Branding, marketing, websites, and automation—connected to move your business forward.
             </p>
 
@@ -79,59 +78,62 @@ export default function SolutionsPage() {
       </section>
 
       {/* 2. SERVICES DIRECTORY (Clean Lined Rows) */}
-      <section id="solutions-list" className="py-20 md:py-32 bg-white border-b border-[#e4e4e7] scroll-mt-24">
-        <Container size="default">
+      <section id="solutions-list" className="relative py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-24 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.09)_0%,transparent_72%)] blur-3xl z-0"
+        />
+        <Container size="default" className="relative z-10">
           <Reveal variant="slideLeft" className="max-w-3xl mb-16">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               What We Offer
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
               Services built around your needs.
             </h2>
-            <p className="text-base sm:text-lg text-[#71717a] mt-4 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#D4D4D8] mt-4 leading-relaxed">
               Choose a full marketing rollout or focused support in one area. We match the scope to your stage.
             </p>
           </Reveal>
 
-          <div className="divide-y divide-[#e4e4e7] border-t border-b border-[#e4e4e7]">
+          <div className="divide-y divide-white/[0.08] border-t border-b border-white/[0.1]">
             {solutions.map((sol, index) => {
               const Icon = serviceIcons[index % serviceIcons.length];
-              const relatedProject = projects.find((p) => p.relatedSolutionId === sol.id);
               return (
-                <Reveal 
-                  key={sol.id} 
-                  variant="slideLeft" 
+                <Reveal
+                  key={sol.id}
+                  variant="slideLeft"
                   delay={index + 1}
                 >
-                  <div 
+                  <div
                     id={sol.id}
                     className="py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-start scroll-mt-24"
                   >
                     {/* Left Column (5 cols): Number, Title, Overview */}
                     <div className="lg:col-span-5 flex flex-col gap-4">
                       <div className="flex items-center gap-2.5">
-                        <span className="text-sm font-mono font-bold text-[#71717a] fz-scroll-num">
+                        <span className="text-sm font-mono font-bold text-[#1677FF] fz-scroll-num">
                           {index + 1 < 10 ? `0${index + 1}` : index + 1}
                         </span>
-                        <Icon className="w-4 h-4 text-[#e11d48]" />
+                        <Icon className="w-4 h-4 text-[#00B7FF]" />
                         <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">
                           Service
                         </span>
                       </div>
 
-                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0a0a0a] tracking-tight">
+                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
                         {sol.title}
                       </h3>
 
-                      <p className="text-base text-[#71717a] leading-relaxed">
+                      <p className="text-base text-[#D4D4D8] leading-relaxed">
                         {sol.description}
                       </p>
 
-                      <div className="pt-2 border-l-2 border-[#e11d48] pl-4 my-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#0a0a0a] block mb-1">
+                      <div className="pt-2 border-l-2 border-[#1677FF] pl-4 my-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#00B7FF] block mb-1">
                           How this helps your business:
                         </span>
-                        <p className="text-sm text-[#71717a] leading-relaxed">
+                        <p className="text-sm text-[#D4D4D8] leading-relaxed">
                           {sol.businessValue}
                         </p>
                       </div>
@@ -146,49 +148,44 @@ export default function SolutionsPage() {
                     {/* Right Column (7 cols): What is delivered & Ideal For */}
                     <div className="lg:col-span-7 flex flex-col gap-6 pt-2">
                       <div>
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] mb-4">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[#00B7FF] mb-4">
                           What is included
                         </h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                           {sol.services.map((feat, fIdx) => (
-                            <div key={fIdx} className="flex items-start gap-2.5 text-sm text-[#0a0a0a]">
-                              <Check className="w-4 h-4 text-[#e11d48] mt-0.5 shrink-0 stroke-[2.5]" />
-                              <span className="font-medium">{feat}</span>
+                            <div key={fIdx} className="flex items-start gap-2.5 text-sm text-[#D4D4D8]">
+                              <Check className="w-4 h-4 text-[#1677FF] mt-0.5 shrink-0 stroke-[2.5]" />
+                              <span className="font-medium text-white">{feat}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      <div className="pt-6 border-t border-[#e4e4e7] grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      <div className="pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                          <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a] block mb-1">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa] block mb-1">
                             Best Suited For
                           </span>
-                          <p className="text-sm font-medium text-[#0a0a0a]">
+                          <p className="text-sm font-medium text-white">
                             {sol.idealFor}
                           </p>
                         </div>
                         <div>
-                          <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a] block mb-1">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa] block mb-1">
                             How We Work
                           </span>
-                          <p className="text-sm font-medium text-[#0a0a0a]">
+                          <p className="text-sm font-medium text-white">
                             Clear milestones, honest scope, and regular progress reviews.
                           </p>
                         </div>
                       </div>
 
                       <div className="pt-2">
-                        <Link 
-                          href={relatedProject ? `/work/${relatedProject.slug}` : "/work"} 
-                          className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5 fz-link-underline"
+                        <Link
+                          href="/work"
+                          className="text-xs font-semibold uppercase tracking-wider text-white hover:text-[#00B7FF] transition-colors inline-flex items-center gap-1.5 fz-link-underline"
                         >
-                          <span>
-                            {relatedProject
-                              ? `See case study: ${relatedProject.clientName}`
-                              : "See our work in action"}
-                          </span>{" "}
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <span>See our work in action</span> <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>
@@ -201,21 +198,21 @@ export default function SolutionsPage() {
       </section>
 
       {/* 3. COMMON BOTTLENECKS (Clean Lined Grid - No Box Cards) */}
-      <section className="py-20 md:py-32 bg-[#fafafa] border-b border-[#e4e4e7]">
+      <section className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08]">
         <Container size="default">
           <Reveal variant="slideLeft" className="max-w-2xl mb-14">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               Common Growth Bottlenecks
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
               Where most growing businesses get stuck.
             </h2>
-            <p className="text-base text-[#71717a] mt-3">
+            <p className="text-base text-[#D4D4D8] mt-3">
               Scattered marketing, quiet social channels, or slow websites cost enquiries. We fix those gaps.
             </p>
           </Reveal>
 
-          <div className="border-t border-b border-[#e4e4e7] divide-y md:divide-y-0 md:divide-x divide-[#e4e4e7] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+          <div className="border-t border-b border-white/[0.1] divide-y md:divide-y-0 md:divide-x divide-white/[0.08] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 id: "01",
@@ -243,19 +240,19 @@ export default function SolutionsPage() {
               },
             ].map((item, idx) => (
               <Reveal key={item.id} variant="fadeUp" delay={idx + 1} className="h-full">
-                <div className="py-8 md:py-10 px-6 sm:px-8 flex flex-col justify-between bg-white h-full">
+                <div className="py-8 md:py-10 px-6 sm:px-8 flex flex-col justify-between bg-[#000000] h-full hover:bg-[#064BFF]/[0.05] transition-colors">
                   <div>
-                    <span className="text-xs font-mono font-bold text-[#71717a] fz-scroll-num block mb-2">{item.id}</span>
-                    <h3 className="text-lg font-bold text-[#0a0a0a] mb-4">{item.label}</h3>
-                    
+                    <span className="text-xs font-mono font-bold text-[#1677FF] fz-scroll-num block mb-2">{item.id}</span>
+                    <h3 className="text-lg font-bold text-white mb-4">{item.label}</h3>
+
                     <div className="space-y-4">
                       <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-600 block">The Headache</span>
-                        <p className="text-xs sm:text-sm text-[#71717a] mt-1 leading-relaxed">{item.problem}</p>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#a1a1aa] block">The Headache</span>
+                        <p className="text-xs sm:text-sm text-[#D4D4D8] mt-1 leading-relaxed">{item.problem}</p>
                       </div>
                       <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0a0a0a] block">Our Fix</span>
-                        <p className="text-xs sm:text-sm text-[#0a0a0a] font-medium mt-1 leading-relaxed">{item.solution}</p>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#00B7FF] block">Our Fix</span>
+                        <p className="text-xs sm:text-sm text-white font-medium mt-1 leading-relaxed">{item.solution}</p>
                       </div>
                     </div>
                   </div>
@@ -267,16 +264,20 @@ export default function SolutionsPage() {
       </section>
 
       {/* 4. FINAL CTA */}
-      <section className="py-24 md:py-36 bg-white">
-        <Container size="narrow" className="text-center flex flex-col items-center">
+      <section className="relative py-24 md:py-36 bg-[#000000] text-white overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.14)_0%,transparent_72%)] blur-3xl z-0"
+        />
+        <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
           <Reveal variant="fadeUp" className="flex flex-col items-center text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-3">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-3">
               Start A Conversation
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1] max-w-2xl mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] max-w-2xl mb-6">
               Ready for your next step?
             </h2>
-            <p className="text-base sm:text-lg text-[#71717a] leading-relaxed max-w-xl font-normal mb-10">
+            <p className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-xl font-normal mb-10">
               Share what you want to improve. We will help plan the right starting point.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">

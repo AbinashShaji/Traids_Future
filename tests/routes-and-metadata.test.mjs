@@ -41,8 +41,8 @@ test("route inventory: all primary marketing and legal routes are defined and ac
   assert.ok(staticUrls.includes(`${baseUrl}/contact`));
 });
 
-test("dynamic projects: all 8 client case studies exist with verified service categories and no fabricated testimonials", () => {
-  assert.equal(projects.length, 8, "Must have all 8 client case study projects from developer brief");
+test("dynamic projects: all 8 researched PDF case studies exist with verified categories, draft markers, and local brand assets", () => {
+  assert.equal(projects.length, 8, "Must include all 8 documented client case studies");
   const expectedClients = [
     "Ambience Interior Factory",
     "Morespace Interior",
@@ -68,10 +68,15 @@ test("dynamic projects: all 8 client case studies exist with verified service ca
     assert.ok(project.summary && project.summary.length > 15, `Invalid summary for ${project.id}`);
     assert.ok(project.serviceCategory, `Missing serviceCategory for ${project.id}`);
     assert.ok(project.industry, `Missing industry for ${project.id}`);
+    assert.ok(project.publicObservation && project.publicObservation.length > 20, `Missing publicObservation for ${project.id}`);
     assert.ok(Array.isArray(project.challenges) && project.challenges.length >= 3, `Missing challenges for ${project.id}`);
     assert.ok(Array.isArray(project.deliverables) && project.deliverables.length >= 3, `Missing deliverables for ${project.id}`);
     assert.ok(project.outcome && project.outcome.length > 20, `Missing outcome for ${project.id}`);
-    assert.equal(project.testimonialId, undefined, `Must not attach unverified testimonial on ${project.id}`);
+    assert.ok(
+      project.draftTestimonial.startsWith("DRAFT — REQUIRES CLIENT APPROVAL"),
+      `Testimonial draft must carry DRAFT marker on ${project.id}`
+    );
+    assert.equal(project.testimonialId, undefined, `Must not publish unapproved testimonial on ${project.id}`);
     assert.deepEqual(project.results, [], `Must not invent numeric metrics on ${project.id}`);
     if (project.brandLogo) {
       assert.ok(

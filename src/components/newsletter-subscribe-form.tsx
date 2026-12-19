@@ -85,15 +85,13 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
           "flex transition-colors duration-200",
           compact
             ? cn(
-                "flex-col sm:flex-row sm:items-center gap-3 sm:gap-1 sm:border-b sm:border-[#27272a] bg-transparent sm:focus-within:border-[#e11d48]",
-                hasError && "sm:border-[#f43f5e]"
+                "flex-col sm:flex-row sm:items-center gap-3 sm:gap-1 sm:border-b sm:border-white/[0.14] bg-transparent sm:focus-within:border-[#1677FF]",
+                hasError && "sm:border-[#00B7FF]"
               )
             : cn(
-                "flex-col sm:flex-row sm:items-stretch gap-2.5 sm:gap-0 border focus-within:ring-2 focus-within:ring-[#e11d48]/40",
-                isDark
-                  ? "border-[#27272a] bg-[#141417] focus-within:border-[#e11d48]"
-                  : "border-[#d4d4d8] bg-white focus-within:border-[#0a0a0a]",
-                hasError && (isDark ? "border-[#f43f5e]" : "border-[#e11d48]")
+                "flex-col sm:flex-row sm:items-stretch gap-2.5 sm:gap-0 border focus-within:ring-2 focus-within:ring-[#064BFF]/40",
+                "border-[#142B59]/75 bg-[#000000] focus-within:border-[#1677FF]",
+                hasError && "border-[#00B7FF]"
               )
         )}
       >
@@ -105,8 +103,8 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
             "relative flex-1 flex items-center min-w-0",
             compact &&
               cn(
-                "border-b border-[#27272a] focus-within:border-[#e11d48] sm:border-b-0 transition-colors",
-                hasError && "border-[#f43f5e]"
+                "border-b border-white/[0.14] focus-within:border-[#1677FF] sm:border-b-0 transition-colors",
+                hasError && "border-[#00B7FF]"
               )
           )}
         >
@@ -114,7 +112,7 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
             className={cn(
               "w-4 h-4 shrink-0 pointer-events-none",
               compact ? "ml-0" : "ml-3.5",
-              isDark ? "text-[#71717a]" : "text-[#71717a]"
+              "text-[#a1a1aa]"
             )}
             aria-hidden="true"
           />
@@ -138,14 +136,8 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
             aria-invalid={hasError}
             aria-describedby={feedback ? feedbackId : undefined}
             className={cn(
-              "w-full min-h-[44px] py-2 text-sm bg-transparent focus:outline-none disabled:opacity-60",
-              compact ? "px-2.5" : "px-3 min-h-[46px] py-2.5",
-              isDark
-                ? cn(
-                    "text-white placeholder:text-[#71717a]",
-                    compact ? "tf-dark-autofill" : "tf-dark-surface-autofill"
-                  )
-                : "text-[#0a0a0a] placeholder:text-[#71717a]"
+              "w-full min-h-[44px] py-2 text-sm bg-transparent focus:outline-none disabled:opacity-60 text-white placeholder:text-[#71717a]",
+              compact ? "px-2.5 tf-dark-autofill" : "px-3 min-h-[46px] py-2.5 tf-dark-surface-autofill"
             )}
           />
         </div>
@@ -154,14 +146,12 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
           type="submit"
           disabled={isPending}
           className={cn(
-            "inline-flex items-center justify-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48]",
+            "inline-flex items-center justify-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-[0.14em] transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]",
             compact
-              ? "w-full sm:w-auto justify-between sm:justify-center h-10 px-4 sm:px-4 rounded-full sm:rounded-none border border-white/15 bg-white/[0.04] hover:border-[#e11d48] hover:bg-[#e11d48]/10 sm:border-0 sm:bg-transparent sm:hover:bg-transparent text-white hover:text-[#e11d48]"
+              ? "w-full sm:w-auto justify-between sm:justify-center h-10 px-4 sm:px-4 rounded-full sm:rounded-none border border-white/15 bg-white/[0.04] hover:border-[#1677FF] hover:bg-[#064BFF]/15 sm:border-0 sm:bg-transparent sm:hover:bg-transparent text-white hover:text-[#00B7FF]"
               : cn(
                   "min-h-[46px] px-5 sm:px-6",
-                  isDark
-                    ? "bg-white text-[#0a0a0a] hover:bg-[#e11d48] hover:text-white sm:border-l sm:border-[#27272a]"
-                    : "bg-[#0a0a0a] text-white hover:bg-[#e11d48] sm:border-l sm:border-[#d4d4d8]"
+                  "bg-gradient-to-r from-[#064BFF] via-[#1677FF] to-[#00B7FF] text-white hover:brightness-110 sm:border-l sm:border-[#142B59]"
                 )
           )}
         >
@@ -178,27 +168,18 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
           className={cn(
             "flex items-start gap-2 text-xs leading-relaxed px-3 py-2.5 border",
             status === "subscribed" &&
-              (isDark
-                ? "bg-[#052e16]/50 border-[#166534] text-[#bbf7d0]"
-                : "bg-[#f0fdf4] border-[#bbf7d0] text-[#166534]"),
+              "bg-[#064BFF]/15 border-[#1677FF]/60 text-[#BAE6FD]",
             status === "unconfigured" &&
-              (isDark
-                ? "bg-[#18181b] border-[#3f3f46] text-[#d4d4d8]"
-                : "bg-white border-[#e4e4e7] text-[#52525b]"),
+              "bg-[#000000] border-[#142B59] text-[#d4d4d8]",
             hasError &&
-              (isDark
-                ? "bg-[#4c0519]/40 border-[#9f1239] text-[#fecdd3]"
-                : "bg-[#fff1f2] border-[#fecdd3] text-[#be123c]")
+              "bg-[#142B59]/45 border-[#00B7FF] text-[#E0F2FE]"
           )}
         >
           {status === "subscribed" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#22c55e]" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#00B7FF]" aria-hidden="true" />
           ) : (
             <Info
-              className={cn(
-                "w-4 h-4 shrink-0 mt-0.5",
-                hasError ? "text-[#e11d48]" : "text-[#e11d48]"
-              )}
+              className="w-4 h-4 shrink-0 mt-0.5 text-[#1677FF]"
               aria-hidden="true"
             />
           )}
@@ -210,8 +191,8 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
                 <a
                   href={`mailto:${settings.email}`}
                   className={cn(
-                    "inline-block font-semibold underline underline-offset-4 hover:text-[#e11d48] transition-colors break-all",
-                    isDark ? "text-white" : "text-[#0a0a0a]"
+                    "inline-block font-semibold underline underline-offset-4 hover:text-[#00B7FF] transition-colors break-all",
+                    isDark ? "text-white" : "text-white"
                   )}
                 >
                   {settings.email}
@@ -221,7 +202,7 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
           </div>
         </div>
       ) : !compact ? (
-        <p className="text-[11px] leading-relaxed text-[#71717a]">
+        <p className="text-[11px] leading-relaxed text-[#a1a1aa]">
           Receive notifications when new practical articles are published. Zero spam.
         </p>
       ) : null}

@@ -30,7 +30,6 @@ import { GlobalLayout } from "../components/global-layout";
 import { HeroSection } from "../components/hero-section";
 import {
   InteractiveDarkList,
-  getDarkRowTextClasses,
   getShowcaseRowTextClasses,
 } from "../components/interactive-dark-showcase";
 import { ClosingCtaSection } from "../components/closing-cta-section";
@@ -59,23 +58,27 @@ export default function HomePageContent(props: HomePageContentProps) {
   return (
     <GlobalLayout>
       <div ref={sectionsRootRef} className="w-full flex flex-col">
-        {/* 1. HERO SECTION (#FFFFFF -> #0A0A0A Polarity Bridge) */}
+        {/* 1. HERO SECTION (#000000 Pure Black Continuity) */}
         <HeroSection />
 
-        {/* 2. ABOUT SECTION — Asymmetric Architectural Line Mask & Divider Draw (#0A0A0A -> #FFFFFF Bridge) */}
+        {/* 2. ABOUT SECTION — Asymmetric Architectural Line Mask & Divider Draw */}
         <section
           id="about-triads-future"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#0a0a0a] text-white overflow-hidden"
+          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white overflow-hidden"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-[#18181b] z-[1]"
+            className="pointer-events-none absolute top-0 right-[-8%] w-[560px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(6,75,255,0.12)_0%,rgba(0,183,255,0.03)_50%,transparent_72%)] blur-3xl z-0"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-white/[0.08] z-[1]"
           />
           <div
             aria-hidden="true"
             data-tf-about-veil="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-white/80 via-45% to-white to-82% will-change-[opacity]"
+            className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#000000]/80 via-45% to-[#000000] to-82% will-change-[opacity]"
           />
           <div className="tf-about-handoff-stage relative z-10 will-change-[transform,opacity]">
             <Container size="default">
@@ -84,7 +87,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 <div className="lg:col-span-5 flex flex-col gap-3">
                   <p
                     data-tf-about-eyebrow="true"
-                    className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]"
+                    className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]"
                   >
                     About Triads Future
                   </p>
@@ -109,7 +112,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 <div className="lg:col-span-7 flex flex-col gap-6">
                   <p
                     data-tf-about-lead="true"
-                    className="text-base sm:text-lg text-[#d4d4d8] leading-relaxed"
+                    className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed"
                   >
                     Marketing shouldn&apos;t feel disconnected. We unite strategy, creative
                     execution, and digital systems so every touchpoint moves your business forward.
@@ -133,16 +136,16 @@ export default function HomePageContent(props: HomePageContentProps) {
                       <React.Fragment key={pillar.label}>
                         <div
                           data-tf-about-divider="true"
-                          className="h-px w-full bg-[#27272a]"
+                          className="h-px w-full bg-[#142B59]/80"
                         />
                         <div
                           data-tf-about-pillar="true"
                           className="py-4 md:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 md:gap-8 items-baseline"
                         >
-                          <span className="text-sm font-bold text-[#e11d48] sm:col-span-5 leading-snug">
+                          <span className="text-sm font-bold text-[#1677FF] sm:col-span-5 leading-snug">
                             {pillar.label}
                           </span>
-                          <p className="text-sm text-[#a1a1aa] sm:col-span-7 leading-relaxed">
+                          <p className="text-sm text-[#D4D4D8] sm:col-span-7 leading-relaxed">
                             {pillar.copy}
                           </p>
                         </div>
@@ -156,12 +159,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 data-tf-about-cta="true"
                 className="mt-10 sm:mt-16 flex justify-center w-full"
               >
-                <ButtonLink
-                  href="/about"
-                  variant="secondary"
-                  size="sm"
-                  className="bg-white text-[#0a0a0a] border-white hover:bg-[#e11d48] hover:text-white hover:border-[#f43f5e] shadow-[0_4px_18px_rgba(255,255,255,0.08)] hover:shadow-[0_6px_22px_-2px_rgba(225,29,72,0.45)]"
-                >
+                <ButtonLink href="/about" variant="primary" size="sm">
                   Discover Triads Future →
                 </ButtonLink>
               </div>
@@ -172,25 +170,29 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 3. OUR PROCESS — Editorial Horizontal Aperture + Metric Row Cascade */}
         <section
           id="our-process"
-          className="py-20 sm:py-24 md:py-36 bg-white text-[#0a0a0a] border-b border-[#e4e4e7] overflow-x-clip"
+          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 left-[-8%] w-[520px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(6,75,255,0.1)_0%,transparent_72%)] blur-3xl z-0"
+          />
           <Container size="default">
             <div className="max-w-3xl mb-12 md:mb-16">
               <p
                 data-tf-process-eyebrow="true"
-                className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2"
+                className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
               >
                 Our Process
               </p>
               <h2
                 data-tf-process-heading="true"
-                className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a] leading-tight"
+                className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight"
               >
                 Clear Thinking. Creative Execution. Continuous Improvement.
               </h2>
               <p
                 data-tf-process-subtitle="true"
-                className="text-base sm:text-lg text-[#52525b] mt-4 leading-relaxed font-normal"
+                className="text-base sm:text-lg text-[#D4D4D8] mt-4 leading-relaxed font-normal"
               >
                 Five focused stages from discovery to measurable growth.
               </p>
@@ -201,8 +203,8 @@ export default function HomePageContent(props: HomePageContentProps) {
             <InteractiveDarkList
               fullBleed
               disableReveal
-              surface="light"
-              activeTheme="crimson"
+              restTone="deep"
+              activeTheme="electricBlue"
               rowTestIdPrefix="process"
               items={[
                 {
@@ -234,8 +236,7 @@ export default function HomePageContent(props: HomePageContentProps) {
               getKey={(step) => step.num}
               renderRow={(step, _idx, isActive) => {
                 const textCls = getShowcaseRowTextClasses(isActive, {
-                  surface: "light",
-                  activeTheme: "crimson",
+                  activeTheme: "electricBlue",
                 });
                 return (
                   <Container size="default" className="relative z-10">
@@ -269,28 +270,32 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 4. WHY TRIADS FUTURE — Centered Spine Draw + Bilateral Converge */}
         <section
           id="why-triads-future"
-          className="py-20 sm:py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7] overflow-x-clip"
+          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] border-b border-white/[0.08] overflow-x-clip"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[340px] rounded-full bg-[radial-gradient(ellipse,rgba(22,119,255,0.09)_0%,transparent_72%)] blur-3xl z-0"
+          />
           <Container size="default">
             <div className="relative grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
               <div
                 aria-hidden="true"
                 data-tf-why-spine="true"
-                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-[#e4e4e7]"
+                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-[#142B59]/80"
               />
 
               <div className="flex flex-col gap-5 md:pr-4 lg:pr-6">
                 <div data-tf-why-left-head="true" className="flex flex-col gap-2">
-                  <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
                     Why Triads Future
                   </p>
-                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0a0a0a]">
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                     A Partner That Thinks Beyond the Post.
                   </h2>
                 </div>
                 <p
                   data-tf-why-left-lead="true"
-                  className="text-base text-[#52525b] leading-relaxed"
+                  className="text-base text-[#D4D4D8] leading-relaxed"
                 >
                   We start with your business reality, then assemble only the capabilities your
                   stage actually requires.
@@ -317,39 +322,39 @@ export default function HomePageContent(props: HomePageContentProps) {
                     <li
                       key={item.title}
                       data-tf-why-bullet="true"
-                      className="flex items-start gap-3 text-sm text-[#0a0a0a]"
+                      className="flex items-start gap-3 text-sm text-white"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] mt-2 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] mt-2 shrink-0" />
                       <div>
-                        <strong className="font-bold">{item.title}</strong> —{" "}
-                        <span className="text-[#52525b]">{item.desc}</span>
+                        <strong className="font-bold text-white">{item.title}</strong> —{" "}
+                        <span className="text-[#D4D4D8]">{item.desc}</span>
                       </div>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="flex flex-col md:pl-8 lg:pl-12 pt-8 md:pt-0 border-t md:border-t-0 border-[#e4e4e7]">
+              <div className="flex flex-col md:pl-8 lg:pl-12 pt-8 md:pt-0 border-t md:border-t-0 border-white/[0.08]">
                 <div
                   data-tf-why-right-head="true"
-                  className="pb-6 border-b border-[#e4e4e7] flex flex-col gap-2.5"
+                  className="pb-6 border-b border-white/[0.08] flex flex-col gap-2.5"
                 >
-                  <p className="text-sm font-semibold uppercase tracking-wider text-[#e11d48]">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
                     Our Commitment
                   </p>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a0a0a] leading-tight">
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
                     Clear communication. Thoughtful execution.
                   </h3>
                 </div>
 
                 <div data-tf-why-right-body="true" className="py-6">
-                  <p className="text-base text-[#52525b] leading-relaxed">
+                  <p className="text-base text-[#D4D4D8] leading-relaxed">
                     No jargon or vanity activity. We make every recommendation, deliverable, and
                     next step transparent from day one.
                   </p>
                 </div>
 
-                <div data-tf-why-right-body="true" className="pt-6 border-t border-[#e4e4e7]">
+                <div data-tf-why-right-body="true" className="pt-6 border-t border-white/[0.08]">
                   <ButtonLink href="/contact" variant="primary" size="md">
                     Discuss Your Growth Goals →
                   </ButtonLink>
@@ -359,20 +364,24 @@ export default function HomePageContent(props: HomePageContentProps) {
           </Container>
         </section>
 
-        {/* 5. WHO WE HELP — Header Clip Rise + Crisp Grid Stagger (#FFFFFF -> #0A0A0A Bridge) */}
+        {/* 5. WHO WE HELP — Header Clip Rise + Crisp Grid Stagger */}
         <section
           id="who-we-help"
-          className="relative py-20 md:py-28 bg-white overflow-hidden"
+          className="relative py-20 md:py-28 bg-[#000000] text-white overflow-hidden"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-[#e4e4e7] z-[1]"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.1)_0%,transparent_72%)] blur-3xl z-0"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-white/[0.08] z-[1]"
           />
           <div
             aria-hidden="true"
             data-tf-who-veil="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#0a0a0a]/80 via-45% to-[#0a0a0a] to-82% will-change-[opacity]"
+            className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#000000]/80 via-45% to-[#000000] to-82% will-change-[opacity]"
           />
           <div className="tf-who-handoff-stage relative z-10 will-change-[transform,opacity]">
             <Container size="default">
@@ -380,13 +389,13 @@ export default function HomePageContent(props: HomePageContentProps) {
                 <div>
                   <p
                     data-tf-who-eyebrow="true"
-                    className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-1.5"
+                    className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-1.5"
                   >
                     Who We Help
                   </p>
                   <h2
                     aria-label="Built for Businesses With Ambition."
-                    className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#0a0a0a] leading-[1.12]"
+                    className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-[1.12]"
                   >
                     <span className="block overflow-hidden pb-0.5">
                       <span data-tf-who-line="true" className="block will-change-transform">
@@ -401,24 +410,19 @@ export default function HomePageContent(props: HomePageContentProps) {
                   </h2>
                   <p
                     data-tf-who-intro="true"
-                    className="text-sm sm:text-base text-[#71717a] mt-3 max-w-xl"
+                    className="text-sm sm:text-base text-[#D4D4D8] mt-3 max-w-xl"
                   >
                     From emerging brands building foundations to established companies scaling demand.
                   </p>
                 </div>
                 <div data-tf-who-cta="true">
-                  <ButtonLink
-                    href="/contact"
-                    variant="primary"
-                    size="sm"
-                    className="bg-[#0a0a0a] hover:bg-[#e11d48] text-white"
-                  >
+                  <ButtonLink href="/contact" variant="primary" size="sm">
                     Find the Right Solution →
                   </ButtonLink>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#e4e4e7] divide-y sm:divide-y-0 sm:divide-x divide-[#e4e4e7] py-6 md:py-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/[0.1] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] py-6 md:py-8">
                 {[
                   {
                     audience: "Manufacturing & Industrial",
@@ -442,11 +446,11 @@ export default function HomePageContent(props: HomePageContentProps) {
                     data-tf-who-sector="true"
                     className="py-4 sm:py-0 px-1 sm:px-6 flex flex-col gap-2"
                   >
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#e11d48]">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-[#1677FF]">
                       Sector 0{idx + 1}
                     </span>
-                    <span className="text-base font-bold text-[#0a0a0a]">{sector.audience}</span>
-                    <span className="text-xs text-[#71717a] leading-relaxed">{sector.detail}</span>
+                    <span className="text-base font-bold text-white">{sector.audience}</span>
+                    <span className="text-xs text-[#D4D4D8] leading-relaxed">{sector.detail}</span>
                   </div>
                 ))}
               </div>
@@ -454,27 +458,31 @@ export default function HomePageContent(props: HomePageContentProps) {
           </div>
         </section>
 
-        {/* 6. CORE CAPABILITIES — Depth Lift + Icon-Led Row Wave (#0A0A0A -> #FFFFFF Bridge) */}
+        {/* 6. CORE CAPABILITIES — Depth Lift + Icon-Led Row Wave */}
         <section
           id="our-capabilities"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#0a0a0a] text-white overflow-x-clip"
+          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white overflow-x-clip"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-[#18181b] z-[1]"
+            className="pointer-events-none absolute top-12 right-[-6%] w-[540px] h-[340px] rounded-full bg-[radial-gradient(circle,rgba(6,75,255,0.1)_0%,rgba(0,183,255,0.03)_50%,transparent_74%)] blur-3xl z-0"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-white/[0.08] z-[1]"
           />
           <div
             aria-hidden="true"
             data-tf-capabilities-veil="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-transparent via-white/80 via-48% to-white to-84% will-change-[opacity]"
+            className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-transparent via-[#000000]/80 via-48% to-[#000000] to-84% will-change-[opacity]"
           />
           <div className="tf-capabilities-handoff-stage relative z-10 will-change-[transform,opacity]">
             <Container size="default">
               <div className="max-w-2xl mb-12 md:mb-16">
                 <p
                   data-tf-cap-eyebrow="true"
-                  className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2"
+                  className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
                 >
                   Capabilities
                 </p>
@@ -491,7 +499,8 @@ export default function HomePageContent(props: HomePageContentProps) {
               <InteractiveDarkList
                 fullBleed
                 disableReveal
-                activeTheme="crimsonSilver"
+                restTone="surface"
+                activeTheme="electricBlue"
                 rowTestIdPrefix="capability"
                 items={[
                   {
@@ -545,7 +554,9 @@ export default function HomePageContent(props: HomePageContentProps) {
                 ]}
                 getKey={(item) => item.href}
                 renderRow={({ Icon, title, href, desc }, _idx, isActive) => {
-                  const textCls = getDarkRowTextClasses(isActive, "crimsonSilver");
+                  const textCls = getShowcaseRowTextClasses(isActive, {
+                    activeTheme: "electricBlue",
+                  });
                   return (
                     <Container size="default" className="relative z-10">
                       <div className="py-6 sm:py-7 md:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-baseline">
@@ -577,25 +588,25 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 7. OUR VALUES — Symmetric Center Equilibrium */}
         <section
           id="our-values"
-          className="py-20 sm:py-24 md:py-36 bg-white border-b border-[#e4e4e7] overflow-x-clip"
+          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
         >
           <Container size="default">
             <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
               <p
                 data-tf-values-eyebrow="true"
-                className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2"
+                className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
               >
                 Our Values
               </p>
               <h2
                 data-tf-values-heading="true"
-                className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]"
+                className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white"
               >
                 The principles guiding our work every day.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#e4e4e7] divide-y lg:divide-y-0 lg:divide-x divide-[#e4e4e7] py-6 md:py-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/[0.1] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08] py-6 md:py-8">
               {[
                 {
                   Icon: Target,
@@ -623,9 +634,9 @@ export default function HomePageContent(props: HomePageContentProps) {
                   data-tf-values-card="true"
                   className="py-5 lg:py-0 px-2 lg:px-6 flex flex-col gap-3"
                 >
-                  <Icon className="w-5 h-5 text-[#e11d48]" />
-                  <h3 className="text-base font-bold text-[#0a0a0a]">{title}</h3>
-                  <p className="text-xs sm:text-sm text-[#52525b] leading-relaxed">{desc}</p>
+                  <Icon className="w-5 h-5 text-[#1677FF]" />
+                  <h3 className="text-base font-bold text-white">{title}</h3>
+                  <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">{desc}</p>
                 </div>
               ))}
             </div>
@@ -638,20 +649,24 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 9. FEATURED WORK — Editorial Shutter Mask + Passive Scroll Image Parallax */}
         <section
           id="featured-work"
-          className="py-20 sm:py-24 md:py-36 bg-[#fafafa] border-b border-[#e4e4e7] overflow-x-clip"
+          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[680px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.08)_0%,transparent_72%)] blur-3xl z-0"
+          />
           <Container size="default">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
               <div className="max-w-xl">
                 <p
                   data-tf-work-eyebrow="true"
-                  className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2"
+                  className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
                 >
                   Featured Work
                 </p>
                 <h2
                   aria-label="Ideas in Action."
-                  className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a]"
+                  className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white"
                 >
                   <span className="block overflow-hidden pb-1">
                     <span data-tf-work-heading="true" className="block will-change-transform">
@@ -661,7 +676,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 </h2>
                 <p
                   data-tf-work-intro="true"
-                  className="text-sm sm:text-base text-[#71717a] mt-2"
+                  className="text-sm sm:text-base text-[#D4D4D8] mt-2"
                 >
                   Selected work uniting strategy, design, and digital execution.
                 </p>
@@ -673,7 +688,7 @@ export default function HomePageContent(props: HomePageContentProps) {
               </div>
             </div>
 
-            <div className="divide-y divide-[#e4e4e7] border-t border-b border-[#e4e4e7]">
+            <div className="divide-y divide-white/[0.08] border-t border-b border-white/[0.1]">
               {projects.slice(0, 2).map((project, idx) => (
                 <div
                   key={project.id}
@@ -682,9 +697,8 @@ export default function HomePageContent(props: HomePageContentProps) {
                 >
                   <div
                     data-tf-work-media="true"
-                    className={`lg:col-span-6 relative aspect-[16/10] w-full overflow-hidden border border-[#e4e4e7] bg-white ${
-                      idx % 2 === 1 ? "lg:order-2" : ""
-                    }`}
+                    className={`lg:col-span-6 relative aspect-[16/10] w-full overflow-hidden border border-white/[0.12] bg-[#000000] ${idx % 2 === 1 ? "lg:order-2" : ""
+                      }`}
                   >
                     <Link href={`/work/${project.slug}`} className="block absolute inset-0">
                       <div data-tf-work-zoom="true" className="relative w-full h-full">
@@ -702,27 +716,26 @@ export default function HomePageContent(props: HomePageContentProps) {
                     </Link>
                   </div>
                   <div
-                    className={`lg:col-span-6 flex flex-col gap-4 sm:gap-5 ${
-                      idx % 2 === 1 ? "lg:order-1" : ""
-                    }`}
+                    className={`lg:col-span-6 flex flex-col gap-4 sm:gap-5 ${idx % 2 === 1 ? "lg:order-1" : ""
+                      }`}
                   >
                     <div data-tf-work-meta="true" className="flex items-center gap-3">
-                      <span className="text-xs font-semibold uppercase tracking-widest text-[#71717a]">
+                      <span className="text-xs font-semibold uppercase tracking-widest text-[#a1a1aa]">
                         {project.clientName}
                       </span>
-                      <span className="w-1 h-1 rounded-full bg-[#d4d4d8]" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#e11d48]">
+                      <span className="w-1 h-1 rounded-full bg-[#142B59]" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#00B7FF]">
                         {project.industry}
                       </span>
                     </div>
 
                     <h3
                       data-tf-work-meta="true"
-                      className="text-2xl md:text-3xl font-bold text-[#0a0a0a] tracking-tight"
+                      className="text-2xl md:text-3xl font-bold text-white tracking-tight"
                     >
                       <Link
                         href={`/work/${project.slug}`}
-                        className="hover:text-[#e11d48] transition-colors"
+                        className="hover:text-[#00B7FF] transition-colors"
                       >
                         {project.title}
                       </Link>
@@ -730,7 +743,7 @@ export default function HomePageContent(props: HomePageContentProps) {
 
                     <p
                       data-tf-work-meta="true"
-                      className="text-sm sm:text-base text-[#71717a] leading-relaxed line-clamp-2 sm:line-clamp-none"
+                      className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed line-clamp-2 sm:line-clamp-none"
                     >
                       {project.summary}
                     </p>
@@ -738,14 +751,14 @@ export default function HomePageContent(props: HomePageContentProps) {
                     {Array.isArray(project.results) && project.results.length > 0 ? (
                       <div
                         data-tf-work-meta="true"
-                        className="grid grid-cols-2 gap-4 py-4 border-y border-[#e4e4e7]"
+                        className="grid grid-cols-2 gap-4 py-4 border-y border-white/[0.08]"
                       >
                         {project.results.slice(0, 2).map((res, rIdx) => (
                           <div key={rIdx} className="flex flex-col">
-                            <span className="text-xl sm:text-2xl font-bold text-[#0a0a0a] tracking-tight">
+                            <span className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                               {res.value}
                             </span>
-                            <span className="text-xs font-semibold uppercase tracking-wider text-[#71717a] mt-0.5">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa] mt-0.5">
                               {res.metric}
                             </span>
                           </div>
@@ -754,18 +767,19 @@ export default function HomePageContent(props: HomePageContentProps) {
                     ) : project.deliverables && project.deliverables.length > 0 ? (
                       <div
                         data-tf-work-meta="true"
-                        className="py-3.5 border-y border-[#e4e4e7]"
+                        className="py-3.5 border-y border-white/[0.08]"
                       >
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#71717a] block mb-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#00B7FF] block mb-2">
                           Key Deliverables
                         </span>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
                           {project.deliverables.slice(0, 2).map((item, dIdx) => (
                             <li
                               key={dIdx}
-                              className="text-xs sm:text-sm font-medium text-[#0a0a0a] leading-snug"
+                              className="text-xs sm:text-sm font-medium text-[#D4D4D8] leading-snug"
                             >
-                              • {item}
+                              <span className="text-[#1677FF] mr-1.5">•</span>
+                              {item}
                             </li>
                           ))}
                         </ul>
@@ -788,20 +802,24 @@ export default function HomePageContent(props: HomePageContentProps) {
         {homeArticles.length > 0 && (
           <section
             id="latest-insights"
-            className="py-20 sm:py-24 md:py-32 bg-white border-b border-[#e4e4e7] overflow-x-clip"
+            className="relative py-20 sm:py-24 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 right-[10%] w-[520px] h-[280px] rounded-full bg-[radial-gradient(ellipse,rgba(0,183,255,0.07)_0%,transparent_72%)] blur-3xl z-0"
+            />
             <Container size="default">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
                 <div className="max-w-xl">
                   <p
                     data-tf-insights-eyebrow="true"
-                    className="text-sm font-semibold uppercase tracking-wider text-[#e11d48] mb-2"
+                    className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
                   >
                     Insights &amp; Articles
                   </p>
                   <h2
                     aria-label="Ideas That Move Businesses Forward."
-                    className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0a0a0a] leading-[1.1]"
+                    className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.1]"
                   >
                     <span className="block overflow-hidden pb-1">
                       <span data-tf-insights-heading="true" className="block will-change-transform">
@@ -811,7 +829,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                   </h2>
                   <p
                     data-tf-insights-intro="true"
-                    className="text-sm sm:text-base text-[#52525b] mt-3 leading-relaxed"
+                    className="text-sm sm:text-base text-[#D4D4D8] mt-3 leading-relaxed"
                   >
                     Practical thinking on branding, websites, search visibility, and workflow
                     automation for modern teams.
@@ -829,7 +847,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#e4e4e7] divide-y md:divide-y-0 md:divide-x divide-[#e4e4e7]">
+              <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-white/[0.1] divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
                 {homeArticles.slice(0, 3).map((article) => (
                   <article
                     key={article.id}
@@ -839,7 +857,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                     <div className="flex flex-col gap-4">
                       <Link
                         href={`/insights/${article.slug}`}
-                        className="relative aspect-[16/10] w-full overflow-hidden border border-[#e4e4e7] bg-[#fafafa] block"
+                        className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.12] bg-[#000000] block"
                       >
                         <div className="absolute inset-0">
                           <ImageWrapper
@@ -854,32 +872,32 @@ export default function HomePageContent(props: HomePageContentProps) {
                       </Link>
 
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-bold uppercase tracking-wider text-[#e11d48] truncate">
+                        <span className="font-bold uppercase tracking-wider text-[#00B7FF] truncate">
                           {article.category}
                         </span>
-                        <span className="text-[#71717a] font-medium whitespace-nowrap shrink-0">
+                        <span className="text-[#a1a1aa] font-medium whitespace-nowrap shrink-0">
                           {article.readingTime} min read
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-bold text-[#0a0a0a] tracking-tight leading-snug">
+                      <h3 className="text-xl font-bold text-white tracking-tight leading-snug">
                         <Link
                           href={`/insights/${article.slug}`}
-                          className="hover:text-[#e11d48] transition-colors"
+                          className="hover:text-[#00B7FF] transition-colors"
                         >
                           {article.title}
                         </Link>
                       </h3>
 
-                      <p className="text-sm text-[#52525b] leading-relaxed line-clamp-2 sm:line-clamp-3">
+                      <p className="text-sm text-[#D4D4D8] leading-relaxed line-clamp-2 sm:line-clamp-3">
                         {article.excerpt}
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#f4f4f5]">
+                    <div className="pt-4 border-t border-white/[0.08]">
                       <Link
                         href={`/insights/${article.slug}`}
-                        className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] group-hover:text-[#e11d48] transition-colors inline-flex items-center gap-1.5"
+                        className="text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#00B7FF] transition-colors inline-flex items-center gap-1.5"
                       >
                         <span>Read Article</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />

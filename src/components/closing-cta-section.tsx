@@ -128,32 +128,32 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
       ref={sectionRef}
       id="closing-cta"
       data-tf-closing-cta="true"
-      className="relative py-24 md:py-36 lg:py-40 bg-white overflow-hidden"
+      className="relative py-24 md:py-36 lg:py-40 bg-[#000000] overflow-hidden border-t border-white/[0.08]"
     >
       <div
         data-tf-cta-orb="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] md:w-[740px] h-[280px] md:h-[420px] bg-gradient-to-tr from-[#e11d48]/10 via-[#e11d48]/5 to-transparent blur-[100px] pointer-events-none -z-0"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] md:w-[780px] h-[280px] md:h-[420px] bg-gradient-to-tr from-[#064BFF]/20 via-[#00B7FF]/10 to-transparent blur-[110px] pointer-events-none -z-0"
       />
       <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
         <div className="flex flex-col items-center gap-6">
           <h2
             aria-label={`${CTA_HEADING_1} ${CTA_HEADING_2}`}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#0a0a0a] leading-[1.08] max-w-2xl"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.08] max-w-2xl"
           >
             <span className="block overflow-hidden pb-1">
               <span data-tf-cta-line="true" className="block will-change-transform">
                 {CTA_HEADING_1}
               </span>
             </span>
-            <span className="block overflow-hidden pb-1 text-[#e11d48]">
-              <span data-tf-cta-line="true" className="block will-change-transform">
+            <span className="block overflow-hidden pb-1">
+              <span data-tf-cta-line="true" className="block will-change-transform tf-text-gradient-blue">
                 {CTA_HEADING_2}
               </span>
             </span>
           </h2>
           <p
             data-tf-cta-body="true"
-            className="text-base sm:text-lg text-[#52525b] leading-relaxed max-w-lg font-normal"
+            className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-lg font-normal"
           >
             {CTA_BODY_COPY}
           </p>

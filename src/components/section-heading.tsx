@@ -41,16 +41,16 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   const Tag = tag;
 
   const tagStyles = {
-    h1: "text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-sans font-bold tracking-tighter text-[#0a0a0a] leading-[1.04]",
-    h2: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sans font-bold tracking-tighter text-[#0a0a0a] leading-[1.08]",
-    h3: "text-2xl sm:text-3xl md:text-4xl font-sans font-bold tracking-tight text-[#0a0a0a] leading-[1.15]",
-    h4: "text-xl md:text-2xl font-sans font-semibold tracking-tight text-[#0a0a0a] leading-[1.25]",
+    h1: "text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-sans font-bold tracking-tighter text-white leading-[1.04]",
+    h2: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sans font-bold tracking-tighter text-white leading-[1.08]",
+    h3: "text-2xl sm:text-3xl md:text-4xl font-sans font-bold tracking-tight text-white leading-[1.15]",
+    h4: "text-xl md:text-2xl font-sans font-semibold tracking-tight text-white leading-[1.25]",
   };
 
   return (
     <div className="flex flex-col gap-3">
       {subtitle && (
-        <div className="flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-widest text-[#71717a]">
+        <div className="flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-widest text-[#1677FF]">
           {withTriadMark && <TriadMark size="sm" />}
           <span>{subtitle}</span>
         </div>

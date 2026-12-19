@@ -38,7 +38,7 @@ export const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaPr
       <div className="flex flex-col gap-2 w-full">
         <label
           htmlFor={textareaId}
-          className="font-sans text-xs font-semibold uppercase tracking-widest text-[#71717a]"
+          className="font-sans text-xs font-semibold uppercase tracking-widest text-[#d4d4d8]"
         >
           {label}
         </label>
@@ -47,10 +47,10 @@ export const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaPr
           id={textareaId}
           rows={rows}
           className={cn(
-            "w-full px-4 py-3.5 bg-white border rounded-xl font-sans text-base md:text-sm text-[#0a0a0a] placeholder:text-[#a1a1aa] transition-all duration-200 focus:outline-none focus:border-[#0a0a0a] focus:ring-2 focus:ring-[#0a0a0a] resize-y",
+            "w-full px-4 py-3.5 bg-[#000000] border rounded-xl font-sans text-base md:text-sm text-white placeholder:text-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#1677FF] focus:ring-2 focus:ring-[#064BFF]/45 resize-y tf-dark-surface-autofill",
             error
-              ? "border-[#e11d48] focus:border-[#e11d48] focus:ring-[#e11d48]"
-              : "border-[#e4e4e7]",
+              ? "border-[#00B7FF] focus:border-[#00B7FF] focus:ring-[#00B7FF]/45"
+              : "border-white/[0.12]",
             className
           )}
           aria-invalid={error ? "true" : "false"}
@@ -58,12 +58,12 @@ export const FormTextarea = React.forwardRef<HTMLTextAreaElement, FormTextareaPr
           {...props}
         />
         {helperText && !error && (
-          <span id={`${textareaId}-helper`} className="font-sans text-xs text-[#71717a]">
+          <span id={`${textareaId}-helper`} className="font-sans text-xs text-[#a1a1aa]">
             {helperText}
           </span>
         )}
         {error && (
-          <span id={`${textareaId}-error`} className="font-sans text-xs font-medium text-[#e11d48]">
+          <span id={`${textareaId}-error`} className="font-sans text-xs font-medium text-[#00B7FF]">
             {error}
           </span>
         )}

@@ -2263,3 +2263,57 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - Mapped all verified portraits in `/public/brand/Founders/` strictly by filename (`Abin G Achankunju.jpeg`, `Rizwan Salim.jpeg`, `Sreejil J Kumar.jpeg`) with `"Core Member"` designation for every member, concise quotes, and grounded contribution descriptions (avoiding unverified biographical claims or achievements).
   - **Left Column (`ProfileCard`)**: Preserved the bordered architectural profile card (`border-[#e4e4e7] bg-[#fafafa] aspect-[4/5]`) with `<TriadMark />`, `Thiruvananthapuram, Kerala`, circular `object-cover object-top` portrait (plus automatic initials-circle fallback on `onError` or missing `image`), centered name + `Core Member`, and bottom card bar.
   - **Right Column**: Displays `CORE MEMBER` label, bold member name, italic quote, border-separated contribution paragraphs, and minimal underline index tabs (`01`–`03`) + Prev/Next controls with `.fz-spotlight-enter` reduced-motion-safe transition.
+
+
+---
+
+## 66. Phase 66 — Full-Site Black & Electric Blue Visual Identity Transformation
+
+- **Colour System (`src/app/globals.css`, `src/app/layout.tsx`)**:
+  - Migrated all public website tokens and surfaces from white/crimson (`#FFFFFF` / `#e11d48`) to a black-dominant + white typography + electric-blue design system:
+    - Backgrounds: Deep Black `#050505` (`--tf-bg-deep`), Pure Black `#000000` (`--tf-bg-pure`), Dark Surface `#0A0A0A` (`--tf-surface`), Elevated Surface `#111318` (`--tf-surface-elevated`)
+    - Typography: White `#FFFFFF` (`--tf-text-primary`), Soft White `#D4D4D8` (`--tf-text-secondary`), Muted Zinc `#A1A1AA`
+    - Accents & Gradient: Electric Blue `#064BFF`, Bright Blue `#1677FF`, Cyan Blue `#00B7FF`, Muted Blue `#142B59`, with primary gradient `#064BFF -> #1677FF -> #00B7FF` (`.tf-text-gradient-blue`, `.tf-bg-gradient-blue`)
+- **Components & Pages Transformed**:
+  - Global chrome & shared UI: `global-layout.tsx`, `brand-mark.tsx` (inverted white default + `#1677FF` hover), `navigation.tsx` (dark glass bar, `#0A0A0A` mobile drawer, `#111318` tablet rail), `cinematic-preloader.tsx` (`#000000` seamless transition to hero), `hero-section.tsx` (`#000000` + subtle blue ambient radial glow + `#1677FF` rotating particle word + `#050505` polarity bridge), `button-variants.ts`, `card.tsx`, `filter-chips.tsx`, `faq-item.tsx`, `form-input.tsx`, `form-textarea.tsx`, `image-wrapper.tsx`, `section-heading.tsx`, `triad-mark.tsx`, `reading-progress-bar.tsx`, `interactive-dark-showcase.tsx`, `closing-cta-section.tsx`, `footer.tsx`, `floating-contact-orb.tsx`, `newsletter-subscribe-form.tsx`, `trusted-clients-section.tsx`, `team-showcase.tsx`, `project-visual.tsx`, `featured-perspective-stage.tsx`, `perspective-reading-rail.tsx`.
+  - Public routes: `/`, `/about`, `/solutions`, `/work`, `/work/[slug]`, `/insights`, `/insights/[slug]`, `/contact`, `/thank-you`, `/privacy`, `/terms`, `/_not-found`, `loading.tsx`.
+  - Client logos (`TrustedClientsSection`, `ProjectVisual`, and `/work/[slug]`) are housed in crisp `bg-white/[0.96] border-[#142B59]` containers so original dark monochrome SVG brand marks (`blackbirth.svg`, `zequa.svg`, `morespace-interior.svg`, etc.) remain legible on dark surfaces without distorting client artwork.
+  - Also resolved pre-existing interleaved JSX/syntax artifacts in `src/mock/projects.ts`, `src/app/home-page-content.tsx`, `src/app/work/work-page-content.tsx`, `src/app/work/[slug]/page.tsx`, and `tests/routes-and-metadata.test.mjs`.
+- **Verification**:
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run lint`: 0 errors, 0 warnings.
+  - `npm run test`: 23/23 passing.
+  - `npm run build`: 47/47 static/SSG routes built cleanly.
+
+---
+
+## 67. Phase 67 — Consistent Electric-Blue Gradient Hover Across Process & Capabilities
+
+- **Unified Showcase Architecture (`src/components/interactive-dark-showcase.tsx`, `src/app/home-page-content.tsx`)**:
+  - Consolidated both `#our-process` and `#our-capabilities` rows onto a single shared `activeTheme="electricBlue"` interaction model inside `InteractiveDarkList` and `getShowcaseRowTextClasses`, while preserving each section's alternating resting background via `restTone="deep"` (`#050505` for Process) and `restTone="surface"` (`#0A0A0A` for Capabilities).
+  - Hover / focus-visible / touch-active rows render an identical multi-stop electric-blue gradient wash (`rgba(6,75,255,0.28)` -> `rgba(22,119,255,0.22)` -> `rgba(0,183,255,0.16)`) with smooth `opacity` + horizontal `background-position` glide (`duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`), top hairline & left spectrum rail highlights (`#064BFF -> #1677FF -> #00B7FF`), soft blue ambient box-shadow glow, and high-contrast typography (`#FFFFFF` / `#E4E4E7` / `#00B7FF`).
+  - Browser verification (`1440x900` desktop hover/leave & `390x844` mobile touch toggle, outside-tap dismissal, and `:focus-visible` keyboard ring) confirmed identical visual treatment and zero console errors.
+
+---
+
+## 68. Phase 68 — Unified Pure Black (`#000000`) Foundation & Atmospheric Blue Gradients
+
+- **Centralized Pure Black Design Tokens (`src/app/globals.css`, `src/app/layout.tsx`, `src/providers/root-providers.tsx`)**:
+  - Unified `--tf-bg-deep`, `--tf-bg-pure`, `--tf-surface`, `--tf-surface-elevated`, and legacy `--fz-*` / `@theme` surface aliases to `#000000`.
+  - Updated `html`, `body`, `.glass-panel` (`rgba(0, 0, 0, 0.88)`), `.tf-ambient-mesh`, `.tf-dark-autofill` / `.tf-dark-surface-autofill` (`#000000` inset override), and Sonner `Toaster` styling (`#000000` background + subtle blue border & glow).
+- **Eliminated All Charcoal & Grey Surface Variations Across Public Chrome, Components & Pages**:
+  - Removed all `#050505`, `#060608`, `#0A0A0A`, `#111318`, and `#18181b` fills across `navigation.tsx`, `footer.tsx`, `global-layout.tsx`, `floating-contact-orb.tsx`, `hero-section.tsx`, `button-variants.ts`, `card.tsx`, `filter-chips.tsx`, `form-input.tsx`, `form-textarea.tsx`, `image-wrapper.tsx`, `newsletter-subscribe-form.tsx`, `project-visual.tsx`, `team-showcase.tsx`, `trusted-clients-section.tsx`, `featured-perspective-stage.tsx`, `perspective-reading-rail.tsx`, `interactive-dark-showcase.tsx`, `loading.tsx`, skeleton fallbacks, and every public route (`home-page-content.tsx`, `about`, `solutions`, `work`, `work/[slug]`, `insights`, `insights/[slug]`, `contact`, `thank-you`, `privacy`, `terms`).
+  - Added subtle electric-blue atmospheric radial gradients (`#064BFF`, `#1677FF`, `#00B7FF`) and muted blue borders (`#142B59`) on `#000000` so depth comes purely from light and borders without charcoal color steps.
+- **Verification**:
+  - Codebase audit across `src/` (excluding `(cms)`) confirmed zero remaining charcoal/grey/light/crimson surface classes.
+  - `npx tsc --noEmit`: 0 errors. `npm run lint`: 0 errors, 0 warnings. `npm run test`: 23/23 passed. `npm run build`: 47/47 routes built cleanly.
+
+---
+
+## 69. Phase 69 — Persistent Sticky Category & Search Navigation on `/insights`
+
+- **Root Cause Fixed (`src/components/navigation.tsx`, `src/app/insights/insights-page-content.tsx`)**:
+  - Previously, scrolling down on `/insights` hid `<header>` (`-translate-y-full`) and switched it to `bg-transparent` on scroll-up while `<section id="articles">` remained sticky at `top-[72px]`, exposing a `72px` vertical band above the bar where scrolled articles appeared, compounded by `bg-[#000000]/95` partial translucency.
+  - Added `hasStickySubnav = pathname.startsWith("/insights")` in `Navigation` so the `72px` top header stays pinned (`translate-y-0`) with an opaque `bg-[#000000]` background across `/insights` and `/insights/[slug]` while preserving hide-on-scroll behavior on other routes.
+  - Updated `#articles` in `src/app/insights/insights-page-content.tsx` to solid opaque `bg-[#000000]` at `z-40`, `sticky top-[72px] scroll-mt-[72px]`, subtle `border-b border-[#142B59]/75`, soft electric-blue depth shadow, and `lg:flex-nowrap` single-row desktop alignment alongside Search.
+- **Verification**: `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), `npm run test` (23/23 passed), `npm run build` (47/47 routes built cleanly).
