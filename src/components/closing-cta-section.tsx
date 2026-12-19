@@ -58,52 +58,59 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionEl,
-            start: isMobile ? "top 86%" : "top 80%",
-            end: "bottom 15%",
-            toggleActions: "play none none reverse",
+            start: isMobile ? "top 92%" : "top 88%",
+            once: true,
             invalidateOnRefresh: true,
           },
           onStart: () => sectionEl.setAttribute("data-tf-cta-state", "entering"),
           onComplete: () => sectionEl.setAttribute("data-tf-cta-state", "done"),
-          onReverseComplete: () => sectionEl.setAttribute("data-tf-cta-state", "armed"),
         });
 
         if (orb) {
-          tl.fromTo(
+          gsap.fromTo(
             orb,
-            { scale: 0.84, opacity: 0.35 },
-            { scale: 1.04, opacity: 1, duration: 0.9, ease: "power2.out" },
-            0
+            { yPercent: -12 },
+            {
+              yPercent: 12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: sectionEl,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
+            }
           );
         }
         if (lines.length) {
           tl.fromTo(
             lines,
-            { yPercent: 108, opacity: 0.15 },
+            { yPercent: 105, opacity: 0.15 },
             {
               yPercent: 0,
               opacity: 1,
-              duration: isMobile ? 0.62 : 0.72,
-              stagger: 0.1,
+              duration: isMobile ? 0.52 : 0.6,
+              stagger: 0.075,
               ease: "power4.out",
             },
-            0.04
+            0
           );
         }
         if (body) {
           tl.fromTo(
             body,
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.56, ease: "power3.out" },
-            0.24
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
+            0.14
           );
         }
         if (actions) {
           tl.fromTo(
             actions,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-            0.34
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            0.22
           );
         }
       }
@@ -132,7 +139,7 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
     >
       <div
         data-tf-cta-orb="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] md:w-[780px] h-[280px] md:h-[420px] bg-gradient-to-tr from-[#064BFF]/20 via-[#00B7FF]/10 to-transparent blur-[110px] pointer-events-none -z-0"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] md:w-[780px] h-[280px] md:h-[420px] bg-gradient-to-tr from-[#064BFF]/22 via-[#00B7FF]/12 to-transparent blur-[110px] pointer-events-none -z-0 tf-ambient-breathe"
       />
       <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
         <div className="flex flex-col items-center gap-6">

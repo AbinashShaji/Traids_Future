@@ -13,7 +13,14 @@ import * as React from "react";
 
 export interface RevealProps {
   children: React.ReactNode;
-  variant?: "fadeUp" | "fadeIn" | "slideLeft" | "slideRight";
+  variant?:
+    | "fadeUp"
+    | "fadeIn"
+    | "slideLeft"
+    | "slideRight"
+    | "clipUp"
+    | "scaleIn"
+    | "maskRise";
   delay?: number;
   className?: string;
   as?:
@@ -41,8 +48,8 @@ export const Reveal: React.FC<RevealProps> = ({
 }) => {
   const ref = React.useRef<HTMLElement | null>(null);
 
-  // Normalize delay: if <= 10, treat as stagger step index (e.g. 1 -> 95ms, 2 -> 190ms), else raw ms
-  const delayMs = delay > 0 ? (delay <= 10 ? delay * 95 : delay) : 0;
+  // Normalize delay: cap stagger index at 4 (max 200ms) so long lists never feel sluggish
+  const delayMs = delay > 0 ? (delay <= 10 ? Math.min(delay, 4) * 50 : Math.min(delay, 240)) : 0;
 
   React.useEffect(() => {
     const el = ref.current;
@@ -62,7 +69,7 @@ export const Reveal: React.FC<RevealProps> = ({
     const rect = el.getBoundingClientRect();
     const windowHeight = window.innerHeight || document.documentElement.clientHeight;
 
-    if (rect.top < windowHeight * 0.9) {
+    if (rect.bottom <= 0 || rect.top < windowHeight * 0.96) {
       return;
     }
 
@@ -74,6 +81,7 @@ export const Reveal: React.FC<RevealProps> = ({
           if (entry.isIntersecting) {
             if (delayMs > 0) {
               el.style.transitionDelay = `${delayMs}ms`;
+              el.style.animationDelay = `${delayMs}ms`;
             }
             el.setAttribute("data-reveal-state", "visible");
             observer.unobserve(entry.target);
@@ -81,8 +89,8 @@ export const Reveal: React.FC<RevealProps> = ({
         }
       },
       {
-        rootMargin: "0px 0px -40px 0px",
-        threshold: 0.05,
+        rootMargin: "0px 0px -12px 0px",
+        threshold: 0,
       }
     );
 

@@ -135,6 +135,7 @@ interface HeroParticleCanvasProps {
   rotatingWordColor: string;
   onRotatingWordChange: (word: string) => void;
   onBeforeSample?: () => void;
+  onAssemblyComplete?: () => void;
 }
 
 const clamp = (v: number, min: number, max: number) =>
@@ -693,14 +694,18 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
   rotatingWordColor,
   onRotatingWordChange,
   onBeforeSample,
+  onAssemblyComplete,
 }) => {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
   const allowCursorRef = React.useRef(allowCursorRepel);
   const allowShakeRef = React.useRef(allowShakeScatter);
   const heroReadyRef = React.useRef(heroReady);
+  const hasCompletedIntroRef = React.useRef(false);
   const onWordChangeRef = React.useRef(onRotatingWordChange);
   const onBeforeSampleRef = React.useRef(onBeforeSample);
+  const onAssemblyCompleteRef = React.useRef(onAssemblyComplete);
+  const startIntroRef = React.useRef<(() => void) | null>(null);
   const startRotateCycleRef = React.useRef<(() => void) | null>(null);
   const shakeImpulseHandlerRef = React.useRef<
     ((ax: number, ay: number, normalizedIntensity: number, still: boolean) => void) | null
@@ -711,7 +716,14 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
     allowShakeRef.current = allowShakeScatter;
     onWordChangeRef.current = onRotatingWordChange;
     onBeforeSampleRef.current = onBeforeSample;
-  }, [allowCursorRepel, allowShakeScatter, onRotatingWordChange, onBeforeSample]);
+    onAssemblyCompleteRef.current = onAssemblyComplete;
+  }, [
+    allowCursorRepel,
+    allowShakeScatter,
+    onRotatingWordChange,
+    onBeforeSample,
+    onAssemblyComplete,
+  ]);
 
   React.useEffect(() => {
     if (!active) return;
@@ -753,6 +765,19 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
     let pMorphStartY = new Float32Array(0);
     let pMorphOutDx = new Float32Array(0);
     let pMorphOutDy = new Float32Array(0);
+
+    // Cinematic entrance assembly arrays (scattered -> spiral converge -> crisp typography lock)
+    let pIntroStartX = new Float32Array(0);
+    let pIntroStartY = new Float32Array(0);
+    let pIntroDelay = new Float32Array(0);
+    let pIntroCurl = new Float32Array(0);
+    let introPhase: "waiting" | "assembling" | "done" = hasCompletedIntroRef.current
+      ? "done"
+      : "waiting";
+    let introElapsed = 0;
+    const INTRO_FLIGHT_DURATION = 1.18;
+    const INTRO_MAX_STAGGER = 0.38;
+    const INTRO_TOTAL_DURATION = INTRO_FLIGHT_DURATION + INTRO_MAX_STAGGER;
 
     // Unified rotating word transition state (single dt loop, zero GSAP race)
     let wordMorphState: "idle" | "out" | "in" = "idle";
@@ -888,6 +913,11 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
       pMorphOutDx = new Float32Array(built.wordParticleBudget);
       pMorphOutDy = new Float32Array(built.wordParticleBudget);
 
+      pIntroStartX = new Float32Array(totalCount);
+      pIntroStartY = new Float32Array(totalCount);
+      pIntroDelay = new Float32Array(totalCount);
+      pIntroCurl = new Float32Array(totalCount);
+
       for (let i = 0; i < built.staticPoints.length; i++) {
         const pt = built.staticPoints[i];
         posX[i] = pt.x;
@@ -910,8 +940,69 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
 
       wordMorphState = "idle";
       assignVariantTargets(currentWordIdx, true);
+
+      if (!hasCompletedIntroRef.current) {
+        const cx = built.width * 0.5;
+        const cy = built.height * 0.5;
+        const baseScatter = clamp(built.fontSizePx * 1.18, 72, 235);
+        const maxCurl = clamp(built.fontSizePx * 0.52, 22, 64);
+
+        for (let i = 0; i < totalCount; i++) {
+          if (pTargetAlpha[i] <= 0) {
+            pIntroStartX[i] = targetX[i];
+            pIntroStartY[i] = targetY[i];
+            pIntroDelay[i] = 0;
+            pIntroCurl[i] = 0;
+            continue;
+          }
+          const rx = targetX[i] - cx;
+          const ry = targetY[i] - cy;
+          const angle = Math.atan2(ry, rx) + (hash01(i * 19 + 11) - 0.5) * 1.5;
+          const dist = baseScatter * (0.42 + hash01(i * 23 + 5) * 0.94);
+          pIntroStartX[i] = targetX[i] + Math.cos(angle) * dist;
+          pIntroStartY[i] = targetY[i] + Math.sin(angle) * dist * 0.76;
+
+          const yNorm = clamp(targetY[i] / Math.max(1, built.height), 0, 1);
+          const xNorm = clamp(targetX[i] / Math.max(1, built.width), 0, 1);
+          pIntroDelay[i] = clamp(
+            yNorm * 0.22 + xNorm * 0.1 + hash01(i * 29 + 3) * 0.06,
+            0,
+            INTRO_MAX_STAGGER
+          );
+          pIntroCurl[i] = (hash01(i * 31 + 17) - 0.5) * maxCurl;
+
+          posX[i] = pIntroStartX[i];
+          posY[i] = pIntroStartY[i];
+          pAlpha[i] = 0.24 + hash01(i * 37 + 9) * 0.5;
+        }
+
+        for (let wIdx = 0; wIdx < words.length; wIdx++) {
+          setDomWordMasked(words[wIdx], true);
+        }
+        introPhase = "waiting";
+        introElapsed = 0;
+      }
+
       ctx.setTransform(built.dpr, 0, 0, built.dpr, 0, 0);
       ctx.clearRect(0, 0, built.width, built.height);
+
+      // Paint initial scattered cloud cleanly while waiting for preloader handoff
+      if (introPhase === "waiting" && !hasCompletedIntroRef.current) {
+        for (let wIdx = 0; wIdx < words.length; wIdx++) {
+          const word = words[wIdx];
+          ctx.fillStyle = word.color;
+          for (let i = word.pStart; i < word.pEnd; i++) {
+            const alpha = pAlpha[i];
+            if (pTargetAlpha[i] <= 0 || alpha <= 0.02) continue;
+            const r = pBaseSize[i] * 0.56;
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(posX[i], posY[i], r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
     };
 
     const wakeLoop = () => {
@@ -1164,6 +1255,96 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
       const keepAwaySq = keepAwayRadius * keepAwayRadius;
 
       let anyActiveAnimation = false;
+
+      // 0. Cinematic entrance assembly (scattered -> orbital converge -> crisp lock)
+      if (introPhase === "assembling") {
+        introElapsed += dt;
+        anyActiveAnimation = true;
+
+        for (let i = 0; i < totalCount; i++) {
+          if (pTargetAlpha[i] <= 0) {
+            pAlpha[i] = 0;
+            continue;
+          }
+          const t = clamp(
+            (introElapsed - pIntroDelay[i]) / INTRO_FLIGHT_DURATION,
+            0,
+            1
+          );
+          const e = 1 - Math.pow(1 - t, 4);
+          const sx = pIntroStartX[i];
+          const sy = pIntroStartY[i];
+          const dx = targetX[i] - sx;
+          const dy = targetY[i] - sy;
+          const len = Math.sqrt(dx * dx + dy * dy);
+          const px = len > 0.001 ? -dy / len : 0;
+          const py = len > 0.001 ? dx / len : 0;
+          const arc = Math.sin(t * Math.PI) * (1 - t) * pIntroCurl[i];
+
+          posX[i] = sx + dx * e + px * arc;
+          posY[i] = sy + dy * e + py * arc;
+          pAlpha[i] = clamp(0.24 + e * 0.76, 0, 1);
+        }
+
+        ctx.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0);
+        ctx.clearRect(0, 0, scene.width, scene.height);
+
+        for (let wIdx = 0; wIdx < words.length; wIdx++) {
+          const word = words[wIdx];
+          setDomWordMasked(word, true);
+          ctx.fillStyle = word.color;
+          ctx.beginPath();
+          let hasOpaque = false;
+          for (let i = word.pStart; i < word.pEnd; i++) {
+            if (pTargetAlpha[i] <= 0 || pAlpha[i] < 0.92) continue;
+            const r = pBaseSize[i] * 0.56;
+            ctx.moveTo(posX[i] + r, posY[i]);
+            ctx.arc(posX[i], posY[i], r, 0, Math.PI * 2);
+            hasOpaque = true;
+          }
+          if (hasOpaque) {
+            ctx.globalAlpha = 1;
+            ctx.fill();
+          }
+          for (let i = word.pStart; i < word.pEnd; i++) {
+            const alpha = pAlpha[i];
+            if (pTargetAlpha[i] <= 0 || alpha <= 0.02 || alpha >= 0.92) continue;
+            const r = pBaseSize[i] * 0.56;
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(posX[i], posY[i], r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (introElapsed >= INTRO_TOTAL_DURATION) {
+          introPhase = "done";
+          hasCompletedIntroRef.current = true;
+          for (let i = 0; i < totalCount; i++) {
+            posX[i] = targetX[i];
+            posY[i] = targetY[i];
+            velX[i] = 0;
+            velY[i] = 0;
+            pAlpha[i] = 0;
+          }
+          for (let wIdx = 0; wIdx < words.length; wIdx++) {
+            setDomWordMasked(words[wIdx], false);
+            words[wIdx].commitClearFrames = 1;
+          }
+          onAssemblyCompleteRef.current?.();
+          scheduleWordHoldTimer();
+        }
+
+        if (anyActiveAnimation && isInViewport && !document.hidden) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+        return;
+      }
+
+      if (introPhase === "waiting") {
+        return;
+      }
 
       // Transition from mobile shake scatter -> smooth reconstruction once phone rests still
       if (shakePhase === "scattering") {
@@ -1680,13 +1861,26 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
 
       applyBuiltScene(built);
 
+      startIntroRef.current = () => {
+        if (disposed || !scene || hasCompletedIntroRef.current) return;
+        if (introPhase === "waiting") {
+          introPhase = "assembling";
+          introElapsed = 0;
+          wakeLoop();
+        }
+      };
       startRotateCycleRef.current = () => {
-        if (!disposed && heroReadyRef.current && wordMorphState === "idle") {
+        if (
+          !disposed &&
+          heroReadyRef.current &&
+          introPhase === "done" &&
+          wordMorphState === "idle"
+        ) {
           scheduleWordHoldTimer();
         }
       };
       shakeImpulseHandlerRef.current = (ax, ay, normalizedIntensity, isStill) => {
-        if (disposed || !scene || !heroReadyRef.current) return;
+        if (disposed || !scene || !heroReadyRef.current || introPhase !== "done") return;
         if (!isStill) {
           lastHighMotionMs = performance.now();
         }
@@ -1695,7 +1889,11 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
         }
       };
       if (heroReadyRef.current) {
-        scheduleWordHoldTimer();
+        if (!hasCompletedIntroRef.current) {
+          startIntroRef.current();
+        } else {
+          scheduleWordHoldTimer();
+        }
       }
     };
 
@@ -1891,7 +2089,11 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
   React.useEffect(() => {
     heroReadyRef.current = heroReady;
     if (active && heroReady) {
-      startRotateCycleRef.current?.();
+      if (!hasCompletedIntroRef.current) {
+        startIntroRef.current?.();
+      } else {
+        startRotateCycleRef.current?.();
+      }
     }
   }, [active, heroReady]);
 

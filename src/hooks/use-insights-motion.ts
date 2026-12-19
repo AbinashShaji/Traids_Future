@@ -40,6 +40,7 @@ export function useInsightsLandingMotion(
     }
 
     const ctx = gsap.context(() => {
+      gsap.registerPlugin(ScrollTrigger);
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
       const heroBar = root.querySelector("[data-tf-ins-hero-bar]");
       const heroLines = root.querySelectorAll("[data-tf-ins-hero-line]");
@@ -71,10 +72,21 @@ export function useInsightsLandingMotion(
       if (heroDeck) {
         introTl.fromTo(
           heroDeck,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-          0.16
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+          0.1
         );
+        // Continuous scroll-linked subtle drift on hero deck while scrolling away
+        gsap.to(heroDeck, {
+          y: isMobile ? -10 : -18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "420px top",
+            scrub: 0.5,
+          },
+        });
       }
     }, root);
 
@@ -110,22 +122,24 @@ export function useInsightsLandingMotion(
       (ctx) => {
         const isMobile = Boolean(ctx.conditions?.isMobile);
 
-        // Curated & Feature Duet cards (each reveals individually on scroll entry)
+        // Curated & Feature Duet cards: vertical editorial shutter wipe
         const duoCards = root.querySelectorAll("[data-tf-ins-duo-card]");
         if (duoCards.length) {
-          duoCards.forEach((card) => {
+          duoCards.forEach((card, i) => {
             gsap.fromTo(
               card,
-              { y: 18, opacity: 0 },
+              { clipPath: "inset(0% 0% 100% 0%)", y: 18, opacity: 0.18 },
               {
+                clipPath: "inset(0% 0% 0% 0%)",
                 y: 0,
                 opacity: 1,
                 duration: 0.54,
-                ease: "power3.out",
-                clearProps: "transform,opacity",
+                delay: (i % 2) * 0.05,
+                ease: "expo.out",
+                clearProps: "transform,opacity,clipPath",
                 scrollTrigger: {
                   trigger: card,
-                  start: isMobile ? "top 92%" : "top 86%",
+                  start: isMobile ? "top 95%" : "top 90%",
                   once: true,
                 },
               }
@@ -133,22 +147,22 @@ export function useInsightsLandingMotion(
           });
         }
 
-        // Essential Playbooks: Obsidian interactive rows
+        // Essential Playbooks: horizontal ledger slide
         const rows = root.querySelectorAll("[data-tf-ins-row]");
         if (rows.length) {
           rows.forEach((row) => {
             gsap.fromTo(
               row,
-              { y: 14, opacity: 0 },
+              { x: isMobile ? -12 : -22, opacity: 0 },
               {
-                y: 0,
+                x: 0,
                 opacity: 1,
                 duration: 0.44,
-                ease: "power3.out",
+                ease: "power4.out",
                 clearProps: "transform,opacity",
                 scrollTrigger: {
                   trigger: row,
-                  start: isMobile ? "top 94%" : "top 88%",
+                  start: isMobile ? "top 96%" : "top 92%",
                   once: true,
                 },
               }
@@ -156,22 +170,24 @@ export function useInsightsLandingMotion(
           });
         }
 
-        // Hairline 2x2 Archive Ledger cards
+        // Hairline 2x2 Archive Ledger cards: subtle scale depth unfold
         const closingCards = root.querySelectorAll("[data-tf-ins-closing-card]");
         if (closingCards.length) {
-          closingCards.forEach((card) => {
+          closingCards.forEach((card, i) => {
             gsap.fromTo(
               card,
-              { y: 16, opacity: 0 },
+              { scale: 0.95, y: 16, opacity: 0 },
               {
+                scale: 1,
                 y: 0,
                 opacity: 1,
                 duration: 0.48,
+                delay: (i % 2) * 0.045,
                 ease: "power3.out",
                 clearProps: "transform,opacity",
                 scrollTrigger: {
                   trigger: card,
-                  start: isMobile ? "top 94%" : "top 88%",
+                  start: isMobile ? "top 96%" : "top 92%",
                   once: true,
                 },
               }

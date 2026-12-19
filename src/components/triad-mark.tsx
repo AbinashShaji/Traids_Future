@@ -30,7 +30,11 @@ export const TriadMark: React.FC<TriadMarkProps> = ({
 
   return (
     <span
-      className={cn("triad-mark inline-flex items-center select-none", sizeStyles[size], className)}
+      className={cn(
+        "triad-mark tf-triad-live inline-flex items-center select-none",
+        sizeStyles[size],
+        className
+      )}
       aria-hidden="true"
       {...props}
     >

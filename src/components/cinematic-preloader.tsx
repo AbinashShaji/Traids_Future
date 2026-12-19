@@ -340,6 +340,8 @@ export const CinematicPreloader: React.FC = () => {
   const showSeparator = isLockupExpanded;
   const isStage4 = isLockupExpanded;
   const isExpanding = phase === "stage6-expand";
+  const isBlueTrianglePhase =
+    phase === "stage5-center-triangle" || phase === "stage6-expand";
 
   return (
     <div
@@ -357,6 +359,59 @@ export const CinematicPreloader: React.FC = () => {
         data-tf-preloader-backdrop="true"
         className="fixed inset-0 bg-[#000000] pointer-events-none"
       />
+
+      {/* Centered Electric-Blue Expansion Effect (Stage 5 centered triangle -> dissolves into Stage 6) */}
+      {isBlueTrianglePhase && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-[5] flex items-center justify-center pointer-events-none"
+        >
+          <motion.div
+            data-tf-preloader-blue-bloom="true"
+            initial={{ scale: 0.14, opacity: 0 }}
+            animate={
+              isExpanding
+                ? { scale: 3.8, opacity: 0 }
+                : { scale: [0.14, 1.35, 2.75], opacity: [0, 0.9, 0.28] }
+            }
+            transition={
+              isExpanding
+                ? { duration: 1.05, ease: [0.22, 1, 0.36, 1] }
+                : {
+                    duration: 1.55,
+                    delay: 0.45,
+                    times: [0, 0.45, 1],
+                    ease: [0.22, 1, 0.36, 1],
+                  }
+            }
+            className="w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] md:w-[540px] md:h-[540px] rounded-full will-change-transform"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(6,75,255,0.58) 0%, rgba(22,119,255,0.3) 34%, rgba(0,183,255,0.12) 58%, transparent 76%)",
+            }}
+          />
+          <motion.div
+            data-tf-preloader-blue-ring="true"
+            initial={{ scale: 0.42, opacity: 0 }}
+            animate={
+              isExpanding
+                ? { scale: 4.2, opacity: 0 }
+                : { scale: [0.42, 3.2], opacity: [0, 0.85, 0] }
+            }
+            transition={
+              isExpanding
+                ? { duration: 0.9, ease: [0.22, 1, 0.36, 1] }
+                : {
+                    duration: 1.45,
+                    delay: 0.5,
+                    times: [0, 0.24, 1],
+                    ease: [0.16, 1, 0.3, 1],
+                  }
+            }
+            className="absolute w-[110px] h-[110px] sm:w-[132px] sm:h-[132px] md:w-[152px] md:h-[152px] rounded-full border border-[#1677FF]/80 shadow-[0_0_32px_rgba(6,75,255,0.55)] will-change-transform"
+          />
+        </div>
+      )}
 
       {/* Single Persistent Composition: Retained Original White Triangle + Right Text Track */}
       <div className="relative z-10 flex items-center justify-center w-full h-full px-6 pointer-events-none">
@@ -389,9 +444,20 @@ export const CinematicPreloader: React.FC = () => {
                 focusable="false"
                 className="w-full h-full overflow-visible"
               >
-                <path
+                <motion.path
                   ref={expandTrianglePathRef}
-                  fill="#ffffff"
+                  initial={{ fill: "#ffffff" }}
+                  animate={{ fill: isBlueTrianglePhase ? "#1677ff" : "#ffffff" }}
+                  transition={{
+                    duration: 0.9,
+                    delay: phase === "stage5-center-triangle" ? 0.45 : 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{
+                    filter: isBlueTrianglePhase
+                      ? "drop-shadow(0 0 18px rgba(6, 75, 255, 0.65))"
+                      : "none",
+                  }}
                   d={BRAND_MARK_PATH}
                 />
               </svg>

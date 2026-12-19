@@ -89,8 +89,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
     const mm = gsap.matchMedia();
 
     const buildMotionScene = (isMobile: boolean) => {
-      const startTrigger = isMobile ? "top 86%" : "top 80%";
-      const cardTrigger = isMobile ? "top 88%" : "top 82%";
+      const startTrigger = isMobile ? "top 92%" : "top 88%";
+      const cardTrigger = isMobile ? "top 93%" : "top 90%";
 
       const createSectionTimeline = (triggerEl: Element | null, start = startTrigger) => {
         if (!triggerEl) return null;
@@ -98,12 +98,28 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           scrollTrigger: {
             trigger: triggerEl,
             start,
-            end: "bottom 12%",
-            toggleActions: "play none none reverse",
+            once: true,
             invalidateOnRefresh: true,
           },
         });
       };
+
+      // Continuous subtle parallax drift on Hero atmospheric glow orb
+      const heroGlow = root.querySelector<HTMLElement>("[data-tf-hero-glow]");
+      if (heroGlow) {
+        gsap.to(heroGlow, {
+          y: isMobile ? 28 : 54,
+          scale: 1.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroGlow.parentElement || heroGlow,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
 
       // ── 1. #about-triads-future: Asymmetric Architectural Line Mask & Divider Draw ──
       const aboutEl = root.querySelector("#about-triads-future");
@@ -141,9 +157,9 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (lead) {
           aboutTl.fromTo(
             lead,
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.62, ease: "power3.out" },
-            0.16
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
+            0.08
           );
         }
         if (dividers.length) {
@@ -152,33 +168,33 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             { scaleX: 0, transformOrigin: "left center" },
             {
               scaleX: 1,
-              duration: 0.56,
-              stagger: 0.06,
+              duration: 0.46,
+              stagger: 0.045,
               ease: "power3.inOut",
             },
-            0.22
+            0.12
           );
         }
         if (pillars.length) {
           aboutTl.fromTo(
             pillars,
-            { y: 16, opacity: 0 },
+            { y: 14, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.54,
-              stagger: isMobile ? 0.06 : 0.075,
+              duration: 0.44,
+              stagger: isMobile ? 0.04 : 0.05,
               ease: "power3.out",
             },
-            0.28
+            0.16
           );
         }
         if (cta) {
           aboutTl.fromTo(
             cta,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
-            0.44
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+            0.24
           );
         }
       }
@@ -223,37 +239,43 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (subtitle) {
           processTl.fromTo(
             subtitle,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-            0.2
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            0.1
           );
         }
         if (rows.length) {
           processTl.fromTo(
             rows,
-            { y: 16, opacity: 0 },
             {
-              y: 0,
-              opacity: 1,
-              duration: 0.5,
-              stagger: isMobile ? 0.045 : 0.055,
-              ease: "power3.out",
+              clipPath: "inset(0% 100% 0% 0%)",
+              x: isMobile ? -8 : -14,
+              opacity: 0.12,
             },
-            0.24
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              x: 0,
+              opacity: 1,
+              duration: isMobile ? 0.46 : 0.54,
+              stagger: isMobile ? 0.04 : 0.05,
+              ease: "expo.out",
+              clearProps: "clipPath",
+            },
+            0.14
           );
         }
         if (indices.length) {
           processTl.fromTo(
             indices,
-            { yPercent: 45, opacity: 0 },
+            { yPercent: 40, opacity: 0 },
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.46,
-              stagger: isMobile ? 0.045 : 0.055,
+              duration: 0.4,
+              stagger: isMobile ? 0.04 : 0.05,
               ease: "power3.out",
             },
-            0.28
+            0.16
           );
         }
       }
@@ -368,31 +390,39 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (intro) {
           whoTl.fromTo(
             intro,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.54, ease: "power3.out" },
-            0.16
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
+            0.09
           );
         }
         if (cta) {
           whoTl.fromTo(
             cta,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
-            0.22
+            { y: 10, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+            0.13
           );
         }
         if (sectors.length) {
           whoTl.fromTo(
             sectors,
-            { y: 18, opacity: 0 },
             {
+              clipPath: "inset(16% 0% 0% 0%)",
+              scale: 0.96,
+              y: 14,
+              opacity: 0,
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              scale: 1,
               y: 0,
               opacity: 1,
-              duration: 0.52,
-              stagger: isMobile ? 0.05 : 0.065,
-              ease: "power3.out",
+              duration: 0.48,
+              stagger: isMobile ? 0.04 : { each: 0.045, from: "start" },
+              ease: "power4.out",
+              clearProps: "clipPath",
             },
-            0.26
+            0.16
           );
         }
       }
@@ -426,37 +456,46 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (intro) {
           capTl.fromTo(
             intro,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-            0.16
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            0.09
           );
         }
         if (rows.length) {
           capTl.fromTo(
             rows,
-            { y: 16, opacity: 0 },
+            {
+              y: 16,
+              rotateX: isMobile ? 0 : 10,
+              transformPerspective: 800,
+              transformOrigin: "top center",
+              opacity: 0,
+            },
             {
               y: 0,
+              rotateX: 0,
               opacity: 1,
-              duration: 0.48,
-              stagger: isMobile ? 0.04 : 0.045,
+              duration: 0.46,
+              stagger: isMobile ? 0.032 : 0.04,
               ease: "power3.out",
+              clearProps: "transform",
             },
-            0.22
+            0.13
           );
         }
         if (icons.length) {
           capTl.fromTo(
             icons,
-            { scale: 0.7, opacity: 0 },
+            { scale: 0.68, rotate: -14, opacity: 0 },
             {
               scale: 1,
+              rotate: 0,
               opacity: 1,
-              duration: 0.44,
-              stagger: isMobile ? 0.04 : 0.045,
-              ease: "back.out(1.6)",
+              duration: 0.4,
+              stagger: isMobile ? 0.032 : 0.04,
+              ease: "back.out(1.8)",
             },
-            0.24
+            0.15
           );
         }
       }
@@ -499,15 +538,23 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (cards.length) {
           valuesTl.fromTo(
             cards,
-            { y: 18, opacity: 0 },
             {
+              clipPath: "inset(8% 8% 8% 8%)",
+              scale: 0.94,
+              y: 14,
+              opacity: 0,
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              scale: 1,
               y: 0,
               opacity: 1,
-              duration: 0.56,
-              stagger: isMobile ? 0.055 : { each: 0.065, from: "center" },
+              duration: 0.5,
+              stagger: isMobile ? 0.04 : { each: 0.05, from: "center" },
               ease: "power3.out",
+              clearProps: "clipPath",
             },
-            0.18
+            0.12
           );
         }
       }
@@ -554,17 +601,24 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (rule) {
           clientsTl.fromTo(
             rule,
-            { scaleX: 0, transformOrigin: "left center" },
-            { scaleX: 1, duration: 0.62, ease: "power3.inOut" },
-            0.16
+            { scaleX: 0, transformOrigin: "center center" },
+            { scaleX: 1, duration: 0.52, ease: "expo.inOut" },
+            0.08
           );
         }
         if (marquee) {
           clientsTl.fromTo(
             marquee,
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.62, ease: "power3.out" },
-            0.24
+            { clipPath: "inset(0% 14% 0% 14%)", y: 12, opacity: 0 },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              y: 0,
+              opacity: 1,
+              duration: 0.56,
+              ease: "expo.out",
+              clearProps: "clipPath",
+            },
+            0.14
           );
         }
       }
@@ -615,8 +669,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             scrollTrigger: {
               trigger: card,
               start: cardTrigger,
-              end: "bottom 12%",
-              toggleActions: "play none none reverse",
+              once: true,
               invalidateOnRefresh: true,
             },
           });
@@ -723,16 +776,43 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (cards.length) {
           insightsTl.fromTo(
             cards,
-            { y: 18, opacity: 0 },
             {
+              clipPath: "inset(0% 0% 100% 0%)",
+              y: 18,
+              opacity: 0.18,
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
               y: 0,
               opacity: 1,
-              duration: 0.54,
-              stagger: isMobile ? 0.06 : 0.075,
-              ease: "power3.out",
+              duration: isMobile ? 0.5 : 0.6,
+              stagger: isMobile ? 0.045 : 0.06,
+              ease: "expo.out",
+              clearProps: "clipPath",
             },
-            0.22
+            0.14
           );
+
+          // Continuous subtle scroll-linked image depth inside each Insights card
+          cards.forEach((card) => {
+            const img = card.querySelector("img");
+            if (!img) return;
+            gsap.fromTo(
+              img,
+              { scale: 1.01 },
+              {
+                scale: 1.06,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.55,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          });
         }
       }
     };

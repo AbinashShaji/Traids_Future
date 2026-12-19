@@ -174,7 +174,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
             </Reveal>
 
             {/* Right Column: Form (7 cols) */}
-            <Reveal variant="slideRight" delay={1} className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/[0.1] lg:pl-12 pt-8 lg:pt-0">
+            <Reveal variant="scaleIn" delay={1} className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/[0.1] lg:pl-12 pt-8 lg:pt-0">
               <div className="flex flex-col gap-2 mb-8">
                 <div className="flex items-center gap-2.5">
                   <Calendar className="w-5 h-5 text-[#1677FF]" />

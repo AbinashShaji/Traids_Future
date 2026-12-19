@@ -702,16 +702,26 @@ export default function HomePageContent(props: HomePageContentProps) {
                   >
                     <Link href={`/work/${project.slug}`} className="block absolute inset-0">
                       <div data-tf-work-zoom="true" className="relative w-full h-full">
-                        <div
-                          data-tf-work-parallax="true"
-                          className="relative -top-[8%] w-full h-[116%]"
-                        >
-                          <ProjectVisual
-                            project={project}
-                            index={idx}
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                          />
-                        </div>
+                        {project.coverImage ? (
+                          <div
+                            data-tf-work-parallax="true"
+                            className="relative -top-[8%] w-full h-[116%]"
+                          >
+                            <ProjectVisual
+                              project={project}
+                              index={idx}
+                              sizes="(max-width: 1024px) 100vw, 50vw"
+                            />
+                          </div>
+                        ) : (
+                          <div className="relative w-full h-full">
+                            <ProjectVisual
+                              project={project}
+                              index={idx}
+                              sizes="(max-width: 1024px) 100vw, 50vw"
+                            />
+                          </div>
+                        )}
                       </div>
                     </Link>
                   </div>
@@ -852,7 +862,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                   <article
                     key={article.id}
                     data-tf-insights-card="true"
-                    className="py-8 md:py-10 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-5 group"
+                    className="py-8 md:py-10 md:px-5 lg:px-7 flex flex-col justify-between gap-5 group tf-card-interactive"
                   >
                     <div className="flex flex-col gap-4">
                       <Link

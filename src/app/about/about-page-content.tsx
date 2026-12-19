@@ -139,7 +139,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
               </div>
             </Reveal>
 
-            <Reveal variant="slideRight" delay={1} className="lg:col-span-6 aspect-[4/3] relative overflow-hidden border border-white/[0.12] bg-[#000000] rounded-2xl">
+            <Reveal variant="scaleIn" delay={1} className="lg:col-span-6 aspect-[4/3] relative overflow-hidden border border-white/[0.12] bg-[#000000] rounded-2xl">
               <ImageWrapper
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80"
                 alt="Strategic digital marketing and creative planning session"
@@ -197,7 +197,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
           className="pointer-events-none absolute top-0 right-[8%] w-[460px] h-[280px] rounded-full bg-[radial-gradient(circle,rgba(0,183,255,0.07)_0%,transparent_72%)] blur-3xl z-0"
         />
         <Container size="default" className="relative z-10">
-          <Reveal variant="slideLeft" className="max-w-2xl mb-12">
+          <Reveal variant="maskRise" className="max-w-2xl mb-12">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               Our Core Values
             </p>
@@ -212,7 +212,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
               return (
                 <Reveal
                   key={v.num}
-                  variant="fadeUp"
+                  variant="clipUp"
                   delay={(idx % 3) + 1}
                   className={cn(
                     "py-7 pl-0 pr-0 flex flex-col gap-2.5 border-white/[0.08]",

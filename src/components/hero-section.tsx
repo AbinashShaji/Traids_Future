@@ -59,6 +59,7 @@ export const HeroSection: React.FC = () => {
   const isHoldingRef = React.useRef(true);
 
   const [displayedWord, setDisplayedWord] = React.useState(ROTATING_WORDS[0]);
+  const [heroSettled, setHeroSettled] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
   const [allowCursorRepel, setAllowCursorRepel] = React.useState(false);
   const [shakeContextEligible, setShakeContextEligible] = React.useState(false);
@@ -73,6 +74,20 @@ export const HeroSection: React.FC = () => {
   const particleActive = !reducedMotion && (allowCursorRepel || allowShakeScatter);
   const showShakeEnableControl =
     shakeContextEligible && needsIosPrompt && iosPermissionDecision === "pending";
+  const showSupporting = reducedMotion || !particleActive || heroSettled;
+
+  const handleAssemblyComplete = React.useCallback(() => {
+    setHeroSettled(true);
+  }, []);
+
+  // Bounded safety timer guarantees supporting copy & CTAs always reveal cleanly
+  React.useEffect(() => {
+    if (!heroReady || !particleActive || heroSettled) return;
+    const t = window.setTimeout(() => {
+      setHeroSettled(true);
+    }, 2800);
+    return () => window.clearTimeout(t);
+  }, [heroReady, particleActive, heroSettled]);
 
   const handleEnableShake = React.useCallback(async () => {
     if (typeof window === "undefined") return;
@@ -340,7 +355,8 @@ export const HeroSection: React.FC = () => {
     >
       {/* Subtle atmospheric electric-blue ambient lighting */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] sm:w-[880px] md:w-[1120px] h-[460px] sm:h-[640px] bg-[radial-gradient(ellipse_at_center,rgba(6,75,255,0.18)_0%,rgba(0,183,255,0.06)_48%,transparent_75%)] rounded-full blur-[110px] pointer-events-none"
+        data-tf-hero-glow="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] sm:w-[880px] md:w-[1120px] h-[460px] sm:h-[640px] bg-[radial-gradient(ellipse_at_center,rgba(6,75,255,0.2)_0%,rgba(0,183,255,0.07)_48%,transparent_75%)] rounded-full blur-[110px] pointer-events-none tf-ambient-breathe"
         aria-hidden="true"
       />
 
@@ -438,6 +454,7 @@ export const HeroSection: React.FC = () => {
             rotatingWordColor={ROTATING_WORD_COLOR}
             onRotatingWordChange={handleParticleWordChange}
             onBeforeSample={measureWidths}
+            onAssemblyComplete={handleAssemblyComplete}
           />
 
           {/* Headline 1: Pure White (#FFFFFF) */}
@@ -503,13 +520,27 @@ export const HeroSection: React.FC = () => {
           </span>
         </h1>
 
-        {/* 2. Supporting Body Copy (immediately visible) */}
-        <p className="tf-hero-desc tf-hero-stage-item text-sm sm:text-base md:text-lg text-[#d4d4d8] font-normal max-w-[320px] sm:max-w-[460px] md:max-w-xl lg:max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
+        {/* 2. Supporting Body Copy (reveals smoothly once particle assembly settles) */}
+        <p
+          className={cn(
+            "tf-hero-desc tf-hero-stage-item text-sm sm:text-base md:text-lg text-[#d4d4d8] font-normal max-w-[320px] sm:max-w-[460px] md:max-w-xl lg:max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+            showSupporting
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-4 pointer-events-none"
+          )}
+        >
           {SUPPORTING_COPY}
         </p>
 
-        {/* 3. CTA Buttons (immediately visible) */}
-        <div className="tf-hero-actions flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto">
+        {/* 3. CTA Buttons (liquid-glass & underline preserved; reveal after body copy settles) */}
+        <div
+          className={cn(
+            "tf-hero-actions flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+            showSupporting
+              ? "opacity-100 translate-y-0 delay-150"
+              : "opacity-0 translate-y-4 pointer-events-none"
+          )}
+        >
           <div className="tf-hero-cta-1 tf-hero-stage-item">
             <ButtonLink
               href="/contact"
@@ -534,7 +565,10 @@ export const HeroSection: React.FC = () => {
           <button
             type="button"
             onClick={handleEnableShake}
-            className="tf-hero-stage-item mt-5 text-[11px] font-medium tracking-wide text-[#a1a1aa] hover:text-[#00B7FF] underline underline-offset-4 transition-colors cursor-pointer"
+            className={cn(
+              "tf-hero-stage-item mt-5 text-[11px] font-medium tracking-wide text-[#a1a1aa] hover:text-[#00B7FF] underline underline-offset-4 transition-all duration-500 cursor-pointer",
+              showSupporting ? "opacity-100 delay-300" : "opacity-0 pointer-events-none"
+            )}
           >
             Enable shake interaction
           </button>

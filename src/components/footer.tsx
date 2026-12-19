@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
       {/* Electric Blue Horizon Trace */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[82%] max-w-[880px] h-px bg-gradient-to-r from-transparent via-[#1677FF]/80 to-transparent"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[82%] max-w-[880px] h-px bg-gradient-to-r from-transparent via-[#1677FF]/85 to-transparent tf-shimmer-line"
       />
 
       {/* Organic Atmospheric Blue Lighting */}
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-6 flex flex-col justify-between gap-7">
             <div className="flex flex-col gap-3.5">
               <div className="inline-flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.22em] text-[#a1a1aa]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] shadow-[0_0_8px_rgba(0,183,255,0.85)]" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] shadow-[0_0_8px_rgba(0,183,255,0.85)] tf-pulse-node" aria-hidden="true" />
                 <span>Triads Future &middot; Studio</span>
               </div>
 

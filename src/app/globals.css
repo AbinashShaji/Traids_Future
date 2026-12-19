@@ -50,24 +50,23 @@
 
   /* Motion Tokens — Triads Future Design System */
   /* Durations */
-  --motion-fast: 180ms;
+  --motion-fast: 160ms;
   /* button/link hover feedback */
-  --motion-base: 400ms;
-  /* short reveal, micro transitions — increased from 350ms (+50ms) */
-  --motion-reveal: 620ms;
-  /* standard section entrance — increased from 550ms (+70ms) */
-  --motion-slow: 780ms;
-  /* hero headline lines — increased from 700ms (+80ms) */
+  --motion-base: 320ms;
+  /* short reveal, micro transitions */
+  --motion-reveal: 480ms;
+  /* standard section entrance */
+  --motion-slow: 640ms;
+  /* hero headline lines */
   /* Distances */
-  --motion-lift: 20px;
+  --motion-lift: 16px;
   /* hero line lift-in */
-  --motion-travel: 28px;
+  --motion-travel: 20px;
   /* section fadeUp travel */
-  --motion-slide: 32px;
+  --motion-slide: 24px;
   /* horizontal slide distance */
   /* Stagger base interval */
-  --motion-stagger: 95ms;
-  /* increased from 80ms (+15ms) */
+  --motion-stagger: 55ms;
 }
 
 @theme {
@@ -274,7 +273,7 @@ html.js-ready .fz-word-reveal {
   transform: none;
 }
 
-/* Armed state — applied below the fold strictly post-hydration */
+/* Armed state — keep IntersectionObserver geometry unclipped so reveals never stall */
 .fz-reveal-wrap[data-reveal-state="armed"] {
   opacity: 0;
   will-change: opacity, transform;
@@ -297,13 +296,196 @@ html.js-ready .fz-word-reveal {
   transform: translateX(var(--motion-slide));
 }
 
+.fz-reveal-wrap[data-reveal-state="armed"].variant-clipUp {
+  transform: translateY(22px);
+}
+
+.fz-reveal-wrap[data-reveal-state="armed"].variant-scaleIn {
+  transform: translateY(14px) scale(0.95);
+}
+
+.fz-reveal-wrap[data-reveal-state="armed"].variant-maskRise {
+  transform: translateY(26px) skewY(1.2deg);
+}
+
+@keyframes tfRevealSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--motion-slide)));
+    clip-path: inset(0% 100% 0% 0%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes tfRevealSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(var(--motion-slide));
+    clip-path: inset(0% 0% 0% 100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes tfRevealClipUp {
+  from {
+    opacity: 0.2;
+    transform: translateY(22px);
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes tfRevealMaskRise {
+  from {
+    opacity: 0.15;
+    transform: translateY(26px) skewY(1.2deg);
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0) skewY(0deg);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
 /* Visible state — triggered by IntersectionObserver */
 .fz-reveal-wrap[data-reveal-state="visible"] {
   opacity: 1;
-  transform: translate(0, 0);
+  transform: translate(0, 0) scale(1) skewY(0deg);
   transition:
     opacity var(--motion-reveal) var(--ease),
     transform var(--motion-reveal) var(--ease);
+}
+
+.fz-reveal-wrap[data-reveal-state="visible"].variant-slideLeft {
+  transition: none;
+  animation: tfRevealSlideLeft 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fz-reveal-wrap[data-reveal-state="visible"].variant-slideRight {
+  transition: none;
+  animation: tfRevealSlideRight 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fz-reveal-wrap[data-reveal-state="visible"].variant-clipUp {
+  transition: none;
+  animation: tfRevealClipUp 0.54s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fz-reveal-wrap[data-reveal-state="visible"].variant-maskRise {
+  transition: none;
+  animation: tfRevealMaskRise 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ——— Ongoing Ambient, Interactive & State-Based Motion Utilities ——— */
+
+@keyframes tfAmbientBreath {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.tf-ambient-breathe {
+  animation: tfAmbientBreath 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes tfHorizonShimmer {
+  0% {
+    opacity: 0.45;
+    filter: brightness(0.92);
+  }
+
+  50% {
+    opacity: 0.95;
+    filter: brightness(1.3);
+  }
+
+  100% {
+    opacity: 0.45;
+    filter: brightness(0.92);
+  }
+}
+
+.tf-shimmer-line {
+  animation: tfHorizonShimmer 6.5s ease-in-out infinite;
+}
+
+@keyframes tfPulseNode {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(0, 183, 255, 0.7);
+  }
+
+  50% {
+    transform: scale(1.22);
+    box-shadow: 0 0 16px rgba(0, 183, 255, 0.95);
+  }
+}
+
+.tf-pulse-node {
+  animation: tfPulseNode 3.6s ease-in-out infinite;
+}
+
+@keyframes tfTriadBarBreath {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(0.72);
+  }
+}
+
+.tf-triad-live span {
+  transform-origin: left center;
+  animation: tfTriadBarBreath 4.2s ease-in-out infinite;
+}
+
+.tf-triad-live span:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.tf-triad-live span:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.tf-card-interactive {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.tf-card-interactive:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(22, 119, 255, 0.42);
+  box-shadow:
+    0 12px 32px -12px rgba(6, 75, 255, 0.28),
+    inset 0 1px 0 rgba(0, 183, 255, 0.14);
 }
 
 /* ——— 5. Scroll-Spy Number Transition ———————————————————————
@@ -349,6 +531,7 @@ html.js-ready .fz-word-reveal {
   .fz-reveal-wrap[data-reveal-state="visible"] {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
     transition: none !important;
   }
 
@@ -454,6 +637,13 @@ html.js-ready .fz-word-reveal {
   [data-tf-capabilities-veil="true"],
   [data-tf-hero-horizon="true"] {
     opacity: 0 !important;
+    transform: none !important;
+  }
+
+  [data-tf-fullscreen-menu="open"] [data-tf-menu-link-inner="true"],
+  [data-tf-fullscreen-menu="open"] [data-tf-menu-secondary="true"],
+  [data-tf-fullscreen-menu="open"] [data-tf-menu-row-rule="true"] {
+    opacity: 1 !important;
     transform: none !important;
   }
 
@@ -684,7 +874,15 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fz-spotlight-enter {
+  .fz-spotlight-enter,
+  .tf-ambient-breathe,
+  .tf-shimmer-line,
+  .tf-pulse-node,
+  .tf-triad-live span {
     animation: none !important;
+  }
+
+  .tf-card-interactive:hover {
+    transform: none !important;
   }
 }

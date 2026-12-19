@@ -102,7 +102,7 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
       {/* 2. PORTFOLIO SCOPE SNAPSHOT (Clean 3-Col Hairline Bar) */}
       <section className="py-12 md:py-16 bg-[#000000] text-white border-b border-white/[0.08]">
         <Container size="default">
-          <Reveal variant="slideLeft">
+          <Reveal variant="maskRise">
             <div className="border-t border-b border-white/[0.1] divide-y md:divide-y-0 md:divide-x divide-white/[0.08] grid grid-cols-1 md:grid-cols-3">
               <div className="py-6 px-6 sm:px-8 flex flex-col justify-center bg-[#000000]">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#00B7FF] mb-1">
@@ -142,7 +142,7 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
         <Container size="default" className="relative z-10">
           {/* Directory Header + Service Filter */}
           <Reveal
-            variant="slideLeft"
+            variant="maskRise"
             className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 md:mb-14"
           >
             <div className="max-w-2xl">
@@ -175,11 +175,11 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
               return (
                 <Reveal
                   key={project.id}
-                  variant="fadeUp"
+                  variant="scaleIn"
                   delay={(idx % 2) + 1}
                   className="h-full"
                 >
-                  <article className="h-full border-r border-b border-white/[0.1] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 bg-[#000000] hover:bg-[#064BFF]/[0.06] transition-colors duration-300">
+                  <article className="h-full border-r border-b border-white/[0.1] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 bg-[#000000] hover:bg-[#064BFF]/[0.06] tf-card-interactive">
                     <div className="flex flex-col gap-5">
                       {/* Visual Plate */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.1] bg-[#000000]">

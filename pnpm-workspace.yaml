@@ -7,3 +7,7 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+overrides:
+  brace-expansion@1: 1.1.22
+  cross-spawn@7: 7.1.2
+  js-yaml@4: 4.3.3

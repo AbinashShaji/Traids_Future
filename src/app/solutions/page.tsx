@@ -102,8 +102,8 @@ export default function SolutionsPage() {
               return (
                 <Reveal
                   key={sol.id}
-                  variant="slideLeft"
-                  delay={index + 1}
+                  variant="clipUp"
+                  delay={(index % 2) + 1}
                 >
                   <div
                     id={sol.id}
@@ -200,7 +200,7 @@ export default function SolutionsPage() {
       {/* 3. COMMON BOTTLENECKS (Clean Lined Grid - No Box Cards) */}
       <section className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08]">
         <Container size="default">
-          <Reveal variant="slideLeft" className="max-w-2xl mb-14">
+          <Reveal variant="maskRise" className="max-w-2xl mb-14">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               Common Growth Bottlenecks
             </p>
@@ -239,7 +239,7 @@ export default function SolutionsPage() {
                 solution: "Targeted Meta and Google campaigns tuned for real enquiries.",
               },
             ].map((item, idx) => (
-              <Reveal key={item.id} variant="fadeUp" delay={idx + 1} className="h-full">
+              <Reveal key={item.id} variant="scaleIn" delay={idx + 1} className="h-full">
                 <div className="py-8 md:py-10 px-6 sm:px-8 flex flex-col justify-between bg-[#000000] h-full hover:bg-[#064BFF]/[0.05] transition-colors">
                   <div>
                     <span className="text-xs font-mono font-bold text-[#1677FF] fz-scroll-num block mb-2">{item.id}</span>

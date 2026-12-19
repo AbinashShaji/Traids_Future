@@ -2317,3 +2317,111 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - Added `hasStickySubnav = pathname.startsWith("/insights")` in `Navigation` so the `72px` top header stays pinned (`translate-y-0`) with an opaque `bg-[#000000]` background across `/insights` and `/insights/[slug]` while preserving hide-on-scroll behavior on other routes.
   - Updated `#articles` in `src/app/insights/insights-page-content.tsx` to solid opaque `bg-[#000000]` at `z-40`, `sticky top-[72px] scroll-mt-[72px]`, subtle `border-b border-[#142B59]/75`, soft electric-blue depth shadow, and `lg:flex-nowrap` single-row desktop alignment alongside Search.
 - **Verification**: `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), `npm run test` (23/23 passed), `npm run build` (47/47 routes built cleanly).
+
+---
+
+## 70. Phase 70 — Preloader Electric-Blue Expansion, Hero Particle Assembly, Exo Ape Menu Motion & Sitewide Animation Overhaul
+
+- **Libraries Introduced**: None (reused existing `gsap` `^3.15.1` + `ScrollTrigger`, `framer-motion` `^12.40.0`, and native 2D Canvas typed arrays to avoid overlapping animation dependencies).
+- **Preserved Brand & Interaction Elements**:
+  - `src/components/button-variants.ts` liquid-glass button styling, specular sweep, and hover lift preserved untouched.
+  - `.fz-link-underline` animated link underline hover effect preserved untouched in `src/app/globals.css`.
+  - `BrandMark` artwork and its `compact` wordmark hide-and-reveal animation preserved untouched in `src/components/navigation.tsx`.
+  - Mutually exclusive, borderless `Menu` / `Close` header controls preserved with zero outer pill/container and zero overlap.
+- **Implemented Changes**:
+  1. **Preloader Centered Triangle Electric-Blue Expansion (`src/components/cinematic-preloader.tsx`)**:
+     - During `stage5-center-triangle` (carried into `stage6-expand`), transitions the centered triangle `<motion.path>` fill from `#ffffff` to `#1677ff` with subtle electric-blue drop-shadow (`delay: 0.45s`, `duration: 0.9s`, `ease: [0.22, 1, 0.36, 1]`).
+     - Added centered GPU-composited radial blue bloom (`[data-tf-preloader-blue-bloom]`) and concentric expanding ring wave (`[data-tf-preloader-blue-ring]`), dissolving cleanly into Stage 6. All existing timestamps (`1450`, `5350`, `7850`, `9850`, `15500`), geometry, positioning, and sequence remain untouched.
+  2. **Home Hero Cinematic Particle Assembly (`src/components/hero-particle-canvas.tsx`, `src/components/hero-section.tsx`)**:
+     - Added one-shot entrance assembly state machine (`waiting -> assembling -> done`) using zero-GC `Float32Array` buffers (`pIntroStartX`, `pIntroStartY`, `pIntroDelay`, `pIntroCurl`).
+     - Particles initially float scattered in an elliptical halo (DOM masked to prevent solid text flash), then converge via wave-staggered quartic deceleration + decaying orbital curl (`INTRO_FLIGHT_DURATION = 1.18s`, `INTRO_MAX_STAGGER = 0.38s`, total `1.56s`) into solid HTML typography with 1-frame sprite handoff.
+     - Added `onAssemblyComplete` callback (plus `2800ms` safety fallback and reduced-motion/non-particle bypass) so supporting body copy and CTAs reveal smoothly after particles settle. Rotating word morphing, cursor disintegration, and mobile shake-to-scatter remain preserved and activate after settlement.
+  3. **Exo Ape-Inspired Fullscreen Menu Choreography (`src/components/fullscreen-menu.tsx`)**:
+     - Implemented a single paused, symmetrically reversible GSAP `clip-path` curtain timeline (`0.72s`, `power4.inOut`, reverse `timeScale(1.32)`) with ambient radial bloom, top horizon rule draw, overflow-masked route link rise (`skewY` settle), row divider sweeps, and staggered right-column contact/CTA panel.
+     - Added desktop sibling hover dim + directional arrow glide and `fz-spotlight-enter` dynamic route cue swap, preserving body scroll lock, `Escape`/backdrop dismissal, and `prefers-reduced-motion` compliance.
+  4. **Sitewide Section-Specific Animation Overhaul**:
+     - `src/hooks/use-homepage-motion.ts`: Differentiated `#our-process` (horizontal aperture row wipes), `#who-we-help` (clipped scale matrix unfold), `#our-capabilities` (3D perspective `rotateX` lift + icon snap-rotate), `#our-values` (center-origin radial aperture cards), `#trusted-clients` (center-out horizon rule + marquee horizontal unclip), and `#latest-insights` (vertical magazine sheet wipe), alongside existing `#about-triads-future`, `#why-triads-future`, and `#featured-work` parallax shutter choreography.
+     - `src/hooks/use-insights-motion.ts`: Differentiated Insights lower bands (`duoCards` shutter wipes, `rows` horizontal ledger slides, `closingCards` scale depth reveals).
+     - `src/components/reveal.tsx` & `src/app/globals.css`: Added `clipUp`, `scaleIn`, and `maskRise` variants with `prefers-reduced-motion` `clip-path: none` guards and menu reduced-motion overrides. Applied varied reveal identities across `src/app/about/about-page-content.tsx`, `src/app/solutions/page.tsx`, `src/app/work/work-page-content.tsx`, and `src/app/contact/contact-page-content.tsx`.
+  5. **TypeScript Build Hygiene (`tsconfig.json`)**:
+     - Added `"build"` to `exclude` after stale generated files in `build/dev/types/` (`routes.d.ts`, `validator.ts`) caused duplicate-syntax TS errors during `tsc` and `next build`. Left `build/` untouched on disk.
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`exit 0`, `0` errors).
+  - `npm run lint`: **PASS** (`0` errors, `0` warnings).
+  - `npm run test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+  - `npm run build`: **PASS** (`Compiled successfully in 4.7s`, TypeScript `12.9s`, `47/47` static/SSG routes built cleanly).
+- **Remaining Notes**:
+  - Live browser visual verification was not executed in this turn (timing feel of the blue expansion, `1.56s` particle assembly, and menu open/close curves should be visually reviewed in the browser).
+  - Stale untracked `build/` directory remains on disk (excluded from `tsconfig.json`; safe to remove manually if unused since `next.config.ts` does not set `distDir`).
+
+---
+
+## 71. Phase 71 — Fixed Blank Inner Sections, Reveal Observer Clip-Path Bug & Featured Work Card Clipping
+
+- **Preserved Untouched**: `src/components/fullscreen-menu.tsx`, `src/components/navigation.tsx`, `src/components/button-variants.ts`, `src/components/cinematic-preloader.tsx`, and `.fz-link-underline`.
+- **Root Causes Identified via Live Browser Audit (`http://localhost:3000`, `1440×900`)**:
+  1. **CRITICAL — Blank Inner-Page Sections (`/about`, `/solutions`, `/work`, `/contact`)**:
+     - Phase 70 added `clip-path: inset(... 100% ...)` onto `.fz-reveal-wrap[data-reveal-state="armed"]` for `slideLeft`, `slideRight`, `clipUp`, and `maskRise`. Chromium's `IntersectionObserver` evaluates clipped bounds, collapsing observed target geometry to `0×0` so `entry.isIntersecting` never fired and sections stayed trapped at `opacity: 0` forever (`#our-approach` left column, Strategy/Mission/Vision, Core Values `01`–`06`, and FAQ on `/about`; `#solutions-list` and Bottlenecks header on `/solutions`; intro/archive header on `/work`; FAQ on `/contact`).
+     - Meanwhile `scaleIn` cards (without `clip-path`) rendered normally, confirming the exact cause.
+  2. **HIGH — Homepage `#featured-work` Placeholder Card Clipping**:
+     - Wrapping `ProjectVisual` logo placeholder plates (`Ambience Interior Factory`, `Morespace Interior` without `coverImage`) in `-top-[8%] h-[116%]` scroll-parallax (`data-tf-work-parallax`) clipped their pinned top discipline strip and bottom status bar.
+  3. **Minor — Homepage `#latest-insights` Middle Card Alignment**:
+     - `md:px-7 first:md:pl-0 last:md:pr-0` gave the middle column `56px` horizontal padding vs `28px` on the outer columns, narrowing and shortening the middle `aspect-[16/10]` thumbnail.
+- **Root-Cause Fixes Applied**:
+  - `src/app/globals.css`: Removed `clip-path` from all `.fz-reveal-wrap[data-reveal-state="armed"]` rules so `IntersectionObserver` always observes full unclipped boxes. Moved the directional clip wipes into `@keyframes` (`tfRevealSlideLeft`, `tfRevealSlideRight`, `tfRevealClipUp`, `tfRevealMaskRise`) triggered on `[data-reveal-state="visible"]` with `transition: none;` and `animation-fill-mode: both`.
+  - `src/components/reveal.tsx`: Updated initial visibility check to `rect.bottom <= 0 || rect.top < windowHeight * 0.92`, lowered `threshold` to `0` (`rootMargin: "0px 0px -24px 0px"`) for tall service blocks, and synced `el.style.animationDelay = "${delayMs}ms"`.
+  - `src/app/home-page-content.tsx`: Applied the `-top-[8%] h-[116%]` parallax wrapper strictly when `project.coverImage` exists so logo placeholder plates remain flush and unclipped while keeping the shutter wipe and zoom settle. Equalized `#latest-insights` card padding (`md:px-5 lg:px-7`) across all three columns.
+- **Verification Results**:
+  - Pre-fix live browser audit confirmed zero JS runtime errors or React hydration warnings on `/`, `/about`, `/solutions`, `/work`, `/insights`, and `/contact`, and confirmed header (`BrandMark` + `Menu`), hero (`h1`, body, CTAs), `MENU` / `CLOSE` overlay, and all homepage sections rendered visibly (apart from `#featured-work` clipping and `#latest-insights` padding offset).
+  - Post-fix `npx tsc --noEmit`: **PASS** (`0` errors). `npm run lint`: **PASS** (`0` errors, `0` warnings). `npm run test`: **PASS** (`23/23` passed). `npm run build`: **PASS** (`47/47` static/SSG routes built cleanly).
+  - Post-fix live browser re-verification was **not completed** (browser subagent was explicitly canceled by the user).
+- **Non-Blocking Items Observed in Audit (Out of Scope / Unchanged)**:
+  - `/work` card `07` (`Mughalgo`) displays client SVG artwork reading `MukaLGO` (asset check recommended).
+  - `/insights` dev warning recommends `loading="eager"` on LCP image `/images/insights/art-01.jpg`; `/contact` reported 3 inputs missing `autocomplete` attributes; `/` and `/work` reported lazy-loaded image dimension notices.
+
+---
+
+## 72. Phase 72 — Animation Delay Fixes, Full-Element Sequencing & Beyond-Scroll Continuous/Interactive Motion
+
+- **Libraries Introduced**: None (reused existing `gsap` `^3.15.1` + `ScrollTrigger`, `framer-motion` `^12.40.0`, and GPU-composited CSS keyframes/transitions).
+- **Direct Code Changes (No Browser Subagents Used)**:
+  1. **Living Header & Interactive Navigation Controls (`src/components/navigation.tsx`)**:
+     - Added a continuous electric-blue scroll progress hairline (`scaleX` driven directly via passive scroll `rAF`, zero React re-renders) along the bottom edge of `<header>`.
+     - Added smooth frosted-surface transition on scroll (retaining solid `#000000` on `/insights*`) and crisp interactive micro-motion on the borderless `Menu` (bar expand + letter-spacing) and `Close` (`rotate-90` cross) controls while preserving mutually exclusive rendering, zero outer pill/container, `BrandMark` compact collapse, and untouched `FullscreenMenu`.
+  2. **Snappier Triggers, Eliminated Reverse Stalling & Continuous Scroll Depth (`src/hooks/use-homepage-motion.ts`, `src/hooks/use-insights-motion.ts`, `src/components/closing-cta-section.tsx`)**:
+     - Tightened homepage scroll trigger starts (`"top 92%"` mobile / `"top 88%"` desktop, card trigger `"top 93%"` / `"top 90%"`), switched section/card reveal timelines to `once: true` so sections never disappear/stall on reverse scroll, and compressed stagger/delay windows so headings, subheadings, body copy, buttons, images, and rows animate together crisply.
+     - Added continuous scroll-linked parallax/scrub motion: Hero glow drift (`scrub: 0.6`), `#latest-insights` card thumbnail depth zoom (`scale: 1.01 -> 1.06`, `scrub: 0.55`), `#closing-cta` orb drift (`scrub: 0.6`), and `/insights` hero deck drift (`scrub: 0.5`).
+  3. **Capped `<Reveal>` Stagger Delays & Tighter Motion Tokens (`src/components/reveal.tsx`, `src/app/globals.css`)**:
+     - Capped `Reveal` stagger index delay at `4 × 50ms = 200ms` (replacing up to `855ms` dead wait on long lists) and eager viewport entry (`rect.top < windowHeight * 0.96`, `rootMargin: "0px 0px -12px 0px"`, `threshold: 0`).
+     - Tightened motion tokens (`--motion-base: 320ms`, `--motion-reveal: 480ms`, `--motion-slow: 640ms`, `--motion-stagger: 55ms`) and keyframe durations (`0.54s–0.58s`).
+  4. **Ongoing Ambient, Pulse & Hover Interaction Layer (`src/app/globals.css`, `src/components/hero-section.tsx`, `src/components/triad-mark.tsx`, `src/components/footer.tsx`, `src/app/home-page-content.tsx`, `src/app/work/work-page-content.tsx`)**:
+     - Added GPU-composited utilities (with `prefers-reduced-motion` overrides): `.tf-ambient-breathe` (Hero, Closing CTA radial orbs), `.tf-shimmer-line` (Footer electric-blue horizon rule), `.tf-pulse-node` (Footer studio dot), `.tf-triad-live` (subtle staggered bar pulse on `TriadMark`), and `.tf-card-interactive` (subtle hover lift + blue border/inset glow on homepage `#latest-insights` and `/work` cards).
+     - Preserved liquid-glass button styling (`src/components/button-variants.ts`), `.fz-link-underline`, and `FullscreenMenu` untouched.
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npm run lint`: **PASS** (`0` errors, `0` warnings).
+  - `npm run test`: **PASS** (`23/23` passed, `0` failed, `0` skipped).
+  - `npm run build`: **BLOCKED / FAILED** with `EPERM: operation not permitted, unlink 'C:\Users\abina\OneDrive\Desktop\Triads_future\.next\server\app\(cms)\dashboard\appointments'` (environmental Windows/OneDrive or active server lock on `.next`).
+  - Browser verification was intentionally skipped per user constraint (no browser subagents / screenshots).
+- **Remaining Action**: Close any active `next` process or pause OneDrive sync on `.next` and re-run `npm run build`, then visually check timing and hover polish across desktop and mobile.
+
+---
+
+## 73. Phase 73 — Production Dependency and Security Hardening
+
+- **Scope**: Audited the current uncommitted Phase 70–72 motion implementation and preserved its existing animation work. No animation library was removed; GSAP remains installed and declared.
+- **Dependency fixes**: Updated `next` and `eslint-config-next` from `16.3.8` to `16.5.3`, and `zod` from `4.4.3` to `4.6.7`. Updated `package.json` and `pnpm-lock.yaml` together. These versions resolve the production advisories reported by the package manager.
+- **Security fix**: Escaped `<` as `\\u003c` in serialized Article JSON-LD before embedding it in a script element, preventing script-closing markup from article data from escaping the JSON-LD context (`src/app/insights/[slug]/page.tsx`).
+- **Audit findings**: Before updating, `pnpm audit --prod` reported 12 findings (2 critical, 2 high, 8 moderate), involving `next`, `zod`, and transitive `semver`; the full audit also found 12 issues in development-tool transitive dependencies (`brace-expansion`, `cross-spawn`, `js-yaml`). Updated those to patched compatible releases through `pnpm-workspace.yaml` overrides. Final `pnpm audit` reports no known vulnerabilities. `.env` is git-ignored/untracked; application environment reads use `NEXT_PUBLIC_SITE_URL` for public URL metadata and server-side newsletter endpoint settings. No values were recorded here.
+- **Verified checks**: `pnpm lint` passed; `pnpm exec tsc --noEmit` passed; `pnpm test` passed (23/23); `pnpm build` passed with Next.js 16.5.3 and generated 47/47 static/SSG pages.
+- **Remaining production blocker**: CMS/dashboard routes remain unprotected, and authentication/database functionality is stubbed as documented above. The current audit does not make the mock CMS production-safe. Browser visual verification was not performed.
+- **Files changed by this phase**: `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `src/app/insights/[slug]/page.tsx`, `.agent/memory.md`. Existing uncommitted Phase 70–72 files remain as found.
+
+---
+
+## 74. Phase 74 — Restart Stale Next.js Development Server
+
+- **Issue**: User screenshot showed `routeModule.ensureInstrumentation is not a function` and a Next.js 16.3.8 dev badge after Phase 73 had upgraded the installed package to 16.5.3.
+- **Cause verified**: The workspace still had a live dev-server process executing from the pnpm store path for Next.js 16.3.8 while `node_modules/next` resolved to 16.5.3. This mixed old server runtime and new installation.
+- **Resolution**: Stopped only the three Triads Future Next dev processes and restarted `pnpm dev`. Current server reports Next.js 16.5.3 and `Ready`. No browser or localhost request was made.
+- **Generated file**: Next.js 16.5.3 generated root `AGENTS.md` during `next dev` as part of its documented agent-rules workflow. It is left in place because the generated content says the dev server re-adds it if removed.
