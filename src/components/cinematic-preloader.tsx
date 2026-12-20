@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { animate, motion, useMotionValue, useMotionValueEvent } from "framer-motion";
 import { BRAND_MARK_PATH, BRAND_WORDMARK_GLYPHS } from "./brand-assets";
 import { usePreloader } from "../providers/preloader-context";
+import { useLenis } from "../providers/lenis-provider";
 import {
   runHeadlineWaveTypewriter,
   runReverseHeadlineWaveTypewriter,
@@ -57,6 +58,8 @@ function waitForCriticalAssets(maxWaitMs: number): Promise<void> {
 export const CinematicPreloader: React.FC = () => {
   const pathname = usePathname();
   const { setHeroReady, setNavLinksReady, setNavCtaReady, setSequenceComplete } = usePreloader();
+  const { acquireScrollLock } = useLenis();
+  const releaseScrollLockRef = React.useRef<(() => void) | null>(null);
 
   const isClient = React.useSyncExternalStore(
     emptySubscribe,
@@ -117,6 +120,8 @@ export const CinematicPreloader: React.FC = () => {
 
       document.documentElement.removeAttribute("data-tf-preloader");
       document.body.style.overflow = "";
+      releaseScrollLockRef.current?.();
+      releaseScrollLockRef.current = null;
       setDismissed(true);
       setHeroReady(true);
       if (immediateAll) {
@@ -189,6 +194,9 @@ export const CinematicPreloader: React.FC = () => {
     }
 
     document.body.style.overflow = "hidden";
+    if (!releaseScrollLockRef.current) {
+      releaseScrollLockRef.current = acquireScrollLock();
+    }
     const handoffRaf = window.requestAnimationFrame(() => {
       if (!cancelled) {
         document.documentElement.setAttribute("data-tf-preloader", "running");
@@ -245,6 +253,8 @@ export const CinematicPreloader: React.FC = () => {
       if (hasCompletedRef.current || pathname !== "/") {
         document.documentElement.removeAttribute("data-tf-preloader");
         document.body.style.overflow = "";
+        releaseScrollLockRef.current?.();
+        releaseScrollLockRef.current = null;
       }
     };
   }, [
@@ -256,6 +266,7 @@ export const CinematicPreloader: React.FC = () => {
     setNavCtaReady,
     setSequenceComplete,
     completePreloader,
+    acquireScrollLock,
   ]);
 
   // Run forward and exact reverse letter-by-letter typewriter effects for the brand wordmark

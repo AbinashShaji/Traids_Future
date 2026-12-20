@@ -2425,3 +2425,137 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
 - **Cause verified**: The workspace still had a live dev-server process executing from the pnpm store path for Next.js 16.3.8 while `node_modules/next` resolved to 16.5.3. This mixed old server runtime and new installation.
 - **Resolution**: Stopped only the three Triads Future Next dev processes and restarted `pnpm dev`. Current server reports Next.js 16.5.3 and `Ready`. No browser or localhost request was made.
 - **Generated file**: Next.js 16.5.3 generated root `AGENTS.md` during `next dev` as part of its documented agent-rules workflow. It is left in place because the generated content says the dev server re-adds it if removed.
+
+---
+
+## 75. Phase 75 — Lenis Smooth Scrolling Integration (GSAP Ticker-Synced)
+
+- **Package Added**: `lenis` `1.3.32` via `pnpm add lenis` (no other dependencies added).
+- **Architecture & Configuration (`src/providers/lenis-provider.tsx`)**:
+  - Mounted `<LenisProvider>` inside `src/providers/root-providers.tsx` (wrapping public routes only; skipped on `/dashboard*` CMS routes).
+  - Configured with `duration: 1.08`, exponential ease-out `(t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))`, `smoothWheel: true`, `syncTouch: false` (native mobile touch momentum preserved), `autoRaf: false` (zero duplicate RAF loops), `autoResize: true`, `anchors: { offset: -72 }`, `allowNestedScroll: true`, `stopInertiaOnNavigate: true`, and `respectReducedMotion: true`.
+  - Synchronized strictly through GSAP's ticker (`gsap.ticker.add(onTick)`, `gsap.ticker.lagSmoothing(0)`, restored to `(500, 33)` on cleanup) with `lenis.on("scroll", ScrollTrigger.update)`.
+  - Preserves native browser Back/Forward scroll restoration (`popstate` flag), resets forward pathname changes cleanly (`immediate: true, force: true`), handles hash URLs with `-72px` header clearance, and refreshes `ScrollTrigger` after navigation.
+- **Scroll Conflict Removal & Ref-Counted Locks**:
+  - Removed conflicting CSS `scroll-behavior: smooth` from `html` (`src/app/globals.css`) and `data-scroll-behavior="smooth"` from `src/app/layout.tsx`.
+  - Wired ref-counted `acquireScrollLock()` in `src/components/cinematic-preloader.tsx` and `src/components/fullscreen-menu.tsx` (with `data-lenis-prevent` on the scrollable menu curtain container).
+  - Wired `src/components/perspective-reading-rail.tsx` outline jump buttons to `useLenis().scrollTo(...)` (`offset: -128` mobile, `-96` desktop) with `data-lenis-prevent` on the mobile outline menu and native fallback.
+- **Verification**: `pnpm exec tsc --noEmit` (0 errors), `pnpm lint` (0 errors, 0 warnings), `pnpm test` (23/23 passed), `pnpm build` (Next.js 16.5.3, 47/47 static/SSG routes built cleanly). Live browser verifier subagent and temporary port-3005 server were canceled by the user before completion, so browser scroll verification was not completed.
+
+---
+
+## 76. Phase 76 — Premium Liquid Glass Footer & Illuminated Triangular Watermark
+
+- **Files Modified**: `src/components/footer.tsx`.
+- **Changes Applied (Preserving Layout, Typography, Content, Links & Newsletter Functionality)**:
+  - Converted the footer surface to translucent obsidian liquid glass (`bg-[#000000]/72 backdrop-blur-xl backdrop-saturate-150 border-t border-white/[0.12] isolate`) with inner specular top/depth shadows and subtle top/bottom hairline reflections.
+  - Added layered diagonal/vertical liquid-glass reflection sheen gradients and controlled atmospheric electric-blue ambient lighting (`#064BFF`, `#1677FF`, `#00B7FF`) balanced for high text contrast.
+  - Upgraded the right-side triangular watermark (`BRAND_MARK_PATH`, exact `viewBox="0 0 281 242"`) to a responsive dual-gradient filled and stroked SVG (`#tf-footer-wm-fill`, `#tf-footer-wm-stroke`) with a soft `drop-shadow` and restrained breathing backlight halo (`tf-ambient-breathe`), visible cleanly across desktop, tablet, and mobile.
+  - Refined social icon sockets (`backdrop-blur-md bg-white/[0.04]` with specular inset top rim) and divider borders (`border-white/[0.1]`).
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `pnpm lint`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`23/23` passed, `0` failed, `0` skipped).
+  - `pnpm build`: **PASS** (Next.js `16.5.3`, compiled in `5.4s`, TypeScript `7.6s`, `47/47` static/SSG routes built cleanly).
+  - Visual browser verification was not performed in this step (previous browser subagent was canceled by the user).
+
+---
+
+## 77. Phase 77 — Frosted Liquid Glass Footer & Blurred Translucent White Watermark Refinement
+
+- **File Modified**: `src/components/footer.tsx`.
+- **Changes Applied (Preserving Layout, Typography, Content, Links, Positioning & Newsletter)**:
+  - Removed the prominent electric-blue outlined SVG (`#tf-footer-wm-fill`, `#tf-footer-wm-stroke`), blue drop-shadow, blue breathing backlight halo, heavy inset/outset blue shadows, and strong blue upper-right radial wash introduced in Phase 76.
+  - Applied an understated frosted dark liquid-glass surface (`bg-[#000000]/75 backdrop-blur-2xl backdrop-saturate-125 border-t border-white/[0.12]`) with delicate neutral white inset rims, soft diagonal/vertical glass sheen gradients, subtle white ambient reflections (`rgba(255,255,255,0.032)` / `0.02`), and a restrained whisper-light `rgba(6,75,255,0.07)` tint.
+  - Restored the filled translucent white triangular watermark (`BRAND_MARK_PATH`, `viewBox="0 0 281 242"`, `fill="currentColor"`, `text-white/[0.068]`, `blur-[1.5px] sm:blur-[2px]`) backed by a gentle white diffuse radial halo (`rgba(255,255,255,0.075)` -> transparent) across desktop, tablet, and mobile.
+  - Kept the top rim predominantly frosted white (`via-white/25`) with a slim, restrained `via-[#1677FF]/40` center trace and delicate `via-white/[0.12]` lower rim.
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `pnpm lint`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`23/23` passed, `0` failed, `0` skipped).
+  - `pnpm build`: **PASS** (Next.js `16.5.3`, compiled in `5.2s`, TypeScript `7.9s`, `47/47` static/SSG routes built cleanly).
+  - Browser visual verification was not performed in this turn.
+
+---
+
+## 78. Phase 78 — Sculpted Translucent White Glass Watermark & Seamless CTA-to-Footer Blending
+
+- **Files Modified**: `src/components/footer.tsx`, `src/components/closing-cta-section.tsx`, `src/app/about/about-page-content.tsx`, `src/app/solutions/page.tsx`, `src/app/work/work-page-content.tsx`.
+- **Footer Surface & Glass Material (`src/components/footer.tsx`)**:
+  - Removed the visible `border-t`, both top `h-px` divider lines, the hard `inset_0_1px_0_0` shadow rim, heavy `backdrop-blur-2xl`, and generic grey radial washes.
+  - Added a top-masked frosted glass surface plane (`backdrop-blur-md`, `mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 16%, #000 32%, #000 100%)`) with diagonal specular white sheen planes, subtle upper-left highlight arc, and a whisper-soft `rgba(6,75,255,0.045)` undertone.
+- **Translucent White Glass Triangle Watermark (`src/components/footer.tsx`)**:
+  - Replaced the flat blurred grey triangle with crisp unblurred SVG vector glass geometry (`BRAND_MARK_PATH`, `viewBox="0 0 281 242"`): directional white body fill (`#tf-wm-glass-body`), crisp specular white rim highlight (`#tf-wm-glass-edge`, `strokeWidth="1.05"`), diagonal reflection glint clipped inside the triangle (`#tf-wm-glass-clip` + `#tf-wm-glass-glint`), vertical fade mask, and a soft diffused white light pocket behind it across desktop, tablet, and mobile.
+- **Seamless CTA-to-Footer Transition**:
+  - Added soft lower gradient dissolve overlays (`from-transparent via-[#000000]/60 to-[#000000]`) inside `ClosingCtaSection` (`h-32 md:h-44`) and the final CTA sections on `/about`, `/solutions`, and `/work` (`h-28 md:h-36`) so ambient blue CTA glows fade cleanly into pure black before meeting the top-masked footer surface.
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `pnpm lint`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`23/23` passed, `0` failed, `0` skipped).
+  - `pnpm build`: **PASS** (Next.js `16.5.3`, compiled in `3.7s`, TypeScript `6.1s`, `47/47` static/SSG routes built cleanly).
+  - Browser visual verification was not executed in this turn.
+
+---
+
+## 79. Phase 79 — True Layered Liquid Glass / Glassmorphism Footer & Glowing White Triangle Inside Blur
+
+- **Problem Addressed (`src/components/footer.tsx` + CTA sections)**:
+  - Phase 78 left `<footer>` appearing flat black because `backdrop-filter: blur(...)` had no light or shape behind it inside `<footer>` to refract, while the bottom `#000000` dissolve gradient added to `ClosingCtaSection` and inner CTA sections created a visible dark gap between the CTA glow and footer.
+- **Layered Glassmorphism Fix (`src/components/footer.tsx`)**:
+  - **Layer 1 (`z-0`, behind the glass pane)**: Soft upper white/cool-blue light pool (`rgba(255,255,255,0.16)` + `rgba(22,119,255,0.14)`), bright soft white glow pocket behind the bottom-right corner (`rgba(255,255,255,0.34)`), and the luminous white triangle SVG (`BRAND_MARK_PATH`, `fill="rgba(255,255,255,0.26)"`, `stroke="rgba(255,255,255,0.78)"`, `strokeWidth="2.4"`, white `drop-shadow` glow) so the glass blur layer genuinely refracts light and the white triangle.
+  - **Layer 2 (`z-[1]`, frosted liquid-glass pane)**: Translucent smoked-white glass sheet (`backdrop-filter: blur(26px) saturate(145%)`, `linear-gradient(180deg, rgba(255,255,255,0.11) -> 0.065 -> 0.035 -> 0.05)` + angled sheen), top-masked smoothly (`transparent 0% -> #000 22%`) with a feathered top-edge blur band (`h-16`, `blur(18px)`) and delicate fading white specular rim (`via-white/35`).
+  - **Layer 2b (`z-[2]`)**: Faint blurred white ghost outline (`opacity-65`, `blur(2.5px)`) directly above the glass pane so the white triangle reads unmistakably *inside* the frosted blur.
+- **Removed Black Gap Masks**: Removed the lower `#000000` dissolve overlay divs from `src/components/closing-cta-section.tsx`, `src/app/about/about-page-content.tsx`, `src/app/solutions/page.tsx`, and `src/app/work/work-page-content.tsx`.
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `pnpm lint`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`23/23` passed, `0` failed, `0` skipped).
+  - `pnpm build`: **PASS** (Next.js `16.5.3`, compiled in `4.8s`, TypeScript `7.3s`, `47/47` static/SSG routes built cleanly).
+  - Screenshot capture via Chrome DevTools MCP failed (`DevToolsActivePort` missing / `403`), so live rendered pixels were not inspected in this turn.
+
+---
+
+## 80. Phase 80 — Seamless Dark Liquid-Glass Footer, Footer Logo Animation & Homepage / Solutions Spacing Refinement
+
+- **Files Modified**: `src/components/footer.tsx`, `src/components/closing-cta-section.tsx`, `src/app/home-page-content.tsx`, `src/components/trusted-clients-section.tsx`, `src/app/solutions/page.tsx`.
+- **Footer Surface & Side Watermark (`src/components/footer.tsx`, `src/components/closing-cta-section.tsx`)**:
+  - Removed the top `h-px` specular divider, opaque `bg-[#000000]` cut, white/cloudy radial wash, white `drop-shadow` glow, and second blurred ghost SVG from `<footer>`.
+  - Removed `isolate` / `z-20` on `<footer>` so its feathered upper blur bridge (`z-[11]`, `-top-20 sm:-top-24`, `backdrop-filter: blur(26px) saturate(145%)`) shares `<main>`'s stacking context (`z-10`) and smoothly blurs the empty bottom glow of the section above; switched `ClosingCtaSection` from `overflow-hidden` to `overflow-x-clip` so its blue ambient orb blends softly downward into the glass pane (`blur(36px) saturate(160%)` with minimal `#064BFF` / `#1677FF` / `#00B7FF` depth pools).
+  - Restored the right-side triangular watermark (`BRAND_MARK_PATH`, `viewBox="0 0 281 242"`) to its exact pre-edit position/size (`-right-8 -bottom-10 sm:-right-10 sm:-bottom-12 lg:-right-10 lg:-bottom-14`, `225×194px` → `300×258px` → `350×302px`) as a crisp solid `text-white/[0.12]` mark with zero white glow or blur.
+- **Footer Logo Animation (`src/components/footer.tsx`)**:
+  - Reused `BrandMark`'s existing `compact` hide-and-reveal transition (`500ms cubic-bezier(0.22, 1, 0.36, 1)` width/wordmark collapse + `TRIANGLE_STROKE_TRACE_PATH` stroke draw) with zero duplicated animation logic.
+  - Added an `IntersectionObserver` (`threshold: 0.2`) on the reserved-width logo slot (`w-[178px] sm:w-[200px]` to prevent copyright text shift): starts `compact={true}` and unfolds to `compact={false}` `140ms` after entering view (collapsing back when scrolled out so it replays cleanly), with immediate expanded fallback via `requestAnimationFrame` when `prefers-reduced-motion: reduce` or `IntersectionObserver` is unavailable.
+- **Homepage & `/solutions` Vertical Spacing Refinement**:
+  - `src/app/home-page-content.tsx`: Reduced excessive `md:py-36` / `md:py-32` gaps across `#about-triads-future`, `#our-process`, `#why-triads-future`, `#our-capabilities`, `#featured-work`, and `#latest-insights` to `py-16 sm:py-20 md:py-24` (with tightened headers/rows: process rows `py-6 sm:py-7 md:py-8`, capabilities rows `py-5 sm:py-6 md:py-7`, featured work rows `py-10 sm:py-12 md:py-14`, insights cards `py-7 md:py-8`, about CTA `mt-8 sm:mt-12`); tightened compact bands `#who-we-help` and `#our-values` to `py-14 sm:py-16 md:py-20`.
+  - `src/components/trusted-clients-section.tsx`: Refined to `py-14 sm:py-16 md:py-20` and `mb-8 sm:mb-10`.
+  - `src/components/closing-cta-section.tsx`: Refined to `py-20 sm:py-24 md:py-28 lg:py-32` (preserving focal breathing room and safe clearance for the footer blur bridge).
+  - `src/app/solutions/page.tsx`: Refined double-stacked padding shown in user screenshots (`#solutions-list` `py-16 md:py-24`, rows `py-10 md:py-14`, bottlenecks `py-16 md:py-24`, final CTA `py-20 md:py-28`, section headers `mb-10 md:mb-12`).
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npx eslint src/components/footer.tsx src/app/home-page-content.tsx src/components/trusted-clients-section.tsx src/components/closing-cta-section.tsx src/app/solutions/page.tsx`: **PASS** (`0` errors, `0` warnings, exit `0`).
+- **Remaining Issues / Notes**:
+  - Automated browser screenshot inspection could not run because Chrome remote debugging was unavailable (`DevToolsActivePort` not found / `403`); visually confirm the footer `BrandMark` animation timing and updated section rhythm on desktop, tablet, and mobile.
+
+---
+
+## 81. Phase 81 — WhatsApp Green CTA Hover, Mobile Hero Typography Hierarchy & Restored Tablet Left Sidebar
+
+- **Files Modified**: `src/components/closing-cta-section.tsx`, `src/components/hero-section.tsx`, `src/components/navigation.tsx`, `src/components/global-layout.tsx`.
+- **WhatsApp Green Hover (`src/components/closing-cta-section.tsx`)**:
+  - Overrode the closing CTA **WhatsApp Us** button's hover/focus styles to WhatsApp green (`#25D366` border, tinted background, glow shadow, and focus-visible ring) without altering the resting state or shared `secondary` variant in `src/components/button-variants.ts`.
+- **Mobile Hero Typography & Visual Hierarchy (`src/components/hero-section.tsx`)**:
+  - Enlarged the mobile (`<768px`) heading to true poster scale by stacking line 2 (`Create` / `Possibilities.`) below `520px` so the widest line becomes `"Make Progress."` instead of 20-char `"Create Possibilities."`: `clamp(2.55rem, 12.8vw, 3.75rem)` below `520px` (`~41px` at `320px`, `~48px` at `375px`, `~50px` at `390px`, `~55px` at `430px`), transitioning back to single-line `min-[520px]:text-[clamp(2.55rem, 7.8vw, 3.75rem)]`. Tablet (`md:`) and desktop (`lg:`/`xl:`) scales remain unchanged.
+  - Refined mobile supporting body copy to secondary editorial scale (`text-[13px] min-[390px]:text-[13.5px] sm:text-base md:text-lg`, `text-[#a1a1aa] sm:text-[#d4d4d8]`, `max-w-[300px] min-[390px]:max-w-[345px] sm:max-w-[460px]`, `leading-[1.58] sm:leading-relaxed`, `tracking-[0.005em] sm:tracking-normal`, `text-balance`, `mb-7 sm:mb-10`) and tightened mobile CTA stack gap to `gap-3 sm:gap-6 md:gap-8` so the heading dominates clearly.
+- **Restored Instagram-Inspired Tablet Navigation Rail (`src/components/navigation.tsx`, `src/components/global-layout.tsx`)**:
+  - Restored `TabletNavigationRail` from commit `303bc0a` exclusively for `768px–1023px` (`hidden md:flex lg:hidden fixed top-[72px] left-0 bottom-0 w-[72px] z-[60]`), adapted to the current `#000000` + electric-blue palette (`#064BFF` / `#1677FF` / `#00B7FF`, pure `#000000` tooltips with `#142B59/80` border).
+  - Vertically centered 6 icon-only routes (`Home`, `Services`, `Work`, `About`, `Insights`, `Contact` via `House`, `Layers`, `BriefcaseBusiness`, `Users`, `Newspaper`, `Mail`) with `48×48px` targets, active left electric-blue indicator bar, hover/focus tooltips with pointer arrows, symmetric top spacer + bottom electric-blue dot, and `tf-nav-shell` preloader sync. Hides while `menuOpen` is true.
+  - Hidden the header `Menu` / `Close` button strictly at tablet (`flex md:hidden lg:flex`) so mobile (`<768px`) and desktop (`>=1024px`) navigation remain 100% preserved.
+  - Restored `md:pl-[72px] lg:pl-0` on the shared content + footer wrapper in `src/components/global-layout.tsx` to prevent overlap exclusively at tablet width.
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npx eslint src/components/hero-section.tsx src/components/navigation.tsx src/components/global-layout.tsx`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `npx eslint src/components/closing-cta-section.tsx`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `npm test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+- **Remaining Issues / Notes**:
+  - Automated browser screenshot check was unavailable (`DevToolsActivePort` missing / `403`); visually verify `320px`, `375px`, `768px–1023px`, and `>=1024px` viewports in DevTools (confirm `"Create Possibilities."` fits without overflow at `320px` and the tablet rail tooltips/alignment look crisp).
+  - Observed in user's `320×692` mobile screenshot: the rotating 3rd-line word (`Growth.`) briefly sat empty during its `opacity: 0 / width: 0` `sleep(800)` transition gap (left untouched per task scope).

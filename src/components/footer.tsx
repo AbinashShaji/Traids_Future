@@ -58,38 +58,143 @@ const SocialChannelIcon: React.FC<{ id: FooterSocialEntry["id"] }> = ({ id }) =>
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const logoContainerRef = React.useRef<HTMLDivElement | null>(null);
+  const [isLogoCompact, setIsLogoCompact] = React.useState(true);
+
+  React.useEffect(() => {
+    const el = logoContainerRef.current;
+    if (!el) return;
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotionQuery.matches || typeof IntersectionObserver === "undefined") {
+      const rafId = window.requestAnimationFrame(() => setIsLogoCompact(false));
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
+    let expandTimer: number | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (expandTimer !== undefined) {
+          window.clearTimeout(expandTimer);
+          expandTimer = undefined;
+        }
+        if (entry?.isIntersecting) {
+          expandTimer = window.setTimeout(() => {
+            setIsLogoCompact(false);
+          }, 140);
+        } else {
+          setIsLogoCompact(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+
+    const handleMotionChange = () => {
+      if (reducedMotionQuery.matches) {
+        if (expandTimer !== undefined) window.clearTimeout(expandTimer);
+        observer.disconnect();
+        setIsLogoCompact(false);
+      }
+    };
+
+    reducedMotionQuery.addEventListener("change", handleMotionChange);
+    return () => {
+      if (expandTimer !== undefined) window.clearTimeout(expandTimer);
+      observer.disconnect();
+      reducedMotionQuery.removeEventListener("change", handleMotionChange);
+    };
+  }, []);
 
   return (
-    <footer className="relative w-full bg-[#000000] text-white border-t border-white/[0.08] overflow-hidden">
-      {/* Electric Blue Horizon Trace */}
+    <footer className="relative w-full bg-transparent text-white">
+      {/* ─── SEAMLESS BLEND BRIDGE: Sits above <main> (z-10) in same stacking context so backdrop-filter genuinely blurs the section above ─── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[82%] max-w-[880px] h-px bg-gradient-to-r from-transparent via-[#1677FF]/85 to-transparent tf-shimmer-line"
-      />
-
-      {/* Organic Atmospheric Blue Lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute -top-20 sm:-top-24 inset-x-0 h-44 sm:h-52 z-[11]"
         style={{
-          backgroundImage: [
-            "radial-gradient(ellipse 640px 340px at 85% 0%, rgba(6,75,255,0.14), transparent 72%)",
-            "radial-gradient(ellipse 520px 300px at 10% 100%, rgba(0,183,255,0.06), transparent 70%)",
-          ].join(", "),
+          backdropFilter: "blur(26px) saturate(145%)",
+          WebkitBackdropFilter: "blur(26px) saturate(145%)",
+          background:
+            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(4, 14, 38, 0.14) 50%, rgba(4, 14, 38, 0.26) 75%, rgba(2, 8, 24, 0) 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 45%, #000 72%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 45%, #000 72%, transparent 100%)",
         }}
       />
 
-      {/* Architectural Intersecting Triangle Watermark Geometry */}
-      <svg
+      {/* ─── INNER CLIPPED LIQUID GLASS BACKGROUND (z-[12] blurs <main> & ambient pools) ─── */}
+      <div
         aria-hidden="true"
-        viewBox="0 0 280 252"
-        className="pointer-events-none hidden lg:block absolute -right-12 -bottom-16 w-[300px] h-[270px] text-white/[0.035]"
-        fill="currentColor"
+        className="pointer-events-none absolute inset-0 overflow-hidden z-[12]"
       >
-        <path d={BRAND_MARK_PATH} />
-      </svg>
+        {/* Minimal deep electric-blue atmospheric pools behind the glass (masked at top to guarantee zero hard edge) */}
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[96%] max-w-[1280px] h-[300px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 64% 68% at 50% 42%, rgba(6, 75, 255, 0.22) 0%, rgba(0, 183, 255, 0.08) 42%, transparent 74%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 36%, #000 68%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 36%, #000 68%, transparent 100%)",
+          }}
+        />
+        <div
+          className="absolute -bottom-32 -left-24 w-[520px] h-[360px] rounded-full blur-[110px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(6, 75, 255, 0.14) 0%, rgba(22, 119, 255, 0.05) 48%, transparent 75%)",
+          }}
+        />
+        <div
+          className="absolute -bottom-24 -right-20 w-[460px] h-[320px] rounded-full blur-[100px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(0, 183, 255, 0.11) 0%, rgba(6, 75, 255, 0.06) 46%, transparent 74%)",
+          }}
+        />
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-6 md:px-8 pt-12 pb-7 sm:pt-14 sm:pb-8">
+        {/* Primary dark liquid-glass pane with minimal electric-blue gradient sheen */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backdropFilter: "blur(36px) saturate(160%)",
+            WebkitBackdropFilter: "blur(36px) saturate(160%)",
+            backgroundImage: [
+              "linear-gradient(180deg, rgba(2, 8, 24, 0) 0%, rgba(4, 14, 38, 0.34) 24%, rgba(2, 7, 20, 0.64) 64%, rgba(0, 2, 8, 0.84) 100%)",
+              "linear-gradient(118deg, rgba(0, 183, 255, 0.06) 0%, rgba(22, 119, 255, 0.03) 20%, transparent 42%, rgba(6, 75, 255, 0.05) 72%, rgba(0, 183, 255, 0.025) 100%)",
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.008) 28%, transparent 58%)",
+            ].join(", "),
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 18%, #000 36%, #000 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 18%, #000 36%, #000 100%)",
+          }}
+        />
+
+        {/* Delicate liquid-glass curved caustic reflection (no hard edges, no white smudge) */}
+        <div
+          className="absolute top-[10%] left-[8%] w-[58%] h-[120px] rounded-full -rotate-[4deg] blur-[58px]"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(0, 183, 255, 0.055) 35%, rgba(255, 255, 255, 0.025) 55%, rgba(6, 75, 255, 0.045) 75%, transparent 100%)",
+          }}
+        />
+
+        {/* Crisp architectural triangle watermark (restored original position & size, NO white glow or blur) */}
+        <svg
+          viewBox="0 0 281 242"
+          className="absolute -right-8 -bottom-10 sm:-right-10 sm:-bottom-12 lg:-right-10 lg:-bottom-14 w-[225px] h-[194px] sm:w-[300px] sm:h-[258px] lg:w-[350px] lg:h-[302px] text-white/[0.12]"
+          fill="currentColor"
+        >
+          <path d={BRAND_MARK_PATH} />
+        </svg>
+      </div>
+
+      <div className="relative z-[15] max-w-[1400px] mx-auto px-5 sm:px-6 md:px-8 pt-14 pb-7 sm:pt-16 sm:pb-8">
         {/* Top Architectural Grid: Bold Straightforward Thesis + Clean Index & Dispatches */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-10 border-b border-white/[0.08]">
           {/* Left 6 Columns: Direct Studio Statement & Typographic Contact Action */}
@@ -180,7 +285,7 @@ export const Footer: React.FC = () => {
                         rel="noopener noreferrer"
                         aria-label={channel.label}
                         title={channel.label}
-                        className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-[#e4e4e7] hover:text-white hover:border-[#1677FF] hover:bg-[#064BFF]/20 hover:shadow-[0_0_16px_-2px_rgba(6,75,255,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]"
+                        className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex items-center justify-center text-[#e4e4e7] hover:text-white hover:border-[#1677FF] hover:bg-[#064BFF]/22 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_0_18px_-2px_rgba(6,75,255,0.48)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF]"
                       >
                         <SocialChannelIcon id={channel.id} />
                       </a>
@@ -223,12 +328,18 @@ export const Footer: React.FC = () => {
         {/* Lower Finale Sign-Off: Full BrandMark Anchor + Legal & Location */}
         <div className="pt-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5 lg:pr-16">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-            <BrandMark
-              asLink
-              variant="full"
-              inverted
-              ariaLabel="Triads Future home"
-            />
+            <div
+              ref={logoContainerRef}
+              className="shrink-0 w-[178px] sm:w-[200px] flex items-center"
+            >
+              <BrandMark
+                asLink
+                variant="full"
+                compact={isLogoCompact}
+                inverted
+                ariaLabel="Triads Future home"
+              />
+            </div>
             <span className="hidden sm:inline-block w-px h-5 bg-white/10" aria-hidden="true" />
             <p className="text-[11.5px] text-[#71717a]">
               &copy; {currentYear} {settings.siteName} &middot; Thiruvananthapuram, Kerala

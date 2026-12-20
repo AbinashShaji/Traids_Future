@@ -78,13 +78,13 @@ export default function SolutionsPage() {
       </section>
 
       {/* 2. SERVICES DIRECTORY (Clean Lined Rows) */}
-      <section id="solutions-list" className="relative py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-24 overflow-hidden">
+      <section id="solutions-list" className="relative py-16 md:py-24 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-24 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.09)_0%,transparent_72%)] blur-3xl z-0"
         />
         <Container size="default" className="relative z-10">
-          <Reveal variant="slideLeft" className="max-w-3xl mb-16">
+          <Reveal variant="slideLeft" className="max-w-3xl mb-10 md:mb-12">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               What We Offer
             </p>
@@ -107,7 +107,7 @@ export default function SolutionsPage() {
                 >
                   <div
                     id={sol.id}
-                    className="py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-start scroll-mt-24"
+                    className="py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start scroll-mt-24"
                   >
                     {/* Left Column (5 cols): Number, Title, Overview */}
                     <div className="lg:col-span-5 flex flex-col gap-4">
@@ -198,9 +198,9 @@ export default function SolutionsPage() {
       </section>
 
       {/* 3. COMMON BOTTLENECKS (Clean Lined Grid - No Box Cards) */}
-      <section className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08]">
+      <section className="py-16 md:py-24 bg-[#000000] text-white border-b border-white/[0.08]">
         <Container size="default">
-          <Reveal variant="maskRise" className="max-w-2xl mb-14">
+          <Reveal variant="maskRise" className="max-w-2xl mb-10 md:mb-12">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               Common Growth Bottlenecks
             </p>
@@ -264,7 +264,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* 4. FINAL CTA */}
-      <section className="relative py-24 md:py-36 bg-[#000000] text-white overflow-hidden">
+      <section className="relative py-20 md:py-28 bg-[#000000] text-white overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.14)_0%,transparent_72%)] blur-3xl z-0"

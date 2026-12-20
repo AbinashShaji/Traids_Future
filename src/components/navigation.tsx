@@ -12,11 +12,105 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import {
+  X,
+  House,
+  Layers,
+  BriefcaseBusiness,
+  Users,
+  Newspaper,
+  Mail,
+} from "lucide-react";
 import { cn } from "../utils/cn";
 import { BrandMark } from "./brand-mark";
 import { usePreloader } from "../providers/preloader-context";
 import { FullscreenMenu } from "./fullscreen-menu";
+
+interface TabletRailItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const TABLET_RAIL_NAV: TabletRailItem[] = [
+  { label: "Home", href: "/", icon: House },
+  { label: "Services", href: "/solutions", icon: Layers },
+  { label: "Work", href: "/work", icon: BriefcaseBusiness },
+  { label: "About", href: "/about", icon: Users },
+  { label: "Insights", href: "/insights", icon: Newspaper },
+  { label: "Contact", href: "/contact", icon: Mail },
+];
+
+/**
+ * TabletNavigationRail (768px - 1023px)
+ *
+ * Restored Instagram-inspired fixed left vertical icon rail exclusively for tablet.
+ * Matches global-layout.tsx md:pl-[72px] lg:pl-0 offset without affecting mobile or desktop.
+ */
+const TabletNavigationRail: React.FC<{ hidden?: boolean }> = ({ hidden = false }) => {
+  const pathname = usePathname();
+
+  if (hidden) return null;
+
+  return (
+    <aside
+      aria-label="Tablet Navigation"
+      className="tf-nav-shell hidden md:flex lg:hidden fixed top-[72px] left-0 bottom-0 w-[72px] bg-[#000000]/92 backdrop-blur-md border-r border-white/[0.08] z-[60] flex-col items-center justify-between py-6 select-none"
+    >
+      <div className="w-6 h-6" aria-hidden="true" />
+
+      <nav
+        className="my-auto flex flex-col items-center gap-4 w-full px-2"
+        aria-label="Tablet navigation links"
+      >
+        {TABLET_RAIL_NAV.map((item) => {
+          const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const Icon = item.icon;
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-label={item.label}
+              aria-current={isActive ? "page" : undefined}
+              className={cn(
+                "group relative flex items-center justify-center w-12 h-12 rounded-xl border transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]",
+                isActive
+                  ? "bg-[#064BFF]/15 text-[#00B7FF] border-[#1677FF]/35 shadow-[inset_0_1px_0_rgba(0,183,255,0.2)]"
+                  : "bg-transparent border-transparent text-[#a1a1aa] hover:text-white hover:bg-white/[0.06]"
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute -left-2 top-1/2 -translate-y-1/2 w-1 rounded-r-full bg-gradient-to-b from-[#064BFF] via-[#1677FF] to-[#00B7FF] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  isActive ? "h-6 opacity-100" : "h-0 opacity-0 pointer-events-none"
+                )}
+              />
+
+              <Icon className="w-5 h-5 stroke-[1.75] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
+
+              <span
+                role="tooltip"
+                className="absolute left-[calc(100%+12px)] top-1/2 -translate-y-1/2 z-50 px-2.5 py-1 bg-[#000000] border border-[#142B59]/80 text-white text-xs font-medium font-sans tracking-normal rounded-md shadow-[0_8px_24px_rgba(0,0,0,0.8)] whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-focus-visible:opacity-100 translate-x-1 group-hover:translate-x-0 group-focus-visible:translate-x-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >
+                {item.label}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-[#000000] border-l border-b border-[#142B59]/80 rotate-45 pointer-events-none"
+                />
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="flex flex-col items-center justify-center w-6 h-6 py-2" aria-hidden="true">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] shadow-[0_0_8px_rgba(0,183,255,0.75)]" />
+      </div>
+    </aside>
+  );
+};
 
 export const Navigation: React.FC = () => {
   const pathname = usePathname();
@@ -141,8 +235,8 @@ export const Navigation: React.FC = () => {
             </Link>
           </div>
 
-          {/* Mutually Exclusive MENU / CLOSE Control (No Outer Pill / Border Container) */}
-          <div className="flex items-center shrink-0">
+          {/* Mutually Exclusive MENU / CLOSE Control — Hidden on tablet (768px-1023px) where left rail is active */}
+          <div className="flex md:hidden lg:flex items-center shrink-0">
             {!menuOpen ? (
               <button
                 ref={openButtonRef}
@@ -186,6 +280,8 @@ export const Navigation: React.FC = () => {
           </div>
         </div>
       </header>
+
+      <TabletNavigationRail hidden={menuOpen} />
 
       <FullscreenMenu isOpen={menuOpen} onClose={handleCloseMenu} />
     </>

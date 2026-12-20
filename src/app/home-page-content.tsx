@@ -64,7 +64,7 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 2. ABOUT SECTION — Asymmetric Architectural Line Mask & Divider Draw */}
         <section
           id="about-triads-future"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white overflow-hidden"
+          className="relative py-16 sm:py-20 md:py-24 bg-[#000000] text-white overflow-hidden"
         >
           <div
             aria-hidden="true"
@@ -157,7 +157,7 @@ export default function HomePageContent(props: HomePageContentProps) {
 
               <div
                 data-tf-about-cta="true"
-                className="mt-10 sm:mt-16 flex justify-center w-full"
+                className="mt-8 sm:mt-12 flex justify-center w-full"
               >
                 <ButtonLink href="/about" variant="primary" size="sm">
                   Discover Triads Future →
@@ -170,14 +170,14 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 3. OUR PROCESS — Editorial Horizontal Aperture + Metric Row Cascade */}
         <section
           id="our-process"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
+          className="relative py-16 sm:py-20 md:py-24 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-12 left-[-8%] w-[520px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(6,75,255,0.1)_0%,transparent_72%)] blur-3xl z-0"
           />
           <Container size="default">
-            <div className="max-w-3xl mb-12 md:mb-16">
+            <div className="max-w-3xl mb-8 md:mb-12">
               <p
                 data-tf-process-eyebrow="true"
                 className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
@@ -240,7 +240,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 });
                 return (
                   <Container size="default" className="relative z-10">
-                    <div className="py-7 sm:py-9 md:py-11 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start md:items-baseline">
+                    <div className="py-6 sm:py-7 md:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start md:items-baseline">
                       <div className="md:col-span-2 overflow-hidden">
                         <span
                           data-tf-process-index="true"
@@ -270,7 +270,7 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 4. WHY TRIADS FUTURE — Centered Spine Draw + Bilateral Converge */}
         <section
           id="why-triads-future"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] border-b border-white/[0.08] overflow-x-clip"
+          className="relative py-16 sm:py-20 md:py-24 bg-[#000000] border-b border-white/[0.08] overflow-x-clip"
         >
           <div
             aria-hidden="true"
@@ -367,7 +367,7 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 5. WHO WE HELP — Header Clip Rise + Crisp Grid Stagger */}
         <section
           id="who-we-help"
-          className="relative py-20 md:py-28 bg-[#000000] text-white overflow-hidden"
+          className="relative py-14 sm:py-16 md:py-20 bg-[#000000] text-white overflow-hidden"
         >
           <div
             aria-hidden="true"
@@ -385,7 +385,7 @@ export default function HomePageContent(props: HomePageContentProps) {
           />
           <div className="tf-who-handoff-stage relative z-10 will-change-[transform,opacity]">
             <Container size="default">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
                 <div>
                   <p
                     data-tf-who-eyebrow="true"
@@ -461,7 +461,7 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 6. CORE CAPABILITIES — Depth Lift + Icon-Led Row Wave */}
         <section
           id="our-capabilities"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white overflow-x-clip"
+          className="relative py-16 sm:py-20 md:py-24 bg-[#000000] text-white overflow-x-clip"
         >
           <div
             aria-hidden="true"
@@ -479,7 +479,7 @@ export default function HomePageContent(props: HomePageContentProps) {
           />
           <div className="tf-capabilities-handoff-stage relative z-10 will-change-[transform,opacity]">
             <Container size="default">
-              <div className="max-w-2xl mb-12 md:mb-16">
+              <div className="max-w-2xl mb-8 md:mb-12">
                 <p
                   data-tf-cap-eyebrow="true"
                   className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
@@ -559,7 +559,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                   });
                   return (
                     <Container size="default" className="relative z-10">
-                      <div className="py-6 sm:py-7 md:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-baseline">
+                      <div className="py-5 sm:py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-baseline">
                         <div className="md:col-span-4 flex items-center gap-3">
                           <span data-tf-cap-icon="true" className="inline-flex shrink-0">
                             <Icon className={textCls.icon} />
@@ -588,10 +588,10 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 7. OUR VALUES — Symmetric Center Equilibrium */}
         <section
           id="our-values"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
+          className="relative py-14 sm:py-16 md:py-20 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
         >
           <Container size="default">
-            <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
               <p
                 data-tf-values-eyebrow="true"
                 className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2"
@@ -606,7 +606,7 @@ export default function HomePageContent(props: HomePageContentProps) {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/[0.1] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08] py-6 md:py-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-b border-white/[0.1] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08] py-5 md:py-6">
               {[
                 {
                   Icon: Target,
@@ -649,14 +649,14 @@ export default function HomePageContent(props: HomePageContentProps) {
         {/* 9. FEATURED WORK — Editorial Shutter Mask + Passive Scroll Image Parallax */}
         <section
           id="featured-work"
-          className="relative py-20 sm:py-24 md:py-36 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
+          className="relative py-16 sm:py-20 md:py-24 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[680px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.08)_0%,transparent_72%)] blur-3xl z-0"
           />
           <Container size="default">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12">
               <div className="max-w-xl">
                 <p
                   data-tf-work-eyebrow="true"
@@ -693,7 +693,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                 <div
                   key={project.id}
                   data-tf-work-card="true"
-                  className="py-12 sm:py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-14 items-center"
+                  className="py-10 sm:py-12 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center"
                 >
                   <div
                     data-tf-work-media="true"
@@ -812,14 +812,14 @@ export default function HomePageContent(props: HomePageContentProps) {
         {homeArticles.length > 0 && (
           <section
             id="latest-insights"
-            className="relative py-20 sm:py-24 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
+            className="relative py-16 sm:py-20 md:py-24 bg-[#000000] text-white border-b border-white/[0.08] overflow-x-clip"
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-0 right-[10%] w-[520px] h-[280px] rounded-full bg-[radial-gradient(ellipse,rgba(0,183,255,0.07)_0%,transparent_72%)] blur-3xl z-0"
             />
             <Container size="default">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
                 <div className="max-w-xl">
                   <p
                     data-tf-insights-eyebrow="true"
@@ -862,7 +862,7 @@ export default function HomePageContent(props: HomePageContentProps) {
                   <article
                     key={article.id}
                     data-tf-insights-card="true"
-                    className="py-8 md:py-10 md:px-5 lg:px-7 flex flex-col justify-between gap-5 group tf-card-interactive"
+                    className="py-7 md:py-8 md:px-5 lg:px-7 flex flex-col justify-between gap-5 group tf-card-interactive"
                   >
                     <div className="flex flex-col gap-4">
                       <Link

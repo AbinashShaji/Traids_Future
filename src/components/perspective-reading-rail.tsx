@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, ChevronDown, List, Share2 } from "lucide-react";
 import { Container } from "./container";
+import { useLenis } from "../providers/lenis-provider";
 import { cn } from "../utils/cn";
 
 export interface PerspectiveOutlineSection {
@@ -54,6 +55,7 @@ interface SharedProps {
 
 /** Mobile & tablet sticky utility bar with quick return, collapsible outline, and copy-link share */
 export function PerspectiveMobileReadingBar({ articleNumber, sections }: SharedProps) {
+  const { scrollTo } = useLenis();
   const [isOpen, setIsOpen] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
   const barRef = React.useRef<HTMLDivElement>(null);
@@ -171,6 +173,7 @@ export function PerspectiveMobileReadingBar({ articleNumber, sections }: SharedP
         {isOpen && (
           <nav
             id="perspective-mobile-outline"
+            data-lenis-prevent
             aria-label="In this article"
             className="border-t border-white/[0.1] py-3 pb-4 bg-[#000000] max-h-[65vh] overflow-y-auto"
           >
@@ -184,7 +187,12 @@ export function PerspectiveMobileReadingBar({ articleNumber, sections }: SharedP
                       onClick={() => {
                         setIsOpen(false);
                         setActiveId(item.id);
-                        scrollToSection(item.id);
+                        const target = document.getElementById(item.id);
+                        if (target) {
+                          scrollTo(target, { offset: -128 });
+                        } else {
+                          scrollToSection(item.id);
+                        }
                       }}
                       className={cn(
                         "w-full text-left px-3 py-2.5 text-xs flex items-center gap-2.5 border transition-colors cursor-pointer",
@@ -216,6 +224,7 @@ export function PerspectiveMobileReadingBar({ articleNumber, sections }: SharedP
 
 /** Desktop sticky editorial outline inside the 12-column reading sidebar */
 export function PerspectiveDesktopOutline({ sections }: { sections: PerspectiveOutlineSection[] }) {
+  const { scrollTo } = useLenis();
   const [copied, setCopied] = React.useState(false);
 
   const outlineItems = React.useMemo(
@@ -280,7 +289,12 @@ export function PerspectiveDesktopOutline({ sections }: { sections: PerspectiveO
                   type="button"
                   onClick={() => {
                     setActiveId(item.id);
-                    scrollToSection(item.id);
+                    const target = document.getElementById(item.id);
+                    if (target) {
+                      scrollTo(target, { offset: -96 });
+                    } else {
+                      scrollToSection(item.id);
+                    }
                   }}
                   className={cn(
                     "w-full text-left py-2.5 flex items-baseline gap-2.5 text-xs transition-colors cursor-pointer",

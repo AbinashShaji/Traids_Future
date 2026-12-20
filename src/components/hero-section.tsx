@@ -29,14 +29,14 @@ const PARTICLE_STATIC_WORDS: readonly ParticleStaticWordSpec[] = [
   { id: "build", text: "Build", color: "#ffffff" },
   { id: "brands", text: "Brands.", color: "#ffffff" },
   { id: "create", text: "Create", color: "#71717a" },
-  { id: "possibilities", text: "Possibilities.", color: "#71717a" },
+  { id: "momentum", text: "Momentum.", color: "#71717a" },
   { id: "make", text: "Make", color: "#71717a" },
 ];
 
 const ROTATING_WORD_COLOR = "#1677ff";
 
 const SUPPORTING_COPY =
-  "We help businesses move forward with strategic marketing, compelling content, stronger branding and digital experiences built to turn attention into opportunity.";
+  "We pair strategy, content, and digital craft. Every campaign is built to turn your attention into real, lasting growth.";
 
 export const HeroSection: React.FC = () => {
   const {
@@ -60,7 +60,9 @@ export const HeroSection: React.FC = () => {
 
   const [displayedWord, setDisplayedWord] = React.useState(ROTATING_WORDS[0]);
   const [heroSettled, setHeroSettled] = React.useState(false);
+  const [capabilitiesReady, setCapabilitiesReady] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [isMobileViewport, setIsMobileViewport] = React.useState(false);
   const [allowCursorRepel, setAllowCursorRepel] = React.useState(false);
   const [shakeContextEligible, setShakeContextEligible] = React.useState(false);
   const [needsIosPrompt, setNeedsIosPrompt] = React.useState(false);
@@ -71,7 +73,14 @@ export const HeroSection: React.FC = () => {
   const allowShakeScatter =
     shakeContextEligible &&
     (!needsIosPrompt || iosPermissionDecision === "granted");
-  const particleActive = !reducedMotion && (allowCursorRepel || allowShakeScatter);
+  const particleActive = !reducedMotion && !isMobileViewport && (allowCursorRepel || allowShakeScatter);
+  const renderedWord = isMobileViewport ? ROTATING_WORDS[0] : displayedWord;
+  const particleActiveRef = React.useRef(particleActive);
+  const reducedMotionRef = React.useRef(reducedMotion);
+  React.useEffect(() => {
+    particleActiveRef.current = particleActive;
+    reducedMotionRef.current = reducedMotion;
+  }, [particleActive, reducedMotion]);
   const showShakeEnableControl =
     shakeContextEligible && needsIosPrompt && iosPermissionDecision === "pending";
   const showSupporting = reducedMotion || !particleActive || heroSettled;
@@ -144,9 +153,11 @@ export const HeroSection: React.FC = () => {
         typeof dmCtor?.requestPermission === "function";
 
       setReducedMotion(reduced);
+      setIsMobileViewport(window.innerWidth < 768);
       setAllowCursorRepel(desktopOrTablet && finePointer && !reduced);
       setShakeContextEligible(mobileOrTouch && !reduced && hasDeviceMotion);
       setNeedsIosPrompt(requiresIosPermission);
+      setCapabilitiesReady(true);
     };
 
     const rafId = window.requestAnimationFrame(evaluateCapabilities);
@@ -177,15 +188,32 @@ export const HeroSection: React.FC = () => {
       measuredWidthsRef.current = rotatingWidths;
     }
 
+    // On mobile (<768px), let "Make Growth." size naturally so it stays centered with full opacity.
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      if (stableSlotRef.current) {
+        stableSlotRef.current.style.width = "auto";
+      }
+      if (typewriterRef.current) {
+        typewriterRef.current.style.width = "auto";
+        typewriterRef.current.style.opacity = "1";
+      }
+      return;
+    }
+
     if (maxRotatingWidth > 0 && stableSlotRef.current) {
       stableSlotRef.current.style.width = `${maxRotatingWidth}px`;
     }
 
-    if (
-      isHoldingRef.current &&
-      typewriterRef.current &&
-      measuredWidthsRef.current[activeIndexRef.current]
-    ) {
+    if (!typewriterRef.current) return;
+
+    // When particle mode or reduced motion owns the rotating word, never clamp inline pixel width.
+    if (particleActiveRef.current || reducedMotionRef.current) {
+      typewriterRef.current.style.width = "auto";
+      typewriterRef.current.style.opacity = "1";
+      return;
+    }
+
+    if (isHoldingRef.current && measuredWidthsRef.current[activeIndexRef.current]) {
       typewriterRef.current.style.width = `${measuredWidthsRef.current[activeIndexRef.current]}px`;
     }
   }, []);
@@ -216,7 +244,7 @@ export const HeroSection: React.FC = () => {
   }, [measureWidths]);
 
   React.useEffect(() => {
-    if (!heroReady) return;
+    if (!heroReady || !capabilitiesReady) return;
 
     document.documentElement.removeAttribute("data-tf-nav");
     setNavLinksReady(true);
@@ -227,10 +255,21 @@ export const HeroSection: React.FC = () => {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reducedMotion || particleActive) {
-      if (typewriterRef.current) {
-        typewriterRef.current.style.width = "auto";
-        typewriterRef.current.style.opacity = "1";
+    const tw = typewriterRef.current;
+
+    // On mobile (<768px), reduced motion, or particle mode, keep the rotating word
+    // permanently visible at full opacity (never collapse width to 0 / opacity to 0).
+    if (reducedMotion || particleActive || isMobileViewport) {
+      isHoldingRef.current = true;
+      if (tw) {
+        tw.style.width = "auto";
+        tw.style.opacity = "1";
+      }
+      if (isMobileViewport) {
+        activeIndexRef.current = 0;
+        if (stableSlotRef.current) {
+          stableSlotRef.current.style.width = "auto";
+        }
       }
       return;
     }
@@ -332,9 +371,15 @@ export const HeroSection: React.FC = () => {
         if (typeof anim.stop === "function") anim.stop();
       });
       activeAnimations.clear();
+      if (tw) {
+        tw.style.width = "auto";
+        tw.style.opacity = "1";
+      }
     };
   }, [
     heroReady,
+    capabilitiesReady,
+    isMobileViewport,
     particleActive,
     measureWidths,
     setNavLinksReady,
@@ -342,15 +387,15 @@ export const HeroSection: React.FC = () => {
     setSequenceComplete,
   ]);
 
-  // Fluid responsive typographic scale using CSS clamp() (preserved verbatim)
-  const typographyClass =
-    "text-[clamp(1.55rem,7.55vw,3.25rem)] md:text-[clamp(3.15rem,6.55vw,4.35rem)] lg:text-[clamp(4.75rem,7.25vw,6.5rem)] xl:text-[clamp(6.05rem,7.3vw,6.5rem)] font-bold tracking-tighter leading-[1.06] md:leading-[0.98]";
+  // Single-source fluid headline scale defined in globals.css (.tf-hero-heading)
+  // so mobile/tablet/desktop stay in sync and immune to dev HMR arbitrary-class lag.
+  const typographyClass = "tf-hero-heading";
 
   return (
     <section
       ref={containerRef}
       data-tf-hero-section="true"
-      className="relative min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] flex flex-col justify-center py-12 sm:py-16 md:py-24 bg-[#000000] overflow-hidden select-none"
+      className="relative min-h-[calc(100vh-var(--tf-header-height))] supports-[min-height:100svh]:min-h-[calc(100svh-var(--tf-header-height))] flex flex-col justify-center items-center pt-[calc(var(--tf-hero-mobile-pt)+env(safe-area-inset-top))] pb-[calc(var(--tf-hero-mobile-pb)+env(safe-area-inset-bottom))] md:py-24 bg-[#000000] overflow-hidden select-none"
       aria-label="Introduction — Triads Future"
     >
       {/* Subtle atmospheric electric-blue ambient lighting */}
@@ -434,9 +479,9 @@ export const HeroSection: React.FC = () => {
           ref={headlineRef}
           className={cn(
             typographyClass,
-            "relative text-white mb-5 sm:mb-6 md:mb-8 w-full max-w-full md:max-w-7xl mx-auto flex flex-col items-center"
+            "relative text-white text-center [text-wrap:balance] mb-0 w-full max-w-full md:max-w-7xl mx-auto flex flex-col items-center"
           )}
-          aria-label="Build Brands. Create Possibilities. Make Growth."
+          aria-label="Build Brands. Create Momentum. Make Growth."
         >
           <HeroParticleCanvas
             active={particleActive}
@@ -458,11 +503,12 @@ export const HeroSection: React.FC = () => {
           />
 
           {/* Headline 1: Pure White (#FFFFFF) */}
-          <span className="tf-hero-line-1 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-white">
+          <span className="tf-hero-line-1 block md:inline-flex md:flex-nowrap md:items-baseline md:justify-center md:gap-[0.22em] md:whitespace-nowrap text-white">
             <span
               ref={(el) => {
                 staticTokenRefs.current[0] = el;
               }}
+              className="mr-[0.22em] md:mr-0"
             >
               Build
             </span>
@@ -476,11 +522,12 @@ export const HeroSection: React.FC = () => {
           </span>
 
           {/* Headline 2: Muted Graphite (#71717A) */}
-          <span className="tf-hero-line-2 inline-flex flex-nowrap items-baseline justify-center gap-[0.22em] whitespace-nowrap text-[#71717a]">
+          <span className="tf-hero-line-2 block md:inline-flex md:flex-nowrap md:items-baseline md:justify-center md:gap-[0.22em] md:whitespace-nowrap text-[#71717a]">
             <span
               ref={(el) => {
                 staticTokenRefs.current[2] = el;
               }}
+              className="mr-[0.22em] md:mr-0"
             >
               Create
             </span>
@@ -489,12 +536,12 @@ export const HeroSection: React.FC = () => {
                 staticTokenRefs.current[3] = el;
               }}
             >
-              Possibilities.
+              Momentum.
             </span>
           </span>
 
-          {/* Headline 3: Static "Make" (#71717A) + Locked-width electric blue rotating word */}
-          <span className="tf-hero-line-3 flex flex-nowrap items-baseline justify-center whitespace-nowrap max-w-full">
+          {/* Headline 3: Static "Make" (#71717A) + Electric blue rotating word (always opacity: 1 on mobile) */}
+          <span className="tf-hero-line-3 block md:flex md:flex-nowrap md:items-baseline md:justify-center md:whitespace-nowrap max-w-full">
             <span
               ref={(el) => {
                 staticTokenRefs.current[4] = el;
@@ -506,14 +553,19 @@ export const HeroSection: React.FC = () => {
 
             <span
               ref={stableSlotRef}
-              className="tf-hero-word-slot tf-hero-stage-item inline-flex justify-start items-baseline text-left overflow-visible shrink-0"
+              className="tf-hero-word-slot tf-hero-stage-item inline-block md:inline-flex md:justify-start md:items-baseline md:text-left overflow-visible shrink-0"
             >
               <span
                 ref={typewriterRef}
-                className="tf-hero-word-clip inline-block overflow-hidden whitespace-nowrap align-baseline text-[#1677FF] drop-shadow-[0_0_24px_rgba(6,75,255,0.45)]"
+                className={cn(
+                  "tf-hero-word-clip inline-block opacity-100 align-baseline text-[#1677FF] drop-shadow-[0_0_24px_rgba(6,75,255,0.45)] md:whitespace-nowrap",
+                  particleActive || reducedMotion || isMobileViewport
+                    ? "overflow-visible"
+                    : "overflow-hidden"
+                )}
               >
-                <span ref={rotatingWordSpanRef} className="inline-block pr-0.5">
-                  {displayedWord}
+                <span ref={rotatingWordSpanRef} className="inline-block pr-0.5 opacity-100">
+                  {renderedWord}
                 </span>
               </span>
             </span>
@@ -523,7 +575,7 @@ export const HeroSection: React.FC = () => {
         {/* 2. Supporting Body Copy (reveals smoothly once particle assembly settles) */}
         <p
           className={cn(
-            "tf-hero-desc tf-hero-stage-item text-sm sm:text-base md:text-lg text-[#d4d4d8] font-normal max-w-[320px] sm:max-w-[460px] md:max-w-xl lg:max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+            "tf-hero-desc tf-hero-stage-item mt-4 md:mt-6 mb-7 md:mb-10 mx-auto text-center [text-wrap:balance] font-normal text-[15px] leading-[1.5] max-w-[20rem] text-white/70 md:text-lg lg:text-xl md:leading-relaxed md:max-w-[36rem] md:text-white/75 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
             showSupporting
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-4 pointer-events-none"
@@ -535,18 +587,18 @@ export const HeroSection: React.FC = () => {
         {/* 3. CTA Buttons (liquid-glass & underline preserved; reveal after body copy settles) */}
         <div
           className={cn(
-            "tf-hero-actions flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full sm:w-auto transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+            "tf-hero-actions flex flex-col sm:flex-row items-center justify-center gap-[14px] sm:gap-6 md:gap-8 w-full max-w-[20rem] sm:max-w-none sm:w-auto mx-auto transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
             showSupporting
               ? "opacity-100 translate-y-0 delay-150"
               : "opacity-0 translate-y-4 pointer-events-none"
           )}
         >
-          <div className="tf-hero-cta-1 tf-hero-stage-item">
+          <div className="tf-hero-cta-1 tf-hero-stage-item w-full sm:w-auto">
             <ButtonLink
               href="/contact"
               variant="primary"
               size="lg"
-              className="w-auto min-w-[200px] sm:min-w-0"
+              className="w-full sm:w-auto h-[50px] sm:h-auto px-7 sm:px-8 text-[16px] sm:text-base"
             >
               Let&apos;s Talk About Growth
             </ButtonLink>
@@ -554,26 +606,27 @@ export const HeroSection: React.FC = () => {
           <div className="tf-hero-cta-2 tf-hero-stage-item">
             <Link
               href="/solutions"
-              className="fz-link-underline text-sm sm:text-base md:text-lg font-medium text-white hover:text-[#00B7FF] transition-colors py-2 px-2 inline-flex items-center"
+              className="fz-link-underline text-[15px] md:text-lg font-medium text-white hover:text-[#00B7FF] transition-colors py-1.5 px-2 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000] rounded-sm"
             >
               Explore Our Services
             </Link>
           </div>
         </div>
-
-        {showShakeEnableControl && (
-          <button
-            type="button"
-            onClick={handleEnableShake}
-            className={cn(
-              "tf-hero-stage-item mt-5 text-[11px] font-medium tracking-wide text-[#a1a1aa] hover:text-[#00B7FF] underline underline-offset-4 transition-all duration-500 cursor-pointer",
-              showSupporting ? "opacity-100 delay-300" : "opacity-0 pointer-events-none"
-            )}
-          >
-            Enable shake interaction
-          </button>
-        )}
       </Container>
+
+      {/* Low-profile optional shake prompt pinned cleanly outside the centered hero lockup */}
+      {showShakeEnableControl && (
+        <button
+          type="button"
+          onClick={handleEnableShake}
+          className={cn(
+            "tf-hero-stage-item absolute bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-10 text-[11px] font-medium tracking-wide text-[#a1a1aa]/80 hover:text-[#00B7FF] underline underline-offset-4 transition-all duration-500 cursor-pointer whitespace-nowrap",
+            showSupporting ? "opacity-100 delay-300" : "opacity-0 pointer-events-none"
+          )}
+        >
+          Enable shake interaction
+        </button>
+      )}
     </section>
   );
 };

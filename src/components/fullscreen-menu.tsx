@@ -18,6 +18,7 @@ import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { cn } from "../utils/cn";
 import { tabletNav } from "../mock/navigation";
 import { footerSocials, settings } from "../mock/settings";
+import { useLenis } from "../providers/lenis-provider";
 import { ButtonLink } from "./button-link";
 
 interface MenuRouteMeta {
@@ -74,6 +75,7 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({
   onClose,
 }) => {
   const pathname = usePathname();
+  const { acquireScrollLock } = useLenis();
   const [hoveredHref, setHoveredHref] = React.useState<string | null>(null);
 
   const overlayRef = React.useRef<HTMLDivElement | null>(null);
@@ -84,6 +86,7 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({
   const timelineRef = React.useRef<gsap.core.Timeline | null>(null);
   const prevOpenRef = React.useRef(false);
   const scrollLockRef = React.useRef<{ body: string; html: string } | null>(null);
+  const releaseLenisLockRef = React.useRef<(() => void) | null>(null);
 
   const unlockBodyScroll = React.useCallback(() => {
     if (typeof document === "undefined") return;
@@ -95,6 +98,8 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
     }
+    releaseLenisLockRef.current?.();
+    releaseLenisLockRef.current = null;
   }, []);
 
   const lockBodyScroll = React.useCallback(() => {
@@ -107,7 +112,10 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({
     }
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
-  }, []);
+    if (!releaseLenisLockRef.current) {
+      releaseLenisLockRef.current = acquireScrollLock();
+    }
+  }, [acquireScrollLock]);
 
   // Build single reusable paused GSAP timeline once on mount
   React.useEffect(() => {
@@ -299,6 +307,7 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({
       {/* Clipped Pure Black Curtain Backdrop */}
       <div
         ref={curtainRef}
+        data-lenis-prevent
         className="absolute inset-0 bg-[#000000] overflow-y-auto overflow-x-hidden flex flex-col justify-between"
         style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)" }}
       >

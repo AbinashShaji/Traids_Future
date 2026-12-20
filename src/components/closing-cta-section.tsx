@@ -135,7 +135,7 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
       ref={sectionRef}
       id="closing-cta"
       data-tf-closing-cta="true"
-      className="relative py-24 md:py-36 lg:py-40 bg-[#000000] overflow-hidden border-t border-white/[0.08]"
+      className="relative py-20 sm:py-24 md:py-28 lg:py-32 bg-[#000000] overflow-x-clip border-t border-white/[0.08]"
     >
       <div
         data-tf-cta-orb="true"
@@ -183,7 +183,8 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
               className={getButtonClassNames({
                 variant: "secondary",
                 size: "lg",
-                className: "w-full sm:w-auto gap-2 font-medium",
+                className:
+                  "w-full sm:w-auto gap-2 font-medium hover:bg-[#25D366]/15 hover:border-[#25D366]/80 hover:shadow-[inset_0_1px_0_0_rgba(37,211,102,0.32),_0_8px_24px_-4px_rgba(37,211,102,0.38)] focus-visible:ring-[#25D366]",
               })}
             >
               <MessageCircle className="w-5 h-5 text-[#25D366]" />

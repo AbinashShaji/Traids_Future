@@ -143,14 +143,14 @@ export const TrustedClientsSection: React.FC = () => {
     <section
       id="trusted-clients"
       aria-labelledby="trusted-clients-heading"
-      className="relative py-16 sm:py-20 md:py-24 bg-[#000000] border-b border-white/[0.08] overflow-hidden"
+      className="relative py-14 sm:py-16 md:py-20 bg-[#000000] border-b border-white/[0.08] overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[280px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.12)_0%,rgba(0,183,255,0.03)_50%,transparent_75%)] blur-3xl z-0"
       />
       <Container size="default" className="relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 mb-10 sm:mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 mb-8 sm:mb-10">
           <div>
             <p
               data-tf-clients-eyebrow="true"
@@ -182,7 +182,7 @@ export const TrustedClientsSection: React.FC = () => {
 
         <div
           data-tf-clients-rule="true"
-          className="h-px w-full bg-white/[0.08] mb-10 sm:mb-12"
+          className="h-px w-full bg-white/[0.08] mb-8 sm:mb-10"
         />
       </Container>
 

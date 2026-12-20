@@ -23,6 +23,7 @@ import { usePathname } from "next/navigation";
 import { Toaster } from "sonner";
 import { ScrollObserver } from "../components/scroll-observer";
 import { PreloaderProvider } from "./preloader-context";
+import { LenisProvider } from "./lenis-provider";
 import { CinematicPreloader } from "../components/cinematic-preloader";
 import { Navigation } from "../components/navigation";
 
@@ -32,11 +33,12 @@ export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ childre
 
   return (
     <PreloaderProvider>
-      <CinematicPreloader />
-      <ScrollObserver />
-      {!isCms && <Navigation />}
-      {children}
-      <Toaster
+      <LenisProvider>
+        <CinematicPreloader />
+        <ScrollObserver />
+        {!isCms && <Navigation />}
+        {children}
+        <Toaster
           position="bottom-right"
           toastOptions={{
             style: {
@@ -50,6 +52,7 @@ export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ childre
             },
           }}
         />
+      </LenisProvider>
     </PreloaderProvider>
   );
 };

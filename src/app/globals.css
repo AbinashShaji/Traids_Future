@@ -39,6 +39,11 @@
   --foreground: var(--tf-text-primary);
   --border: var(--tf-border-subtle);
 
+  /* Layout & Mobile Hero Spacing Tokens */
+  --tf-header-height: 72px;
+  --tf-hero-mobile-pt: 1.5rem; /* 24px below fixed 72px header spacer = 96px total (pt-24 equivalent) */
+  --tf-hero-mobile-pb: 7rem; /* 112px (pb-28) keeps chat orb clear of body text & CTAs */
+
   /* Typography */
   --font-sans: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -108,7 +113,6 @@ html {
   color: #ffffff;
   color-scheme: dark;
   font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -136,6 +140,34 @@ body {
     letter-spacing: -0.035em;
     font-weight: 700;
     color: inherit;
+  }
+}
+
+/* ——— Hero Headline Scale (single source of truth; avoids dev HMR arbitrary-clamp lag) ——— */
+.tf-hero-heading {
+  font-size: clamp(2.12rem, 10.8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 768px) {
+  .tf-hero-heading {
+    font-size: clamp(3.15rem, 6.55vw, 4.35rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tf-hero-heading {
+    font-size: clamp(4.75rem, 7.25vw, 6.5rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .tf-hero-heading {
+    font-size: clamp(6.05rem, 7.3vw, 6.5rem);
   }
 }
 

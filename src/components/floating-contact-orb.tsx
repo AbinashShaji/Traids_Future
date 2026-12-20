@@ -61,10 +61,11 @@ export const FloatingContactOrb: React.FC = () => {
     const width = window.innerWidth;
     const height = window.innerHeight;
     const isTablet = width >= 768 && width < 1024;
+    const isMobile = width < 768;
 
     const minX = isTablet ? 72 + 16 : 16; // Clear 72px tablet rail if active
     const maxX = Math.max(minX, width - ORB_SIZE - 16);
-    const minY = 72 + 16; // Clear 72px sticky header
+    const minY = isMobile ? Math.max(72 + 16, height - ORB_SIZE - 24 - 16) : 72 + 16; // Keep mobile orb anchored cleanly in bottom corner below CTAs
     const maxY = Math.max(minY, height - ORB_SIZE - 24);
 
     return { minX, maxX, minY, maxY };
@@ -309,7 +310,8 @@ export const FloatingContactOrb: React.FC = () => {
       className={cn(
         "z-40 select-none touch-none transition-opacity duration-500 motion-reduce:transition-none",
         !sequenceComplete && "opacity-0 pointer-events-none",
-        !hasResolvedPosition && "fixed bottom-6 right-6 md:bottom-8 md:right-8"
+        !hasResolvedPosition &&
+          "fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] md:bottom-8 md:right-8"
       )}
     >
       {/* Expanded Actions Panel */}

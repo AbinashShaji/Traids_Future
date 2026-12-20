@@ -26,8 +26,8 @@ export const GlobalLayout: React.FC<GlobalLayoutProps> = ({
       {/* 72px header clearance for persistent fixed Navigation in RootProviders */}
       <div className="h-[72px] w-full shrink-0" aria-hidden="true" />
 
-      {/* Main Content Viewport & Footer */}
-      <div className="flex-1 w-full flex flex-col">
+      {/* Main Content Viewport & Footer (72px left clearance strictly on tablet 768px-1023px) */}
+      <div className="flex-1 w-full flex flex-col md:pl-[72px] lg:pl-0">
         <main id="main-content" className={cn("flex-1 w-full flex flex-col relative z-10", className)}>
           {children}
         </main>
