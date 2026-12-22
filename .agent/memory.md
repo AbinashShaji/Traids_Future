@@ -2910,30 +2910,6 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
   - `pnpm exec eslint` (all 10 modified files): **PASS** (`0` errors, `0` warnings).
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-
----
-
-## 104. Phase 104 — Contact Studio Address & Dark Interactive Location Map
-
-- **Files Modified**: `src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`.
-- **Changes Applied**:
-  - Added official studio address (`Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008`), `addressLines`, `mapQuery`, `mapUrl`, and keyless `mapEmbedUrl` (`https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed`) to `src/mock/settings.ts`.
-  - Added the clickable studio address under Direct Channels on `/contact` (smoothly jumps to `#location`).
-  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring:
-    - Full-width interactive Google Maps iframe styled into dark obsidian/slate (`grayscale invert contrast hue-rotate brightness`) that lifts smoothly on hover.
-    - Floating frosted liquid-glass studio pin card (desktop/tablet) with pulsing electric-blue indicator dot, formatted address, **Copy address** button with feedback, and **Directions ↗** pill link.
-    - Dedicated mobile bar directly beneath the map frame so small-screen pins stay completely unobstructed.
-- **Map Indexing Note**: Public web search did not find a standalone indexed Google Maps business listing under `"Triads Future"` at `695008`; querying `"Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008"` pins the exact address now and will snap automatically once the Google Business Profile is live.
-- **Verification Results**:
-  - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
-  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
-  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-  - `pnpm build`: **BLOCKED** by Windows/OneDrive file lock (`EPERM: operation not permitted, unlink '.next\server\app\about'`, likely while `next dev` is running on `localhost:3000`). Stop `next dev` and re-run `pnpm build` for a clean production build.
-- **Missing / Pending Assets & Pre-Launch Confirmations**:
-  - `public/brand/` contains **only** the draft PDF (`Triads_Future_Customer_Testimonials_Natural_Draft.pdf`) — no verified client screenshots, emails, or signed review graphics exist in the folder. Confirm client sign-off (or replace `quote` text / set `display: false` in `src/mock/testimonials.ts`) before production launch.
-  - Confirm `public/brand/clients/nj-beauty-clinic.svg` belongs to **NJ Skin Care Clinic** before launch.
-  - Supply official logo files for **Bikis**, **NJ Neobliss**, **NJ Fitness Fusion**, and **Ambience Interior Factory** if desired alongside their names.
-
 ---
 
 ## 98. Phase 98 — Compact Interactive Home Slider & Inline Per-Project Work Testimonials
@@ -2952,26 +2928,6 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
   - `pnpm exec eslint src/components/client-voices-section.tsx src/app/work/work-page-content.tsx "src/app/work/[slug]/page.tsx"`: **PASS** (`0` errors, `0` warnings).
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-
----
-
-## 104. Phase 104 — Contact Studio Address & Dark Interactive Location Map
-
-- **Files Modified**: `src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`.
-- **Changes Applied**:
-  - Added official studio address (`Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008`), `addressLines`, `mapQuery`, `mapUrl`, and keyless `mapEmbedUrl` (`https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed`) to `src/mock/settings.ts`.
-  - Added the clickable studio address under Direct Channels on `/contact` (smoothly jumps to `#location`).
-  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring:
-    - Full-width interactive Google Maps iframe styled into dark obsidian/slate (`grayscale invert contrast hue-rotate brightness`) that lifts smoothly on hover.
-    - Floating frosted liquid-glass studio pin card (desktop/tablet) with pulsing electric-blue indicator dot, formatted address, **Copy address** button with feedback, and **Directions ↗** pill link.
-    - Dedicated mobile bar directly beneath the map frame so small-screen pins stay completely unobstructed.
-- **Map Indexing Note**: Public web search did not find a standalone indexed Google Maps business listing under `"Triads Future"` at `695008`; querying `"Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008"` pins the exact address now and will snap automatically once the Google Business Profile is live.
-- **Verification Results**:
-  - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
-  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
-  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-  - Live `pnpm build` was not re-run while the user's `next dev` server is active on `.next` (avoiding repeat OneDrive/Windows `EPERM` lock). Stop `next dev` and run `pnpm build` before deployment.
-
 ---
 
 ## 99. Phase 99 — Work Page UI/UX Redesign, Real Client Photography & Removed Filter Bar
@@ -2997,29 +2953,6 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
   - `pnpm exec eslint src/components/project-visual.tsx src/app/work/work-page-content.tsx src/mock/projects.ts`: **PASS** (`0` errors, `0` warnings).
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-
----
-
-## 104. Phase 104 — Contact Studio Address & Dark Interactive Location Map
-
-- **Files Modified**: `src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`.
-- **Changes Applied**:
-  - Added official studio address (`Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008`), `addressLines`, `mapQuery`, `mapUrl`, and keyless `mapEmbedUrl` (`https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed`) to `src/mock/settings.ts`.
-  - Added the clickable studio address under Direct Channels on `/contact` (smoothly jumps to `#location`).
-  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring:
-    - Full-width interactive Google Maps iframe styled into dark obsidian/slate (`grayscale invert contrast hue-rotate brightness`) that lifts smoothly on hover.
-    - Floating frosted liquid-glass studio pin card (desktop/tablet) with pulsing electric-blue indicator dot, formatted address, **Copy address** button with feedback, and **Directions ↗** pill link.
-    - Dedicated mobile bar directly beneath the map frame so small-screen pins stay completely unobstructed.
-- **Map Indexing Note**: Public web search did not find a standalone indexed Google Maps business listing under `"Triads Future"` at `695008`; querying `"Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008"` pins the exact address now and will snap automatically once the Google Business Profile is live.
-- **Verification Results**:
-  - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
-  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
-  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-  - `pnpm build`: **BLOCKED** by Windows/OneDrive file lock (`EPERM: operation not permitted, unlink '.next\server\app\about'`, same lock while `next dev` runs on `localhost:3000`). Stop `next dev` / pause OneDrive sync on `.next` and re-run `pnpm build` before deployment.
-- **Remaining Notes**:
-  - The other 5 case studies (`Morespace Interior`, `Shaft Tech Repairs`, `NJ Neobles`, `NJ Fitness Fusion`, `Zequa`) display upgraded architectural brand plates/logos until original project photography is provided (easy drop-in via `coverImage` in `src/mock/projects.ts`).
-  - Visual browser check across desktop/tablet/mobile was not executed in this turn; refresh `http://localhost:3000/work` to inspect image cropping, parallax feel, and spacing.
-
 ---
 
 ## 100. Phase 100 — Work Page Rebuilt From Scratch: Live Website Screenshots, 4s Slow-Mo Scroll Videos & Relevant Covers
@@ -3049,26 +2982,6 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
   - `pnpm exec eslint src/components/live-site-frame.tsx src/app/work/work-page-content.tsx "src/app/work/[slug]/page.tsx" src/mock/projects.ts`: **PASS** (`0` errors, `0` warnings).
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-
----
-
-## 104. Phase 104 — Contact Studio Address & Dark Interactive Location Map
-
-- **Files Modified**: `src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`.
-- **Changes Applied**:
-  - Added official studio address (`Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008`), `addressLines`, `mapQuery`, `mapUrl`, and keyless `mapEmbedUrl` (`https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed`) to `src/mock/settings.ts`.
-  - Added the clickable studio address under Direct Channels on `/contact` (smoothly jumps to `#location`).
-  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring:
-    - Full-width interactive Google Maps iframe styled into dark obsidian/slate (`grayscale invert contrast hue-rotate brightness`) that lifts smoothly on hover.
-    - Floating frosted liquid-glass studio pin card (desktop/tablet) with pulsing electric-blue indicator dot, formatted address, **Copy address** button with feedback, and **Directions ↗** pill link.
-    - Dedicated mobile bar directly beneath the map frame so small-screen pins stay completely unobstructed.
-- **Map Indexing Note**: Public web search did not find a standalone indexed Google Maps business listing under `"Triads Future"` at `695008`; querying `"Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008"` pins the exact address now and will snap automatically once the Google Business Profile is live.
-- **Verification Results**:
-  - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
-  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
-  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-  - Note: Production `pnpm build` remained blocked by the Windows/OneDrive `EPERM` lock while `next dev` runs on `localhost:3000`. Stop `next dev` and run `pnpm build` before final deployment.
-
 ---
 
 ## 101. Phase 101 — Corrected Brief Client Names, Auto-Play/Hover-Pause Frames, Bikis Home Hero Capture, Fresh Covers & Redesigned Case Study Pages
@@ -3104,26 +3017,6 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec eslint src/components/live-site-frame.tsx src/app/work/work-page-content.tsx "src/app/work/[slug]/page.tsx" src/mock/projects.ts`: **PASS** (`0` errors, `0` warnings).
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-
----
-
-## 104. Phase 104 — Contact Studio Address & Dark Interactive Location Map
-
-- **Files Modified**: `src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`.
-- **Changes Applied**:
-  - Added official studio address (`Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008`), `addressLines`, `mapQuery`, `mapUrl`, and keyless `mapEmbedUrl` (`https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed`) to `src/mock/settings.ts`.
-  - Added the clickable studio address under Direct Channels on `/contact` (smoothly jumps to `#location`).
-  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring:
-    - Full-width interactive Google Maps iframe styled into dark obsidian/slate (`grayscale invert contrast hue-rotate brightness`) that lifts smoothly on hover.
-    - Floating frosted liquid-glass studio pin card (desktop/tablet) with pulsing electric-blue indicator dot, formatted address, **Copy address** button with feedback, and **Directions ↗** pill link.
-    - Dedicated mobile bar directly beneath the map frame so small-screen pins stay completely unobstructed.
-- **Map Indexing Note**: Public web search did not find a standalone indexed Google Maps business listing under `"Triads Future"` at `695008`; querying `"Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008"` pins the exact address now and will snap automatically once the Google Business Profile is live.
-- **Verification Results**:
-  - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
-  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
-  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
-  - Note: Production `pnpm build` was not re-run while `next dev` runs on `localhost:3000` (OneDrive/Windows `EPERM` lock on `.next`). Stop `next dev` and run `pnpm build` before final deployment.
-
 ---
 
 ## 102. Phase 102 — Clean Edge-to-Edge Live Previews & Replaced All 5 "More Client Work" Images
@@ -3158,7 +3051,6 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
 
-
 ---
 
 ## 104. Phase 104 — Contact Studio Address & Dark Interactive Location Map
@@ -3167,10 +3059,7 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
 - **Changes Applied**:
   - Added official studio address (`Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008`), `addressLines`, `mapQuery`, `mapUrl`, and keyless `mapEmbedUrl` (`https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed`) to `src/mock/settings.ts`.
   - Added the clickable studio address under Direct Channels on `/contact` (smoothly jumps to `#location`).
-  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring:
-    - Full-width interactive Google Maps iframe styled into dark obsidian/slate (`grayscale invert contrast hue-rotate brightness`) that lifts smoothly on hover.
-    - Floating frosted liquid-glass studio pin card (desktop/tablet) with pulsing electric-blue indicator dot, formatted address, **Copy address** button with feedback, and **Directions ↗** pill link.
-    - Dedicated mobile bar directly beneath the map frame so small-screen pins stay completely unobstructed.
+  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring a dark-styled Google Map, floating frosted liquid-glass studio pin card (desktop/tablet) with Copy address & Directions actions, and a dedicated mobile address bar below the map.
 - **Map Indexing Note**: Public web search did not find a standalone indexed Google Maps business listing under `"Triads Future"` at `695008`; querying `"Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008"` pins the exact address now and will snap automatically once the Google Business Profile is live.
 - **Verification Results**:
   - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
@@ -3179,18 +3068,25 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
 
 ---
 
-## 104. Phase 104 — Contact Studio Address & Dark Interactive Location Map
+## 105. Phase 105 — Lightweight Interactive Triads Cursor Companion
 
-- **Files Modified**: `src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`.
-- **Changes Applied**:
-  - Added official studio address (`Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008`), `addressLines`, `mapQuery`, `mapUrl`, and keyless `mapEmbedUrl` (`https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed`) to `src/mock/settings.ts`.
-  - Added the clickable studio address under Direct Channels on `/contact` (smoothly jumps to `#location`).
-  - Added a dedicated dark obsidian + electric-blue `#location` section between the contact form and FAQ featuring:
-    - Full-width interactive Google Maps iframe styled into dark obsidian/slate (`grayscale invert contrast hue-rotate brightness`) that lifts smoothly on hover.
-    - Floating frosted liquid-glass studio pin card (desktop/tablet) with pulsing electric-blue indicator dot, formatted address, **Copy address** button with feedback, and **Directions ↗** pill link.
-    - Dedicated mobile bar directly beneath the map frame so small-screen pins stay completely unobstructed.
-- **Map Indexing Note**: Public web search did not find a standalone indexed Google Maps business listing under `"Triads Future"` at `695008`; querying `"Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008"` pins the exact address now and will snap automatically once the Google Business Profile is live.
+- **Files Created / Modified**:
+  - **Created**: `src/components/triads-cursor.tsx` — Unique kinetic delta + micro-orb cursor (zero classic arrow shape) replacing the native OS pointer on fine-pointer desktop public routes. Instant `7px` white/blue micro-orb core; trailing equilateral Triads triangle frame tilting subtly on movement, locking upright on hover, morphing to `VIEW` lens over project/media links, `DRAG` over the testimonial stage, and `↑`/`↓` auto-scroll lens. Double-click/double-tap on empty space activates smooth continuous Lenis-synced auto-scroll (`135px/s`, top half scrolls up, bottom half scrolls down, reverses at edges); mouse movement `> 6px`, wheel, keydown, touch, or leaving the window stops it immediately. Zero React re-renders, on-demand `requestAnimationFrame` (`0%` idle CPU/GPU), auto-disabled on touch devices, `prefers-reduced-motion: reduce`, and `/dashboard*`; restores native cursor over text inputs and iframes.
+  - **Modified**: `src/providers/root-providers.tsx` (mounted `<TriadsCursor />` on public routes only via `!isCms`), `src/app/globals.css` (restored `html` base rule + added `.tf-custom-cursor`, `.tf-cursor-frame`, `.tf-cursor-delta`, `.tf-cursor-core`, and `auto` lens styles).
 - **Verification Results**:
-  - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec eslint src/components/triads-cursor.tsx src/providers/root-providers.tsx`: **PASS** (`0` errors, `0` warnings).
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
-  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+
+---
+
+## 106. Phase 106 — Cinematic Slow-Motion Homepage Reveal Timing (Hero Untouched)
+
+- **Files Modified**: `src/hooks/use-homepage-motion.ts`, `src/components/closing-cta-section.tsx`, `src/components/client-voices-section.tsx`.
+- **Untouched**: Home Hero (`hero-section.tsx`, `hero-particle-canvas.tsx`, and `heroGlow` scrub).
+- **Timing Refinements** (all non-hero homepage sections: `#about-triads-future`, `#our-process`, `#why-triads-future`, `#who-we-help`, `#our-capabilities`, `#our-values`, `#trusted-clients`, `#featured-work`, `#client-voices`, `#latest-insights`, `#closing-cta`):
+  - Eyebrows/labels: `0.90–0.95s`; masked headings/lines: `1.20–1.50s` (`power4.out` / `expo.out`); dividers/rules: `1.05–1.15s`; leads/rows/cards/CTAs: `0.90–1.40s` with relaxed overlapping staggers (`0.08–0.16s`).
+  - Featured Work shutter wipe: `1.35–1.55s`, zoom settle: `1.50–1.75s`, parallax scrub: `1.1s`. Insights depth scrub: `1.2s`. Closing CTA orb scrub: `1.35s`.
+  - `#client-voices` testimonial slide transition: `0.34s` → `0.78s`.
+- **Verification Results**:
+  - `pnpm exec eslint src/hooks/use-homepage-motion.ts src/components/closing-cta-section.tsx src/components/client-voices-section.tsx`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).

@@ -118,6 +118,160 @@ html {
   font-family: var(--font-sans);
 }
 
+/* Custom Triads Interactive Cursor (Replaces native OS pointer on desktop) */
+html.tf-custom-cursor,
+html.tf-custom-cursor *:not(input):not(textarea):not(select):not([contenteditable="true"]):not(iframe) {
+  cursor: none !important;
+}
+
+html.tf-custom-cursor.tf-cursor-suppressed,
+html.tf-custom-cursor.tf-cursor-suppressed * {
+  cursor: auto !important;
+}
+
+html.tf-custom-cursor input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+html.tf-custom-cursor textarea,
+html.tf-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.tf-cursor-frame {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  contain: layout style;
+  will-change: transform, opacity, width, height;
+  transition:
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-cursor-delta {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-cursor-delta-path {
+  stroke: rgba(22, 119, 255, 0.72);
+  fill: rgba(6, 75, 255, 0);
+  transition:
+    stroke 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-cursor-frame[data-mode="hover"] .tf-cursor-delta-path {
+  stroke: #00b7ff;
+  fill: rgba(6, 75, 255, 0.14);
+}
+
+.tf-cursor-frame[data-mode="press"] .tf-cursor-delta-path {
+  stroke: #00b7ff;
+  fill: rgba(0, 183, 255, 0.2);
+}
+
+.tf-cursor-frame[data-mode="view"],
+.tf-cursor-frame[data-mode="drag"],
+.tf-cursor-frame[data-mode="armed"],
+.tf-cursor-frame[data-mode="auto"] {
+  width: 64px;
+  height: 64px;
+  border-color: #1677ff;
+  background: rgba(0, 0, 0, 0.84);
+}
+
+.tf-cursor-frame[data-mode="armed"],
+.tf-cursor-frame[data-mode="auto"] {
+  width: 44px;
+  height: 44px;
+  border-color: #00b7ff;
+  background: rgba(6, 75, 255, 0.16);
+}
+
+.tf-cursor-frame[data-mode="view"] .tf-cursor-delta,
+.tf-cursor-frame[data-mode="drag"] .tf-cursor-delta,
+.tf-cursor-frame[data-mode="armed"] .tf-cursor-delta,
+.tf-cursor-frame[data-mode="auto"] .tf-cursor-delta {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.tf-cursor-label {
+  position: relative;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-cursor-frame[data-mode="view"] .tf-cursor-label,
+.tf-cursor-frame[data-mode="drag"] .tf-cursor-label,
+.tf-cursor-frame[data-mode="armed"] .tf-cursor-label,
+.tf-cursor-frame[data-mode="auto"] .tf-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tf-cursor-frame[data-mode="armed"] .tf-cursor-label,
+.tf-cursor-frame[data-mode="auto"] .tf-cursor-label {
+  font-size: 16px;
+  letter-spacing: 0;
+  color: #00b7ff;
+  line-height: 1;
+}
+
+.tf-cursor-core {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid #1677ff;
+  contain: layout style;
+  will-change: transform, opacity;
+  transition:
+    opacity 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tf-cursor-core[data-mode="hover"] {
+  width: 9px;
+  height: 9px;
+  background: #00b7ff;
+  border-color: #ffffff;
+}
+
+.tf-cursor-core[data-press="1"] {
+  width: 5px;
+  height: 5px;
+  background: #00b7ff;
+}
+
+.tf-cursor-core[data-mode="view"],
+.tf-cursor-core[data-mode="drag"],
+.tf-cursor-core[data-mode="armed"],
+.tf-cursor-core[data-mode="auto"] {
+  opacity: 0 !important;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tf-cursor-frame,
+  .tf-cursor-core {
+    display: none !important;
+  }
+}
+
 body {
   background-color: #000000;
   color: #ffffff;

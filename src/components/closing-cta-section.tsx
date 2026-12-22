@@ -77,7 +77,7 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
                 trigger: sectionEl,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.6,
+                scrub: 1.35,
                 invalidateOnRefresh: true,
               },
             }
@@ -90,8 +90,8 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
             {
               yPercent: 0,
               opacity: 1,
-              duration: isMobile ? 0.52 : 0.6,
-              stagger: 0.075,
+              duration: isMobile ? 1.2 : 1.4,
+              stagger: 0.16,
               ease: "power4.out",
             },
             0
@@ -100,17 +100,17 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
         if (body) {
           tl.fromTo(
             body,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
-            0.14
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
+            0.28
           );
         }
         if (actions) {
           tl.fromTo(
             actions,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
-            0.22
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
+            0.44
           );
         }
       }

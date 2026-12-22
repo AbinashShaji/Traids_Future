@@ -228,7 +228,7 @@ export function ClientVoicesSection({
                 transition={
                   prefersReducedMotion
                     ? { duration: 0 }
-                    : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+                    : { duration: 0.78, ease: [0.22, 1, 0.36, 1] }
                 }
                 aria-live="polite"
                 className="p-6 sm:p-8 md:p-9 min-h-[250px] sm:min-h-[260px] flex flex-col justify-between gap-7 cursor-grab active:cursor-grabbing select-none"

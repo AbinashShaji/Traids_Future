@@ -26,6 +26,7 @@ import { PreloaderProvider } from "./preloader-context";
 import { LenisProvider } from "./lenis-provider";
 import { CinematicPreloader } from "../components/cinematic-preloader";
 import { Navigation } from "../components/navigation";
+import { TriadsCursor } from "../components/triads-cursor";
 
 export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
@@ -37,6 +38,7 @@ export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ childre
         <CinematicPreloader />
         <ScrollObserver />
         {!isCms && <Navigation />}
+        {!isCms && <TriadsCursor />}
         {children}
         <Toaster
           position="bottom-right"

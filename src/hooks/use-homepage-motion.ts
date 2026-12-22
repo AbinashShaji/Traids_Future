@@ -141,7 +141,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           aboutTl.fromTo(
             eyebrow,
             { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+            { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" },
             0
           );
         }
@@ -152,19 +152,19 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             {
               yPercent: 0,
               opacity: 1,
-              duration: isMobile ? 0.62 : 0.72,
-              stagger: 0.085,
+              duration: isMobile ? 1.25 : 1.45,
+              stagger: 0.16,
               ease: "power4.out",
             },
-            0.04
+            0.08
           );
         }
         if (lead) {
           aboutTl.fromTo(
             lead,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
-            0.08
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
+            0.22
           );
         }
         if (dividers.length) {
@@ -173,33 +173,33 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             { scaleX: 0, transformOrigin: "left center" },
             {
               scaleX: 1,
-              duration: 0.46,
-              stagger: 0.045,
+              duration: 1.05,
+              stagger: 0.1,
               ease: "power3.inOut",
             },
-            0.12
+            0.28
           );
         }
         if (pillars.length) {
           aboutTl.fromTo(
             pillars,
-            { y: 14, opacity: 0 },
+            { y: 16, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.44,
-              stagger: isMobile ? 0.04 : 0.05,
+              duration: 0.95,
+              stagger: isMobile ? 0.08 : 0.11,
               ease: "power3.out",
             },
-            0.16
+            0.34
           );
         }
         if (cta) {
           aboutTl.fromTo(
             cta,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
-            0.24
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
+            0.52
           );
         }
       }
@@ -217,8 +217,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           processTl.fromTo(
             eyebrow,
-            { opacity: 0, x: isMobile ? 0 : -12, y: isMobile ? 10 : 0 },
-            { opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power3.out" },
+            { opacity: 0, x: isMobile ? 0 : -14, y: isMobile ? 10 : 0 },
+            { opacity: 1, x: 0, y: 0, duration: 0.9, ease: "power3.out" },
             0
           );
         }
@@ -227,26 +227,26 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             heading,
             {
               clipPath: "inset(0% 100% 0% 0%)",
-              x: isMobile ? -10 : -22,
+              x: isMobile ? -12 : -26,
               opacity: 0.2,
             },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               x: 0,
               opacity: 1,
-              duration: isMobile ? 0.65 : 0.76,
-              ease: "power3.out",
+              duration: isMobile ? 1.25 : 1.5,
+              ease: "expo.out",
               clearProps: "clipPath",
             },
-            0.04
+            0.08
           );
         }
         if (subtitle) {
           processTl.fromTo(
             subtitle,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
-            0.1
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" },
+            0.22
           );
         }
         if (rows.length) {
@@ -254,19 +254,19 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             rows,
             {
               clipPath: "inset(0% 100% 0% 0%)",
-              x: isMobile ? -8 : -14,
+              x: isMobile ? -10 : -16,
               opacity: 0.12,
             },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               x: 0,
               opacity: 1,
-              duration: isMobile ? 0.46 : 0.54,
-              stagger: isMobile ? 0.04 : 0.05,
+              duration: isMobile ? 1.05 : 1.25,
+              stagger: isMobile ? 0.085 : 0.11,
               ease: "expo.out",
               clearProps: "clipPath",
             },
-            0.14
+            0.28
           );
         }
         if (indices.length) {
@@ -276,11 +276,11 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.4,
-              stagger: isMobile ? 0.04 : 0.05,
+              duration: 0.9,
+              stagger: isMobile ? 0.085 : 0.11,
               ease: "power3.out",
             },
-            0.16
+            0.34
           );
         }
       }
@@ -300,62 +300,62 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           whyTl.fromTo(
             spine,
             { scaleY: 0, transformOrigin: "top center", opacity: 0.4 },
-            { scaleY: 1, opacity: 1, duration: 0.72, ease: "power3.inOut" },
-            0.06
+            { scaleY: 1, opacity: 1, duration: 1.4, ease: "power3.inOut" },
+            0.1
           );
         }
         if (leftHead) {
           whyTl.fromTo(
             leftHead,
-            isMobile ? { y: 16, opacity: 0 } : { x: -20, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.62, ease: "power3.out" },
+            isMobile ? { y: 18, opacity: 0 } : { x: -24, opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 1.25, ease: "power3.out" },
             0
           );
         }
         if (leftLead) {
           whyTl.fromTo(
             leftLead,
-            isMobile ? { y: 14, opacity: 0 } : { x: -14, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.56, ease: "power3.out" },
-            0.14
+            isMobile ? { y: 16, opacity: 0 } : { x: -16, opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 1.1, ease: "power3.out" },
+            0.26
           );
         }
         if (bullets.length) {
           whyTl.fromTo(
             bullets,
-            isMobile ? { y: 12, opacity: 0 } : { x: -12, opacity: 0 },
+            isMobile ? { y: 14, opacity: 0 } : { x: -14, opacity: 0 },
             {
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.48,
-              stagger: 0.055,
+              duration: 0.98,
+              stagger: 0.12,
               ease: "power3.out",
             },
-            0.22
+            0.4
           );
         }
         if (rightHead) {
           whyTl.fromTo(
             rightHead,
-            isMobile ? { y: 16, opacity: 0 } : { x: 20, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.62, ease: "power3.out" },
-            isMobile ? 0.28 : 0.1
+            isMobile ? { y: 18, opacity: 0 } : { x: 24, opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 1.25, ease: "power3.out" },
+            isMobile ? 0.42 : 0.18
           );
         }
         if (rightBody.length) {
           whyTl.fromTo(
             rightBody,
-            isMobile ? { y: 12, opacity: 0 } : { x: 14, opacity: 0 },
+            isMobile ? { y: 14, opacity: 0 } : { x: 16, opacity: 0 },
             {
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.54,
-              stagger: 0.06,
+              duration: 1.1,
+              stagger: 0.14,
               ease: "power3.out",
             },
-            isMobile ? 0.36 : 0.22
+            isMobile ? 0.54 : 0.36
           );
         }
       }
@@ -373,8 +373,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           whoTl.fromTo(
             eyebrow,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
             0
           );
         }
@@ -385,27 +385,27 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             {
               yPercent: 0,
               opacity: 1,
-              duration: isMobile ? 0.58 : 0.68,
-              stagger: 0.08,
+              duration: isMobile ? 1.2 : 1.4,
+              stagger: 0.16,
               ease: "power4.out",
             },
-            0.04
+            0.08
           );
         }
         if (intro) {
           whoTl.fromTo(
             intro,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
-            0.09
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
+            0.22
           );
         }
         if (cta) {
           whoTl.fromTo(
             cta,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
-            0.13
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
+            0.3
           );
         }
         if (sectors.length) {
@@ -414,7 +414,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             {
               clipPath: "inset(16% 0% 0% 0%)",
               scale: 0.96,
-              y: 14,
+              y: 16,
               opacity: 0,
             },
             {
@@ -422,12 +422,12 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
               scale: 1,
               y: 0,
               opacity: 1,
-              duration: 0.48,
-              stagger: isMobile ? 0.04 : { each: 0.045, from: "start" },
+              duration: 1.1,
+              stagger: isMobile ? 0.09 : { each: 0.12, from: "start" },
               ease: "power4.out",
               clearProps: "clipPath",
             },
-            0.16
+            0.34
           );
         }
       }
@@ -445,32 +445,32 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           capTl.fromTo(
             eyebrow,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
             0
           );
         }
         if (heading) {
           capTl.fromTo(
             heading,
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.68, ease: "power3.out" },
-            0.04
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.35, ease: "power3.out" },
+            0.08
           );
         }
         if (intro) {
           capTl.fromTo(
             intro,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
-            0.09
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" },
+            0.22
           );
         }
         if (rows.length) {
           capTl.fromTo(
             rows,
             {
-              y: 16,
+              y: 18,
               rotateX: isMobile ? 0 : 10,
               transformPerspective: 800,
               transformOrigin: "top center",
@@ -480,12 +480,12 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
               y: 0,
               rotateX: 0,
               opacity: 1,
-              duration: 0.46,
-              stagger: isMobile ? 0.032 : 0.04,
+              duration: 1.05,
+              stagger: isMobile ? 0.075 : 0.095,
               ease: "power3.out",
               clearProps: "transform",
             },
-            0.13
+            0.28
           );
         }
         if (icons.length) {
@@ -496,11 +496,11 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
               scale: 1,
               rotate: 0,
               opacity: 1,
-              duration: 0.4,
-              stagger: isMobile ? 0.032 : 0.04,
-              ease: "back.out(1.8)",
+              duration: 0.92,
+              stagger: isMobile ? 0.075 : 0.095,
+              ease: "back.out(1.6)",
             },
-            0.15
+            0.32
           );
         }
       }
@@ -516,8 +516,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           valuesTl.fromTo(
             eyebrow,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
             0
           );
         }
@@ -526,18 +526,18 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             heading,
             {
               clipPath: "inset(0% 18% 0% 18%)",
-              y: 14,
+              y: 16,
               opacity: 0.15,
             },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               y: 0,
               opacity: 1,
-              duration: 0.72,
+              duration: 1.4,
               ease: "power3.out",
               clearProps: "clipPath",
             },
-            0.04
+            0.08
           );
         }
         if (cards.length) {
@@ -546,7 +546,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             {
               clipPath: "inset(8% 8% 8% 8%)",
               scale: 0.94,
-              y: 14,
+              y: 16,
               opacity: 0,
             },
             {
@@ -554,12 +554,12 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
               scale: 1,
               y: 0,
               opacity: 1,
-              duration: 0.5,
-              stagger: isMobile ? 0.04 : { each: 0.05, from: "center" },
+              duration: 1.15,
+              stagger: isMobile ? 0.09 : { each: 0.12, from: "center" },
               ease: "power3.out",
               clearProps: "clipPath",
             },
-            0.12
+            0.26
           );
         }
       }
@@ -577,8 +577,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           clientsTl.fromTo(
             eyebrow,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
             0
           );
         }
@@ -589,41 +589,41 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             {
               yPercent: 0,
               opacity: 1,
-              duration: isMobile ? 0.58 : 0.68,
+              duration: isMobile ? 1.2 : 1.4,
               ease: "power4.out",
             },
-            0.04
+            0.08
           );
         }
         if (intro) {
           clientsTl.fromTo(
             intro,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.54, ease: "power3.out" },
-            0.16
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.1, ease: "power3.out" },
+            0.3
           );
         }
         if (rule) {
           clientsTl.fromTo(
             rule,
             { scaleX: 0, transformOrigin: "center center" },
-            { scaleX: 1, duration: 0.52, ease: "expo.inOut" },
-            0.08
+            { scaleX: 1, duration: 1.15, ease: "expo.inOut" },
+            0.16
           );
         }
         if (marquee) {
           clientsTl.fromTo(
             marquee,
-            { clipPath: "inset(0% 14% 0% 14%)", y: 12, opacity: 0 },
+            { clipPath: "inset(0% 14% 0% 14%)", y: 14, opacity: 0 },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               y: 0,
               opacity: 1,
-              duration: 0.56,
+              duration: 1.25,
               ease: "expo.out",
               clearProps: "clipPath",
             },
-            0.14
+            0.28
           );
         }
       }
@@ -639,8 +639,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           workTl.fromTo(
             eyebrow,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.44, ease: "power3.out" },
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
             0
           );
         }
@@ -648,16 +648,16 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           workTl.fromTo(
             heading,
             { yPercent: 105, opacity: 0.15 },
-            { yPercent: 0, opacity: 1, duration: 0.66, ease: "power4.out" },
-            0.04
+            { yPercent: 0, opacity: 1, duration: 1.35, ease: "power4.out" },
+            0.08
           );
         }
         if (intro) {
           workTl.fromTo(
             intro,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-            0.16
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
+            0.28
           );
         }
       }
@@ -685,7 +685,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
               { clipPath: "inset(0% 0% 100% 0%)" },
               {
                 clipPath: "inset(0% 0% 0% 0%)",
-                duration: isMobile ? 0.72 : 0.85,
+                duration: isMobile ? 1.35 : 1.55,
                 ease: "expo.out",
                 clearProps: "clipPath",
               },
@@ -695,23 +695,23 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           if (zoom) {
             tl.fromTo(
               zoom,
-              { scale: 1.09 },
-              { scale: 1, duration: isMobile ? 0.82 : 0.94, ease: "expo.out" },
+              { scale: 1.1 },
+              { scale: 1, duration: isMobile ? 1.5 : 1.75, ease: "expo.out" },
               0
             );
           }
           if (meta.length) {
             tl.fromTo(
               meta,
-              { y: 16, opacity: 0 },
+              { y: 18, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.52,
-                stagger: 0.055,
+                duration: 1.05,
+                stagger: 0.12,
                 ease: "power3.out",
               },
-              0.16
+              0.3
             );
           }
 
@@ -727,7 +727,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
                   trigger: card,
                   start: "top bottom",
                   end: "bottom top",
-                  scrub: 0.4,
+                  scrub: 1.1,
                   invalidateOnRefresh: true,
                 },
               }
@@ -736,7 +736,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         });
       }
 
-      // ── 7B. #client-voices: Restrained Editorial Rule Draw + Roster/Stage Arrival ──
+      // ── 7B. #client-voices: Restrained Editorial Rule Draw + Stage Arrival ──
       const voicesEl = root.querySelector("#client-voices");
       const voicesTl = createSectionTimeline(voicesEl);
       if (voicesTl && voicesEl) {
@@ -749,8 +749,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           voicesTl.fromTo(
             eyebrow,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
             0
           );
         }
@@ -761,34 +761,34 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             {
               yPercent: 0,
               opacity: 1,
-              duration: isMobile ? 0.56 : 0.66,
+              duration: isMobile ? 1.2 : 1.4,
               ease: "power4.out",
             },
-            0.04
+            0.08
           );
         }
         if (intro) {
           voicesTl.fromTo(
             intro,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
-            0.12
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
+            0.24
           );
         }
         if (rule) {
           voicesTl.fromTo(
             rule,
             { scaleX: 0, transformOrigin: "left center" },
-            { scaleX: 1, duration: 0.5, ease: "power3.inOut" },
-            0.1
+            { scaleX: 1, duration: 1.15, ease: "power3.inOut" },
+            0.18
           );
         }
         if (stage) {
           voicesTl.fromTo(
             stage,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-            0.16
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.25, ease: "power3.out" },
+            0.3
           );
         }
       }
@@ -806,8 +806,8 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         if (eyebrow) {
           insightsTl.fromTo(
             eyebrow,
-            { y: 10, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
             0
           );
         }
@@ -815,24 +815,24 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           insightsTl.fromTo(
             heading,
             { yPercent: 105, opacity: 0.15 },
-            { yPercent: 0, opacity: 1, duration: isMobile ? 0.58 : 0.68, ease: "power4.out" },
-            0.04
+            { yPercent: 0, opacity: 1, duration: isMobile ? 1.2 : 1.4, ease: "power4.out" },
+            0.08
           );
         }
         if (intro) {
           insightsTl.fromTo(
             intro,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-            0.16
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
+            0.28
           );
         }
         if (cta) {
           insightsTl.fromTo(
             cta,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
-            0.2
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
+            0.36
           );
         }
         if (cards.length) {
@@ -840,19 +840,19 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             cards,
             {
               clipPath: "inset(0% 0% 100% 0%)",
-              y: 18,
+              y: 22,
               opacity: 0.18,
             },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               y: 0,
               opacity: 1,
-              duration: isMobile ? 0.5 : 0.6,
-              stagger: isMobile ? 0.045 : 0.06,
+              duration: isMobile ? 1.2 : 1.4,
+              stagger: isMobile ? 0.11 : 0.15,
               ease: "expo.out",
               clearProps: "clipPath",
             },
-            0.14
+            0.26
           );
 
           // Continuous subtle scroll-linked image depth inside each Insights card
@@ -869,7 +869,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
                   trigger: card,
                   start: "top bottom",
                   end: "bottom top",
-                  scrub: 0.55,
+                  scrub: 1.2,
                   invalidateOnRefresh: true,
                 },
               }
