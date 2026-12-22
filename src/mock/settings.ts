@@ -17,6 +17,8 @@ export const settings = {
   email: "info@triadsfuture.com",
   phone: "91886 10273",
   phoneHref: "tel:+919188610273",
+  secondaryPhone: "+91 82819 59472",
+  secondaryPhoneHref: "tel:+918281959472",
   whatsapp: "919188610273",
   whatsappHref: "https://wa.me/919188610273",
   whatsappPrefilledMessage: "Hi Triads Future, I'm interested in your services. I'd like to discuss how you can help my business.",

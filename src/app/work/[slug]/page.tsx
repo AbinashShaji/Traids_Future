@@ -110,7 +110,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               <WordReveal
                 text={project.title}
                 as="h1"
-                className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[5rem] font-bold tracking-tighter text-white leading-[1.02]"
+                className="tf-hero-heading-font text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[5rem] font-bold tracking-tighter text-white leading-[1.02]"
               />
 
               <p className="text-base sm:text-lg md:text-xl text-[#D4D4D8] leading-relaxed max-w-2xl font-normal">

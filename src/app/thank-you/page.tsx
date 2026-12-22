@@ -30,7 +30,7 @@ export default function ThankYouPage() {
             <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
               Request Received
             </p>
-            <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-white leading-[1.02]">
+            <h1 className="tf-hero-heading-font text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-white leading-[1.02]">
               <span className="block sm:inline">Thank you </span>
               <span className="block sm:inline text-[#D4D4D8]">for reaching </span>
               <span className="block text-[#1677FF]">out</span>

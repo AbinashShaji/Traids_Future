@@ -8,7 +8,11 @@
  * - Automatically called by Next.js around every route in the `src/app/` folder.
  *
  * HOW IT WORKS:
- * 1. Loads Google Font (`Outfit` for geometric sans typography).
+ * 1. Loads the 4-font typography system anchored by Evil Empire:
+ *    - Evil Empire (local OTF by Tup Wanders, CC BY — main hero headings across all pages)
+ *    - Instrument Serif Italic (homepage hero rotating blue highlight word)
+ *    - Schibsted Grotesk (section headings & subheadings)
+ *    - Hanken Grotesk (body copy, descriptions, UI & navigation)
  * 2. Injects global stylesheet (`globals.css`).
  * 3. Sets default SEO metadata (page title and search engine description).
  * 4. Mounts `<RootProviders>` (device detection + popup toaster).
@@ -21,16 +25,48 @@
 
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import {
+  Instrument_Serif,
+  Schibsted_Grotesk,
+  Hanken_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 import { RootProviders } from "../providers/root-providers";
 
-const outfit = localFont({
-  src: "../fonts/outfit-variable-latin.woff2",
-  weight: "300 700",
+const evilEmpire = localFont({
+  src: "../fonts/evil-empire/Evil Empire.otf",
+  weight: "400",
   style: "normal",
-  variable: "--font-outfit",
+  variable: "--font-evil-empire",
   display: "swap",
-  fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+  fallback: ["Impact", "Arial Narrow", "sans-serif"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+
+const schibstedGrotesk = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal"],
+  variable: "--font-schibsted-grotesk",
+  display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
+
+const hankenGrotesk = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal"],
+  variable: "--font-hanken-grotesk",
+  display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
 export const viewport: Viewport = {
@@ -78,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${outfit.variable} ${outfit.className}`}
+      className={`h-full antialiased ${evilEmpire.variable} ${instrumentSerif.variable} ${schibstedGrotesk.variable} ${hankenGrotesk.variable} ${hankenGrotesk.className}`}
       suppressHydrationWarning
     >
       <head>
@@ -86,7 +122,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${outfit.className} min-h-full flex flex-col bg-[#000000] text-white selection:bg-[#064BFF] selection:text-white`}
+        className={`${hankenGrotesk.className} min-h-full flex flex-col bg-[#000000] text-white selection:bg-[#064BFF] selection:text-white`}
       >
         <a
           href="#main-content"

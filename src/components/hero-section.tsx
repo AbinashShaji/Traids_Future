@@ -73,8 +73,14 @@ export const HeroSection: React.FC = () => {
   const allowShakeScatter =
     shakeContextEligible &&
     (!needsIosPrompt || iosPermissionDecision === "granted");
-  const particleActive = !reducedMotion && !isMobileViewport && (allowCursorRepel || allowShakeScatter);
-  const renderedWord = isMobileViewport ? ROTATING_WORDS[0] : displayedWord;
+  // Enable particle engine on desktop/tablet hover AND mobile shake-capable touch devices.
+  const particleActive = !reducedMotion && (allowCursorRepel || allowShakeScatter);
+  // Keep DOM word synced with particle morphs whenever active; otherwise pin "Growth." on mobile.
+  const renderedWord = particleActive
+    ? displayedWord
+    : isMobileViewport
+      ? ROTATING_WORDS[0]
+      : displayedWord;
   const particleActiveRef = React.useRef(particleActive);
   const reducedMotionRef = React.useRef(reducedMotion);
   React.useEffect(() => {
@@ -188,8 +194,12 @@ export const HeroSection: React.FC = () => {
       measuredWidthsRef.current = rotatingWidths;
     }
 
-    // On mobile (<768px), let "Make Growth." size naturally so it stays centered with full opacity.
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
+    // On mobile (<768px) when particle mode is inactive, let "Make Growth." size naturally so it stays centered.
+    if (
+      typeof window !== "undefined" &&
+      window.innerWidth < 768 &&
+      !particleActiveRef.current
+    ) {
       if (stableSlotRef.current) {
         stableSlotRef.current.style.width = "auto";
       }
@@ -265,7 +275,7 @@ export const HeroSection: React.FC = () => {
         tw.style.width = "auto";
         tw.style.opacity = "1";
       }
-      if (isMobileViewport) {
+      if (isMobileViewport && !particleActive) {
         activeIndexRef.current = 0;
         if (stableSlotRef.current) {
           stableSlotRef.current.style.width = "auto";
@@ -395,7 +405,7 @@ export const HeroSection: React.FC = () => {
     <section
       ref={containerRef}
       data-tf-hero-section="true"
-      className="relative min-h-[calc(100vh-var(--tf-header-height))] supports-[min-height:100svh]:min-h-[calc(100svh-var(--tf-header-height))] flex flex-col justify-center items-center pt-[calc(var(--tf-hero-mobile-pt)+env(safe-area-inset-top))] pb-[calc(var(--tf-hero-mobile-pb)+env(safe-area-inset-bottom))] md:py-24 bg-[#000000] overflow-hidden select-none"
+      className="relative min-h-[calc(100vh-var(--tf-header-height))] supports-[min-height:100svh]:min-h-[calc(100svh-var(--tf-header-height))] flex flex-col justify-center items-center pt-[calc(var(--tf-hero-mobile-pt)+env(safe-area-inset-top))] pb-[calc(var(--tf-hero-mobile-pb)+env(safe-area-inset-bottom))] md:py-24 lg:py-6 xl:py-8 bg-[#000000] overflow-hidden select-none"
       aria-label="Introduction — Triads Future"
     >
       {/* Subtle atmospheric electric-blue ambient lighting */}
@@ -427,14 +437,13 @@ export const HeroSection: React.FC = () => {
         className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] z-[3] origin-center bg-gradient-to-r from-transparent via-[#1677FF]/80 to-transparent will-change-[transform,opacity]"
       />
 
-      {/* Hidden measurement container matching exact h1 letter-spacing & typography */}
+      {/* Hidden measurement container matching exact rotating accent font metrics */}
       <div
         aria-hidden="true"
         className={cn(
           "absolute top-0 left-0 -z-50 invisible pointer-events-none opacity-0 whitespace-nowrap",
           typographyClass
         )}
-        style={{ letterSpacing: "-0.035em" }}
       >
         {ROTATING_WORDS.map((word, index) => (
           <span
@@ -442,14 +451,14 @@ export const HeroSection: React.FC = () => {
             ref={(el) => {
               measureRefs.current[index] = el;
             }}
-            className="inline-block pr-0.5"
+            className="tf-hero-accent inline-block pr-2"
           >
             {word}
           </span>
         ))}
       </div>
 
-      {/* Exact H1-tracked measurement spans for per-character Range sampling of rotating words */}
+      {/* Exact H1-tracked measurement spans for per-character Range sampling of rotating accent words */}
       <div
         aria-hidden="true"
         className={cn(
@@ -463,7 +472,7 @@ export const HeroSection: React.FC = () => {
             ref={(el) => {
               variantMeasureRefs.current[index] = el;
             }}
-            className="inline-block"
+            className="tf-hero-accent inline-block pr-2"
           >
             {word}
           </span>
@@ -564,7 +573,7 @@ export const HeroSection: React.FC = () => {
                     : "overflow-hidden"
                 )}
               >
-                <span ref={rotatingWordSpanRef} className="inline-block pr-0.5 opacity-100">
+                <span ref={rotatingWordSpanRef} className="tf-hero-accent inline-block pr-2 opacity-100">
                   {renderedWord}
                 </span>
               </span>
@@ -575,7 +584,7 @@ export const HeroSection: React.FC = () => {
         {/* 2. Supporting Body Copy (reveals smoothly once particle assembly settles) */}
         <p
           className={cn(
-            "tf-hero-desc tf-hero-stage-item mt-4 md:mt-6 mb-7 md:mb-10 mx-auto text-center [text-wrap:balance] font-normal text-[15px] leading-[1.5] max-w-[20rem] text-white/70 md:text-lg lg:text-xl md:leading-relaxed md:max-w-[36rem] md:text-white/75 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+            "tf-hero-desc tf-hero-stage-item mt-4 md:mt-6 lg:mt-4 xl:mt-5 mb-7 md:mb-10 lg:mb-6 xl:mb-7 mx-auto text-center [text-wrap:balance] font-normal text-[15px] leading-[1.5] max-w-[20rem] text-white/70 md:text-lg lg:text-xl md:leading-relaxed md:max-w-[36rem] md:text-white/75 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
             showSupporting
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-4 pointer-events-none"

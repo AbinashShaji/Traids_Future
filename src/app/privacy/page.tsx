@@ -25,7 +25,7 @@ export default function PrivacyPage() {
                 Legal & Governance
               </span>
             </div>
-            <h1 className="text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-white leading-[1.02]">
+            <h1 className="tf-hero-heading-font text-[2.25rem] min-[380px]:text-[2.75rem] min-[440px]:text-[3.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-white leading-[1.02]">
               Privacy Policy
             </h1>
             <p className="text-[#D4D4D8] text-base sm:text-lg leading-relaxed mt-4 font-normal">

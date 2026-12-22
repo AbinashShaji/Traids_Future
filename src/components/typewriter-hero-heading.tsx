@@ -105,7 +105,7 @@ export const TypewriterHeroHeading: React.FC<TypewriterHeroHeadingProps> = ({
   }, [bottomClearancePx, charDurationSec, segmentOffsets.total, stepSec]);
 
   return (
-    <h1 aria-label={fullText} className={className}>
+    <h1 aria-label={fullText} className={cn("tf-hero-heading-font", className)}>
       <span aria-hidden="true">
         {segments.map((seg, sIdx) => {
           const offset = segmentOffsets.offsets[sIdx];

@@ -31,7 +31,7 @@ function getPrefersReducedMotion() {
 }
 
 /**
- * Awaits webfont (Outfit) and document readiness before Stage 6 expansion,
+ * Awaits webfonts and document readiness before Stage 6 expansion,
  * bounded strictly so external stalls never block preloader exit.
  */
 function waitForCriticalAssets(maxWaitMs: number): Promise<void> {

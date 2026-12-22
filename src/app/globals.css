@@ -16,7 +16,6 @@
   --tf-border-subtle: rgba(255, 255, 255, 0.08);
   --tf-border-blue: rgba(20, 43, 89, 0.72);
   --tf-gradient-blue: linear-gradient(135deg, #064bff 0%, #1677ff 52%, #00b7ff 100%);
-  --tf-ambient-blue: radial-gradient(ellipse 68% 58% at 50% 0%, rgba(6, 75, 255, 0.14) 0%, rgba(22, 119, 255, 0.06) 42%, rgba(0, 183, 255, 0.02) 64%, transparent 78%);
 
   /* Legacy Variable Aliases (Remapped to Pure Black & Electric Blue) */
   --fz-black: #000000;
@@ -44,9 +43,11 @@
   --tf-hero-mobile-pt: 1.5rem; /* 24px below fixed 72px header spacer = 96px total (pt-24 equivalent) */
   --tf-hero-mobile-pb: 7rem; /* 112px (pb-28) keeps chat orb clear of body text & CTAs */
 
-  /* Typography */
-  --font-sans: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography — 4-Font Brand System (anchored by Evil Empire) */
+  --font-sans: var(--font-hanken-grotesk), 'Hanken Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-schibsted-grotesk), 'Schibsted Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-hero: var(--font-evil-empire), 'Evil Empire', Impact, 'Arial Narrow', sans-serif;
+  --font-hero-accent: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
   /* Motion Timing Curves */
@@ -99,8 +100,10 @@
   --color-fz-red: #064bff;
   --color-fz-red-hover: #1677ff;
 
-  --font-sans: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: var(--font-hanken-grotesk), 'Hanken Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-schibsted-grotesk), 'Schibsted Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-hero: var(--font-evil-empire), 'Evil Empire', Impact, 'Arial Narrow', sans-serif;
+  --font-hero-accent: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
   --font-mono: var(--font-mono);
 }
 
@@ -112,13 +115,13 @@ html {
   background-color: #000000;
   color: #ffffff;
   color-scheme: dark;
-  font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body {
   background-color: #000000;
   color: #ffffff;
-  font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
   min-height: 100vh;
@@ -127,7 +130,7 @@ body {
   line-height: 1.6;
 }
 
-/* Headings strictly styled with tight negative tracking (layered so utilities win) */
+/* Section headings & subheadings use Schibsted Grotesk (layered so utilities win) */
 @layer base {
 
   h1,
@@ -136,38 +139,57 @@ body {
   h4,
   h5,
   h6 {
-    font-family: var(--font-outfit), 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    letter-spacing: -0.035em;
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
     font-weight: 700;
     color: inherit;
   }
 }
 
-/* ——— Hero Headline Scale (single source of truth; avoids dev HMR arbitrary-clamp lag) ——— */
+/* ——— Main Hero Headings (Evil Empire — native weight 400 across all website pages) ——— */
+.tf-hero-heading-font {
+  font-family: var(--font-hero);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.04;
+}
+
 .tf-hero-heading {
-  font-size: clamp(2.12rem, 10.8vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-family: var(--font-hero);
+  font-size: clamp(2.25rem, 11.4vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+}
+
+/* ——— Home Hero Rotating Blue Highlight Word (Instrument Serif Italic — home hero only) ——— */
+.tf-hero-accent {
+  font-family: var(--font-hero-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
 }
 
 @media (min-width: 768px) {
   .tf-hero-heading {
-    font-size: clamp(3.15rem, 6.55vw, 4.35rem);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
+    font-size: clamp(4.4rem, 9vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: 0.03em;
   }
 }
 
 @media (min-width: 1024px) {
   .tf-hero-heading {
-    font-size: clamp(4.75rem, 7.25vw, 6.5rem);
+    /* Scale gracefully with viewport height so compact laptop screens keep CTAs above the fold */
+    font-size: clamp(4.75rem, min(9.2vw, 16.2vh), 8rem);
   }
 }
 
 @media (min-width: 1280px) {
   .tf-hero-heading {
-    font-size: clamp(6.05rem, 7.3vw, 6.5rem);
+    font-size: clamp(5.25rem, min(9.2vw, 16.2vh), 8.75rem);
   }
 }
 
@@ -181,20 +203,6 @@ body {
 
 .tf-bg-gradient-blue {
   background: linear-gradient(135deg, #064bff 0%, #1677ff 52%, #00b7ff 100%);
-}
-
-/* Subtle Atmospheric Electric-Blue Glows on Pure Black */
-.tf-ambient-mesh {
-  background-color: #000000;
-  background-image: var(--tf-ambient-blue);
-}
-
-/* Pure Black Glassmorphism Header */
-.glass-panel {
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Sliding Electric-Blue Gradient Underline Interaction (.fz-link-underline) */
@@ -442,27 +450,6 @@ html.js-ready .fz-word-reveal {
 .tf-ambient-breathe {
   animation: tfAmbientBreath 11s ease-in-out infinite;
   will-change: transform, opacity;
-}
-
-@keyframes tfHorizonShimmer {
-  0% {
-    opacity: 0.45;
-    filter: brightness(0.92);
-  }
-
-  50% {
-    opacity: 0.95;
-    filter: brightness(1.3);
-  }
-
-  100% {
-    opacity: 0.45;
-    filter: brightness(0.92);
-  }
-}
-
-.tf-shimmer-line {
-  animation: tfHorizonShimmer 6.5s ease-in-out infinite;
 }
 
 @keyframes tfPulseNode {
@@ -776,18 +763,6 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
     0.25px 0.15px 0 rgba(212, 212, 216, 0.14);
 }
 
-.tf-liquid-text-crimson-title {
-  text-shadow:
-    0 1px 14px rgba(0, 183, 255, 0.3),
-    0 3px 14px rgba(6, 75, 255, 0.28);
-}
-
-.tf-liquid-text-crimson-body {
-  text-shadow:
-    0 1px 8px rgba(0, 183, 255, 0.2),
-    0 2px 8px rgba(6, 75, 255, 0.18);
-}
-
 @keyframes fzTriadLineProgress {
   from {
     transform: scaleX(0);
@@ -905,10 +880,113 @@ html[data-tf-preloader="running"] .tf-hero-stage-item {
   animation: fzSpotlightEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* ——— 15. Core Members Curtain Row (Duotone Filter, Curtain Slide & Reduced Motion) ——— */
+
+.tf-curtain-tile {
+  flex: 1 1 25%;
+  width: 25%;
+  min-width: 0;
+  opacity: 1;
+  transition:
+    flex-grow 500ms ease-out,
+    flex-basis 500ms ease-out,
+    width 500ms ease-out,
+    opacity 500ms ease-out;
+}
+
+.tf-curtain-tile[data-state="open"] {
+  flex: 1 0 100%;
+  width: 100%;
+  opacity: 1;
+}
+
+.tf-curtain-tile[data-state="closed"] {
+  flex: 0 0 0%;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Consistent grayscale + brand electric-blue duotone across mixed portrait backgrounds */
+.tf-curtain-img {
+  filter: grayscale(100%) contrast(1.06) brightness(0.84);
+  transition:
+    filter 420ms ease-out,
+    transform 500ms ease-out;
+}
+
+.tf-curtain-duotone {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 75, 255, 0.22) 0%,
+    rgba(22, 119, 255, 0.3) 55%,
+    rgba(0, 183, 255, 0.16) 100%
+  );
+  mix-blend-mode: color;
+  opacity: 0.92;
+  transition: opacity 420ms ease-out;
+}
+
+/* Expanded photo returns to natural full color */
+.tf-curtain-tile[data-state="open"] .tf-curtain-img {
+  filter: none;
+}
+
+.tf-curtain-tile[data-state="open"] .tf-curtain-duotone {
+  opacity: 0;
+}
+
+/* Preview-only hover strictly on fine-pointer hover devices (never opens the panel) */
+@media (hover: hover) and (pointer: fine) {
+  .tf-curtain-trigger:hover .tf-curtain-img {
+    filter: grayscale(0%) contrast(1.02) brightness(1.04);
+    transform: scale(1.03);
+  }
+
+  .tf-curtain-trigger:hover .tf-curtain-duotone {
+    opacity: 0;
+  }
+
+  .tf-curtain-trigger:hover {
+    outline: 1px solid rgba(22, 119, 255, 0.45);
+    outline-offset: -1px;
+  }
+}
+
+@keyframes tfCurtainInfoIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Delayed fade-in so bio copy does not reflow during the 500ms curtain expansion */
+.tf-curtain-info {
+  animation: tfCurtainInfoIn 360ms ease-out 200ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-curtain-tile,
+  .tf-curtain-img,
+  .tf-curtain-duotone,
+  .tf-curtain-info {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .tf-curtain-info {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fz-spotlight-enter,
   .tf-ambient-breathe,
-  .tf-shimmer-line,
   .tf-pulse-node,
   .tf-triad-live span {
     animation: none !important;

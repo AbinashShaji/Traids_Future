@@ -47,7 +47,7 @@ export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ childre
               border: "1px solid rgba(22, 119, 255, 0.35)",
               boxShadow: "0 12px 36px -8px rgba(6, 75, 255, 0.32)",
               borderRadius: "12px",
-              fontFamily: "var(--font-outfit), system-ui, sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "14px",
             },
           }}

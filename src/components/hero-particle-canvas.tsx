@@ -446,12 +446,12 @@ function buildHeadlineScene(
 
   const cs = window.getComputedStyle(h1El);
   const fontSizePx = parseFloat(cs.fontSize) || 64;
-  const fontWeight = cs.fontWeight || "700";
-  const fontFamily = cs.fontFamily || "Outfit, sans-serif";
+  const fontWeight = cs.fontWeight || "400";
+  const fontFamily = cs.fontFamily || "Evil Empire, sans-serif";
   const letterSpacingPx =
     cs.letterSpacing && cs.letterSpacing !== "normal"
       ? parseFloat(cs.letterSpacing) || 0
-      : -0.05 * fontSizePx;
+      : 0.03 * fontSizePx;
   const fontCss = `${fontWeight} ${fontSizePx}px ${fontFamily}`;
 
   const padX = clamp(Math.round(window.innerWidth * 0.14), 90, 240);
@@ -460,8 +460,11 @@ function buildHeadlineScene(
   const height = Math.ceil(h1Rect.height + padY * 2);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  // Calibrated particle density across mobile (~1.38px step) to desktop (~3.05px step)
-  const stepCss = clamp(fontSizePx / 26, 1.38, 3.05);
+  // Calibrated particle density: lighter step on mobile (<768px) for smooth 60 FPS shake bursts
+  const isMobileDensity = window.innerWidth < 768;
+  const stepCss = isMobileDensity
+    ? clamp(fontSizePx / 22, 1.95, 3.05)
+    : clamp(fontSizePx / 26, 1.38, 3.05);
 
   const probeCanvas = document.createElement("canvas");
   const probeCtx = probeCanvas.getContext("2d");
@@ -554,7 +557,22 @@ function buildHeadlineScene(
     });
   }
 
-  // Sample all 4 rotating words cleanly at exact stableSlot position
+  // Sample all 4 rotating words cleanly at exact stableSlot position using the rotating span's own font
+  const rotCs = window.getComputedStyle(rotatingWordSpanEl);
+  const rotFontStyle = rotCs.fontStyle && rotCs.fontStyle !== "normal" ? `${rotCs.fontStyle} ` : "";
+  const rotFontSizePx = parseFloat(rotCs.fontSize) || fontSizePx;
+  const rotFontWeight = rotCs.fontWeight || fontWeight;
+  const rotFontFamily = rotCs.fontFamily || fontFamily;
+  const rotLetterSpacingPx =
+    rotCs.letterSpacing && rotCs.letterSpacing !== "normal"
+      ? parseFloat(rotCs.letterSpacing) || 0
+      : 0;
+  const rotFontCss = `${rotFontStyle}${rotFontWeight} ${rotFontSizePx}px ${rotFontFamily}`;
+  probeCtx.font = rotFontCss;
+  const rotMetrics = probeCtx.measureText("Hg");
+  const rotAscent = rotMetrics.actualBoundingBoxAscent || rotFontSizePx * 0.78;
+  const rotDescent = rotMetrics.actualBoundingBoxDescent || rotFontSizePx * 0.22;
+
   const slotRect = rotatingSlotEl.getBoundingClientRect();
   const slotLocalLeft = slotRect.left - h1Rect.left + padX;
   const slotLocalTop = slotRect.top - h1Rect.top + padY;
@@ -593,11 +611,11 @@ function buildHeadlineScene(
         wordW,
         wordH,
         boxes,
-        fontCss,
-        fontSizePx,
-        letterSpacingPx,
-        ascent,
-        descent,
+        rotFontCss,
+        rotFontSizePx,
+        rotLetterSpacingPx,
+        rotAscent,
+        rotDescent,
         stepCss,
         dpr
       );

@@ -2559,3 +2559,292 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
 - **Remaining Issues / Notes**:
   - Automated browser screenshot check was unavailable (`DevToolsActivePort` missing / `403`); visually verify `320px`, `375px`, `768px–1023px`, and `>=1024px` viewports in DevTools (confirm `"Create Possibilities."` fits without overflow at `320px` and the tablet rail tooltips/alignment look crisp).
   - Observed in user's `320×692` mobile screenshot: the rotating 3rd-line word (`Growth.`) briefly sat empty during its `opacity: 0 / width: 0` `sleep(800)` transition gap (left untouched per task scope).
+
+---
+
+## 82. Phase 82 — Mobile Hero Stabilization (Font Switch Reverted to Unified `Outfit`)
+
+- **Files Modified**: `src/app/layout.tsx`, `src/app/globals.css`, `src/components/hero-section.tsx`, `src/components/floating-contact-orb.tsx`.
+- **Font Switch Reverted**: `Pirata One` / `Manrope` / `Outfit` split was tested and reverted back to the unified self-hosted `Outfit` variable font (`src/fonts/outfit-variable-latin.woff2`).
+- **Retained Hero Stability & Responsive Refinements (`src/components/hero-section.tsx`, `src/app/globals.css`, `src/components/floating-contact-orb.tsx`)**:
+  - Headline updated to `"Build Brands."` / `"Create Momentum."` / `"Make Growth."` (including `PARTICLE_STATIC_WORDS` and `aria-label`); body copy refined to balanced 2-sentence text (`mt-4 md:mt-6`, `mb-7 md:mb-10`, `max-w-[20rem] md:max-w-[36rem]`, `text-[15px] md:text-lg lg:text-xl`).
+  - Added `:root` layout tokens (`--tf-header-height: 72px`, `--tf-hero-mobile-pt: 1.5rem`, `--tf-hero-mobile-pb: 7rem`).
+  - Moved hero headline sizing into `.tf-hero-heading` in `src/app/globals.css` (preventing Turbopack HMR from dropping edited arbitrary `text-[clamp(...)]` utilities).
+  - Fixed mobile missing `"Growth."` bug by guarding fallback `continueRotatingLoop()` and `particleActive` off below `768px` (keeping `"Make Growth."` permanently centered at `opacity: 1` and `width: auto` on mobile) and switching line spans to `block` below `md:`.
+  - Fixed desktop `"Make Suc"` clipping race by adding `capabilitiesReady` gate, `particleActiveRef` / `reducedMotionRef` checks in `measureWidths()`, `width: "auto"` cleanup resets, and `overflow-visible` when particle mode or reduced motion owns the rotating word.
+  - Anchored the mobile `FloatingContactOrb` cleanly in the lower-right safe-area corner (`minY` clamped to bottom edge on `<768px`) so it cannot overlap hero text or CTAs.
+- **Verification**: Reverted `Pirata_One` / `Manrope` cleanly; prior `tsc` / `eslint` / `npm test` (23/23) checks passed on the unified `Outfit` setup.
+
+---
+
+## 83. Phase 83 — Complete Four-Font Typography Redesign (`Funnel Display` / `Instrument Serif` / `Bricolage Grotesque` / `Hanken Grotesk`)
+
+- **Four Selected Font Families & Roles** *(avoiding `Inter`, `Poppins`, `Space Grotesk`, `Playfair Display`, `Montserrat`, `Roboto`, `Syne`)*:
+  1. **Main Hero Headings (all public pages):** **`Funnel Display`** (`500`, `600`, `700`, `--font-funnel-display` → `--font-hero`). Architectural, subtly widened geometric display grotesque tailored for bold dark-mode statements.
+  2. **Home Hero Rotating Blue Highlight Word (only):** **`Instrument Serif`** *Italic* (`400 italic`, `--font-instrument-serif` → `--font-hero-accent`). High-contrast contemporary italic editorial serif applied exclusively to the blue rotating word (`Growth.`, `Impact.`, `Progress.`, `Success.`) via `.tf-hero-accent` (`font-size: 1.14em; line-height: 0.92; letter-spacing: 0.01em`).
+  3. **Section Headings & Subheadings (`h2–h6`):** **`Bricolage Grotesque`** (`500`, `600`, `700`, `--font-bricolage-grotesque` → `--font-heading`, `letter-spacing: -0.025em`). Expressive neo-grotesque with subtle ink-trap character giving distinct identity to section titles and card headings.
+  4. **Body Typography & UI:** **`Hanken Grotesk`** (`300`, `400`, `500`, `600`, `700`, `--font-hanken-grotesk` → `--font-sans`). Crisp, open-aperture humanist-grotesque workhorse applied across `<html>`, `<body>`, paragraphs, descriptions, links, navigation, and Sonner toast notifications.
+- **Font-Loading Implementation**:
+  - Replaced obsolete `localFont` (`Outfit`) import in `src/app/layout.tsx` with four `next/font/google` loaders (`subsets: ["latin"]`, `display: "swap"`, fallback stacks, auto self-hosting with zero runtime requests to Google).
+  - Removed all active `Outfit` CSS/TS references (verified zero remaining code usages across `src/`; one historical comment remains in `src/components/cinematic-preloader.tsx` and the unused `src/fonts/outfit-variable-latin.woff2` asset file was left untouched on disk).
+- **Modified Files**:
+  - `src/app/layout.tsx`, `src/app/globals.css`, `src/providers/root-providers.tsx`
+  - `src/components/hero-section.tsx` (`.tf-hero-accent` on rotating word & measurement divs; removed old inline `-0.035em` override)
+  - `src/components/hero-particle-canvas.tsx` (added per-span computed `fontStyle` / `fontFamily` / `fontSize` / `letterSpacing` sampling for `rotatingWordSpanEl` so particles render in `Instrument Serif Italic` while static lines render in `Funnel Display`, preventing particle-to-DOM shape jump)
+  - `src/components/typewriter-hero-heading.tsx` (`.tf-hero-heading-font` for `/about`, `/solutions`, `/work`)
+  - `src/app/contact/contact-page-content.tsx`, `src/app/insights/insights-page-content.tsx`, `src/app/insights/[slug]/page.tsx`, `src/app/work/[slug]/page.tsx`, `src/app/privacy/page.tsx`, `src/app/terms/page.tsx`, `src/app/thank-you/page.tsx`, `src/app/not-found.tsx` (`.tf-hero-heading-font` on all remaining public hero `<h1>` elements)
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npx eslint` on all 13 modified TSX/TS files: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `npm test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+- **Remaining Notes**:
+  - Production `pnpm build` was not run while the live `next dev` server holds `.next` (avoiding Windows/OneDrive `EPERM` lock). Stop dev server before running a production build to confirm `next/font/google` self-hosts all four fonts.
+  - Visually review the live pairing on `320px`, `375px`, `768px`, `1280px`, and `1440px` after refreshing (`Ctrl+Shift+R`), paying attention to `Instrument Serif Italic` optical baseline/width beside `Funnel Display` and `"Create Momentum."` width on `320px`.
+  - Unused asset `src/fonts/outfit-variable-latin.woff2` may be removed manually when ready.
+
+---
+
+## 84. Phase 84 — Evil Empire Typography System (`Evil Empire` / `Instrument Serif Italic` / `Schibsted Grotesk` / `Hanken Grotesk`)
+
+- **Four-Font System Anchored by `Evil Empire`**:
+  1. **Main Hero Headings (all public pages):** **`Evil Empire`** (`src/fonts/evil-empire/Evil Empire.otf`, Tup Wanders, **Creative Commons Attribution** license per `src/fonts/evil-empire/readme.txt`). Loaded via `next/font/local` (`weight: "400"`, `display: "swap"`, `--font-evil-empire` → `--font-hero`). Applied via unlayered `.tf-hero-heading` (homepage) and `.tf-hero-heading-font` (all subpage hero `<h1>` elements) with native `font-weight: 400` (preventing faux-bold smearing from `font-bold` utilities), open tracking (`0.03em` / `0.035em` mobile), and scaled condensed sizing (`clamp(2.9rem, 13.8vw, 4.75rem)` mobile → `clamp(4.4rem, 9vw, 6rem)` tablet → `clamp(6rem, 9.2vw, 8rem)` desktop → `clamp(7.25rem, 9.2vw, 8.75rem)` `xl`).
+  2. **Home Hero Rotating Blue Highlight Word (only):** **`Instrument Serif`** *Italic* (`400 italic`, `next/font/google`, `--font-instrument-serif` → `--font-hero-accent`). Applied exclusively via `.tf-hero-accent` (`font-size: 1.06em; line-height: 0.92; letter-spacing: 0.01em`) for sharp italic contrast beside Evil Empire's angular cuts.
+  3. **Section Headings & Subheadings (`h2–h6`):** **`Schibsted Grotesk`** (`500`, `600`, `700`, `next/font/google`, `--font-schibsted-grotesk` → `--font-heading`, `letter-spacing: -0.025em`). Replaced `Bricolage Grotesque` with a sharper Nordic architectural neo-grotesque that reinforces Evil Empire's angular discipline without competing.
+  4. **Body Typography & UI:** **`Hanken Grotesk`** (`300–700`, `next/font/google`, `--font-hanken-grotesk` → `--font-sans`). Calm, readable dark-mode body copy across `<html>`, `<body>`, descriptions, navigation, links, and Sonner toasts.
+- **Obsolete Imports Removed**: Replaced `Funnel_Display` and `Bricolage_Grotesque` completely (verified zero remaining references across `src/`).
+- **Modified Files**: `src/app/layout.tsx`, `src/app/globals.css`, `src/components/hero-particle-canvas.tsx` (updated fallback font name and default `0.03em` tracking; per-span `Instrument Serif Italic` sampling retained from Phase 83). All public hero `<h1>` pages already carry `.tf-hero-heading` or `.tf-hero-heading-font` from Phase 83.
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npx eslint src/app/layout.tsx src/components/hero-particle-canvas.tsx`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `npm test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+- **Remaining Notes**:
+  - Attribution note: `src/fonts/evil-empire/readme.txt` states Evil Empire is under a **Creative Commons Attribution** license by Tup Wanders — keep appropriate credit/attribution where required.
+  - Production `pnpm build` was not run while the live `next dev` server holds `.next`; stop the dev server before running a production build to verify `next/font/local` bundles `Evil Empire.otf` cleanly (including the space in the filename).
+  - Visually inspect `320px`, `375px`, `430px`, `768px`, `1280px`, and `1440px` after a hard refresh (`Ctrl+Shift+R`) to confirm `Evil Empire` native rendering, line breaks, and `Instrument Serif Italic` pairing.
+
+---
+
+## 85. Phase 85 — Added Missing Core Team Member (`Ashwin Abraham Jose`) on About Page
+
+- **Verified Existing Asset Discovered**: `public/brand/Founders/Ashwin Abraham jose.jpeg` (`90,229 bytes`, matching centered studio portrait style alongside the other three core members).
+- **Files Modified**: `src/mock/team.ts`, `src/components/team-showcase.tsx`.
+- **Changes Applied**:
+  - Added **Ashwin Abraham Jose** (`order: 4`, `role: "Core Member"`, `label: "Core Member"`, `status: "active"`, `featured: false`, `location: "Thiruvananthapuram, Kerala"`, `image: "/brand/Founders/Ashwin Abraham jose.jpeg"` preserving exact filename casing) to `teamMembers` in `src/mock/team.ts`, leaving all three existing members untouched.
+  - Left `statement` omitted and `bio: []` so zero designation, quote, or biography details were invented.
+  - Added a non-empty guard around the bio block in `src/components/team-showcase.tsx` so unfilled bios omit the empty horizontal divider line while preserving the exact card design, typography, switcher (`04 / 04`), and `fz-spotlight-enter` animation.
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npx eslint src/mock/team.ts src/components/team-showcase.tsx`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `npm test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+- **Remaining Notes**:
+  - Optional: provide Ashwin's approved quote and short contribution bio whenever ready so his right-column panel matches the other three core members.
+  - Visually check `/about` across mobile, tablet, and desktop (`01–04` tablist wrapping and `04 / 04` counter); automated browser check was unavailable (`DevToolsActivePort` missing / `403`).
+
+---
+
+## 86. Phase 86 — Redesigned About Page Core Member Expandable 4-Photo Row
+
+- **Files Modified**: `src/components/team-showcase.tsx`, `src/mock/team.ts`, `src/app/globals.css`.
+- **Implementation Summary**:
+  - Replaced the old single-card + 2-row carousel in `src/components/team-showcase.tsx` with a horizontal expandable 4-photo row (`lg:max-w-[1100px] lg:mx-auto`, hairline `border-white/10` dividers).
+  - Kept the existing section heading/intro, photo source paths (`/brand/Founders/...`), and core member data intact; set Ashwin Abraham Jose's bio placeholder to `["Bio coming soon."]` in `src/mock/team.ts`; set photo `alt` text strictly to each member's full name.
+  - Added single `activeId` state (first member opened by default on load) plus separate `isPinned` flag for desktop click-pinned state.
+  - Added CSS duotone treatment (`.tf-team-photo`, `.tf-team-tint` with `mix-blend-mode: color` blue wash), fine-pointer-only hover preview (`@media (hover: hover) and (pointer: fine)` removes grayscale/tint + adds faint blue outline without opening), `500ms` accordion flex/width/opacity transition (`.tf-team-accordion-item`), `200ms`-delayed bio fade-in (`.tf-team-bio-reveal`), and `prefers-reduced-motion` overrides in `src/app/globals.css`.
+  - Split `mobileCloseButtonRef`/`desktopCloseButtonRef` and `mobileTileRefs`/`desktopTileRefs` so focus always moves to the visible `<button aria-label="Close">` on open and returns to the visible tile on Close/`Escape`/swipe-down.
+  - Added swipe-down-to-close on touch (`dy > 64 && dx < 56`), horizontal scroll strip + other-members photo strip on mobile (`< md`), and instant 4-column switcher strip below the open panel on tablet/desktop (`md+`).
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npx eslint src/components/team-showcase.tsx src/mock/team.ts`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `npm test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+- **Remaining Notes**:
+  - Automated browser check unavailable (`DevToolsActivePort` missing / `403`); visually test desktop hover/click/pin/Esc and mobile tap/swipe-down/320px zero-overflow on `/about`.
+
+---
+
+## 87. Phase 87 — Deleted Old Core Member Section & Rebuilt Curtain Row from Scratch
+
+- **Deleted Completely**:
+  - `src/components/team-showcase.tsx` (old card, switcher, carousel & mobile strip component)
+  - `src/mock/team.ts` (old team dataset & `getActiveTeamMembers` helper)
+  - `.tf-team-photo`, `.tf-team-tint`, `.tf-team-tile`, `.tf-team-strip-btn`, `.tf-team-accordion-item`, `.tf-team-bio-reveal` styles from `src/app/globals.css`
+  - Verified zero remaining references to `team-showcase`, `TeamShowcase`, `mock/team`, or `tf-team-` across `src/` and `tests/`.
+- **Rebuilt From Scratch**:
+  - `src/components/core-members-curtain.tsx`: Single DOM tree, self-contained `CORE_MEMBERS` array (exact 4 members in order, existing `/brand/Founders/...` photo paths, `alt={member.name}`, Ashwin placeholder `"Bio coming soon."`, location `"Thiruvananthapuram, Kerala"`), single `activeId: string | null` state (`null` by default — closed 4-photo row on load), zero thumbnail strip/carousel.
+  - `src/app/globals.css` (Section 15): `.tf-curtain-tile` (`500ms ease-out` curtain slide/collapse to `width: 0; opacity: 0`), `.tf-curtain-img` + `.tf-curtain-duotone` (grayscale + brand electric-blue duotone wash; full color when open), `@media (hover: hover) and (pointer: fine)` preview-only hover, `.tf-curtain-info` (`200ms`-delayed fade-in), and `prefers-reduced-motion` overrides.
+  - `src/app/about/about-page-content.tsx`: Mounted `CoreMembersCurtain` with the exact existing section heading and intro text preserved unchanged.
+- **Verification Results**:
+  - `npx tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `npx eslint src/components/core-members-curtain.tsx src/app/about/about-page-content.tsx`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `npm test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+- **Remaining Notes**:
+  - Automated browser check unavailable (`DevToolsActivePort` missing / `403`); visually test desktop hover/click/Esc/focus-return and mobile `320px` 4-tile row + swipe-down close on `/about`.
+
+---
+
+## 88. Phase 88 — Completed Ashwin Abraham Jose Profile Copy in Core Members Curtain
+
+- **File Modified**: `src/components/core-members-curtain.tsx`.
+- **Change Applied**:
+  - Replaced Ashwin Abraham Jose's `"Bio coming soon."` placeholder with a general, collaborative team-oriented quote and two concise paragraphs matching Sreejil J Kumar's exact length, structure, and tone — **without** inventing any job title, qualifications, experience, or specific technical/marketing duties.
+  - Preserved Ashwin's exact name, `"Core Member"` eyebrow, location (`"Thiruvananthapuram, Kerala"`), photograph path (`/brand/Founders/Ashwin Abraham jose.jpeg`), and all card/curtain styling.
+- **Verification**: `npx eslint src/components/core-members-curtain.tsx` — **PASS** (`0` errors, `0` warnings, exit `0`).
+
+---
+
+## 89. Phase 89 — Pre-Production Audit, Mobile Hero & Shake Particle Fixes, Cleanup & Production Build Verification
+
+- **Files Modified**: `src/components/hero-section.tsx`, `src/components/hero-particle-canvas.tsx`, `src/app/globals.css`, `src/app/(cms)/dashboard/work/page.tsx`, `src/components/cinematic-preloader.tsx`.
+- **Files Removed**: `src/fonts/outfit-variable-latin.woff2` (`32,228 bytes`, obsolete unused asset after Evil Empire/Hanken Grotesk migration). *(Phase 87 also removed `src/components/team-showcase.tsx` and `src/mock/team.ts`.)*
+- **Dependencies Added / Removed / Updated**: None (zero unnecessary additions; existing dependencies audited clean).
+- **Animation & Mobile Fixes Verified in Source**:
+  1. **Re-enabled mobile shake particle animation (`src/components/hero-section.tsx`)**: Removed the `!isMobileViewport` block that had disabled `<HeroParticleCanvas active={false} />` and its `devicemotion` listener on `<768px`. Kept `renderedWord` synced to `displayedWord` whenever `particleActive` is `true` (so DOM and particle morphs stay aligned), while pinning `"Growth."` at `opacity: 1` when `particleActive` is `false` on mobile (never hitting the old `width: 0 / opacity: 0` fallback gap). Guarded `stableSlotRef.style.width = "auto"` with `!particleActive` so mobile particle word morphs stay horizontally centered.
+  2. **Mobile particle performance (`src/components/hero-particle-canvas.tsx`)**: Tuned mobile `<768px` sampling density (`stepCss = clamp(fontSizePx / 22, 1.95, 3.05)` vs desktop `clamp(fontSizePx / 26, 1.38, 3.05)`) to reduce particle count for smoother mobile shake bursts while preserving visual appearance.
+  3. **Mobile `"Create Momentum."` & italic accent clipping (`src/app/globals.css`, `src/components/hero-section.tsx`)**: Adjusted mobile `.tf-hero-heading` from `clamp(2.9rem, 13.8vw, 4.75rem)` / `0.035em` to `clamp(2.25rem, 11.4vw, 4.25rem)` / `0.02em` / `line-height: 1.06`, and widened right overhang padding (`pr-2`) on `.tf-hero-accent` (`rotatingWordSpanRef`, `measureRefs`, `variantMeasureRefs`) so `Instrument Serif Italic` curls and periods never clip.
+- **Cleanup Executed**:
+  - Deleted unused `src/fonts/outfit-variable-latin.woff2`.
+  - Removed unused CSS from `src/app/globals.css`: `--tf-ambient-blue`, `.tf-ambient-mesh`, `.glass-panel`, `@keyframes tfHorizonShimmer`, `.tf-shimmer-line`, `.tf-liquid-text-crimson-title`, `.tf-liquid-text-crimson-body` (plus reduced-motion reference to `.tf-shimmer-line`).
+  - Updated obsolete `Outfit` comment in `src/components/cinematic-preloader.tsx`.
+  - Component/module scan confirmed zero unused files in `src/components/`, `src/hooks/`, `src/mock/`, or `src/utils/`. Zero `console.log` / `TODO:` / `FIXME:` / `debugger` leftovers in `src/hooks/`, `src/components/`, or `src/app/`.
+- **Security Audit**:
+  - `pnpm audit`: **0 vulnerabilities** (`info: 0, low: 0, moderate: 0, high: 0, critical: 0` across `455` total dependencies: 69 prod, 337 dev, 93 optional).
+  - Fixed missing `rel="noopener noreferrer"` on the external `<Link target="_blank">` in `src/app/(cms)/dashboard/work/page.tsx:81`. All five public `target="_blank"` links already carried `rel="noopener noreferrer"`.
+  - Confirmed only two `dangerouslySetInnerHTML` usages exist: static `PRELOADER_BOOT_SCRIPT` (`src/app/layout.tsx`) and escaped JSON-LD (`src/app/insights/[slug]/page.tsx`).
+  - Zero hardcoded API keys, private keys, or tokens detected. Only `NEXT_PUBLIC_SITE_URL` and server-side `NEWSLETTER_WEBHOOK_*` env vars referenced.
+  - Security headers verified in `next.config.ts` (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-DNS-Prefetch-Control`, `poweredByHeader: false`).
+- **Measured Production Static Output (from `pnpm build` — raw/uncompressed totals)**:
+  - JS chunks: `28` files, `1,505.9 KB` total across all routes.
+  - CSS chunks: `3` files, `181.0 KB` total.
+  - Media/Fonts: `10` files, `207.6 KB` total (`Evil Empire-s.p.3zcvp2jj4ii7e.otf` = `44.9 KB`, `Instrument Serif` / `Schibsted Grotesk` / `Hanken Grotesk` self-hosted `.woff2` subsets, `icon.png` = `9.4 KB`).
+  - Lighthouse CLI is not installed in this environment; automated Core Web Vitals / Lighthouse scores were **not** measured (no browser subagents used).
+- **Verification Suite Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `pnpm lint`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `pnpm test`: **PASS** (`23/23` tests passing in `677.28ms`, exit `0`).
+  - `pnpm build`: **PASS** (Next.js `16.5.3` Turbopack, compiled in `6.0s`, TypeScript `9.8s`, `47/47` static/SSG routes built cleanly, exit `0`).
+- **Remaining Issues & Deployment Blockers**:
+  1. **CMS/Dashboard Routes Unprotected (`src/app/(cms)/dashboard/**`)**: Auth (`src/actions/auth.ts`) and database remain stubbed; protect or disable `/dashboard*` before exposing publicly.
+  2. **Newsletter & Contact Backend Persistence**: Set `NEWSLETTER_WEBHOOK_*` env vars if live newsletter capture is needed; `/contact` uses transparent `mailto:` handoff until backend persistence is connected.
+  3. **Font Attribution**: Keep appropriate credit for **Evil Empire** by Tup Wanders (Creative Commons Attribution per `src/fonts/evil-empire/readme.txt`).
+  4. **Manual Device & Lighthouse Check**: Because browser subagents and Lighthouse CLI were not run, manually verify real-device mobile shake scatter, `"Create Momentum."` width at `320px–430px`, and run Lighthouse in Chrome DevTools against a production `pnpm start` build.
+
+---
+
+## 90. Phase 90 — Footer Navigation & Newsletter Vertical Spacing Fix
+
+- **File Modified**: `src/components/footer.tsx`.
+- **Root Cause**: The right column (`lg:col-span-6`) used `justify-between gap-8`, causing CSS flexbox to stretch the gap between the navigation row and the `Article Updates` newsletter block to match the taller left column (`Studio Statement` + `Direct Inquiries`), compounded by an extra `pt-2` on the newsletter wrapper.
+- **Fix Applied**: Changed the right column from `justify-between gap-8` to `justify-start gap-6 sm:gap-7` and removed the redundant `pt-2` on the newsletter block so navigation and newsletter stay tightly grouped across desktop, tablet, and mobile without altering overall footer height or layout.
+- **Verification**: `pnpm exec eslint src/components/footer.tsx` — **PASS** (`0` errors, `0` warnings, exit `0`).
+
+---
+
+## 91. Phase 91 — Desktop Home Hero Above-the-Fold CTA Visibility Fix
+
+- **Files Modified**: `src/app/globals.css`, `src/components/hero-section.tsx`.
+- **Root Cause**: On desktop laptop viewports (`~640–730px` usable height below the `72px` fixed header), `md:py-24` (`192px` vertical padding) + `md:mt-6`/`md:mb-10` (`64px`) + the tall 3-line `Evil Empire` display headline (`~428px` at `8.75rem`) pushed the primary blue CTA button just below the fold.
+- **Fix Applied (Desktop `lg:` / `xl:` only — Mobile `<768px` and Tablet `md:` untouched)**:
+  - `src/components/hero-section.tsx`: Updated hero `<section>` vertical padding to `md:py-24 lg:py-6 xl:py-8` and supporting `<p>` margins to `lg:mt-4 xl:mt-5 lg:mb-6 xl:mb-7`, keeping `flex flex-col justify-center` vertical centering.
+  - `src/app/globals.css`: Added height-aware fluid clamping inside `.tf-hero-heading` at `@media (min-width: 1024px)` (`clamp(4.75rem, min(9.2vw, 16.2vh), 8rem)`) and `@media (min-width: 1280px)` (`clamp(5.25rem, min(9.2vw, 16.2vh), 8.75rem)`). Keeps the exact full `8.75rem` size on tall `900px–1080px+` displays while adapting smoothly on shorter `590px–768px` laptop viewports so headline, description, and both CTAs remain fully visible without clipping or scrolling.
+- **Verification**: `pnpm exec eslint src/components/hero-section.tsx` — **PASS** (`0` errors, `0` warnings, exit `0`).
+
+---
+
+## 92. Phase 92 — Secondary Contact Number (`+91 82819 59472`) & Contact Form WhatsApp Lead Routing
+
+- **Files Modified**: `src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`, `src/components/footer.tsx`, `tests/newsletter-and-settings.test.mjs`.
+- **Changes Applied**:
+  - **Original Official Receiving Number Unchanged**: Verified and preserved `settings.phone = "91886 10273"`, `settings.phoneHref = "tel:+919188610273"`, `settings.whatsapp = "919188610273"`, and `settings.whatsappHref = "https://wa.me/919188610273"`.
+  - **Secondary Contact Number Added (`src/mock/settings.ts`, `src/components/footer.tsx`, `src/app/contact/contact-page-content.tsx`)**: No pre-existing secondary contact number existed in the codebase; added `settings.secondaryPhone = "+91 82819 59472"` and `settings.secondaryPhoneHref = "tel:+918281959472"`, rendered below the primary number in both the footer and `/contact` direct channels without affecting WhatsApp lead routing.
+  - **Contact Form Lead Routing to Official WhatsApp (`src/mock/settings.ts`, `src/app/contact/contact-page-content.tsx`)**: Added `buildContactWhatsAppUrl(data)` (reusing `getWhatsAppUrl` so it strictly targets `settings.whatsapp` = `919188610273`, never the secondary phone). Updated `onSubmit` to open the prefilled `https://wa.me/919188610273?text=...` message in a safe new tab (`rel="noopener noreferrer"`) with a Sonner toast containing a direct **Open WhatsApp** fallback button in case a browser popup blocker intercepts the automatic tab on desktop or mobile. Form design and Zod validation remain untouched.
+  - **Tests (`tests/newsletter-and-settings.test.mjs`)**: Added assertions verifying `secondaryPhone`/`secondaryPhoneHref`, unchanged primary/WhatsApp values, and that `buildContactWhatsAppUrl` includes all submitted fields and strictly routes to `919188610273` (never `8281959472`).
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors, exit `0`).
+  - `pnpm exec eslint src/mock/settings.ts src/app/contact/contact-page-content.tsx src/components/footer.tsx`: **PASS** (`0` errors, `0` warnings, exit `0`).
+  - `pnpm test`: **PASS** (`23/23` tests passing, `0` failed, `0` skipped).
+
+---
+
+## 93. Phase 93 — Server-Side Background WhatsApp Lead Forwarding System
+
+- **Architecture Implemented**:
+  - **Server Utility (`src/lib/whatsapp-lead.ts`)**: Zod validation + control-char sanitization (`contactLeadSchema`, `sanitizeSingleLine`, `sanitizeMessage`), normalized IST timestamp formatting (`formatSubmissionTimestamp`), structured Meta WhatsApp Cloud API payload builder supporting approved templates (`template` default, 7 single-line body parameters: name, phone, email, business, selected service, message, submitted date/time) and optional `text` mode (`WHATSAPP_MESSAGE_MODE="text"`), SHA-256 / idempotency dedup key builder (`computeLeadDedupKey`), and `sendLeadViaWhatsAppCloudApi` (`AbortController` `10s` timeout, requires HTTP 2xx **and** non-empty provider `messages[0].id`).
+  - **Server Action (`src/actions/contact.ts`)**: `"use server"` `submitContactInquiry()` enforces 60s in-memory deduplication (released immediately on failure so retries work) and never exposes API credentials, internal errors, or WhatsApp details to visitors.
+  - **Sender / Recipient Separation**: `WHATSAPP_PHONE_NUMBER_ID` represents the secondary sending number (`+91 82819 59472`). `recipientNumber` defaults strictly to the original official Triads Future number (`919188610273`) and explicitly blocks self-routing to `918281959472`.
+  - **Contact Form UI (`src/app/contact/contact-page-content.tsx`)**: Removed all `wa.me` redirects, `window.open`, and `"Open WhatsApp"` fallback toasts. Displays loading state (`isBusy`, spinner + `"Submitting..."`), inline error retry alert preserving entered values on failure, and—**only** on verified `result.ok === true`—clears the form and renders the brand-aligned confirmation panel: **`"Thank you for reaching out!"`** / **`"We've received your inquiry. Our team will review your details and get in touch with you shortly."`** (zero mention of WhatsApp or background forwarding). Switched from refs to React state (`isPending`, `idempotencyKey`) to satisfy React 19 `react-hooks/refs`.
+  - **Cleanup & Config**: Removed obsolete client-side `buildContactWhatsAppUrl` / `ContactLeadDetails` from `src/mock/settings.ts` (CTA/footer/orb `getWhatsAppUrl` untouched). Documented server-only env vars in `.env.example`.
+  - **Tests**: Updated `tests/newsletter-and-settings.test.mjs`; added `tests/contact-lead-forwarding.test.mjs` (10 tests covering sanitization, validation, unconfigured refusal, recipient guard, 7-param template payload, mocked HTTP 200 acceptance, HTTP 500/missing-id/network failure, dedup keys, and zero `wa.me`/WhatsApp UX leaks).
+- **Files Created / Modified**:
+  - Created: `src/lib/whatsapp-lead.ts`, `src/actions/contact.ts`, `tests/contact-lead-forwarding.test.mjs`.
+  - Modified: `src/app/contact/contact-page-content.tsx`, `src/mock/settings.ts`, `.env.example`, `tests/newsletter-and-settings.test.mjs`.
+- **Environment Variables Required (Server-Only, Never `NEXT_PUBLIC_*`)**:
+  - `WHATSAPP_ACCESS_TOKEN` (permanent Meta System User token)
+  - `WHATSAPP_PHONE_NUMBER_ID` (Meta Phone Number ID registered for `+91 82819 59472`)
+  - `WHATSAPP_RECIPIENT_NUMBER` (optional; defaults to `919188610273`)
+  - `WHATSAPP_TEMPLATE_NAME` (default `lead_inquiry_notification`, 7 body text params)
+  - `WHATSAPP_TEMPLATE_LANGUAGE` (default `en`)
+  - `WHATSAPP_API_VERSION` (default `v21.0`)
+  - `WHATSAPP_MESSAGE_MODE` (`template` default | `text`)
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint src/app/contact/contact-page-content.tsx src/lib/whatsapp-lead.ts src/actions/contact.ts src/mock/settings.ts`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`33/33` tests passing, `0` failed, `0` skipped).
+  - `pnpm build`: **BLOCKED** by Windows/OneDrive file lock (`EPERM: operation not permitted, unlink '.next\server\app\about'`). Re-run `pnpm build` after pausing OneDrive sync on `.next` or clearing `.next`.
+- **Remaining Configuration Requirements**:
+  1. Register `+91 82819 59472` on the Meta WhatsApp Business Platform / Cloud API and obtain `WHATSAPP_PHONE_NUMBER_ID` + permanent `WHATSAPP_ACCESS_TOKEN`.
+  2. Create and get Meta approval for the 7-parameter Utility template (`lead_inquiry_notification`) so background messages deliver reliably outside the 24-hour customer service window.
+  3. Set the env vars in production hosting (`.env` / Vercel / server env) and execute one live end-to-end submission test confirming receipt on `919188610273`. *(Live real-world forwarding has **not** been tested yet because credentials are not configured.)*
+  4. Optional: add a Meta webhook endpoint to verify handset delivery (`delivered` / `failed` statuses) beyond API acceptance (`wamid.*`), and back the 60s in-memory dedup map with Redis/DB for multi-instance serverless deployments.
+
+---
+
+## 94. Phase 94 — Removed WhatsApp Business Cloud API Contact Form Integration
+
+- **Removed Files**: `src/lib/whatsapp-lead.ts` (`sendLeadViaWhatsAppCloudApi`, Meta template/text payload builders, Cloud API env readers), `tests/contact-lead-forwarding.test.mjs`.
+- **Modified Files**: `src/actions/contact.ts`, `.env.example`, `tests/contact-form.test.mjs`.
+- **What Changed**:
+  - Removed all `WHATSAPP_*` Cloud API environment variables from `.env.example`.
+  - Replaced `src/actions/contact.ts` with a clean standalone `"use server"` `submitContactInquiry()` action (Zod validation, sanitization, 60s in-memory dedup, zero WhatsApp/Cloud API calls or external messaging dependencies). Note: external lead delivery/persistence is intentionally not wired until a backend destination is chosen.
+  - Preserved `src/app/contact/contact-page-content.tsx` design, fields, validation, loading state, and exact success confirmation: **`"Thank you for reaching out!"`** / **`"We've received your inquiry. Our team will review your details and get in touch with you shortly."`**
+  - Preserved secondary contact number **`+91 82819 59472`** (`settings.secondaryPhone`), primary number `91886 10273`, and all unrelated WhatsApp links (`getWhatsAppUrl`, closing CTA, footer icon, floating contact orb).
+  - Zero dependencies added/removed (`package.json` already had no WhatsApp packages).
+  - Added regression test in `tests/contact-form.test.mjs` asserting zero Cloud API references, no `wa.me` redirect in the contact page, preserved `"Thank you for reaching out!"` copy, and preserved `settings.secondaryPhone`.
+- **Verification Results**:
+  - Reference scan confirmed zero remaining `whatsapp-lead`, `sendLeadViaWhatsAppCloudApi`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `graph.facebook.com`, or `lead_inquiry_notification` references anywhere in `src/`.
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint src/actions/contact.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`24/24` tests passing, `0` failed, `0` skipped).
+  - `pnpm build`: **BLOCKED** by environmental Windows/OneDrive file lock (`EPERM: operation not permitted, unlink '.next\server\app\about'`). Pause OneDrive sync on `.next` or clear `.next` before re-running `pnpm build`.
+
+---
+
+## 95. Phase 95 — Resend Email Lead Notification Integration
+
+- **Files Created**:
+  - `src/lib/contact-email.ts` — Server-only helper exporting `contactInquirySchema`, `sanitizeSingleLine`, `sanitizeMessage`, `escapeHtml`, `formatSubmissionTimestamp` (`Asia/Kolkata` IST), `computeLeadDedupKey`, `readResendConfig`, `buildLeadEmailContent` (HTML + plain text covering all fields: name, phone, email, businessName, selectedService, message, timestamp; HTML-escaped against XSS), and `sendLeadNotificationEmail` using the official `resend` SDK (`resend@6.50.0`).
+  - `tests/contact-resend.test.mjs` — 10 unit/security tests covering missing/invalid env vars, `onboarding@resend.dev` and display-name domain senders, HTML escaping, `replyTo` handling, mocked success/error/missing-id/exception responses, dedup keys, zero Resend disclosure in client UI, zero WhatsApp Cloud API remnants, and `.gitignore` coverage.
+  - `.env.local` — Created with empty placeholders for the 3 server-only env vars (verified ignored by `.gitignore:35:.env*`).
+- **Files Modified**:
+  - `package.json`, `pnpm-lock.yaml` — Added `resend` (`^6.50.0`).
+  - `src/actions/contact.ts` — Wired existing `submitContactInquiry()` Server Action to `sendLeadNotificationEmail()`. Reserves 60s dedup key before sending and releases it on any failure so retries work. Logs clear non-secret server-side configuration/delivery errors (`console.error`), returns generic visitor-safe failure on error (never fakes success), and returns exact `"Thank you for reaching out!"` / `"We've received your inquiry. Our team will review your details and get in touch with you shortly."` only after Resend confirms a non-empty email `id`.
+  - `.env.example` — Added `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, and `LEAD_SENDER_EMAIL` placeholder entries with testing (`onboarding@resend.dev`) and production (verified domain) guidance.
+- **Unchanged (Verified)**:
+  - `src/app/contact/contact-page-content.tsx` — Preserved exact design, fields, validation, loading state, error alert, Thank You confirmation, and zero mention of Resend/WhatsApp/`mailto:`.
+  - `src/mock/settings.ts` — Preserved `secondaryPhone` (`+91 82819 59472`), primary phone (`91886 10273`), and unrelated WhatsApp links (`getWhatsAppUrl`).
+  - `.gitignore` — Confirmed `.env*` and `!.env.example` already ignore `.env.local`.
+- **Environment Variables Required (`.env.local` & Production Host)**:
+  - `RESEND_API_KEY` — Server-only Resend API key.
+  - `LEAD_NOTIFICATION_EMAIL` — Destination inbox receiving leads (must be verified Resend account email while using `onboarding@resend.dev`).
+  - `LEAD_SENDER_EMAIL` — `onboarding@resend.dev` for initial testing; replace with verified custom domain sender (e.g. `Triads Future <leads@yourdomain.com>`) for production.
+- **Verification Results**:
+  - `pnpm audit`: **PASS** (`No known vulnerabilities found`).
+  - `git check-ignore -v .env.local`: **PASS** (matched `.gitignore:35:.env*`).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint src/lib/contact-email.ts src/actions/contact.ts src/app/contact/contact-page-content.tsx`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`34/34` tests passing, `0` failed, `0` skipped — includes `tests/contact-form.test.mjs` and `tests/contact-resend.test.mjs`).
+  - `pnpm build`: **BLOCKED** by pre-existing Windows/OneDrive file lock (`EPERM: operation not permitted, unlink '.next\server\app\about'`). Note: Next.js build output confirmed `- Environments: .env.local, .env` is loaded automatically.
+  - **Live email delivery**: **Not tested yet** — awaiting user's real `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, and `LEAD_SENDER_EMAIL` in `.env.local`.
+- **Remaining Configuration Requirements**:
+  1. Populate `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, and `LEAD_SENDER_EMAIL` in `.env.local`, restart `pnpm dev`, and run a live test submission on `/contact` to confirm inbox delivery and `Reply-To`.
+  2. Before production: verify the custom sending domain in Resend (DNS SPF/DKIM records), update `LEAD_SENDER_EMAIL` to an address on that domain, and set the 3 env vars in the production hosting environment.
+  3. Pause OneDrive sync on `.next` (or move `.next` outside OneDrive) and re-run `pnpm build` to verify a clean full production build.
+  4. Optional pre-existing note: for multi-instance serverless deployments, replace the 60s in-memory dedup `Map` with Redis/DB; `/dashboard/**` auth/DB remains stubbed (unrelated to contact form).

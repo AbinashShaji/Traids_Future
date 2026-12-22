@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { z } from "zod";
 
 // Contact form schema as defined in src/app/contact/contact-page-content.tsx
@@ -103,4 +105,42 @@ test("mailto URI builder: formats transparent inquiry mailto correctly without f
   assert.ok(mailtoUri.startsWith("mailto:info@triadsfuture.com?subject="));
   assert.ok(mailtoUri.includes(encodeURIComponent("Strategy Consultation Request — Jane Smith")));
   assert.ok(mailtoUri.includes(encodeURIComponent("Smith & Co")));
+});
+
+test("contact workflow: zero WhatsApp Cloud API dependencies and preserves Thank You confirmation", () => {
+  const actionSrc = fs.readFileSync(
+    path.join(process.cwd(), "src/actions/contact.ts"),
+    "utf8"
+  );
+  const pageSrc = fs.readFileSync(
+    path.join(process.cwd(), "src/app/contact/contact-page-content.tsx"),
+    "utf8"
+  );
+  const envExampleSrc = fs.readFileSync(
+    path.join(process.cwd(), ".env.example"),
+    "utf8"
+  );
+
+  for (const forbidden of [
+    "whatsapp-lead",
+    "sendLeadViaWhatsAppCloudApi",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_TEMPLATE_NAME",
+    "graph.facebook.com",
+  ]) {
+    assert.ok(!actionSrc.includes(forbidden), `contact.ts must not contain ${forbidden}`);
+    assert.ok(!pageSrc.includes(forbidden), `contact-page-content.tsx must not contain ${forbidden}`);
+    assert.ok(!envExampleSrc.includes(forbidden), `.env.example must not contain ${forbidden}`);
+  }
+
+  assert.ok(!pageSrc.includes("wa.me"));
+  assert.ok(actionSrc.includes("Thank you for reaching out!"));
+  assert.ok(
+    actionSrc.includes(
+      "We've received your inquiry. Our team will review your details and get in touch with you shortly."
+    )
+  );
+  assert.ok(pageSrc.includes("Thank you for reaching out!"));
+  assert.ok(pageSrc.includes("settings.secondaryPhone"));
 });

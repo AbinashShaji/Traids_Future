@@ -78,7 +78,7 @@ export default async function WorkPage() {
                       </button>
                     </form>
                     
-                    <Link href={`/work/${project.slug}`} target="_blank">
+                    <Link href={`/work/${project.slug}`} target="_blank" rel="noopener noreferrer">
                       <button type="button" className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors" title="View Live">
                         <ExternalLink className="w-4 h-4" />
                       </button>

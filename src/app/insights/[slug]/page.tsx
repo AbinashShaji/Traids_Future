@@ -178,7 +178,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             <div className="max-w-4xl flex flex-col gap-4 sm:gap-5 mb-7 sm:mb-10">
               <h1
                 data-tf-art-title="true"
-                className="text-[2rem] min-[380px]:text-[2.25rem] sm:text-5xl lg:text-[3.65rem] font-bold tracking-tighter text-white leading-[1.06]"
+                className="tf-hero-heading-font text-[2rem] min-[380px]:text-[2.25rem] sm:text-5xl lg:text-[3.65rem] font-bold tracking-tighter text-white leading-[1.06]"
               >
                 {article.title}
               </h1>

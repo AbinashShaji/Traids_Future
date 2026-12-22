@@ -141,7 +141,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
               <div className="lg:col-span-8">
                 <h1
                   aria-label="Ideas beyond the ordinary."
-                  className="text-[2.15rem] min-[380px]:text-[2.45rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-white leading-[0.98]"
+                  className="tf-hero-heading-font text-[2.15rem] min-[380px]:text-[2.45rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tighter text-white leading-[0.98]"
                 >
                   <span className="block overflow-hidden pb-0.5 sm:pb-1">
                     <span data-tf-ins-hero-line="true" className="block will-change-transform">

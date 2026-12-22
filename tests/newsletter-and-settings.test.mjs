@@ -48,6 +48,8 @@ test("settings contact details: official email, phone, WhatsApp, and Instagram l
   assert.equal(settings.email, "info@triadsfuture.com");
   assert.equal(settings.phone, "91886 10273");
   assert.equal(settings.phoneHref, "tel:+919188610273");
+  assert.equal(settings.secondaryPhone, "+91 82819 59472");
+  assert.equal(settings.secondaryPhoneHref, "tel:+918281959472");
   assert.equal(settings.whatsapp, "919188610273");
   assert.equal(settings.whatsappHref, "https://wa.me/919188610273");
   assert.equal(

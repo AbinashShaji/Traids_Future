@@ -240,11 +240,23 @@ export const Footer: React.FC = () => {
                   />
                 </a>
               )}
+              {settings.secondaryPhone && (
+                <a
+                  href={settings.secondaryPhoneHref}
+                  className="group inline-flex items-center gap-2.5 text-sm sm:text-base font-medium tracking-tight text-[#a1a1aa] hover:text-[#00B7FF] transition-colors fz-link-underline py-0.5"
+                >
+                  <span>{settings.secondaryPhone}</span>
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#1677FF] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
             </div>
           </div>
 
           {/* Right 6 Columns: Open Navigation + Pure Icon Channels + Hairline Dispatches */}
-          <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-white/[0.08] flex flex-col justify-between gap-8">
+          <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-white/[0.08] flex flex-col justify-start gap-6 sm:gap-7">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
               {/* Navigation */}
               <div className="flex flex-col gap-3">
@@ -305,7 +317,7 @@ export const Footer: React.FC = () => {
             </div>
 
             {/* Borderless Hairline Newsletter Dispatches */}
-            <div className="flex flex-col gap-2 pt-2">
+            <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[10.5px] font-mono font-semibold uppercase tracking-[0.2em] text-[#1677FF]">
                   Article Updates

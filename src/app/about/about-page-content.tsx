@@ -13,13 +13,12 @@ import { Container } from "../../components/container";
 import { ButtonLink } from "../../components/button-link";
 import { ImageWrapper } from "../../components/image-wrapper";
 import { GlobalLayout } from "../../components/global-layout";
-import { TeamShowcase } from "../../components/team-showcase";
+import { CoreMembersCurtain } from "../../components/core-members-curtain";
 import { FAQItem } from "../../components/faq-item";
 import { TriadPanel } from "../../components/triad-mark";
 import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
-import { teamMembers } from "../../mock/team";
 import { type FAQ } from "@/mock/faq";
 import { cn } from "../../utils/cn";
 
@@ -248,10 +247,9 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
         </Container>
       </section>
 
-      {/* 5. TEAM & LEADERSHIP (PDF Section 04 & 05 - The People Behind the Work) */}
+      {/* 5. CORE MEMBERS (Curtain Row) */}
       <section className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08]">
-        <TeamShowcase
-          members={teamMembers}
+        <CoreMembersCurtain
           eyebrow="The People Behind the Work"
           heading="Strategy, creative direction and hands-on execution."
           subheading="Based in Thiruvananthapuram, Kerala, working directly with founders and teams to grow their brands."
