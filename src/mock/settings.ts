@@ -14,6 +14,17 @@ export const settings = {
   description:
     "A digital marketing and creative agency helping businesses grow through strategy, content, branding, web development and smart automation.",
   location: "Thiruvananthapuram, Kerala, India",
+  address: "Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008",
+  addressLines: [
+    "Triads Future, NH Bypass Road",
+    "Muttathara, Thiruvananthapuram",
+    "Keralam 695008",
+  ] as readonly string[],
+  mapQuery: "Triads Future, NH Bypass Road, Muttathara, Thiruvananthapuram, Kerala 695008",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Triads+Future%2C+NH+Bypass+Road%2C+Muttathara%2C+Thiruvananthapuram%2C+Kerala+695008",
+  mapEmbedUrl:
+    "https://maps.google.com/maps?q=Triads+Future,+NH+Bypass+Road,+Muttathara,+Thiruvananthapuram,+Kerala+695008&t=&z=16&ie=UTF8&iwloc=&output=embed",
   email: "info@triadsfuture.com",
   phone: "91886 10273",
   phoneHref: "tel:+919188610273",

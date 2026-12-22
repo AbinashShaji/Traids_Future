@@ -13,7 +13,20 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Mail, Phone, Clock, Calendar, Check, CheckCircle2, AlertCircle, ArrowRight, Loader2 } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  Clock,
+  Calendar,
+  Check,
+  CheckCircle2,
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  Copy,
+  Loader2,
+  MapPin,
+} from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { FormInput } from "../../components/form-input";
@@ -56,6 +69,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
   const [isPending, setIsPending] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [idempotencyKey, setIdempotencyKey] = React.useState<string>("");
+  const [addressCopied, setAddressCopied] = React.useState(false);
 
   const {
     register,
@@ -137,6 +151,17 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
   };
 
   const isBusy = isSubmitting || isPending;
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(settings.address);
+      setAddressCopied(true);
+      toast.success("Address copied to clipboard.");
+      window.setTimeout(() => setAddressCopied(false), 2200);
+    } catch {
+      toast.error("Couldn't copy address automatically.");
+    }
+  };
 
   const toggleFaq = (id: string) => {
     setActiveFaq(activeFaq === id ? null : id);
@@ -229,6 +254,22 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                     <span>{settings.secondaryPhone}</span>
                   </a>
                 )}
+
+                <a
+                  href="#location"
+                  className="text-sm font-medium text-[#d4d4d8] hover:text-[#00B7FF] transition-colors flex items-start gap-3 group"
+                >
+                  <div className="w-9 h-9 rounded-full bg-[#000000] border border-[#142B59]/80 flex items-center justify-center text-[#1677FF] group-hover:border-[#1677FF] group-hover:bg-[#064BFF]/15 group-hover:text-[#00B7FF] transition-colors shrink-0 mt-0.5">
+                    <MapPin className="w-4 h-4 stroke-[2]" />
+                  </div>
+                  <span className="leading-snug pt-0.5">
+                    {settings.addressLines.map((line, idx) => (
+                      <span key={line} className={idx === 0 ? "block font-semibold text-white group-hover:text-[#00B7FF] transition-colors" : "block text-xs text-[#a1a1aa] mt-0.5"}>
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                </a>
 
                 <div className="flex items-center gap-3 text-xs text-[#a1a1aa] pt-1">
                   <Clock className="w-4 h-4 text-[#1677FF] shrink-0 stroke-[2]" />
@@ -363,7 +404,170 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
         </Container>
       </section>
 
-      {/* 2. FAQ SECTION */}
+      {/* 2. STUDIO LOCATION & INTERACTIVE MAP */}
+      <section
+        id="location"
+        aria-labelledby="studio-location-heading"
+        className="relative py-16 sm:py-20 md:py-24 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-24 overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-[-8%] -translate-y-1/2 w-[520px] h-[340px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.12)_0%,rgba(0,183,255,0.03)_50%,transparent_74%)] blur-3xl z-0"
+        />
+
+        <Container className="relative z-10 px-4 sm:px-6 md:px-8">
+          <Reveal
+            variant="fadeUp"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10"
+          >
+            <div className="max-w-xl">
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#00B7FF] mb-2">
+                Visit Our Studio
+              </p>
+              <h2
+                id="studio-location-heading"
+                className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.1]"
+              >
+                Find Us in Thiruvananthapuram.
+              </h2>
+            </div>
+
+            <a
+              href={settings.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#00B7FF] hover:text-white transition-colors fz-link-underline w-fit shrink-0"
+            >
+              <span>Open in Google Maps</span>
+              <ArrowUpRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </Reveal>
+
+          <Reveal variant="scaleIn" delay={1}>
+            <div className="relative border border-white/[0.12] bg-[#000000] shadow-[0_24px_70px_-32px_rgba(6,75,255,0.45)] overflow-hidden group">
+              {/* Subtle top electric-blue hairline accent */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#064BFF] via-[#1677FF] to-[#00B7FF] z-20"
+              />
+
+              {/* Interactive Dark-Styled Google Map Frame */}
+              <div className="relative w-full h-[320px] sm:h-[420px] md:h-[480px] bg-[#05070c] overflow-hidden">
+                <iframe
+                  title="Triads Future location on Google Maps — NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008"
+                  src={settings.mapEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full border-0 grayscale-[0.9] invert-[0.92] contrast-[1.08] hue-rotate-[185deg] brightness-[0.9] transition-[filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grayscale-[0.3] group-hover:invert-[0.88] group-hover:brightness-[0.95]"
+                />
+
+                {/* Subtle inner edge vignette so the map melts into the dark canvas */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.65)] z-10"
+                />
+
+                {/* Floating Liquid-Glass Address Card (Desktop & Tablet) */}
+                <div className="hidden sm:flex flex-col gap-4 absolute bottom-5 left-5 z-20 w-[340px] max-w-[calc(100%-2.5rem)] p-5 bg-[#000000]/82 backdrop-blur-xl border border-white/[0.14] shadow-[0_18px_48px_-14px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <div className="flex items-start gap-3">
+                    <span className="relative flex h-3 w-3 shrink-0 mt-1.5" aria-hidden="true">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00B7FF] opacity-60" />
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-[#1677FF] shadow-[0_0_12px_#00B7FF]" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-white tracking-tight">
+                        Triads Future
+                      </p>
+                      <address className="not-italic text-xs text-[#D4D4D8] leading-relaxed mt-1">
+                        NH Bypass Road, Muttathara
+                        <br />
+                        Thiruvananthapuram, Keralam 695008
+                      </address>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/[0.1] flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={handleCopyAddress}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D4D4D8] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:underline"
+                    >
+                      {addressCopied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#00B7FF]" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-[#1677FF]" aria-hidden="true" />
+                          <span>Copy address</span>
+                        </>
+                      )}
+                    </button>
+
+                    <a
+                      href={settings.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#064BFF] hover:bg-[#1677FF] text-white text-xs font-semibold transition-colors shadow-[0_6px_18px_-4px_rgba(6,75,255,0.65)]"
+                    >
+                      <span>Directions</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Mobile Address Bar (Below map so nothing obscures pins on small screens) */}
+              <div className="flex sm:hidden flex-col gap-4 p-5 border-t border-white/[0.1] bg-[#000000]">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#00B7FF] shrink-0 mt-0.5" aria-hidden="true" />
+                  <address className="not-italic text-sm text-[#D4D4D8] leading-relaxed">
+                    <strong className="block text-white font-semibold mb-0.5">
+                      Triads Future
+                    </strong>
+                    NH Bypass Road, Muttathara, Thiruvananthapuram, Keralam 695008
+                  </address>
+                </div>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={settings.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#064BFF] text-white text-xs font-semibold"
+                  >
+                    <span>Get Directions</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyAddress}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-white/[0.15] text-xs font-medium text-[#D4D4D8]"
+                  >
+                    {addressCopied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#00B7FF]" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#1677FF]" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* 3. FAQ SECTION */}
       <section id="faq" className="relative py-20 md:py-32 bg-[#000000] text-white scroll-mt-24 overflow-hidden">
         <div
           aria-hidden="true"
