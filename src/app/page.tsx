@@ -2,13 +2,17 @@ import { Suspense } from "react";
 import HomePageContent from "./home-page-content";
 import { getFeaturedProjects } from "@/actions/projects";
 import { getHomeInsights } from "@/actions/insights";
+import { getTestimonials } from "@/actions/testimonials";
 import { GlobalLayout } from "../components/global-layout";
 import { SectionWrapper } from "../components/section-wrapper";
 import { Container } from "../components/container";
 
 export default async function Home() {
-  const featuredProjects = await getFeaturedProjects();
-  const homeInsights = await getHomeInsights(3);
+  const [featuredProjects, homeInsights, testimonials] = await Promise.all([
+    getFeaturedProjects(),
+    getHomeInsights(3),
+    getTestimonials(),
+  ]);
 
   return (
     <Suspense
@@ -26,9 +30,10 @@ export default async function Home() {
         </GlobalLayout>
       }
     >
-      <HomePageContent 
+      <HomePageContent
         featuredProjects={featuredProjects}
         articles={homeInsights}
+        testimonials={testimonials}
       />
     </Suspense>
   );

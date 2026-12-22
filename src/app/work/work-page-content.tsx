@@ -9,7 +9,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Quote } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { ButtonLink } from "../../components/button-link";
@@ -18,14 +18,31 @@ import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading"
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { FilterChips } from "../../components/filter-chips";
+import { cn } from "../../utils/cn";
 import { type Project } from "@/mock/projects";
+import type { Testimonial } from "@/mock/testimonials";
 
 interface WorkPageContentProps {
   projects: Project[];
+  testimonials?: Testimonial[];
 }
 
-export default function WorkPageContent({ projects }: WorkPageContentProps) {
+export default function WorkPageContent({
+  projects,
+  testimonials = [],
+}: WorkPageContentProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
+  const [expandedQuoteId, setExpandedQuoteId] = React.useState<string | null>(null);
+
+  const testimonialByProjectId = React.useMemo(() => {
+    const map = new Map<string, Testimonial>();
+    for (const item of testimonials) {
+      if (item.projectId) {
+        map.set(item.projectId, item);
+      }
+    }
+    return map;
+  }, [testimonials]);
 
   const categories = React.useMemo(
     () =>
@@ -172,6 +189,7 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-white/[0.1]">
             {filteredProjects.map((project, idx) => {
               const absoluteIdx = indexById.get(project.id) ?? idx;
+              const linkedQuote = testimonialByProjectId.get(project.id);
               return (
                 <Reveal
                   key={project.id}
@@ -254,6 +272,53 @@ export default function WorkPageContent({ projects }: WorkPageContentProps) {
                           </ul>
                         </div>
                       )}
+
+                      {/* Client Testimonial (Inside Its Respective Project Card) */}
+                      {linkedQuote && (() => {
+                        const isExpanded = expandedQuoteId === linkedQuote.id;
+                        return (
+                          <div className="pt-4 border-t border-[#142B59]/70 flex flex-col gap-2">
+                            <div className="flex items-start gap-2.5">
+                              <Quote
+                                className="w-3.5 h-3.5 text-[#1677FF] shrink-0 mt-1"
+                                aria-hidden="true"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <blockquote
+                                  className={cn(
+                                    "text-[13px] sm:text-sm text-[#D4D4D8] leading-relaxed",
+                                    !isExpanded && "line-clamp-2"
+                                  )}
+                                >
+                                  &ldquo;{linkedQuote.quote}&rdquo;
+                                </blockquote>
+                                <div className="mt-2 flex items-center justify-between gap-2">
+                                  <cite className="not-italic text-xs font-semibold text-white truncate">
+                                    — {linkedQuote.clientName}
+                                  </cite>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setExpandedQuoteId(isExpanded ? null : linkedQuote.id)
+                                    }
+                                    aria-expanded={isExpanded}
+                                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00B7FF] hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:underline"
+                                  >
+                                    <span>{isExpanded ? "Show less" : "Read more"}</span>
+                                    <ChevronDown
+                                      className={cn(
+                                        "w-3 h-3 transition-transform duration-200",
+                                        isExpanded && "rotate-180"
+                                      )}
+                                      aria-hidden="true"
+                                    />
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Action Footer */}

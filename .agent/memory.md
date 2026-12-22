@@ -2848,3 +2848,90 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   2. Before production: verify the custom sending domain in Resend (DNS SPF/DKIM records), update `LEAD_SENDER_EMAIL` to an address on that domain, and set the 3 env vars in the production hosting environment.
   3. Pause OneDrive sync on `.next` (or move `.next` outside OneDrive) and re-run `pnpm build` to verify a clean full production build.
   4. Optional pre-existing note: for multi-instance serverless deployments, replace the 60s in-memory dedup `Map` with Redis/DB; `/dashboard/**` auth/DB remains stubbed (unrelated to contact form).
+
+---
+
+## 96. Phase 96 — Editorial Approval-Gated Customer Testimonial Integration
+
+- **Source Documents & Verified Assets**:
+  - `public/brand/Triads_Future_Customer_Testimonials_Natural_Draft.pdf` (*"A Few Words from Our Clients — Customer testimonial drafts • Natural, conversational tone"*, 8 draft entries explicitly marked `"Draft for client approval"`).
+  - Verified local client logos under `public/brand/clients/`:
+    - `shaftech-repairs.png` → **Shaftech** (`proj-003`)
+    - `mukal-go.webp` → **Mukalgo** (`proj-007`)
+    - `nj-beauty-clinic.svg` → **NJ Skin Care Clinic** (no matching project in `src/mock/projects.ts`; flagged with `logoNote` to confirm entity match before publishing)
+    - `morespace-interior.svg` → **Morespace Interior** (`proj-002`)
+  - No logo file exists yet in `public/brand/clients/` for **Bikis** (`proj-006`), **NJ Neobliss** (`proj-004`), **NJ Fitness Fusion** (`proj-005`), or **Ambience Interior Factory** (`proj-001`); editorial monogram tiles render cleanly without placeholders/stock photos.
+- **Files Created**:
+  - `src/components/client-voices-section.tsx` — Homepage `#client-voices` editorial showcase (*"Voices From the Teams We Build With."*), placed between `#featured-work` and `#latest-insights`. Dual-mode: renders tab-switched editorial quote stage + hairline index when approved testimonials exist; while all 8 are drafts, renders metadata-only 8-client review roster (`00 / 08 Approved — Drafts Unpublished`) with verified brand logos and links to the 7 matching case studies (zero draft quote wording rendered or serialized).
+  - `src/components/work-client-voices.tsx` — `/work` `#client-feedback` editorial horizontal ledger distinct from the homepage layout. Shows approved project-paired quotes linking straight to case studies once approved; in pending-approval mode, renders a compact hairline status band (`00 / 08` approved · `07` linked case studies) without duplicating the homepage roster.
+  - `tests/testimonials.test.mjs` — 6 automated tests verifying exact PDF client order, draft/unpublished flags, zero ratings/stock photos/invented attributions, disk existence of all local logos, matching `projectId`/`projectSlug` references, metadata-only `getTestimonialRoster()`, approval gate behavior, and static source audit for zero star UI/hardcoded draft quotes/raw review leaks.
+- **Files Modified**:
+  - `src/mock/testimonials.ts` — Removed all 3 fabricated entries (fake quotes, `rating: 5`, Unsplash stock photos, invented roles). Replaced with all 8 exact PDF entries marked `approvalStatus: "draft"`, `published: false`, `draftNote: "Draft for client approval"`. Added strict `isTestimonialPublished`, `filterPublishedTestimonials`, `getPublishedTestimonials`, `getFeaturedPublishedTestimonials`, `getPublishedTestimonialById`, `getPublishedTestimonialByProjectId`, `getPublishedTestimonialByProjectSlug`, and metadata-only `getTestimonialRoster()`.
+  - `src/actions/testimonials.ts` — Public actions (`getTestimonials`, `getTestimonial`, `getFeaturedTestimonials`, `getTestimonialForProject`) strictly return approved + published entries only. Added `getClientVoiceRoster()` (metadata-only, safe for public pages) and isolated `getAllTestimonialsForReview()` for internal CMS/review workflows.
+  - `src/app/page.tsx`, `src/app/home-page-content.tsx`, `src/hooks/use-homepage-motion.ts` — Wired `#client-voices` between `#featured-work` and `#latest-insights` with restrained rule-draw and row-stagger motion (`once: true`, `prefers-reduced-motion` safe).
+  - `src/app/work/page.tsx`, `src/app/work/work-page-content.tsx` — Added quiet single-line hairline quote footnote on project cards *only* when approved (clean/undisturbed while pending) and mounted `<WorkClientVoices />` between `#cases` and Final CTA.
+  - `src/app/work/[slug]/page.tsx` — Switched Section 6 lookup to `getTestimonialForProject(project.slug)` (remains completely omitted while unapproved), refined typography (`Instrument Serif` italic opening mark, optional verified client logo plaque, optional verified attribution fields only, zero ratings).
+- **Approval Status Handling**:
+  - Currently **`00 / 08` approved** (`08 / 08` drafts remain unpublished offline in `src/mock/testimonials.ts`).
+  - To publish any testimonial after written client sign-off: replace `quote` if edited, optionally add verified `attributionName` / `attributionRole`, and flip `approvalStatus: "approved"` + `published: true`. Homepage `#client-voices`, `/work` ledger + project cards, and matching `/work/[slug]` pages update automatically.
+- **Unchanged (Verified)**:
+  - `src/mock/projects.ts` — All `draftTestimonial` `"DRAFT — REQUIRES CLIENT APPROVAL"` markers and `testimonialId: undefined` invariants preserved intact.
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint` (all 10 created/modified testimonial, homepage, and work files): **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`40/40` tests passing, `0` failed, `0` skipped — includes `tests/testimonials.test.mjs` and `tests/routes-and-metadata.test.mjs`).
+  - `pnpm build`: **PASS** (Next.js `16.5.3` Turbopack — compiled `9.0s`, TypeScript `12.7s`, `47/47` static/SSG routes built cleanly; previous OneDrive `EPERM` lock resolved).
+- **Remaining Action / Notes**:
+  - Obtain written client confirmation (or edited quotes) before setting `approvalStatus: "approved"` and `published: true` on any entry in `src/mock/testimonials.ts`.
+  - Confirm `public/brand/clients/nj-beauty-clinic.svg` corresponds to **NJ Skin Care Clinic** (and not another NJ brand) prior to publishing `test-006`.
+  - Browser visual inspection across desktop/tablet/mobile was not executed in this turn; review `#client-voices` and `/work#client-feedback` spacing and logo alignment live when ready.
+
+---
+
+## 97. Phase 97 — Rebuilt Editorial Customer Testimonial Showcase (Removed Directory & Approval Counters)
+
+- **Why Replaced**: Phase 96 kept all 8 entries hidden behind `approvalStatus: "draft"` and rendered a numbered client directory with service categories, `CASE STUDY →` links, and a `"00 / 08 APPROVED — DRAFTS UNPUBLISHED"` counter on `/` — which did not showcase actual testimonial quotes as expected.
+- **Full `public/brand/` Inventory Confirmed**:
+  - **Only** testimonial text document in `public/brand/`: `public/brand/Triads_Future_Customer_Testimonials_Natural_Draft.pdf` (30,236 bytes, 2 pages, 8 verbatim client statements — note inside PDF marks them as conversational sample drafts for client approval; no separate testimonial screenshots, signed review PDFs, or review graphics exist in `public/brand/`).
+  - Verified client logo assets under `public/brand/clients/` used where matching: `shaftech-repairs.png` (Shaftech), `mukal-go.webp` (Mukalgo), `nj-beauty-clinic.svg` (NJ Skin Care Clinic — flagged with `logoNote` to confirm entity match before launch), `morespace-interior.svg` (Morespace Interior). No logo files exist yet for Bikis, NJ Neobliss, NJ Fitness Fusion, or Ambience Interior Factory.
+  - Other assets in `public/brand/`: brand marks (`triads_future_header_logo (1).svg`, `triad_future_triangle_logo.svg`), founder photos (`Founders/*`), and source raster client logos (`client logo/*`).
+- **Files Modified / Replaced**:
+  - `src/mock/testimonials.ts` — Replaced `approvalStatus`/`published` gating with clean `sourceStatus: "pdf_draft" | "client_confirmed"` metadata and `display: boolean` (all 8 set `display: true`, verbatim PDF quotes and names, zero star ratings, zero invented names/roles, zero stock photos). Added `getVisibleTestimonials`, `getFeaturedTestimonials`, `getTestimonialById`, `getTestimonialByProjectId`, `getTestimonialByProjectSlug`.
+  - `src/actions/testimonials.ts` — Simplified public actions (`getTestimonials`, `getTestimonial`, `getFeaturedTestimonials`, `getTestimonialForProject`) to return visible entries cleanly. Removed `getClientVoiceRoster()` / `getAllTestimonialsForReview()`.
+  - `src/components/client-voices-section.tsx` — Rebuilt homepage `#client-voices` as a premium asymmetric editorial spotlight inspired by dark-mode digital agencies: oversized `Instrument Serif` italic opening mark, GPU-composited `scaleX`/`scaleY` hairline progress track, prominent flowing `Instrument Serif` italic quotation, `AnimatePresence` slide/fade transitions (`prefers-reduced-motion` safe), verified logo plaque + client name, tactile Prev/Next hairline buttons, and horizontal client switcher strip with Framer Motion `layoutId` sliding electric-blue top rule + ArrowLeft/ArrowRight keyboard support. Removed numbered directory, service categories, case-study row links, and approval counters completely.
+  - `src/components/work-client-voices.tsx` — Rebuilt `/work` `#client-feedback` as a complementary asymmetrical 2-column magazine-style quote spread (1 full-width lead + 3 balanced pairs = 7 project-linked quotes) with hover accent hairlines, verified logo plaques, client names, and direct `View Project ↗` links. Distinct from the homepage spotlight carousel.
+  - `src/app/page.tsx`, `src/app/home-page-content.tsx`, `src/hooks/use-homepage-motion.ts` — Wired all 8 testimonials into `#client-voices` and removed dead `[data-tf-voices-row]` selector.
+  - `src/app/work/page.tsx`, `src/app/work/work-page-content.tsx` — Passed the 7 project-linked testimonials (featured first) to `<WorkClientVoices />`; kept project cards clean with a discreet `Client Quote ↓` anchor jumping directly to `#quote-${id}` (zero duplicate text on `/work`).
+  - `src/app/work/[slug]/page.tsx` — Upgraded Section 6 (`Client Reflection`) to display that client's verbatim quote in `Instrument Serif` italic with verified logo plaque and client name (zero ratings, zero invented designations).
+  - `tests/testimonials.test.mjs` — Updated 4 tests verifying verbatim 8 PDF clients, zero fake ratings/roles/stock photos, logo file existence, 7/7 project link integrity, selector filtering, and static audit confirming zero directory/approval counters, star icons, or Unsplash URLs.
+- **Unchanged (Verified)**:
+  - `src/mock/projects.ts` — All `draftTestimonial` `"DRAFT — REQUIRES CLIENT APPROVAL"` markers and `testimonialId: undefined` invariants preserved intact so `tests/routes-and-metadata.test.mjs` stays green.
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint` (all 10 modified files): **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+  - `pnpm build`: **BLOCKED** by Windows/OneDrive file lock (`EPERM: operation not permitted, unlink '.next\server\app\about'`, likely while `next dev` is running on `localhost:3000`). Stop `next dev` and re-run `pnpm build` for a clean production build.
+- **Missing / Pending Assets & Pre-Launch Confirmations**:
+  - `public/brand/` contains **only** the draft PDF (`Triads_Future_Customer_Testimonials_Natural_Draft.pdf`) — no verified client screenshots, emails, or signed review graphics exist in the folder. Confirm client sign-off (or replace `quote` text / set `display: false` in `src/mock/testimonials.ts`) before production launch.
+  - Confirm `public/brand/clients/nj-beauty-clinic.svg` belongs to **NJ Skin Care Clinic** before launch.
+  - Supply official logo files for **Bikis**, **NJ Neobliss**, **NJ Fitness Fusion**, and **Ambience Interior Factory** if desired alongside their names.
+
+---
+
+## 98. Phase 98 — Compact Interactive Home Slider & Inline Per-Project Work Testimonials
+
+- **Why Updated**: Screenshots of Phase 97 showed the `2.95rem` `Instrument Serif` italic quotes were oversized and narrow (6 lines tall per quote), and `/work` had an unwanted separate testimonial section below the case studies instead of placing each quote inside its corresponding project card.
+- **Files Modified / Removed**:
+  - **Removed**: `src/components/work-client-voices.tsx`.
+  - `src/components/client-voices-section.tsx` — Rebuilt `#client-voices` as a compact single-viewport interactive slider in clean `Hanken Grotesk` (`15.5–18px`, `leading-[1.65]`):
+    - Desktop 3-slot stage with dimmed clickable previous/next preview cards (`lg:col-span-3`) flanking the focused active card (`lg:col-span-6`, electric-blue top hairline, soft shadow depth).
+    - Pointer swipe (`drag="x"`), prev/next circular buttons, keyboard `ArrowLeft`/`ArrowRight`, direct client pill switcher, and pause-on-hover/focus auto-advance (`6.5s`) with GPU `scaleX` progress bar (`prefers-reduced-motion` safe, zero high-frequency `setInterval` re-renders).
+    - Verified local logo plaques (`public/brand/clients/*`) or crisp monogram badges (`initials`) where logos are absent; zero star ratings or invented designations.
+  - `src/app/work/work-page-content.tsx` — Removed `<WorkClientVoices />` completely. Embedded each project's matching client testimonial directly inside its `<article>` card (`line-clamp-2` with interactive `Read more` / `Show less` toggle and `aria-expanded`) so all 8 project cards remain compact and clearly paired with their client feedback.
+  - `src/app/work/[slug]/page.tsx` — Resized Section 6 (`Client Feedback`) from oversized `2.55rem` italic serif to a compact, crisp `Hanken Grotesk` editorial card (`text-base sm:text-lg md:text-[1.2rem]`) with electric-blue top hairline, verified logo plaque, and client name.
+  - `tests/testimonials.test.mjs` — Updated UI audit test verifying zero `WorkClientVoices` dump section remains and project cards directly render `linkedQuote.quote`.
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint src/components/client-voices-section.tsx src/app/work/work-page-content.tsx "src/app/work/[slug]/page.tsx"`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+  - Live `pnpm build` was not re-run while the user's `next dev` server is active on `.next` (avoiding repeat OneDrive/Windows `EPERM` lock). Stop `next dev` and run `pnpm build` before deployment.

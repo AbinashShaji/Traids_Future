@@ -47,6 +47,11 @@ const ALL_MOTION_SELECTORS = [
   "[data-tf-work-zoom]",
   "[data-tf-work-parallax]",
   "[data-tf-work-meta]",
+  "[data-tf-voices-eyebrow]",
+  "[data-tf-voices-heading]",
+  "[data-tf-voices-intro]",
+  "[data-tf-voices-rule]",
+  "[data-tf-voices-stage]",
   "[data-tf-insights-eyebrow]",
   "[data-tf-insights-heading]",
   "[data-tf-insights-intro]",
@@ -729,6 +734,63 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
             );
           }
         });
+      }
+
+      // ── 7B. #client-voices: Restrained Editorial Rule Draw + Roster/Stage Arrival ──
+      const voicesEl = root.querySelector("#client-voices");
+      const voicesTl = createSectionTimeline(voicesEl);
+      if (voicesTl && voicesEl) {
+        const eyebrow = voicesEl.querySelector("[data-tf-voices-eyebrow]");
+        const heading = voicesEl.querySelector("[data-tf-voices-heading]");
+        const intro = voicesEl.querySelector("[data-tf-voices-intro]");
+        const rule = voicesEl.querySelector("[data-tf-voices-rule]");
+        const stage = voicesEl.querySelector("[data-tf-voices-stage]");
+
+        if (eyebrow) {
+          voicesTl.fromTo(
+            eyebrow,
+            { y: 10, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+            0
+          );
+        }
+        if (heading) {
+          voicesTl.fromTo(
+            heading,
+            { yPercent: 105, opacity: 0.15 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: isMobile ? 0.56 : 0.66,
+              ease: "power4.out",
+            },
+            0.04
+          );
+        }
+        if (intro) {
+          voicesTl.fromTo(
+            intro,
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
+            0.12
+          );
+        }
+        if (rule) {
+          voicesTl.fromTo(
+            rule,
+            { scaleX: 0, transformOrigin: "left center" },
+            { scaleX: 1, duration: 0.5, ease: "power3.inOut" },
+            0.1
+          );
+        }
+        if (stage) {
+          voicesTl.fromTo(
+            stage,
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+            0.16
+          );
+        }
       }
 
       // ── 8. #latest-insights: Editorial Publication Preview Stagger ──

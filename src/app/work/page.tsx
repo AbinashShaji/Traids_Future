@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import WorkPageContent from "./work-page-content";
 import { getProjects } from "@/actions/projects";
+import { getTestimonials } from "@/actions/testimonials";
 import { GlobalLayout } from "../../components/global-layout";
 import { SectionWrapper } from "../../components/section-wrapper";
 import { Container } from "../../components/container";
@@ -12,7 +13,13 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const projects = await getProjects();
+  const [projects, allTestimonials] = await Promise.all([
+    getProjects(),
+    getTestimonials(),
+  ]);
+  const projectTestimonials = allTestimonials
+    .filter((item) => Boolean(item.projectSlug))
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.order - b.order);
 
   return (
     <Suspense
@@ -30,7 +37,10 @@ export default async function WorkPage() {
         </GlobalLayout>
       }
     >
-      <WorkPageContent projects={projects} />
+      <WorkPageContent
+        projects={projects}
+        testimonials={projectTestimonials}
+      />
     </Suspense>
   );
 }

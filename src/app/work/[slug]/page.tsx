@@ -22,7 +22,7 @@ import { ImageWrapper } from "../../../components/image-wrapper";
 import { WordReveal } from "../../../components/word-reveal";
 import { Reveal } from "../../../components/reveal";
 import { getProjects, getProjectBySlug } from "@/actions/projects";
-import { getTestimonial } from "@/actions/testimonials";
+import { getTestimonialForProject } from "@/actions/testimonials";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -65,7 +65,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       ? allProjects[currentIdx + 1]
       : null;
 
-  const testimonial = project.testimonialId ? await getTestimonial(project.testimonialId) : null;
+  const testimonial = await getTestimonialForProject(project.slug);
   const serviceLabel = project.serviceCategory || project.industry;
 
   return (
@@ -407,23 +407,54 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </Container>
       </section>
 
-      {/* 6. CLIENT TESTIMONIAL (Rendered ONLY when client-approved `testimonialId` exists) */}
+      {/* 6. CLIENT TESTIMONIAL */}
       {testimonial && (
-        <section className="py-20 md:py-28 bg-[#000000] text-white border-b border-white/[0.08]">
-          <Container size="default">
+        <section className="py-16 sm:py-20 bg-[#000000] text-white border-b border-white/[0.08] relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[220px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.1)_0%,transparent_72%)] blur-3xl z-0"
+          />
+          <Container size="default" className="relative z-10">
             <Reveal variant="fadeUp">
-              <div className="max-w-4xl mx-auto py-12 px-6 sm:px-12 border-t border-b border-white/[0.1] bg-[#000000] flex flex-col gap-6 relative">
-                <Quote className="w-10 h-10 text-[#1677FF] opacity-50 stroke-[1.5]" />
-                <blockquote className="text-xl sm:text-2xl md:text-3xl font-normal leading-relaxed text-white">
-                  &ldquo;{testimonial.review}&rdquo;
-                </blockquote>
-                <div className="border-t border-white/[0.1] pt-6">
-                  <cite className="text-base font-bold text-white not-italic block">
-                    {testimonial.clientName}
-                  </cite>
-                  <span className="text-xs text-[#a1a1aa]">
-                    {testimonial.clientRole}, <strong className="text-white">{testimonial.company}</strong>
+              <div className="max-w-3xl mx-auto p-7 sm:p-10 border border-[#142B59]/75 bg-[#000000] shadow-[0_14px_40px_-22px_rgba(6,75,255,0.4)] relative flex flex-col gap-6">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#064BFF] via-[#1677FF] to-[#00B7FF]"
+                />
+                <div className="flex items-center justify-between gap-4">
+                  <Quote className="w-5 h-5 text-[#1677FF]" aria-hidden="true" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#00B7FF]">
+                    Client Feedback
                   </span>
+                </div>
+                <blockquote className="text-base sm:text-lg md:text-[1.2rem] font-normal leading-[1.68] text-[#F4F4F5]">
+                  &ldquo;{testimonial.quote}&rdquo;
+                </blockquote>
+                <div className="border-t border-white/[0.08] pt-5 flex items-center gap-3.5">
+                  {testimonial.logoSrc && (
+                    <div className="h-10 px-3 py-1.5 bg-white/[0.97] border border-[#142B59]/45 flex items-center justify-center shrink-0">
+                      <Image
+                        src={testimonial.logoSrc}
+                        alt={testimonial.logoAlt || `${testimonial.clientName} logo`}
+                        width={120}
+                        height={44}
+                        unoptimized
+                        className="max-h-7 w-auto object-contain"
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <cite className="text-sm sm:text-base font-semibold text-white not-italic block tracking-tight">
+                      {testimonial.clientName}
+                    </cite>
+                    {(testimonial.attributionName || testimonial.attributionRole) && (
+                      <span className="text-xs text-[#a1a1aa] block mt-0.5">
+                        {[testimonial.attributionName, testimonial.attributionRole]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             </Reveal>

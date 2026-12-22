@@ -34,21 +34,25 @@ import {
 } from "../components/interactive-dark-showcase";
 import { ClosingCtaSection } from "../components/closing-cta-section";
 import { TrustedClientsSection } from "../components/trusted-clients-section";
+import { ClientVoicesSection } from "../components/client-voices-section";
 import { useSectionPolarityTransitions } from "../hooks/use-hero-to-about-transition";
 import { useHomepageMotion } from "../hooks/use-homepage-motion";
 import { cn } from "../utils/cn";
 import { type Project } from "@/mock/projects";
 import { type Article as BlogPost } from "@/mock/articles";
+import type { Testimonial } from "@/mock/testimonials";
 import { getWhatsAppUrl } from "@/mock/settings";
 
 interface HomePageContentProps {
   featuredProjects?: Project[];
   articles?: BlogPost[];
+  testimonials?: Testimonial[];
 }
 
 export default function HomePageContent(props: HomePageContentProps) {
   const projects = props.featuredProjects || [];
   const homeArticles = props.articles || [];
+  const testimonials = props.testimonials || [];
   const whatsappUrl = getWhatsAppUrl();
 
   const sectionsRootRef = React.useRef<HTMLDivElement>(null);
@@ -807,6 +811,11 @@ export default function HomePageContent(props: HomePageContentProps) {
             </div>
           </Container>
         </section>
+
+        {/* 9B. CLIENT VOICES — Editorial Customer Testimonial Spotlight */}
+        {testimonials.length > 0 && (
+          <ClientVoicesSection testimonials={testimonials} />
+        )}
 
         {/* 10. LATEST INSIGHTS — Concise Editorial Publication Preview */}
         {homeArticles.length > 0 && (

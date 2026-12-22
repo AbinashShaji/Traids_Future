@@ -1,9 +1,14 @@
-"use server"
+"use server";
 
-import { testimonials, getTestimonialById, getFeaturedTestimonials as mockGetFeaturedTestimonials } from "../mock/testimonials";
+import {
+  getVisibleTestimonials,
+  getTestimonialById,
+  getFeaturedTestimonials as mockGetFeaturedTestimonials,
+  getTestimonialByProjectSlug,
+} from "../mock/testimonials";
 
 export async function getTestimonials() {
-  return testimonials;
+  return getVisibleTestimonials();
 }
 
 export async function getTestimonial(id: string) {
@@ -12,6 +17,10 @@ export async function getTestimonial(id: string) {
 
 export async function getFeaturedTestimonials() {
   return mockGetFeaturedTestimonials();
+}
+
+export async function getTestimonialForProject(projectSlug: string) {
+  return getTestimonialByProjectSlug(projectSlug) || null;
 }
 
 export async function createTestimonial(_formData: FormData) {
