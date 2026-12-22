@@ -92,6 +92,7 @@ test("testimonial selectors: expose visible quotes for Home, Work, and project d
 test("UI components audit: removes directory/approval counters, separate Work dump, star ratings, and stock images", () => {
   const files = [
     "src/components/client-voices-section.tsx",
+    "src/components/case-study-experience.tsx",
     "src/app/work/work-page-content.tsx",
     "src/app/work/[slug]/page.tsx",
   ];
@@ -109,6 +110,8 @@ test("UI components audit: removes directory/approval counters, separate Work du
     path.join(process.cwd(), "src/app/work/work-page-content.tsx"),
     "utf8"
   );
-  assert.ok(!workSrc.includes("WorkClientVoices"), "work page must embed quotes inside project cards, not a separate section");
-  assert.ok(workSrc.includes("linkedQuote.quote"), "work project cards must render their linked testimonial");
+  assert.ok(!workSrc.includes("WorkClientVoices"), "work page must embed quotes inside project presentations, not a separate section");
+  assert.ok(workSrc.includes("LiveSiteFrame"), "work page must render live website viewport frames");
+  assert.ok(workSrc.includes("activeStudioQuote.quote"), "work page interactive showcase must render linked client quote");
+  assert.ok(!/approval|placeholder|pending|fake/i.test(workSrc), "work page UI must not show draft/approval/placeholder wording");
 });

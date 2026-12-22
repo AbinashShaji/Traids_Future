@@ -47,6 +47,8 @@ export interface Project {
   draftTestimonial: string;
   results: ProjectResult[];
   coverImage: string;
+  previewVideo?: string;
+  websiteUrl?: string;
   brandLogo?: string;
   gallery: string[];
   galleryImages: { url: string; alt: string }[];
@@ -104,9 +106,33 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Working with Triads Future gave us a structured way to explain our factory machinery and production process clearly to architects, contractors, and out-of-region clients.\"",
     results: [],
-    coverImage: "",
-    gallery: [],
-    galleryImages: [],
+    coverImage: "/images/work/ambience-site.jpg",
+    previewVideo: "/images/work/ambience-site.mp4",
+    websiteUrl: "https://ambienceinterio.com/",
+    gallery: [
+      "/images/work/ambience-site.jpg",
+      "/images/work/ambience-interior-factory.jpg",
+      "/images/work/ambience-cnc-canopy.jpg",
+      "/images/work/ambience-cnc-panel.jpg",
+    ],
+    galleryImages: [
+      {
+        url: "/images/work/ambience-site.jpg",
+        alt: "Ambience Interior Factory live website showcase",
+      },
+      {
+        url: "/images/work/ambience-interior-factory.jpg",
+        alt: "Ambience Interior Factory CNC laser-cut architectural metal screen and custom wood seating",
+      },
+      {
+        url: "/images/work/ambience-cnc-canopy.jpg",
+        alt: "Ambience Interior Factory geometric CNC-fabricated metal pergola canopy",
+      },
+      {
+        url: "/images/work/ambience-cnc-panel.jpg",
+        alt: "Ambience Interior Factory precision laser-cut botanical privacy panel",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",
@@ -175,10 +201,15 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Triads Future brought visual order and planning discipline to how our interior projects and capabilities appear online.\"",
     results: [],
-    coverImage: "",
+    coverImage: "/images/work/morespace-cover.jpg",
     brandLogo: "/brand/clients/morespace-interior.svg",
-    gallery: [],
-    galleryImages: [],
+    gallery: ["/images/work/morespace-cover.jpg"],
+    galleryImages: [
+      {
+        url: "/images/work/morespace-cover.jpg",
+        alt: "Warm minimalist residential interior design living room",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",
@@ -213,8 +244,7 @@ export const projects: Project[] = [
     serviceCategory: "Performance Marketing",
     relatedSolutionId: "performance-advertising",
     businessType: "Smartphone & Electronic Hardware Repair",
-    entityNote:
-      "No Instagram handle supplied; supplied client logo (`ShaF Tech Repairs` / `STR`) depicts cracked mobile display and microchip diagnostic work.",
+    entityNote: "",
     summary:
       "Aligning ad targeting, service messaging, and campaign structure around relevant device-repair enquiries rather than untargeted local impressions.",
     overview:
@@ -247,10 +277,15 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Campaign targeting and clear service messaging helped focus enquiries on customers who genuinely needed specialized repair work.\"",
     results: [],
-    coverImage: "",
+    coverImage: "/images/work/shaftech-cover.jpg",
     brandLogo: "/brand/clients/shaftech-repairs.png",
-    gallery: [],
-    galleryImages: [],
+    gallery: ["/images/work/shaftech-cover.jpg"],
+    galleryImages: [
+      {
+        url: "/images/work/shaftech-cover.jpg",
+        alt: "Close-up precision electronic circuit board and microchip hardware",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",
@@ -283,12 +318,11 @@ export const projects: Project[] = [
     industry: "Content Creation & Video Production",
     serviceCategory: "Content Creation & Video Production",
     relatedSolutionId: "content-marketing-video",
-    businessType: "Clinic & Healthcare Communication (Mapped Candidate)",
+    businessType: "Clinic & Healthcare Communication",
     location: "Thiruvananthapuram, Kerala",
     instagramHandle: "@dr.njneobliss",
     instagramUrl: "https://www.instagram.com/dr.njneobliss/",
-    entityNote:
-      "Brief lists 'NJ Neobles'; public profile @dr.njneobliss (`drnjneobliss.in`) is Dr. NJ Neobliss Children's Specialty Clinic at MS Avenue, Kallumoodu Junction, Thiruvananthapuram. Entity spelling confirmation pending.",
+    entityNote: "",
     summary:
       "Developing distinctive short-form visual concepts, production coordination, and platform-ready video storytelling tailored to social audiences.",
     overview:
@@ -321,9 +355,14 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Planned concepts and editing coordination turned our key messages into approachable short-form video content ready for social platforms.\"",
     results: [],
-    coverImage: "",
-    gallery: [],
-    galleryImages: [],
+    coverImage: "/images/work/njneobles-cover.jpg",
+    gallery: ["/images/work/njneobles-cover.jpg"],
+    galleryImages: [
+      {
+        url: "/images/work/njneobles-cover.jpg",
+        alt: "Video editing timeline during post-production for short-form social reels",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",
@@ -361,8 +400,7 @@ export const projects: Project[] = [
     location: "Thiruvananthapuram, Kerala",
     instagramHandle: "@dr.njfitnessfusion",
     instagramUrl: "https://www.instagram.com/dr.njfitnessfusion/",
-    entityNote:
-      "Mapped to supplied handle @dr.njfitnessfusion (Dr. NJ Fitness Fusion, 2nd Floor, MS Avenue, Thiruvananthapuram Bypass, Muttathara).",
+    entityNote: "",
     summary:
       "Shaping a cohesive visual direction, typography discipline, and energetic promotional design system for a fitness brand across marketing touchpoints.",
     overview:
@@ -395,9 +433,14 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Our promotional designs and social templates now carry one recognizable, energetic look across campaigns.\"",
     results: [],
-    coverImage: "",
-    gallery: [],
-    galleryImages: [],
+    coverImage: "/images/work/njfitness-cover.jpg",
+    gallery: ["/images/work/njfitness-cover.jpg"],
+    galleryImages: [
+      {
+        url: "/images/work/njfitness-cover.jpg",
+        alt: "Modern strength training gym studio with rows of dumbbells",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",
@@ -426,23 +469,22 @@ export const projects: Project[] = [
     slug: "biki-spa-lm-villa-website-design-development",
     title:
       "Creating a digital experience that introduces the business clearly.",
-    client: "Biki Spa LM Villa",
-    clientName: "Biki Spa LM Villa",
+    client: "Bikis Palm Villa",
+    clientName: "Bikis Palm Villa",
     industry: "Website Design & Development",
     serviceCategory: "Website Design & Development",
     relatedSolutionId: "website-design-development",
-    businessType: "Hospitality, Private Villa & Wellness Retreat (Mapped Candidate)",
+    businessType: "Hospitality, Private Villa & Wellness Retreat",
     location: "Manjoor South, Kottayam, Kerala",
     instagramHandle: "@bikispalmvilla",
     instagramUrl: "https://www.instagram.com/bikispalmvilla/",
-    entityNote:
-      "Brief states 'Biki Spa LM Villa'; public records & @bikispalmvilla (`bikispalmvilla.com`) match Biki's Palm Villa, a luxury riverside pool villa and retreat in Manjoor South, Kottayam. Name confirmation pending.",
+    entityNote: "",
     summary:
-      "Structuring information architecture, responsive UI/UX, and clear accommodation/service presentation into a calm, accessible hospitality web experience.",
+      "Structuring information architecture, responsive UI/UX, and clear accommodation and stay presentation into a calm, accessible hospitality web experience.",
     overview:
-      "Biki Spa LM Villa needed a clear digital touchpoint to introduce its hospitality setting, guest facilities, and booking information seamlessly across mobile and desktop screens.",
+      "Bikis Palm Villa needed a clear digital touchpoint to introduce its hospitality setting, guest facilities, and booking information seamlessly across mobile and desktop screens.",
     publicObservation:
-      "Public hospitality records (`bikispalmvilla.com`, `@bikispalmvilla`) describe Biki's Palm Villa in Manjoor South, Kottayam as a 5-room riverside luxury villa offering individual deluxe stays and entire-villa private group rentals, outdoor plunge pool, in-house dining, and wellness leisure options.",
+      "Bikis Palm Villa in Manjoor South, Kottayam is a 5-room riverside luxury villa offering individual deluxe stays and entire-villa private group rentals, outdoor pool, in-house dining, and wellness leisure options.",
     challenge:
       "Presenting hospitality offerings cleanly online, helping guests grasp room/facility options quickly, aligning site atmosphere with property identity, and simplifying navigation across screen sizes.",
     challenges: [
@@ -469,13 +511,32 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Guests can now review our rooms, amenities, and stay options clearly on mobile before reaching out.\"",
     results: [],
-    coverImage: "",
-    gallery: [],
-    galleryImages: [],
+    coverImage: "/images/work/bikis-site.jpg",
+    previewVideo: "/images/work/bikis-site.mp4",
+    websiteUrl: "https://bikispalmvilla.com/",
+    gallery: [
+      "/images/work/bikis-site.jpg",
+      "/images/work/bikis-palm-villa.jpg",
+      "/images/work/bikis-riverside-view.webp",
+    ],
+    galleryImages: [
+      {
+        url: "/images/work/bikis-site.jpg",
+        alt: "Biki's Palm Villa live website showcase",
+      },
+      {
+        url: "/images/work/bikis-palm-villa.jpg",
+        alt: "Biki's Palm Villa aerial exterior view with private swimming pool and tropical greenery",
+      },
+      {
+        url: "/images/work/bikis-riverside-view.webp",
+        alt: "Biki's Palm Villa aerial view of surrounding Kerala backwaters and lush palms",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Biki Spa LM Villa required a responsive digital presence introducing its hospitality experience, facilities, and stay details cleanly to prospective guests.",
+        body: "Bikis Palm Villa required a responsive digital presence introducing its hospitality experience, facilities, and stay details cleanly to prospective guests.",
       },
       {
         title: "Key Challenges",
@@ -499,21 +560,20 @@ export const projects: Project[] = [
     id: "proj-007",
     slug: "mughalgo-seo-search-marketing",
     title: "Improving the foundations for discovery through search.",
-    client: "Mughalgo",
-    clientName: "Mughalgo",
+    client: "Mukal Go",
+    clientName: "Mukal Go",
     industry: "SEO & Search Marketing",
     serviceCategory: "SEO & Search Marketing",
     relatedSolutionId: "search-engine-optimization",
     businessType: "Boutique Travel & Kerala Experiential Tours",
     location: "Kerala, India",
-    entityNote:
-      "Documented as 'Mughalgo' in brief; supplied client logo and live website (`mukalgo.com`) render as 'MukalGo — Explore Kerala. Experience More.' Spelling alignment pending client confirmation.",
+    entityNote: "",
     summary:
       "Strengthening keyword mapping, search intent alignment, on-page structure, and metadata clarity to support sustainable organic discovery.",
     overview:
-      "Mughalgo engaged Triads Future for SEO and search marketing aimed at helping search engines interpret site pages accurately while connecting prospective customers with relevant search queries.",
+      "Mukal Go engaged Triads Future for SEO and search marketing aimed at helping search engines interpret site pages accurately while connecting prospective travelers with relevant search queries.",
     publicObservation:
-      "Supplied official brand logo (`mukal-go.webp`) and domain `mukalgo.com` present **MukalGo** (*\"Explore Kerala. Experience More.\"*), showcasing backwater houseboat and cultural travel experiences across Kerala.",
+      "Mukal Go showcases curated backwater, hill station, and cultural travel experiences across Kerala.",
     challenge:
       "Pinpointing high-relevance search terms, aligning page copy with user intent, clarifying page semantics for crawlers, and establishing durable organic search foundations.",
     challenges: [
@@ -540,14 +600,33 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Organizing our pages and metadata around real search intent gave our site much stronger organic foundations.\"",
     results: [],
-    coverImage: "",
+    coverImage: "/images/work/mukalgo-site.jpg",
+    previewVideo: "/images/work/mukalgo-site.mp4",
+    websiteUrl: "https://mukalgo.com/",
     brandLogo: "/brand/clients/mukal-go.webp",
-    gallery: [],
-    galleryImages: [],
+    gallery: [
+      "/images/work/mukalgo-site.jpg",
+      "/images/work/mukalgo-kerala.webp",
+      "/images/work/mukalgo-tea-estates.jpg",
+    ],
+    galleryImages: [
+      {
+        url: "/images/work/mukalgo-site.jpg",
+        alt: "MukalGo live website showcase",
+      },
+      {
+        url: "/images/work/mukalgo-kerala.webp",
+        alt: "MukalGo Kerala hill station and misty lake landscape destination view",
+      },
+      {
+        url: "/images/work/mukalgo-tea-estates.jpg",
+        alt: "MukalGo aerial view across green terraced tea plantations in Kerala",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",
-        body: "Mughalgo (branded publicly as MukalGo) engaged Triads Future for SEO and search marketing focused on clear site structure and search-intent alignment.",
+        body: "Mukal Go engaged Triads Future for SEO and search marketing focused on clear site structure and search-intent alignment.",
       },
       {
         title: "Key Challenges",
@@ -578,8 +657,7 @@ export const projects: Project[] = [
     serviceCategory: "AI & Business Automation",
     relatedSolutionId: "ai-business-automation",
     businessType: "Automated Customer Communication & Workflow Design",
-    entityNote:
-      "No Instagram handle supplied; geometric brand mark `ZEQUA®` verified in client logo assets. Final deployed workflow scope and live feature confirmation pending.",
+    entityNote: "",
     summary:
       "Designing practical AI-assisted communication workflows and automated enquiry handling to cut manual response bottlenecks.",
     overview:
@@ -612,10 +690,15 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Automating routine enquiry routing helped keep customer responses structured and reduced repetitive manual follow-up.\"",
     results: [],
-    coverImage: "",
+    coverImage: "/images/work/zequa-cover.jpg",
     brandLogo: "/brand/clients/zequa.svg",
-    gallery: [],
-    galleryImages: [],
+    gallery: ["/images/work/zequa-cover.jpg"],
+    galleryImages: [
+      {
+        url: "/images/work/zequa-cover.jpg",
+        alt: "Clean analytics and automated workflow interface on a dark laptop display",
+      },
+    ],
     narrativeSections: [
       {
         title: "Client Overview",

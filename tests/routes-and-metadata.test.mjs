@@ -49,8 +49,8 @@ test("dynamic projects: all 8 researched PDF case studies exist with verified ca
     "Shaft Tech Repairs",
     "NJ Neobles",
     "NJ Fitness Fusion",
-    "Biki Spa LM Villa",
-    "Mughalgo",
+    "Bikis Palm Villa",
+    "Mukal Go",
     "Zequa",
   ];
   assert.deepEqual(

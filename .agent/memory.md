@@ -2935,3 +2935,135 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec eslint src/components/client-voices-section.tsx src/app/work/work-page-content.tsx "src/app/work/[slug]/page.tsx"`: **PASS** (`0` errors, `0` warnings).
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
   - Live `pnpm build` was not re-run while the user's `next dev` server is active on `.next` (avoiding repeat OneDrive/Windows `EPERM` lock). Stop `next dev` and run `pnpm build` before deployment.
+
+---
+
+## 99. Phase 99 — Work Page UI/UX Redesign, Real Client Photography & Removed Filter Bar
+
+- **Real Client Images Collected Locally (`public/images/work/`)**:
+  - **Ambience Interior Factory (`proj-001`, from `https://ambienceinterio.com/cms/wp-json/wp/v2/media`)**:
+    - `ambience-interior-factory.jpg` (CNC laser-cut architectural metal screen & custom wood seating — cover)
+    - `ambience-cnc-canopy.jpg` (geometric CNC-fabricated metal pergola canopy — gallery)
+    - `ambience-cnc-panel.jpg` (precision laser-cut botanical privacy panel — gallery)
+  - **Biki Spa LM Villa / Biki's Palm Villa (`proj-006`, from `https://bikispalmvilla.com/`)**:
+    - `bikis-palm-villa.jpg` (aerial exterior pool villa — cover)
+    - `bikis-riverside-view.webp` (aerial Kerala backwater/riverside vista — gallery)
+  - **Mughalgo / MukalGo (`proj-007`, from `https://mukalgo.com/`)**:
+    - `mukalgo-kerala.webp` (Kerala hill station & misty lake landscape — cover)
+    - `mukalgo-tea-estates.jpg` (aerial terraced tea plantations — gallery)
+  - Temporary `candidates/` folder deleted; all final assets stored locally for fast Next.js `<Image>` optimization and easy replacement once clients supply originals.
+- **Files Modified**:
+  - `src/mock/projects.ts` — Populated `coverImage`, `gallery`, and `galleryImages` strictly on `proj-001`, `proj-006`, and `proj-007`. Preserved all existing project text, order, client names, `draftTestimonial` markers, `testimonialId: undefined`, and `results: []` untouched.
+  - `src/components/project-visual.tsx` — Upgraded photographic `coverImage` presentation (dark vignette, hover scale settle `700ms`, electric-blue top aperture sweep, frosted index & `ArrowUpRight` badge, corner client caption/logo) and refined non-photo architectural plates (blueprint hairline grid, directional electric-blue gradient, elevated client logo plaque or monumental display wordmark — removed old `ImageOff: pending approval` placeholder bar).
+  - `src/app/work/work-page-content.tsx` — **Hero section preserved untouched.** Removed top sorting/filtering bar (`FilterChips` & count readout). Redesigned `#cases` from a repetitive 2-column grid into alternating asymmetric 12-column editorial rows with varied proportions (`16/10`, `4/3`, `5/4`), GSAP ScrollTrigger hairline rule draw + shutter wipe + scrub vertical parallax on real photographic covers (`once: true`, `prefers-reduced-motion` safe), refined Scope Snapshot strip and Final CTA lighting, and preserved inline expandable per-project client testimonials (`Read more` / `Show less`).
+  - Also recorded Phase 98 follow-up: `src/components/client-voices-section.tsx` simplified per user request (top-right `02 / 08` counter + arrows and bottom client-name pill row removed; clickable side previews, swipe, keyboard arrows, and auto-advance progress bar retained).
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint src/components/project-visual.tsx src/app/work/work-page-content.tsx src/mock/projects.ts`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+  - `pnpm build`: **BLOCKED** by Windows/OneDrive file lock (`EPERM: operation not permitted, unlink '.next\server\app\about'`, same lock while `next dev` runs on `localhost:3000`). Stop `next dev` / pause OneDrive sync on `.next` and re-run `pnpm build` before deployment.
+- **Remaining Notes**:
+  - The other 5 case studies (`Morespace Interior`, `Shaft Tech Repairs`, `NJ Neobles`, `NJ Fitness Fusion`, `Zequa`) display upgraded architectural brand plates/logos until original project photography is provided (easy drop-in via `coverImage` in `src/mock/projects.ts`).
+  - Visual browser check across desktop/tablet/mobile was not executed in this turn; refresh `http://localhost:3000/work` to inspect image cropping, parallax feel, and spacing.
+
+---
+
+## 100. Phase 100 — Work Page Rebuilt From Scratch: Live Website Screenshots, 4s Slow-Mo Scroll Videos & Relevant Covers
+
+- **Why Rebuilt**: User clarified they wanted actual **website screenshots + 3–4s cinematic slow-motion scroll videos** (not just extracted website photos) for the 3 launched websites, **relevant internet photos** saved locally for the 5 remaining engagements, a **from-scratch human-crafted `/work` redesign** below the preserved hero, and **zero** `"draft"`, `"placeholder"`, `"fake"`, or `"needs client approval"` wording anywhere in the UI.
+- **Media Collected & Verified Locally (`public/images/work/`)**:
+  - **Live Website Screenshots + 4s Slow-Motion Scroll MP4 Videos** (captured via headless Chrome CDP `1440×900` + `ffmpeg` H.264 `1280×800`, 24fps, muted, `faststart`, modal popups dismissed cleanly):
+    - `proj-001` **Ambience Interior Factory** (`https://ambienceinterio.com/`): `ambience-site.jpg` (169 KB) + `ambience-site.mp4` (825 KB); gallery retains CNC/interior photos (`ambience-interior-factory.jpg`, `ambience-cnc-canopy.jpg`, `ambience-cnc-panel.jpg`).
+    - `proj-006` **Biki's Palm Villa** (`https://bikispalmvilla.com/`): `bikis-site.jpg` (75 KB) + `bikis-site.mp4` (796 KB, popup-free rooms + pool villa aerial); gallery retains aerials (`bikis-palm-villa.jpg`, `bikis-riverside-view.webp`).
+    - `proj-007` **MukalGo** (`https://mukalgo.com/`): `mukalgo-site.jpg` (288 KB) + `mukalgo-site.mp4` (1160 KB); gallery retains Kerala hills & tea estate shots (`mukalgo-kerala.webp`, `mukalgo-tea-estates.jpg`).
+  - **Relevant Local Cover Photos** (royalty-free Unsplash images downloaded locally so zero external hotlinks or placeholder notices exist):
+    - `proj-002` **Morespace Interior**: `morespace-cover.jpg` (warm minimalist living room interior).
+    - `proj-003` **Shaft Tech Repairs**: `shaftech-cover.jpg` (macro dark PCB & microchip circuitry — replaced initial RGB PC cooler and university engineering photo).
+    - `proj-004` **NJ Neobles**: `njneobles-cover.jpg` (video editing timeline post-production).
+    - `proj-005` **NJ Fitness Fusion**: `njfitness-cover.jpg` (modern strength training gym studio).
+    - `proj-008` **Zequa**: `zequa-cover.jpg` (dark laptop analytics/automation workflow interface).
+- **Files Created / Modified**:
+  - **Created**: `src/components/live-site-frame.tsx` — Minimalist browser viewport frame showing live website screenshot immediately with subtle URL chrome, `Scroll Preview` play/pause toggle for touch devices, hover/focus crossfade to silent 4s slow-motion MP4 loop (`prefers-reduced-motion` keeps static screenshot).
+  - **Rebuilt from scratch**: `src/app/work/work-page-content.tsx` — Hero section preserved untouched. Everything below replaced cleanly:
+    1. Quiet human opening statement (removed robotic 3-column metrics strip).
+    2. **Digital Presence — Launched & lived in**: Flagship `Ambience Interior Factory` (`lg:col-span-8` live viewport + `lg:col-span-4` story & quote) followed by balanced pair (`Biki's Palm Villa`, `MukalGo`), each with `LiveSiteFrame`, story, inline client quote, `Read the story →`, and `Visit live site ↗`.
+    3. **More Client Work — Stories, visuals, and systems built to last**: Desktop interactive split-view (hover/focus/click project row to glide its photo, logo plaque, summary, inline client quote, and link into sticky `lg:top-28` preview stage via Framer Motion `AnimatePresence`); mobile/tablet clean vertical editorial stack.
+    4. Warm human closing lead CTA (`Have something worth building?`).
+  - **Modified**: `src/mock/projects.ts` (added `previewVideo` & `websiteUrl` fields and populated `coverImage`/`galleryImages` across all 8 projects; kept internal `draftTestimonial`/`testimonialId` fields untouched to preserve `tests/routes-and-metadata.test.mjs`), `src/app/work/[slug]/page.tsx` (Section 6 header cleaned to `06 / Project Visuals` — all 8 detail pages now render real/relevant gallery images with zero placeholder box), `tests/testimonials.test.mjs` (added assertions confirming `LiveSiteFrame`, inline client quote, and zero `approval|placeholder|pending|fake` wording in `work-page-content.tsx`).
+- **Verification Results**:
+  - Visually inspected all 3 screenshots, all 3 video mid-frames (zero popups), and all 5 cover photos.
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint src/components/live-site-frame.tsx src/app/work/work-page-content.tsx "src/app/work/[slug]/page.tsx" src/mock/projects.ts`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+  - Note: Production `pnpm build` remained blocked by the Windows/OneDrive `EPERM` lock while `next dev` runs on `localhost:3000`. Stop `next dev` and run `pnpm build` before final deployment.
+
+---
+
+## 101. Phase 101 — Corrected Brief Client Names, Auto-Play/Hover-Pause Frames, Bikis Home Hero Capture, Fresh Covers & Redesigned Case Study Pages
+
+- **Client Names Corrected (`src/mock/projects.ts`, `tests/routes-and-metadata.test.mjs`)**:
+  - `"Biki Spa LM Villa"` → **`"Bikis Palm Villa"`** (removed obsolete `entityNote` pending text and `(Mapped Candidate)` suffix).
+  - `"Mughalgo"` → **`"Mukal Go"`** (removed obsolete `entityNote` spelling-pending text).
+  - Cleared obsolete `entityNote` pending strings on `Shaft Tech Repairs`, `NJ Neobles`, `NJ Fitness Fusion`, and `Zequa`.
+- **Auto-Play + Hover-Pause Live Previews (`src/components/live-site-frame.tsx`, `src/app/work/work-page-content.tsx`)**:
+  - Removed the `SCROLL PREVIEW` / `PAUSE` button completely.
+  - Wired `IntersectionObserver` (`threshold: 0.25`) so the silent 4s slow-motion scroll video auto-plays when visible in viewport and pauses immediately on hover (resuming on mouse leave). Wrapped the `IntersectionObserver` fallback in `requestAnimationFrame` to satisfy `react-hooks/set-state-in-effect`. Added `disableLink` prop for use on case study detail pages.
+  - Updated `/work` subtitle copy to *"Hover over any preview to pause and take a closer look."*
+- **Bikis Palm Villa Home Hero Re-Capture (`public/images/work/bikis-site.jpg`, `bikis-site.mp4`)**:
+  - Extracted the actual bright aerial pool villa frame from `https://bikispalmvilla.com/villa-desktop.mp4` (since headless Chrome lacks proprietary H.264 playback and previously captured a black hero rectangle).
+  - Re-captured `bikis-site.jpg` (`263 KB`) and `bikis-site.mp4` (`960 KB`) cleanly starting at `scrollTop: 0` showing the real **`Bikis Palm Villa — Escape to serenity`** hero, scrolling smoothly into the villa sections with zero popups.
+- **Distinct Fresh Cover Photos (`public/images/work/`, keeping `morespace-cover.jpg` unchanged)**:
+  - Verified all 15 `public/images/insights/art-01..15.jpg` thumbnails via contact sheet; refreshed the 4 non-Morespace Work covers so zero visual overlap exists with Insights:
+    - `shaftech-cover.jpg` — dark macro CPU/microchip hardware
+    - `njneobles-cover.jpg` — misty landscape photographer/videographer
+    - `njfitness-cover.jpg` — dark strength-training barbell deadlift studio
+    - `zequa-cover.jpg` — sleek night-Earth connected network vista
+- **Case Study Detail Page Redesigned (`src/app/work/[slug]/page.tsx`)**:
+  - Replaced legacy `"01 / DOCUMENTED CLIENT OVERVIEW"`, `"PUBLIC BUSINESS OBSERVATIONS"`, raw backticks, and blue pending info boxes with a warm, clean editorial layout:
+    1. Editorial Hero + quiet metadata rail (logo plaque, sector, location, live site link, Instagram handle).
+    2. Full-width Showcase (`LiveSiteFrame` auto-play/hover-pause for live websites; wide `16/9` photo for studio/campaign work).
+    3. Clean narrative (`About the Client`, tags without raw markdown backticks).
+    4. `The Challenge` & `Our Approach` (plus subtle related service link).
+    5. `Deliverables` & `The Outcome`.
+    6. `Gallery` (renders only additional images distinct from `coverImage`, avoiding duplicate hero image).
+    7. Compact `In Their Words` client quote card (`Hanken Grotesk`, verified logo plaque, client name).
+    8. Previous / Next Project links + warm closing CTA (`Have something worth building?`).
+- **Verification Results**:
+  - `pnpm exec eslint src/components/live-site-frame.tsx src/app/work/work-page-content.tsx "src/app/work/[slug]/page.tsx" src/mock/projects.ts`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+  - Note: Production `pnpm build` was not re-run while `next dev` runs on `localhost:3000` (OneDrive/Windows `EPERM` lock on `.next`). Stop `next dev` and run `pnpm build` before final deployment.
+
+---
+
+## 102. Phase 102 — Clean Edge-to-Edge Live Previews & Replaced All 5 "More Client Work" Images
+
+- **Live Preview Chrome Removed (`src/components/live-site-frame.tsx`)**: Removed the top domain bar (`• ambienceinterio.com ↗`) and unused `ArrowUpRight` import so all 3 live website previews render cleanly edge-to-edge (auto-play in view, pause on hover). Verified with `eslint` and `tsc --noEmit` (`0` errors, `0` warnings).
+- **All 5 "More Client Work" Images Deleted & Replaced (`public/images/work/`)**:
+  - **Custom-generated via `image-generator`** (visually inspected, resized to `1400px` wide & optimized):
+    - [morespace-cover.jpg](file:///c:/Users/abina/OneDrive/Desktop/Triads_future/public/images/work/morespace-cover.jpg) (`174 KB`) — Kerala-contemporary living room with custom teak slat paneling, fluted stone console, twilight tropical courtyard.
+    - [shaftech-cover.jpg](file:///c:/Users/abina/OneDrive/Desktop/Triads_future/public/images/work/shaftech-cover.jpg) (`115 KB`) — ESD-gloved technician using micro-tweezers on an opened smartphone motherboard with BGA chip under subtle blue rim light.
+    - [njneobles-cover.jpg](file:///c:/Users/abina/OneDrive/Desktop/Triads_future/public/images/work/njneobles-cover.jpg) (`136 KB`) — Cinema camera & softbox filming a calm, daylight-lit modern pediatric clinic consultation room.
+  - **Curated Unsplash replacements** (image-generator hit 5-hour quota after 3 generations; visually verified to match exact brands and dark `#000000` + electric-blue palette):
+    - [njfitness-cover.jpg](file:///c:/Users/abina/OneDrive/Desktop/Triads_future/public/images/work/njfitness-cover.jpg) (`125 KB`, `1400×875`) — Moody dark matte-black boxing/kickboxing gloves on cool slate mat (matching Dr. NJ Fitness Fusion).
+    - [zequa-cover.jpg](file:///c:/Users/abina/OneDrive/Desktop/Triads_future/public/images/work/zequa-cover.jpg) (`296 KB`) — Glowing cyan/electric-blue illuminated circuit/workflow architecture blueprint on deep black (matching Zequa AI & automation).
+
+---
+
+## 103. Phase 103 — Case Study Pages (`/work/[slug]`) Rebuilt From Scratch as Editorial Monograph
+
+- **Why Rebuilt**: Removed the previous stacked row/column grid layout, boxed testimonial card, and oversized vertical voids in favor of a tight, natural, human editorial reading experience designed to convert readers into leads.
+- **Files Created / Modified**:
+  - **Created**: `src/components/case-study-experience.tsx` — Single-spine interactive case study experience:
+    1. Compact natural opening (breadcrumb, `Visit site ↗`, logo + `Client / Service / Location`, clean `Evil Empire` display headline, concise summary, quiet `Start a similar project →` CTA).
+    2. Full-width visual showcase anchored right beneath the title (`LiveSiteFrame` auto-play/hover-pause edge-to-edge for the 3 live websites; wide `16/9` cover photo for the other 5).
+    3. Calm centered story spine (`max-w-[760px]`): `The Story` prose (raw markdown backticks/asterisks stripped), **interactive `The Challenge / How We Approached It / What We Delivered` chapter switcher** (`layoutId` animated electric-blue underline + `AnimatePresence`), always-visible left-ruled `Outcome` pull-statement, and quiet focus tags.
+    4. **Interactive Gallery with click-to-zoom fullscreen lightbox** (`Escape` / `ArrowLeft` / `ArrowRight` keyboard support + body scroll lock), showing only frames distinct from `coverImage`.
+    5. **Open-canvas, borderless human client quote** directly on `#000000` with subtle ambient glow, translucent italic opening mark, logo mark, and client name (no card box or top stripe).
+    6. Compact lead-conversion band (`Planning something similar for your business?` → `Start a Conversation`) + visual Previous / Next project switcher with crisp thumbnails.
+  - **Rebuilt**: `src/app/work/[slug]/page.tsx` — Simplified to a clean thin Server Component loading data & metadata and delegating rendering to `<CaseStudyExperience />`.
+  - **Updated**: `tests/testimonials.test.mjs` — Added `src/components/case-study-experience.tsx` to the UI audit checks.
+- **Verification Results**:
+  - `pnpm exec eslint src/components/case-study-experience.tsx "src/app/work/[slug]/page.tsx"`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
