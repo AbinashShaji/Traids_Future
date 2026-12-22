@@ -35,6 +35,7 @@ import { Button } from "../../components/button";
 import { FAQItem } from "../../components/faq-item";
 import { Reveal } from "../../components/reveal";
 import { WordReveal } from "../../components/word-reveal";
+import { useContactMotion } from "../../hooks/use-subpage-motion";
 import { toast } from "sonner";
 import { submitContactInquiry } from "@/actions/contact";
 import { settings } from "../../mock/settings";
@@ -70,6 +71,8 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [idempotencyKey, setIdempotencyKey] = React.useState<string>("");
   const [addressCopied, setAddressCopied] = React.useState(false);
+  const pageRef = React.useRef<HTMLDivElement>(null);
+  useContactMotion(pageRef);
 
   const {
     register,
@@ -169,10 +172,12 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
 
   return (
     <GlobalLayout>
+      <div ref={pageRef} className="w-full flex flex-col">
       {/* 1. CONSULTATION BOOKING HERO & FORM */}
       <section className="pt-8 sm:pt-12 md:pt-16 lg:pt-20 pb-16 sm:pb-20 md:pb-24 lg:pb-28 border-b border-white/[0.08] bg-[#000000] text-white relative overflow-hidden">
         {/* Subtle Electric-Blue Ambient Radial Lighting */}
         <div
+          data-tf-ct-orb="true"
           className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] md:w-[820px] h-[500px] sm:h-[700px] md:h-[820px] bg-[radial-gradient(circle,rgba(6,75,255,0.16)_0%,rgba(0,183,255,0.05)_45%,transparent_72%)] rounded-full blur-[90px] z-0 pointer-events-none"
           aria-hidden="true"
         />
@@ -416,11 +421,8 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
         />
 
         <Container className="relative z-10 px-4 sm:px-6 md:px-8">
-          <Reveal
-            variant="fadeUp"
-            className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10"
-          >
-            <div className="max-w-xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
+            <div data-tf-ct-loc-head="true" className="max-w-xl">
               <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#00B7FF] mb-2">
                 Visit Our Studio
               </p>
@@ -444,13 +446,14 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                 aria-hidden="true"
               />
             </a>
-          </Reveal>
+          </div>
 
-          <Reveal variant="scaleIn" delay={1}>
+          <div data-tf-ct-map-frame="true">
             <div className="relative border border-white/[0.12] bg-[#000000] shadow-[0_24px_70px_-32px_rgba(6,75,255,0.45)] overflow-hidden group">
               {/* Subtle top electric-blue hairline accent */}
               <div
                 aria-hidden="true"
+                data-tf-ct-loc-rule="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#064BFF] via-[#1677FF] to-[#00B7FF] z-20"
               />
 
@@ -472,7 +475,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                 />
 
                 {/* Floating Liquid-Glass Address Card (Desktop & Tablet) */}
-                <div className="hidden sm:flex flex-col gap-4 absolute bottom-5 left-5 z-20 w-[340px] max-w-[calc(100%-2.5rem)] p-5 bg-[#000000]/82 backdrop-blur-xl border border-white/[0.14] shadow-[0_18px_48px_-14px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div data-tf-ct-map-card="true" className="hidden sm:flex flex-col gap-4 absolute bottom-5 left-5 z-20 w-[340px] max-w-[calc(100%-2.5rem)] p-5 bg-[#000000]/82 backdrop-blur-xl border border-white/[0.14] shadow-[0_18px_48px_-14px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)]">
                   <div className="flex items-start gap-3">
                     <span className="relative flex h-3 w-3 shrink-0 mt-1.5" aria-hidden="true">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00B7FF] opacity-60" />
@@ -563,7 +566,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
@@ -575,7 +578,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
         />
         <Container className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <Reveal variant="slideLeft" className="lg:col-span-5 flex flex-col gap-4">
+            <div data-tf-ct-faq-head="true" className="lg:col-span-5 flex flex-col gap-4">
               <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
                 Common Questions
               </p>
@@ -585,21 +588,23 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
               <p className="text-[#D4D4D8] text-base leading-relaxed">
                 Clear answers about our services, engagement process, timelines, deliverables, and reporting.
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="slideRight" delay={1} className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 space-y-4">
               {faqs.map((faq) => (
-                <FAQItem
-                  key={faq.id}
-                  faq={faq}
-                  isOpen={activeFaq === faq.id}
-                  onToggle={() => toggleFaq(faq.id)}
-                />
+                <div key={faq.id} data-tf-ct-faq-item="true">
+                  <FAQItem
+                    faq={faq}
+                    isOpen={activeFaq === faq.id}
+                    onToggle={() => toggleFaq(faq.id)}
+                  />
+                </div>
               ))}
-            </Reveal>
+            </div>
           </div>
         </Container>
       </section>
+      </div>
     </GlobalLayout>
   );
 }

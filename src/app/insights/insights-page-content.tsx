@@ -530,7 +530,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                       key={article.id}
                       data-tf-ins-row="true"
                       data-tf-ins-card={article.slug}
-                      className="group relative pl-3 sm:pl-4 pr-1 py-5 sm:py-8 grid grid-cols-[1fr_84px] md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center border-l-2 border-transparent hover:border-[#1677FF] hover:bg-[linear-gradient(108deg,rgba(6,75,255,0.14)_0%,rgba(0,183,255,0.06)_60%,transparent_100%)] transition-all duration-300"
+                      className="group relative pl-3 sm:pl-4 pr-1 py-5 sm:py-8 grid grid-cols-[1fr_84px] md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center border-l-2 border-transparent hover:border-[#1677FF] hover:bg-[linear-gradient(108deg,rgba(6,75,255,0.14)_0%,rgba(0,183,255,0.06)_60%,transparent_100%)] transition-[background-color,border-color] duration-300"
                     >
                       <div className="md:col-span-1 hidden md:block">
                         <span className="text-base font-mono font-bold text-[#71717a] group-hover:text-[#00B7FF] transition-colors">
@@ -744,15 +744,17 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
         {/* 5. EDITORIAL NEWSLETTER SUBSCRIPTION SECTION */}
         <section
           aria-labelledby="insights-newsletter-heading"
+          data-tf-ins-newsletter="true"
           className="relative py-14 sm:py-20 bg-[#000000] text-white border-b border-white/[0.08] overflow-hidden"
         >
           <div
             aria-hidden="true"
+            data-tf-ins-news-orb="true"
             className="pointer-events-none absolute top-1/2 right-[8%] -translate-y-1/2 w-[460px] h-[240px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.1)_0%,transparent_72%)] blur-3xl z-0"
           />
           <Container size="default" className="relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-6 flex flex-col gap-3">
+              <div data-tf-ins-news-copy="true" className="lg:col-span-6 flex flex-col gap-3">
                 <p className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#00B7FF]">
                   Newsletter Dispatch
                 </p>
@@ -768,7 +770,7 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
                 </p>
               </div>
 
-              <div className="lg:col-span-6 lg:border-l lg:border-white/[0.1] lg:pl-10">
+              <div data-tf-ins-news-form="true" className="lg:col-span-6 lg:border-l lg:border-white/[0.1] lg:pl-10">
                 <NewsletterSubscribeForm
                   variant="dark"
                   idPrefix="insights-newsletter"

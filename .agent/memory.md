@@ -3119,3 +3119,25 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
   - `pnpm build`: **PASS** (compiled in `8.0s`, TypeScript `14.4s`, `47/47` static pages generated in `3.4s`).
 - **Remaining Review**: Live visual feel check in browser at `http://localhost:3000` (confirm mid-scroll pausing/rewinding, `#our-process` and `#our-capabilities` content clarity, and reduced-motion preference).
+
+---
+
+## 108. Phase 108 — Scroll-Scrubbed Motion Systems for Work, About, Insights & Contact
+
+- **Scope & Strict Preservation**: Added unique, scroll-synced (`scrub: 0.45` mobile / `0.75` desktop) GSAP + ScrollTrigger choreography across `/work`, `/about`, `/insights`, and `/contact` — pausing mid-frame when scrolling stops, continuing on resume, and rewinding cleanly on scroll-up.
+  - **Untouched**: `/work` Hero, `/about` Hero, **entire `CoreMembersCurtain` section on `/about`** (zero selectors/wrappers added or changed), `/insights` masthead mount reveal and `useArticleReadingMotion`, `/contact` above-the-fold hero (`WordReveal`) and form interactivity, and all interactive controls (`LiveSiteFrame`, studio switcher, search/filter tabs, FAQ accordion, dark map hover filter).
+- **Files Created / Modified**:
+  - **Created**: `src/hooks/use-subpage-motion.ts` — Exports `useWorkMotion`, `useAboutMotion`, and `useContactMotion` with reversible `splitElementWords()`, `clearProps` on settled blur/color/clipPath/letterSpacing/transform, and `prefers-reduced-motion: reduce` cleanup.
+  - **Modified**: `src/hooks/use-insights-motion.ts` — Upgraded lower editorial bands of `useInsightsLandingMotion` from `once: true` reveals to scroll-scrubbed signatures (filtered results remain immediately visible); preserved `useArticleReadingMotion`.
+  - **Modified**: `src/app/work/work-page-content.tsx`, `src/app/about/about-page-content.tsx`, `src/app/insights/insights-page-content.tsx`, `src/app/contact/contact-page-content.tsx` — Attached page refs and `data-tf-*` targets, replaced lower `<Reveal>` wrappers on Work/About/Contact, and narrowed `transition-all` to explicit background/border/color transitions on scrubbed `[data-tf-wk-studio-tab]` and `[data-tf-ins-row]` elements.
+- **Distinct Signatures Per Page**:
+  - **`/work`**: Scroll-lit opening statement (`#selected-work`), optical blur-in Live Sites header, horizontal shutter curtain on flagship `LiveSiteFrame` + staggered copy drift, asymmetric dual-plane parallax on secondary live sites, letter-spacing settle + sequential tab sweep + sticky stage depth scale on More Client Work, and glow orb swell + masked headline closing CTA.
+  - **`/about`**: Bilateral Philosophy glide + scroll-lit lead + iris photo wipe (`round 16px`) with inner zoom scrub, scale-rotate `TriadPanel` bloom + blur-in Mission/Vision blocks, tracking-settle Core Values heading + 3D perspective tilt wave (`rotateX: 14 → 0`) with cyan index flicker/icon pop/title/body per card, **`CoreMembersCurtain` untouched**, anchor glide + FAQ slide cascade, and defocus blur-in Final CTA.
+  - **`/insights`**: Opposing horizontal shutter blades + inner zoom scrub on Act I/III duet cards, cyan highlight-flicker index (desktop & mobile) + swept title/body/thumbnail on Act II Playbook rows, 3D perspective fold-up on 2×2 Archive Ledger cells, and ambient glow swell + bilateral settle on Newsletter Dispatch.
+  - **`/contact`**: Continuous scroll drift on consultation glow orb (form immediately interactive), optical blur-in `#location` heading, cinema letterbox curtain + electric-blue top rule draw + glass pin card glide on the dark interactive map, and anchor settle + blurred FAQ drawer cascade.
+- **Verification Results**:
+  - `pnpm exec eslint` (all 6 files): **PASS** (`0` errors, `0` warnings; re-verified `insights-page-content.tsx` after `transition-all` narrow tweak).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+  - `pnpm build`: **PASS** (compiled in `8.2s`, TypeScript `20.5s`, `47/47` static pages generated in `5.1s`).
+- **Note**: Visual feel check pending in browser across `/work`, `/about`, `/insights`, and `/contact` (did not open browser).

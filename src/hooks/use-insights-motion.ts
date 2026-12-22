@@ -11,6 +11,9 @@ const INSIGHTS_MOTION_SELECTORS = [
   "[data-tf-ins-duo-card]",
   "[data-tf-ins-row]",
   "[data-tf-ins-closing-card]",
+  "[data-tf-ins-news-orb]",
+  "[data-tf-ins-news-copy]",
+  "[data-tf-ins-news-form]",
   "[data-tf-art-meta]",
   "[data-tf-art-title]",
   "[data-tf-art-deck]",
@@ -104,7 +107,7 @@ export function useInsightsLandingMotion(
 
     const clearAll = () => {
       const nodes = root.querySelectorAll<HTMLElement>(INSIGHTS_MOTION_SELECTORS);
-      gsap.set(nodes, { clearProps: "transform,opacity,clipPath" });
+      gsap.set(nodes, { clearProps: "transform,opacity,clipPath,filter,color" });
     };
 
     if (reducedMotion.matches || retriggerKey !== "all") {
@@ -121,78 +124,189 @@ export function useInsightsLandingMotion(
       },
       (ctx) => {
         const isMobile = Boolean(ctx.conditions?.isMobile);
+        const scrubEase = isMobile ? 0.45 : 0.75;
 
-        // Curated & Feature Duet cards: vertical editorial shutter wipe
-        const duoCards = root.querySelectorAll("[data-tf-ins-duo-card]");
-        if (duoCards.length) {
-          duoCards.forEach((card, i) => {
+        // Act I & III Duet cards: opposing horizontal shutter blades + inner zoom scrub
+        const duoCards = root.querySelectorAll<HTMLElement>("[data-tf-ins-duo-card]");
+        duoCards.forEach((card, i) => {
+          const fromRight = i % 2 === 1;
+          gsap.fromTo(
+            card,
+            {
+              clipPath: isMobile
+                ? "inset(10% 0% 0% 0%)"
+                : fromRight
+                  ? "inset(0% 0% 0% 100%)"
+                  : "inset(0% 100% 0% 0%)",
+              y: isMobile ? 20 : 12,
+              opacity: 0.16,
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              y: 0,
+              opacity: 1,
+              ease: "power2.out",
+              clearProps: "clipPath",
+              scrollTrigger: {
+                trigger: card,
+                start: isMobile ? "top 92%" : "top 88%",
+                end: isMobile ? "top 46%" : "top 38%",
+                scrub: scrubEase,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+
+          const img = card.querySelector("img");
+          if (img) {
             gsap.fromTo(
-              card,
-              { clipPath: "inset(0% 0% 100% 0%)", y: 18, opacity: 0.18 },
+              img,
+              { scale: 1.09 },
               {
-                clipPath: "inset(0% 0% 0% 0%)",
-                y: 0,
-                opacity: 1,
-                duration: 0.54,
-                delay: (i % 2) * 0.05,
-                ease: "expo.out",
-                clearProps: "transform,opacity,clipPath",
+                scale: 1.0,
+                ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: isMobile ? "top 95%" : "top 90%",
-                  once: true,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: scrubEase,
+                  invalidateOnRefresh: true,
                 },
               }
             );
-          });
-        }
+          }
+        });
 
-        // Essential Playbooks: horizontal ledger slide
-        const rows = root.querySelectorAll("[data-tf-ins-row]");
-        if (rows.length) {
-          rows.forEach((row) => {
-            gsap.fromTo(
-              row,
-              { x: isMobile ? -12 : -22, opacity: 0 },
-              {
-                x: 0,
-                opacity: 1,
-                duration: 0.44,
-                ease: "power4.out",
-                clearProps: "transform,opacity",
-                scrollTrigger: {
-                  trigger: row,
-                  start: isMobile ? "top 96%" : "top 92%",
-                  once: true,
-                },
-              }
-            );
-          });
-        }
+        // Act II Essential Playbooks: cyan highlight-flicker index + swept ledger row copy
+        const rows = root.querySelectorAll<HTMLElement>("[data-tf-ins-row]");
+        rows.forEach((row) => {
+          const numEls = row.querySelectorAll<HTMLElement>("span.font-mono.font-bold");
+          const titleEl = row.querySelector<HTMLElement>("h3");
+          const bodyEl = row.querySelector<HTMLElement>("p");
+          const thumbEl = row.querySelector<HTMLElement>("a[aria-label]");
 
-        // Hairline 2x2 Archive Ledger cards: subtle scale depth unfold
-        const closingCards = root.querySelectorAll("[data-tf-ins-closing-card]");
-        if (closingCards.length) {
-          closingCards.forEach((card, i) => {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: row,
+              start: isMobile ? "top 94%" : "top 90%",
+              end: isMobile ? "top 58%" : "top 50%",
+              scrub: scrubEase,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          tl.fromTo(row, { opacity: 0.16 }, { opacity: 1, duration: 0.35, ease: "none" }, 0);
+
+          if (numEls.length) {
+            tl.fromTo(numEls, { color: "#71717a", opacity: 0.2 }, { color: "#00B7FF", opacity: 1, duration: 0.25 }, 0)
+              .to(numEls, { opacity: 0.35, duration: 0.1 }, 0.25)
+              .to(numEls, { opacity: 1, clearProps: "color", duration: 0.3 }, 0.35);
+          }
+          if (titleEl) {
+            tl.fromTo(
+              titleEl,
+              { x: isMobile ? 10 : 28, opacity: 0.08, filter: isMobile ? "none" : "blur(4px)" },
+              { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.62, ease: "power2.out", clearProps: "filter" },
+              0.1
+            );
+          }
+          if (bodyEl) {
+            tl.fromTo(
+              bodyEl,
+              { x: isMobile ? 12 : 34, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+              0.2
+            );
+          }
+          if (thumbEl) {
+            tl.fromTo(
+              thumbEl,
+              { scale: 0.92, opacity: 0.2 },
+              { scale: 1, opacity: 1, duration: 0.65, ease: "power2.out" },
+              0.12
+            );
+          }
+        });
+
+        // Act III 2x2 Archive Ledger cards: 3D perspective fold-up
+        const closingCards = root.querySelectorAll<HTMLElement>("[data-tf-ins-closing-card]");
+        closingCards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            {
+              rotateX: isMobile ? 0 : 10,
+              y: 22,
+              opacity: 0.12,
+              transformPerspective: 900,
+              transformOrigin: "center top",
+            },
+            {
+              rotateX: 0,
+              y: 0,
+              opacity: 1,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: card,
+                start: isMobile ? "top 94%" : "top 90%",
+                end: isMobile ? "top 58%" : "top 52%",
+                scrub: scrubEase,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+
+        // Newsletter dispatch band: ambient glow swell + bilateral settle
+        const newsEl = root.querySelector<HTMLElement>("[data-tf-ins-newsletter]");
+        if (newsEl) {
+          const orb = newsEl.querySelector<HTMLElement>("[data-tf-ins-news-orb]");
+          const copy = newsEl.querySelector<HTMLElement>("[data-tf-ins-news-copy]");
+          const form = newsEl.querySelector<HTMLElement>("[data-tf-ins-news-form]");
+
+          if (orb) {
             gsap.fromTo(
-              card,
-              { scale: 0.95, y: 16, opacity: 0 },
+              orb,
+              { scale: 0.72, opacity: 0.25 },
               {
-                scale: 1,
-                y: 0,
+                scale: 1.15,
                 opacity: 1,
-                duration: 0.48,
-                delay: (i % 2) * 0.045,
-                ease: "power3.out",
-                clearProps: "transform,opacity",
+                ease: "none",
                 scrollTrigger: {
-                  trigger: card,
-                  start: isMobile ? "top 96%" : "top 92%",
-                  once: true,
+                  trigger: newsEl,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: scrubEase,
+                  invalidateOnRefresh: true,
                 },
               }
             );
+          }
+
+          const newsTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: newsEl,
+              start: "top 92%",
+              end: "bottom 94%",
+              scrub: scrubEase,
+              invalidateOnRefresh: true,
+            },
           });
+          if (copy) {
+            newsTl.fromTo(
+              copy,
+              { x: isMobile ? 0 : -28, y: isMobile ? 16 : 0, opacity: 0.1 },
+              { x: 0, y: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+              0
+            );
+          }
+          if (form) {
+            newsTl.fromTo(
+              form,
+              { x: isMobile ? 0 : 28, y: isMobile ? 16 : 0, opacity: 0.1 },
+              { x: 0, y: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+              0.16
+            );
+          }
         }
       }
     );

@@ -25,8 +25,8 @@ import { Container } from "../../components/container";
 import { ButtonLink } from "../../components/button-link";
 import { LiveSiteFrame } from "../../components/live-site-frame";
 import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
-import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
+import { useWorkMotion } from "../../hooks/use-subpage-motion";
 import { cn } from "../../utils/cn";
 import { type Project } from "@/mock/projects";
 import type { Testimonial } from "@/mock/testimonials";
@@ -50,6 +50,8 @@ export default function WorkPageContent({
   testimonials = [],
 }: WorkPageContentProps) {
   const prefersReducedMotion = useReducedMotion();
+  const pageRef = React.useRef<HTMLDivElement>(null);
+  useWorkMotion(pageRef);
 
   const testimonialByProjectId = React.useMemo(() => {
     const map = new Map<string, Testimonial>();
@@ -92,6 +94,7 @@ export default function WorkPageContent({
 
   return (
     <GlobalLayout>
+      <div ref={pageRef} className="w-full flex flex-col">
       {/* 1. HERO (Preserved completely unchanged) */}
       <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-[#000000] text-white border-b border-white/[0.08] relative overflow-hidden">
         <div
@@ -140,21 +143,25 @@ export default function WorkPageContent({
         className="py-16 sm:py-20 md:py-24 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-20"
       >
         <Container size="default">
-          <Reveal variant="fadeUp">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-              <div className="lg:col-span-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#00B7FF] mb-4">
-                  Selected Partnerships
-                </p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-white leading-[1.2]">
-                  Real businesses, real questions, and digital work built to earn trust from the very first impression.
-                </h2>
-              </div>
-              <p className="lg:col-span-4 text-sm sm:text-base text-[#a1a1aa] leading-relaxed lg:pb-1">
-                From factory floors and quiet retreats to repair labs and fitness studios — every project below was shaped around the people behind the brand.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#00B7FF] mb-4">
+                Selected Partnerships
               </p>
+              <h2
+                data-tf-wk-open-lit="true"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-white leading-[1.2]"
+              >
+                Real businesses, real questions, and digital work built to earn trust from the very first impression.
+              </h2>
             </div>
-          </Reveal>
+            <p
+              data-tf-wk-open-side="true"
+              className="lg:col-span-4 text-sm sm:text-base text-[#a1a1aa] leading-relaxed lg:pb-1"
+            >
+              From factory floors and quiet retreats to repair labs and fitness studios — every project below was shaped around the people behind the brand.
+            </p>
+          </div>
         </Container>
       </section>
 
@@ -166,37 +173,45 @@ export default function WorkPageContent({
             className="pointer-events-none absolute top-0 right-[-8%] w-[560px] h-[360px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.12)_0%,transparent_72%)] blur-3xl z-0"
           />
           <Container size="default" className="relative z-10">
-            <Reveal variant="fadeUp" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 md:mb-16">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 md:mb-16">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#00B7FF] mb-2.5">
+                <p
+                  data-tf-wk-live-eyebrow="true"
+                  className="text-xs font-semibold uppercase tracking-[0.22em] text-[#00B7FF] mb-2.5"
+                >
                   Digital Presence
                 </p>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+                <h2
+                  data-tf-wk-live-heading="true"
+                  className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.08]"
+                >
                   Launched &amp; lived in.
                 </h2>
               </div>
-              <p className="text-sm text-[#a1a1aa] max-w-xs sm:text-right leading-relaxed">
+              <p
+                data-tf-wk-live-note="true"
+                className="text-sm text-[#a1a1aa] max-w-xs sm:text-right leading-relaxed"
+              >
                 Hover over any preview to pause and take a closer look.
               </p>
-            </Reveal>
+            </div>
 
             {/* Flagship Lead Website */}
-            <Reveal variant="fadeUp">
-              <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-16 sm:pb-20 border-b border-white/[0.08]">
-                <div className="lg:col-span-8">
-                  <LiveSiteFrame
-                    href={`/work/${leadSite.slug}`}
-                    title={leadSite.clientName}
-                    domain={getDisplayDomain(leadSite.websiteUrl)}
-                    screenshotSrc={leadSite.coverImage}
-                    videoSrc={leadSite.previewVideo}
-                    aspectClassName="aspect-[16/10]"
-                    sizes="(max-width: 1024px) 100vw, 65vw"
-                    priority
-                  />
-                </div>
+            <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-16 sm:pb-20 border-b border-white/[0.08]">
+              <div data-tf-wk-lead-frame="true" className="lg:col-span-8">
+                <LiveSiteFrame
+                  href={`/work/${leadSite.slug}`}
+                  title={leadSite.clientName}
+                  domain={getDisplayDomain(leadSite.websiteUrl)}
+                  screenshotSrc={leadSite.coverImage}
+                  videoSrc={leadSite.previewVideo}
+                  aspectClassName="aspect-[16/10]"
+                  sizes="(max-width: 1024px) 100vw, 65vw"
+                  priority
+                />
+              </div>
 
-                <div className="lg:col-span-4 flex flex-col gap-5">
+              <div data-tf-wk-lead-copy="true" className="lg:col-span-4 flex flex-col gap-5">
                   <div className="flex flex-col gap-2">
                     <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00B7FF]">
                       {leadSite.serviceCategory}
@@ -248,17 +263,20 @@ export default function WorkPageContent({
                   </div>
                 </div>
               </article>
-            </Reveal>
 
             {/* Secondary Live Websites Pair */}
             {secondarySites.length > 0 && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 pt-16 sm:pt-20">
-                {secondarySites.map((project, idx) => {
+                {secondarySites.map((project) => {
                   const quote = testimonialByProjectId.get(project.id);
                   return (
-                    <Reveal key={project.id} variant="fadeUp" delay={idx + 1}>
-                      <article className="flex flex-col gap-6 h-full justify-between">
-                        <div className="flex flex-col gap-6">
+                    <article
+                      key={project.id}
+                      data-tf-wk-pair-card="true"
+                      className="flex flex-col gap-6 h-full justify-between"
+                    >
+                      <div className="flex flex-col gap-6">
+                        <div data-tf-wk-pair-media="true">
                           <LiveSiteFrame
                             href={`/work/${project.slug}`}
                             title={project.clientName}
@@ -268,6 +286,7 @@ export default function WorkPageContent({
                             aspectClassName="aspect-[16/10]"
                             sizes="(max-width: 1024px) 100vw, 48vw"
                           />
+                        </div>
 
                           <div className="flex flex-col gap-2">
                             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00B7FF]">
@@ -319,7 +338,6 @@ export default function WorkPageContent({
                           )}
                         </div>
                       </article>
-                    </Reveal>
                   );
                 })}
               </div>
@@ -336,17 +354,20 @@ export default function WorkPageContent({
             className="pointer-events-none absolute bottom-12 left-[-10%] w-[520px] h-[340px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.1)_0%,transparent_72%)] blur-3xl z-0"
           />
           <Container size="default" className="relative z-10">
-            <Reveal variant="fadeUp" className="max-w-2xl mb-12 md:mb-16">
+            <div data-tf-wk-studio-head="true" className="max-w-2xl mb-12 md:mb-16">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#00B7FF] mb-2.5">
                 More Client Work
               </p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+              <h2
+                data-tf-wk-studio-heading="true"
+                className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.08]"
+              >
                 Stories, visuals, and systems built to last.
               </h2>
               <p className="text-sm sm:text-base text-[#a1a1aa] mt-3 leading-relaxed">
                 Select any brand to preview the project and read how the partnership felt.
               </p>
-            </Reveal>
+            </div>
 
             {/* Desktop Interactive Split-View Showcase */}
             <div className="hidden lg:grid lg:grid-cols-12 gap-12 xl:gap-16 items-start">
@@ -363,12 +384,13 @@ export default function WorkPageContent({
                       key={project.id}
                       type="button"
                       role="tab"
+                      data-tf-wk-studio-tab="true"
                       aria-selected={isActive}
                       onMouseEnter={() => setActiveStudioId(project.id)}
                       onFocus={() => setActiveStudioId(project.id)}
                       onClick={() => setActiveStudioId(project.id)}
                       className={cn(
-                        "group relative w-full text-left py-6 pr-4 pl-5 border-l-2 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1677FF]",
+                        "group relative w-full text-left py-6 pr-4 pl-5 border-l-2 transition-[background-color,border-color,color] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1677FF]",
                         isActive
                           ? "border-l-[#1677FF] bg-[#064BFF]/[0.06]"
                           : "border-l-transparent hover:bg-white/[0.02]"
@@ -413,7 +435,7 @@ export default function WorkPageContent({
               </div>
 
               {/* Right: Sticky Live Preview Stage */}
-              <div className="lg:col-span-7 lg:sticky lg:top-28">
+              <div data-tf-wk-studio-stage="true" className="lg:col-span-7 lg:sticky lg:top-28">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.article
                     key={activeStudioProject.id}
@@ -509,7 +531,7 @@ export default function WorkPageContent({
               {studioProjects.map((project) => {
                 const quote = testimonialByProjectId.get(project.id);
                 return (
-                  <article key={project.id} className="py-10 flex flex-col gap-5">
+                  <article key={project.id} data-tf-wk-mobile-card="true" className="py-10 flex flex-col gap-5">
                     <Link
                       href={`/work/${project.slug}`}
                       className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.1] bg-[#000000] block"
@@ -583,20 +605,29 @@ export default function WorkPageContent({
       )}
 
       {/* 5. HUMAN LEAD-GENERATION CLOSING */}
-      <section className="relative py-24 sm:py-28 md:py-32 bg-[#000000] text-white overflow-x-clip">
+      <section data-tf-wk-close="true" className="relative py-24 sm:py-28 md:py-32 bg-[#000000] text-white overflow-x-clip">
         <div
           aria-hidden="true"
+          data-tf-wk-close-orb="true"
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.16)_0%,rgba(0,183,255,0.04)_52%,transparent_76%)] blur-3xl z-0"
         />
         <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
-          <Reveal variant="fadeUp" className="flex flex-col items-center text-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08] max-w-2xl mb-5">
-              Have something worth building?
+          <div className="flex flex-col items-center text-center">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08] max-w-2xl mb-5 overflow-hidden pb-1">
+              <span data-tf-wk-close-line="true" className="block will-change-transform">
+                Have something worth building?
+              </span>
             </h2>
-            <p className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-xl font-normal mb-10">
+            <p
+              data-tf-wk-close-body="true"
+              className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-xl font-normal mb-10"
+            >
               Tell us where your business is today and where you want to take it. We&apos;ll share honest thoughts and a clear next step — no pitch deck required.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 w-full sm:w-auto">
+            <div
+              data-tf-wk-close-actions="true"
+              className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 w-full sm:w-auto"
+            >
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
                 Start a Conversation
               </ButtonLink>
@@ -607,9 +638,10 @@ export default function WorkPageContent({
                 See how we work →
               </Link>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
+      </div>
     </GlobalLayout>
   );
 }

@@ -17,8 +17,8 @@ import { CoreMembersCurtain } from "../../components/core-members-curtain";
 import { FAQItem } from "../../components/faq-item";
 import { TriadPanel } from "../../components/triad-mark";
 import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading";
-import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
+import { useAboutMotion } from "../../hooks/use-subpage-motion";
 import { type FAQ } from "@/mock/faq";
 import { cn } from "../../utils/cn";
 
@@ -68,10 +68,13 @@ interface AboutPageContentProps {
 
 export default function AboutPageContent({ faqs }: AboutPageContentProps) {
   const [openFaq, setOpenFaq] = React.useState<string | null>(null);
+  const pageRef = React.useRef<HTMLDivElement>(null);
+  useAboutMotion(pageRef);
   const faqsForPage = faqs.slice(0, 6);
 
   return (
     <GlobalLayout>
+      <div ref={pageRef} className="w-full flex flex-col">
       {/* 1. HERO (PDF Section 04 - About Page Headline & Opening Copy) */}
       <section className="min-h-[calc(100svh-72px)] sm:min-h-[calc(100vh-72px)] max-h-[950px] flex flex-col justify-center py-8 sm:py-12 md:py-16 lg:py-20 bg-[#000000] text-white border-b border-white/[0.08] relative overflow-hidden">
         {/* Subtle Electric-Blue Ambient Radial Lighting */}
@@ -115,14 +118,14 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
         />
         <Container size="default" className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <Reveal variant="slideLeft" className="lg:col-span-6 flex flex-col gap-5">
+            <div data-tf-ab-phil-copy="true" className="lg:col-span-6 flex flex-col gap-5">
               <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
                 Our Philosophy
               </p>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
                 Meaningful growth starts with understanding.
               </h2>
-              <p className="text-base sm:text-lg text-white font-medium leading-relaxed">
+              <p data-tf-ab-phil-lit="true" className="text-base sm:text-lg text-white font-medium leading-relaxed">
                 Every business has its own audience, goals, and constraints. We study those first.
               </p>
               <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
@@ -136,9 +139,9 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   <span>Explore selected work</span> <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal variant="scaleIn" delay={1} className="lg:col-span-6 aspect-[4/3] relative overflow-hidden border border-white/[0.12] bg-[#000000] rounded-2xl">
+            <div data-tf-ab-phil-frame="true" className="lg:col-span-6 aspect-[4/3] relative overflow-hidden border border-white/[0.12] bg-[#000000] rounded-2xl">
               <ImageWrapper
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80"
                 alt="Strategic digital marketing and creative planning session"
@@ -147,7 +150,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                 containerClassName="w-full h-full border-none rounded-none"
                 className="object-cover"
               />
-            </Reveal>
+            </div>
           </div>
         </Container>
       </section>
@@ -156,12 +159,12 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       <section className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08]">
         <Container size="default">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <Reveal variant="slideLeft" className="lg:col-span-6">
+            <div data-tf-ab-triad="true" className="lg:col-span-6">
               <TriadPanel />
-            </Reveal>
+            </div>
 
-            <Reveal variant="slideRight" delay={1} className="lg:col-span-6 flex flex-col gap-6">
-              <div>
+            <div className="lg:col-span-6 flex flex-col gap-6">
+              <div data-tf-ab-mv-block="true">
                 <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
                   Our Mission
                 </p>
@@ -170,7 +173,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                 </h3>
               </div>
 
-              <div className="border-t border-white/[0.1] pt-6">
+              <div data-tf-ab-mv-block="true" className="border-t border-white/[0.1] pt-6">
                 <p className="text-sm font-semibold uppercase tracking-wider text-[#1677FF] mb-2">
                   Our Vision
                 </p>
@@ -179,12 +182,12 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                 </p>
               </div>
 
-              <div className="pt-2">
+              <div data-tf-ab-mv-block="true" className="pt-2">
                 <ButtonLink href="/solutions" variant="outline" size="md">
                   Explore Our Services →
                 </ButtonLink>
               </div>
-            </Reveal>
+            </div>
           </div>
         </Container>
       </section>
@@ -196,23 +199,25 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
           className="pointer-events-none absolute top-0 right-[8%] w-[460px] h-[280px] rounded-full bg-[radial-gradient(circle,rgba(0,183,255,0.07)_0%,transparent_72%)] blur-3xl z-0"
         />
         <Container size="default" className="relative z-10">
-          <Reveal variant="maskRise" className="max-w-2xl mb-12">
+          <div className="max-w-2xl mb-12">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
               Our Core Values
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+            <h2
+              data-tf-ab-values-heading="true"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white"
+            >
               The principles behind our work.
             </h2>
-          </Reveal>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-b border-white/[0.1]">
             {coreValues.map((v, idx) => {
               const Icon = v.icon;
               return (
-                <Reveal
+                <div
                   key={v.num}
-                  variant="clipUp"
-                  delay={(idx % 3) + 1}
+                  data-tf-ab-value-card="true"
                   className={cn(
                     "py-7 pl-0 pr-0 flex flex-col gap-2.5 border-white/[0.08]",
                     idx < 5 && "border-b",
@@ -229,7 +234,10 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#1677FF] fz-scroll-num">
+                    <span
+                      data-tf-ab-value-num="true"
+                      className="text-xs font-semibold uppercase tracking-widest text-[#1677FF] fz-scroll-num"
+                    >
                       Value {v.num}
                     </span>
                     <Icon className="w-4 h-4 text-[#00B7FF] shrink-0" aria-hidden="true" />
@@ -240,7 +248,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   <p className="text-sm text-[#D4D4D8] leading-relaxed">
                     {v.description}
                   </p>
-                </Reveal>
+                </div>
               );
             })}
           </div>
@@ -260,7 +268,7 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
       <section id="faq" className="py-20 md:py-32 bg-[#000000] text-white border-b border-white/[0.08] scroll-mt-24">
         <Container size="default">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <Reveal variant="slideLeft" className="lg:col-span-5 flex flex-col gap-5">
+            <div data-tf-ab-faq-head="true" className="lg:col-span-5 flex flex-col gap-5">
               <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF]">
                 Common Questions
               </p>
@@ -275,40 +283,51 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                   Have another question? Ask us directly →
                 </ButtonLink>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal variant="slideRight" delay={1} className="lg:col-span-7 flex flex-col gap-4">
+            <div className="lg:col-span-7 flex flex-col gap-4">
               {faqsForPage.map((faq) => (
-                <FAQItem
-                  key={faq.id}
-                  faq={faq}
-                  isOpen={openFaq === faq.id}
-                  onToggle={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
-                />
+                <div key={faq.id} data-tf-ab-faq-item="true">
+                  <FAQItem
+                    faq={faq}
+                    isOpen={openFaq === faq.id}
+                    onToggle={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
+                  />
+                </div>
               ))}
-            </Reveal>
+            </div>
           </div>
         </Container>
       </section>
 
       {/* 7. FINAL CTA */}
-      <section className="relative py-24 md:py-36 bg-[#000000] text-white overflow-hidden">
+      <section data-tf-ab-close="true" className="relative py-24 md:py-36 bg-[#000000] text-white overflow-hidden">
         <div
           aria-hidden="true"
+          data-tf-ab-close-orb="true"
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(6,75,255,0.14)_0%,transparent_72%)] blur-3xl z-0"
         />
         <Container size="narrow" className="relative z-10 text-center flex flex-col items-center">
-          <Reveal variant="fadeUp" className="flex flex-col items-center text-center">
+          <div className="flex flex-col items-center text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-3">
               Start A Conversation
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] max-w-2xl mb-6">
+            <h2
+              data-tf-ab-close-heading="true"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] max-w-2xl mb-6"
+            >
               Ready to move your business forward?
             </h2>
-            <p className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-xl font-normal mb-10">
+            <p
+              data-tf-ab-close-body="true"
+              className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-xl font-normal mb-10"
+            >
               Share your goals. We&apos;ll help map the right next steps.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <div
+              data-tf-ab-close-actions="true"
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
+            >
               <ButtonLink href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
                 Let&apos;s Talk About Growth
               </ButtonLink>
@@ -316,9 +335,10 @@ export default function AboutPageContent({ faqs }: AboutPageContentProps) {
                 Explore Our Services
               </ButtonLink>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
+      </div>
     </GlobalLayout>
   );
 }
