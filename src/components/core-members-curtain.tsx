@@ -18,7 +18,6 @@ import * as React from "react";
 import Image from "next/image";
 import { MapPin, X } from "lucide-react";
 import { Container } from "./container";
-import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 import { cn } from "../utils/cn";
 
@@ -177,18 +176,22 @@ export const CoreMembersCurtain: React.FC<CoreMembersCurtainProps> = ({
   return (
     <div className={cn("w-full", className)}>
       <Container>
-        {/* Existing section heading & intro preserved unchanged */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <Reveal variant="fadeUp">
-            <SectionHeading tag="h2" subtitle={eyebrow} withTriadMark>
-              {heading}
-            </SectionHeading>
-            {subheading && (
-              <p className="font-sans text-[#D4D4D8] text-base md:text-lg leading-relaxed mt-4">
-                {subheading}
-              </p>
-            )}
-          </Reveal>
+        {/* Section heading aligned with Our Core Values header style */}
+        <div className="max-w-2xl mb-12">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#00B7FF] mb-2">
+            {eyebrow}
+          </p>
+          <h2
+            data-tf-ab-team-heading="true"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white"
+          >
+            {heading}
+          </h2>
+          {subheading && (
+            <p className="font-sans text-[#D4D4D8] text-base md:text-lg leading-relaxed mt-4">
+              {subheading}
+            </p>
+          )}
         </div>
 
         <Reveal variant="fadeUp">

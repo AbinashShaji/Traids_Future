@@ -421,7 +421,7 @@ export function useAboutMotion(containerRef: React.RefObject<HTMLElement | null>
     const clearAll = () => {
       restoreSplits(splitRecords);
       const nodes = root.querySelectorAll<HTMLElement>(
-        "[data-tf-ab-phil-copy] > *, [data-tf-ab-phil-lit], [data-tf-ab-phil-frame], [data-tf-ab-triad], [data-tf-ab-mv-block], [data-tf-ab-values-heading], [data-tf-ab-value-card], [data-tf-ab-value-num], [data-tf-ab-faq-head] > *, [data-tf-ab-faq-item], [data-tf-ab-close-orb], [data-tf-ab-close-heading], [data-tf-ab-close-body], [data-tf-ab-close-actions]"
+        "[data-tf-ab-phil-copy] > *, [data-tf-ab-phil-lit], [data-tf-ab-phil-frame], [data-tf-ab-triad], [data-tf-ab-mv-block], [data-tf-ab-values-heading], [data-tf-ab-team-heading], [data-tf-ab-value-card], [data-tf-ab-value-num], [data-tf-ab-faq-head] > *, [data-tf-ab-faq-item], [data-tf-ab-close-orb], [data-tf-ab-close-heading], [data-tf-ab-close-body], [data-tf-ab-close-actions]"
       );
       gsap.set(nodes, {
         clearProps: "transform,opacity,clipPath,filter,letterSpacing,color",
@@ -650,7 +650,28 @@ export function useAboutMotion(containerRef: React.RefObject<HTMLElement | null>
           }
         });
 
-        // 4. Core Members curtain section is INTENTIONALLY SKIPPED and untouched!
+        // 4. Core Members heading matches Our Core Values tracking-settle style; curtain row untouched!
+        const teamHeading = root.querySelector<HTMLElement>("[data-tf-ab-team-heading]");
+        if (teamHeading) {
+          gsap.fromTo(
+            teamHeading,
+            { opacity: 0.1, y: 24, letterSpacing: isMobile ? "0.015em" : "0.035em" },
+            {
+              opacity: 1,
+              y: 0,
+              letterSpacing: "-0.02em",
+              ease: "power2.out",
+              clearProps: "letterSpacing",
+              scrollTrigger: {
+                trigger: teamHeading,
+                start: "top 90%",
+                end: "top 44%",
+                scrub: scrubEase,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
 
         // 5. FAQ — Anchor glide + staggered item slide
         const faqHead = root.querySelectorAll<HTMLElement>("[data-tf-ab-faq-head] > *");
