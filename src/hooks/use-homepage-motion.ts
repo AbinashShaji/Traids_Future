@@ -15,6 +15,8 @@ const ALL_MOTION_SELECTORS = [
   "[data-tf-process-heading]",
   "[data-tf-process-subtitle]",
   "[data-tf-process-list] [data-tf-motion-row]",
+  "[data-tf-process-list] [data-tf-motion-row] h3",
+  "[data-tf-process-list] [data-tf-motion-row] p",
   "[data-tf-process-index]",
   "[data-tf-why-spine]",
   "[data-tf-why-left-head]",
@@ -29,8 +31,10 @@ const ALL_MOTION_SELECTORS = [
   "[data-tf-who-sector]",
   "[data-tf-cap-eyebrow]",
   "[data-tf-cap-heading]",
-  "[data-tf-cap-intro]",
   "[data-tf-cap-list] [data-tf-motion-row]",
+  "[data-tf-cap-list] [data-tf-motion-row] h3",
+  "[data-tf-cap-list] [data-tf-motion-row] p",
+  "[data-tf-cap-list] [data-tf-motion-row] a",
   "[data-tf-cap-icon]",
   "[data-tf-values-eyebrow]",
   "[data-tf-values-heading]",
@@ -49,9 +53,8 @@ const ALL_MOTION_SELECTORS = [
   "[data-tf-work-meta]",
   "[data-tf-voices-eyebrow]",
   "[data-tf-voices-heading]",
-  "[data-tf-voices-intro]",
-  "[data-tf-voices-rule]",
   "[data-tf-voices-stage]",
+  "[data-tf-voices-stage] > *",
   "[data-tf-insights-eyebrow]",
   "[data-tf-insights-heading]",
   "[data-tf-insights-intro]",
@@ -59,16 +62,60 @@ const ALL_MOTION_SELECTORS = [
   "[data-tf-insights-card]",
 ].join(", ");
 
+interface SplitRecord {
+  el: HTMLElement;
+  originalHtml: string;
+  words: HTMLSpanElement[];
+}
+
 /**
- * Orchestrates 7 distinct, studio-directed homepage section motion identities
- * (#about-triads-future through #featured-work) using GSAP + ScrollTrigger.
+ * Clean, reversible word splitter for scroll-lit paragraphs and word blur-ins.
+ * Preserves spaces and restores exact original markup on cleanup so React
+ * StrictMode double-mounts and HMR never duplicate spans.
+ */
+function splitElementWords(el: HTMLElement): SplitRecord {
+  const originalHtml = el.innerHTML;
+  const text = el.textContent ?? "";
+  const tokens = text.split(/(\s+)/);
+  const frag = document.createDocumentFragment();
+  const words: HTMLSpanElement[] = [];
+
+  for (const token of tokens) {
+    if (!token) continue;
+    if (/^\s+$/.test(token)) {
+      frag.appendChild(document.createTextNode(token));
+    } else {
+      const span = document.createElement("span");
+      span.textContent = token;
+      span.style.display = "inline-block";
+      span.style.willChange = "opacity, transform, filter";
+      span.setAttribute("data-tf-word", "true");
+      frag.appendChild(span);
+      words.push(span);
+    }
+  }
+
+  el.textContent = "";
+  el.appendChild(frag);
+  return { el, originalHtml, words };
+}
+
+function restoreSplits(records: SplitRecord[]) {
+  for (const rec of records) {
+    rec.el.innerHTML = rec.originalHtml;
+  }
+  records.length = 0;
+}
+
+/**
+ * Homepage Scroll-Scrubbed Cinematic Motion System (Hero & section polarity fades untouched).
  *
- * Design principles:
- * - Intentional overlapping choreography: supporting text and visuals begin entering
- *   while the heading is mid-motion rather than stalling until headings finish.
- * - Distinct motion language per section calibrated to layout geometry & light/dark polarity.
- * - Responsive calibration via gsap.matchMedia() (tighter timings & safe vertical offsets on mobile).
- * - Reversible viewport scroll behavior (`play none none reverse`) + instant reduced-motion fallback.
+ * Every non-hero section uses ONE distinct motion signature bound 1:1 to scroll
+ * via `scrub` — pausing mid-frame whenever the user stops scrolling, continuing
+ * smoothly on resume, and rewinding naturally when scrolling upward.
+ *
+ * End offsets are calibrated so every heading, body paragraph, row, and CTA
+ * reaches 100% crisp full contrast well before centering for comfortable reading.
  */
 export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | null>) {
   React.useEffect(() => {
@@ -78,11 +125,13 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
     gsap.registerPlugin(ScrollTrigger);
 
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const splitRecords: SplitRecord[] = [];
 
     const setImmediateVisible = () => {
+      restoreSplits(splitRecords);
       const elements = root.querySelectorAll<HTMLElement>(ALL_MOTION_SELECTORS);
       gsap.set(elements, {
-        clearProps: "transform,opacity,clipPath",
+        clearProps: "transform,opacity,clipPath,filter,letterSpacing,color,textShadow",
       });
     };
 
@@ -94,22 +143,11 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
     const mm = gsap.matchMedia();
 
     const buildMotionScene = (isMobile: boolean) => {
-      const startTrigger = isMobile ? "top 92%" : "top 88%";
-      const cardTrigger = isMobile ? "top 93%" : "top 90%";
+      restoreSplits(splitRecords);
 
-      const createSectionTimeline = (triggerEl: Element | null, start = startTrigger) => {
-        if (!triggerEl) return null;
-        return gsap.timeline({
-          scrollTrigger: {
-            trigger: triggerEl,
-            start,
-            once: true,
-            invalidateOnRefresh: true,
-          },
-        });
-      };
+      const scrubEase = isMobile ? 0.45 : 0.75;
 
-      // Continuous subtle parallax drift on Hero atmospheric glow orb
+      // Keep existing hero ambient glow scrub untouched
       const heroGlow = root.querySelector<HTMLElement>("[data-tf-hero-glow]");
       if (heroGlow) {
         gsap.to(heroGlow, {
@@ -126,398 +164,571 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         });
       }
 
-      // ── 1. #about-triads-future: Asymmetric Architectural Line Mask & Divider Draw ──
-      const aboutEl = root.querySelector("#about-triads-future");
-      const aboutTl = createSectionTimeline(aboutEl);
-      if (aboutTl && aboutEl) {
-        const eyebrow = aboutEl.querySelector("[data-tf-about-eyebrow]");
-        const lines = aboutEl.querySelectorAll("[data-tf-about-line]");
-        const lead = aboutEl.querySelector("[data-tf-about-lead]");
-        const dividers = aboutEl.querySelectorAll("[data-tf-about-divider]");
-        const pillars = aboutEl.querySelectorAll("[data-tf-about-pillar]");
-        const cta = aboutEl.querySelector("[data-tf-about-cta]");
+      // ── 1. #about-triads-future — Scroll-Lit Reading Paragraph ──
+      const aboutEl = root.querySelector<HTMLElement>("#about-triads-future");
+      if (aboutEl) {
+        const eyebrow = aboutEl.querySelector<HTMLElement>("[data-tf-about-eyebrow]");
+        const lines = aboutEl.querySelectorAll<HTMLElement>("[data-tf-about-line]");
+        const lead = aboutEl.querySelector<HTMLElement>("[data-tf-about-lead]");
+        const dividers = aboutEl.querySelectorAll<HTMLElement>("[data-tf-about-divider]");
+        const pillars = aboutEl.querySelectorAll<HTMLElement>("[data-tf-about-pillar]");
+        const cta = aboutEl.querySelector<HTMLElement>("[data-tf-about-cta]");
+
+        const headTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: aboutEl,
+            start: isMobile ? "top 92%" : "top 88%",
+            end: isMobile ? "top 34%" : "top 26%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
-          aboutTl.fromTo(
+          headTl.fromTo(
             eyebrow,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" },
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.35, ease: "none" },
             0
           );
         }
         if (lines.length) {
-          aboutTl.fromTo(
+          headTl.fromTo(
             lines,
-            { yPercent: 108, opacity: 0.15 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: isMobile ? 1.25 : 1.45,
-              stagger: 0.16,
-              ease: "power4.out",
-            },
-            0.08
+            { yPercent: 108, opacity: 0.1 },
+            { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.14, ease: "power2.out" },
+            0.06
           );
         }
+
+        // Scroll-lit word-by-word illumination on the About lead paragraph
         if (lead) {
-          aboutTl.fromTo(
-            lead,
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
-            0.22
-          );
-        }
-        if (dividers.length) {
-          aboutTl.fromTo(
-            dividers,
-            { scaleX: 0, transformOrigin: "left center" },
-            {
-              scaleX: 1,
-              duration: 1.05,
-              stagger: 0.1,
-              ease: "power3.inOut",
+          const split = splitElementWords(lead);
+          splitRecords.push(split);
+
+          const litTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: lead,
+              start: isMobile ? "top 88%" : "top 82%",
+              end: isMobile ? "bottom 50%" : "bottom 46%",
+              scrub: scrubEase,
+              invalidateOnRefresh: true,
             },
-            0.28
-          );
+          });
+
+          split.words.forEach((word, i) => {
+            litTl.fromTo(
+              word,
+              { opacity: 0.18, color: "#71717a" },
+              {
+                opacity: 1,
+                color: "#F4F4F5",
+                duration: 0.25,
+                ease: "none",
+              },
+              i * 0.05
+            );
+          });
         }
-        if (pillars.length) {
-          aboutTl.fromTo(
-            pillars,
-            { y: 16, opacity: 0 },
+
+        if (dividers.length || pillars.length) {
+          const pillarTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: dividers[0] || pillars[0],
+              start: "top 90%",
+              end: "bottom 46%",
+              scrub: scrubEase,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          dividers.forEach((div, idx) => {
+            pillarTl.fromTo(
+              div,
+              { scaleX: 0, transformOrigin: "left center" },
+              { scaleX: 1, duration: 0.45, ease: "power2.out" },
+              idx * 0.22
+            );
+          });
+
+          pillars.forEach((pillar, idx) => {
+            pillarTl.fromTo(
+              pillar,
+              { y: 20, opacity: 0.08 },
+              { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+              idx * 0.22 + 0.08
+            );
+          });
+        }
+
+        if (cta) {
+          gsap.fromTo(
+            cta,
+            { y: 22, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.95,
-              stagger: isMobile ? 0.08 : 0.11,
-              ease: "power3.out",
-            },
-            0.34
-          );
-        }
-        if (cta) {
-          aboutTl.fromTo(
-            cta,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-            0.52
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: cta,
+                start: "top 94%",
+                end: "top 68%",
+                scrub: scrubEase,
+                invalidateOnRefresh: true,
+              },
+            }
           );
         }
       }
 
-      // ── 2. #our-process: Editorial Horizontal Aperture + Metric Row Cascade ──
-      const processEl = root.querySelector("#our-process");
-      const processTl = createSectionTimeline(processEl);
-      if (processTl && processEl) {
-        const eyebrow = processEl.querySelector("[data-tf-process-eyebrow]");
-        const heading = processEl.querySelector("[data-tf-process-heading]");
-        const subtitle = processEl.querySelector("[data-tf-process-subtitle]");
-        const rows = processEl.querySelectorAll("[data-tf-process-list] [data-tf-motion-row]");
-        const indices = processEl.querySelectorAll("[data-tf-process-index]");
+      // ── 2. #our-process — Blur-In Heading + Highlight-Flicker Indices + Swept Body Copy ──
+      const processEl = root.querySelector<HTMLElement>("#our-process");
+      if (processEl) {
+        const eyebrow = processEl.querySelector<HTMLElement>("[data-tf-process-eyebrow]");
+        const heading = processEl.querySelector<HTMLElement>("[data-tf-process-heading]");
+        const subtitle = processEl.querySelector<HTMLElement>("[data-tf-process-subtitle]");
+        const rows = processEl.querySelectorAll<HTMLElement>(
+          "[data-tf-process-list] [data-tf-motion-row]"
+        );
+
+        const headTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: processEl,
+            start: "top 90%",
+            end: "top 34%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
-          processTl.fromTo(
+          headTl.fromTo(
             eyebrow,
-            { opacity: 0, x: isMobile ? 0 : -14, y: isMobile ? 10 : 0 },
-            { opacity: 1, x: 0, y: 0, duration: 0.9, ease: "power3.out" },
+            { x: -16, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.35, ease: "none" },
             0
           );
         }
         if (heading) {
-          processTl.fromTo(
+          headTl.fromTo(
             heading,
             {
-              clipPath: "inset(0% 100% 0% 0%)",
-              x: isMobile ? -12 : -26,
-              opacity: 0.2,
+              filter: isMobile ? "blur(6px)" : "blur(11px)",
+              opacity: 0.14,
+              y: 18,
             },
             {
-              clipPath: "inset(0% 0% 0% 0%)",
-              x: 0,
+              filter: "blur(0px)",
               opacity: 1,
-              duration: isMobile ? 1.25 : 1.5,
-              ease: "expo.out",
-              clearProps: "clipPath",
+              y: 0,
+              duration: 0.72,
+              ease: "power2.out",
+              clearProps: "filter",
             },
-            0.08
+            0.05
           );
         }
         if (subtitle) {
-          processTl.fromTo(
+          headTl.fromTo(
             subtitle,
             { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" },
-            0.22
+            { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+            0.35
           );
         }
-        if (rows.length) {
-          processTl.fromTo(
-            rows,
-            {
-              clipPath: "inset(0% 100% 0% 0%)",
-              x: isMobile ? -10 : -16,
-              opacity: 0.12,
+
+        // Per-row scrubbed choreography animating INDEX (highlight flicker), TITLE, AND BODY
+        rows.forEach((row) => {
+          const indexEl = row.querySelector<HTMLElement>("[data-tf-process-index]");
+          const titleEl = row.querySelector<HTMLElement>("h3");
+          const bodyEl = row.querySelector<HTMLElement>("p");
+
+          const rowTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: row,
+              start: isMobile ? "top 92%" : "top 88%",
+              end: isMobile ? "top 58%" : "top 50%",
+              scrub: scrubEase,
+              invalidateOnRefresh: true,
             },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              x: 0,
-              opacity: 1,
-              duration: isMobile ? 1.05 : 1.25,
-              stagger: isMobile ? 0.085 : 0.11,
-              ease: "expo.out",
-              clearProps: "clipPath",
-            },
-            0.28
+          });
+
+          rowTl.fromTo(
+            row,
+            { opacity: 0.15 },
+            { opacity: 1, duration: 0.35, ease: "none" },
+            0
           );
-        }
-        if (indices.length) {
-          processTl.fromTo(
-            indices,
-            { yPercent: 40, opacity: 0 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.9,
-              stagger: isMobile ? 0.085 : 0.11,
-              ease: "power3.out",
-            },
-            0.34
-          );
-        }
+
+          if (indexEl) {
+            // Crisp highlight flicker pulse as the numbered step enters focus
+            rowTl
+              .fromTo(
+                indexEl,
+                { opacity: 0.12, x: isMobile ? -8 : -18, color: "#71717a" },
+                { opacity: 0.9, x: -4, color: "#00B7FF", duration: 0.25, ease: "none" },
+                0
+              )
+              .to(
+                indexEl,
+                { opacity: 0.35, color: "#1677FF", duration: 0.12, ease: "none" },
+                0.25
+              )
+              .to(
+                indexEl,
+                { opacity: 1, x: 0, color: "#00B7FF", duration: 0.22, ease: "power2.out" },
+                0.37
+              )
+              .to(
+                indexEl,
+                { clearProps: "color", duration: 0.35, ease: "none" },
+                0.65
+              );
+          }
+
+          if (titleEl) {
+            rowTl.fromTo(
+              titleEl,
+              {
+                x: isMobile ? 10 : 28,
+                opacity: 0.08,
+                filter: isMobile ? "none" : "blur(4px)",
+              },
+              {
+                x: 0,
+                opacity: 1,
+                filter: "blur(0px)",
+                duration: 0.65,
+                ease: "power2.out",
+                clearProps: "filter",
+              },
+              0.12
+            );
+          }
+
+          if (bodyEl) {
+            rowTl.fromTo(
+              bodyEl,
+              {
+                x: isMobile ? 14 : 36,
+                opacity: 0,
+                filter: isMobile ? "none" : "blur(5px)",
+              },
+              {
+                x: 0,
+                opacity: 1,
+                filter: "blur(0px)",
+                duration: 0.72,
+                ease: "power2.out",
+                clearProps: "filter",
+              },
+              0.22
+            );
+          }
+        });
       }
 
-      // ── 3. #why-triads-future: Centered Spine Draw + Bilateral Converge ──
-      const whyEl = root.querySelector("#why-triads-future");
-      const whyTl = createSectionTimeline(whyEl);
-      if (whyTl && whyEl) {
-        const spine = whyEl.querySelector("[data-tf-why-spine]");
-        const leftHead = whyEl.querySelector("[data-tf-why-left-head]");
-        const leftLead = whyEl.querySelector("[data-tf-why-left-lead]");
-        const bullets = whyEl.querySelectorAll("[data-tf-why-bullet]");
-        const rightHead = whyEl.querySelector("[data-tf-why-right-head]");
-        const rightBody = whyEl.querySelectorAll("[data-tf-why-right-body]");
+      // ── 3. #why-triads-future — Fly-Through Bilateral Spine Convergence ──
+      const whyEl = root.querySelector<HTMLElement>("#why-triads-future");
+      if (whyEl) {
+        const spine = whyEl.querySelector<HTMLElement>("[data-tf-why-spine]");
+        const leftHead = whyEl.querySelector<HTMLElement>("[data-tf-why-left-head]");
+        const leftLead = whyEl.querySelector<HTMLElement>("[data-tf-why-left-lead]");
+        const bullets = whyEl.querySelectorAll<HTMLElement>("[data-tf-why-bullet]");
+        const rightHead = whyEl.querySelector<HTMLElement>("[data-tf-why-right-head]");
+        const rightBody = whyEl.querySelectorAll<HTMLElement>("[data-tf-why-right-body]");
+
+        const whyTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: whyEl,
+            start: "top 90%",
+            end: isMobile ? "center 52%" : "center 56%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (spine && !isMobile) {
           whyTl.fromTo(
             spine,
-            { scaleY: 0, transformOrigin: "top center", opacity: 0.4 },
-            { scaleY: 1, opacity: 1, duration: 1.4, ease: "power3.inOut" },
-            0.1
+            { scaleY: 0, transformOrigin: "top center", opacity: 0.3 },
+            { scaleY: 1, opacity: 1, duration: 0.9, ease: "power2.inOut" },
+            0
           );
         }
+
         if (leftHead) {
           whyTl.fromTo(
             leftHead,
-            isMobile ? { y: 18, opacity: 0 } : { x: -24, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 1.25, ease: "power3.out" },
-            0
+            isMobile ? { y: 26, opacity: 0 } : { x: -42, opacity: 0, scale: 0.96 },
+            { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power2.out" },
+            0.04
           );
         }
         if (leftLead) {
           whyTl.fromTo(
             leftLead,
-            isMobile ? { y: 16, opacity: 0 } : { x: -16, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 1.1, ease: "power3.out" },
-            0.26
+            isMobile ? { y: 20, opacity: 0 } : { x: -30, opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+            0.18
           );
         }
         if (bullets.length) {
           whyTl.fromTo(
             bullets,
-            isMobile ? { y: 14, opacity: 0 } : { x: -14, opacity: 0 },
+            isMobile ? { y: 18, opacity: 0 } : { x: -24, opacity: 0 },
             {
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.98,
-              stagger: 0.12,
-              ease: "power3.out",
+              duration: 0.45,
+              stagger: 0.1,
+              ease: "power2.out",
             },
-            0.4
+            0.3
           );
         }
         if (rightHead) {
           whyTl.fromTo(
             rightHead,
-            isMobile ? { y: 18, opacity: 0 } : { x: 24, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 1.25, ease: "power3.out" },
-            isMobile ? 0.42 : 0.18
+            isMobile ? { y: 26, opacity: 0 } : { x: 42, opacity: 0, scale: 0.96 },
+            { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power2.out" },
+            isMobile ? 0.4 : 0.12
           );
         }
         if (rightBody.length) {
           whyTl.fromTo(
             rightBody,
-            isMobile ? { y: 14, opacity: 0 } : { x: 16, opacity: 0 },
+            isMobile ? { y: 18, opacity: 0 } : { x: 28, opacity: 0 },
             {
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 1.1,
-              stagger: 0.14,
-              ease: "power3.out",
+              duration: 0.5,
+              stagger: 0.12,
+              ease: "power2.out",
             },
-            isMobile ? 0.54 : 0.36
+            isMobile ? 0.52 : 0.34
           );
         }
       }
 
-      // ── 4. #who-we-help: Header Clip Rise + Crisp Left-to-Right Grid Stagger ──
-      const whoEl = root.querySelector("#who-we-help");
-      const whoTl = createSectionTimeline(whoEl);
-      if (whoTl && whoEl) {
-        const eyebrow = whoEl.querySelector("[data-tf-who-eyebrow]");
-        const lines = whoEl.querySelectorAll("[data-tf-who-line]");
-        const intro = whoEl.querySelector("[data-tf-who-intro]");
-        const cta = whoEl.querySelector("[data-tf-who-cta]");
-        const sectors = whoEl.querySelectorAll("[data-tf-who-sector]");
+      // ── 4. #who-we-help — Aperture Rise + Sequential Sector Focus ──
+      const whoEl = root.querySelector<HTMLElement>("#who-we-help");
+      if (whoEl) {
+        const eyebrow = whoEl.querySelector<HTMLElement>("[data-tf-who-eyebrow]");
+        const lines = whoEl.querySelectorAll<HTMLElement>("[data-tf-who-line]");
+        const intro = whoEl.querySelector<HTMLElement>("[data-tf-who-intro]");
+        const cta = whoEl.querySelector<HTMLElement>("[data-tf-who-cta]");
+        const sectors = whoEl.querySelectorAll<HTMLElement>("[data-tf-who-sector]");
+
+        const whoTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: whoEl,
+            start: "top 90%",
+            end: isMobile ? "center 48%" : "center 56%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
           whoTl.fromTo(
             eyebrow,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.3, ease: "none" },
             0
           );
         }
         if (lines.length) {
           whoTl.fromTo(
             lines,
-            { yPercent: 105, opacity: 0.15 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: isMobile ? 1.2 : 1.4,
-              stagger: 0.16,
-              ease: "power4.out",
-            },
-            0.08
+            { yPercent: 108, opacity: 0.1 },
+            { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.12, ease: "power2.out" },
+            0.06
           );
         }
         if (intro) {
           whoTl.fromTo(
             intro,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
             0.22
           );
         }
         if (cta) {
           whoTl.fromTo(
             cta,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-            0.3
+            { x: isMobile ? 0 : 24, y: isMobile ? 14 : 0, opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+            0.28
           );
         }
         if (sectors.length) {
           whoTl.fromTo(
             sectors,
             {
-              clipPath: "inset(16% 0% 0% 0%)",
-              scale: 0.96,
-              y: 16,
+              y: 34,
               opacity: 0,
+              clipPath: "inset(22% 0% 0% 0%)",
             },
             {
-              clipPath: "inset(0% 0% 0% 0%)",
-              scale: 1,
               y: 0,
               opacity: 1,
-              duration: 1.1,
-              stagger: isMobile ? 0.09 : { each: 0.12, from: "start" },
-              ease: "power4.out",
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 0.55,
+              stagger: 0.1,
+              ease: "power2.out",
               clearProps: "clipPath",
             },
-            0.34
+            0.35
           );
         }
       }
 
-      // ── 5. #our-capabilities: Depth Lift + Icon-Led Row Wave ──
-      const capEl = root.querySelector("#our-capabilities");
-      const capTl = createSectionTimeline(capEl);
-      if (capTl && capEl) {
-        const eyebrow = capEl.querySelector("[data-tf-cap-eyebrow]");
-        const heading = capEl.querySelector("[data-tf-cap-heading]");
-        const intro = capEl.querySelector("[data-tf-cap-intro]");
-        const rows = capEl.querySelectorAll("[data-tf-cap-list] [data-tf-motion-row]");
-        const icons = capEl.querySelectorAll("[data-tf-cap-icon]");
+      // ── 5. #our-capabilities — Tracking Settle + 3D Depth Cascade (Icon + Title + Body + Link) ──
+      const capEl = root.querySelector<HTMLElement>("#our-capabilities");
+      if (capEl) {
+        const eyebrow = capEl.querySelector<HTMLElement>("[data-tf-cap-eyebrow]");
+        const heading = capEl.querySelector<HTMLElement>("[data-tf-cap-heading]");
+        const rows = capEl.querySelectorAll<HTMLElement>(
+          "[data-tf-cap-list] [data-tf-motion-row]"
+        );
+
+        const capHeadTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: capEl,
+            start: "top 90%",
+            end: "top 34%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
-          capTl.fromTo(
+          capHeadTl.fromTo(
             eyebrow,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-            0
-          );
-        }
-        if (heading) {
-          capTl.fromTo(
-            heading,
-            { y: 26, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.35, ease: "power3.out" },
-            0.08
-          );
-        }
-        if (intro) {
-          capTl.fromTo(
-            intro,
             { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.95, ease: "power3.out" },
-            0.22
+            { y: 0, opacity: 1, duration: 0.35, ease: "none" },
+            0
           );
         }
-        if (rows.length) {
-          capTl.fromTo(
-            rows,
+        if (heading) {
+          capHeadTl.fromTo(
+            heading,
             {
-              y: 18,
-              rotateX: isMobile ? 0 : 10,
-              transformPerspective: 800,
-              transformOrigin: "top center",
-              opacity: 0,
+              opacity: 0.1,
+              y: 28,
+              letterSpacing: isMobile ? "0.015em" : "0.04em",
             },
             {
+              opacity: 1,
               y: 0,
-              rotateX: 0,
-              opacity: 1,
-              duration: 1.05,
-              stagger: isMobile ? 0.075 : 0.095,
-              ease: "power3.out",
-              clearProps: "transform",
+              letterSpacing: "-0.025em",
+              duration: 0.85,
+              ease: "power2.out",
+              clearProps: "letterSpacing",
             },
-            0.28
+            0.05
           );
         }
-        if (icons.length) {
-          capTl.fromTo(
-            icons,
-            { scale: 0.68, rotate: -14, opacity: 0 },
+
+        // Every single capability row animates its ICON, TITLE, BODY COPY, and LINK in sync with scroll
+        rows.forEach((row) => {
+          const iconEl = row.querySelector<HTMLElement>("[data-tf-cap-icon]");
+          const titleEl = row.querySelector<HTMLElement>("h3");
+          const bodyEl = row.querySelector<HTMLElement>("p");
+          const linkEl = row.querySelector<HTMLElement>("a");
+
+          const rowTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: row,
+              start: isMobile ? "top 94%" : "top 90%",
+              end: isMobile ? "top 60%" : "top 52%",
+              scrub: scrubEase,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          rowTl.fromTo(
+            row,
             {
-              scale: 1,
-              rotate: 0,
-              opacity: 1,
-              duration: 0.92,
-              stagger: isMobile ? 0.075 : 0.095,
-              ease: "back.out(1.6)",
+              rotateX: isMobile ? 0 : 12,
+              y: 22,
+              opacity: 0.1,
+              transformPerspective: 900,
+              transformOrigin: "center top",
             },
-            0.32
+            {
+              rotateX: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              ease: "power2.out",
+            },
+            0
           );
-        }
+
+          if (iconEl) {
+            rowTl.fromTo(
+              iconEl,
+              { scale: 0.45, rotate: -35, opacity: 0 },
+              { scale: 1, rotate: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+              0.08
+            );
+          }
+
+          if (titleEl) {
+            rowTl.fromTo(
+              titleEl,
+              { x: isMobile ? 8 : 20, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+              0.12
+            );
+          }
+
+          if (bodyEl) {
+            rowTl.fromTo(
+              bodyEl,
+              { y: 14, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.58, ease: "power2.out" },
+              0.2
+            );
+          }
+
+          if (linkEl) {
+            rowTl.fromTo(
+              linkEl,
+              { x: isMobile ? 0 : -16, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+              0.28
+            );
+          }
+        });
       }
 
-      // ── 6. #our-values: Symmetric Center Equilibrium ──
-      const valuesEl = root.querySelector("#our-values");
-      const valuesTl = createSectionTimeline(valuesEl);
-      if (valuesTl && valuesEl) {
-        const eyebrow = valuesEl.querySelector("[data-tf-values-eyebrow]");
-        const heading = valuesEl.querySelector("[data-tf-values-heading]");
-        const cards = valuesEl.querySelectorAll("[data-tf-values-card]");
+      // ── 6. #our-values — Cinema Defocus Blur-In + Center-Out Bloom ──
+      const valuesEl = root.querySelector<HTMLElement>("#our-values");
+      if (valuesEl) {
+        const eyebrow = valuesEl.querySelector<HTMLElement>("[data-tf-values-eyebrow]");
+        const heading = valuesEl.querySelector<HTMLElement>("[data-tf-values-heading]");
+        const cards = valuesEl.querySelectorAll<HTMLElement>("[data-tf-values-card]");
+
+        const valuesTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: valuesEl,
+            start: "top 90%",
+            end: isMobile ? "center 48%" : "center 56%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
           valuesTl.fromTo(
             eyebrow,
             { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
+            { y: 0, opacity: 1, duration: 0.3, ease: "none" },
             0
           );
         }
@@ -525,156 +736,144 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           valuesTl.fromTo(
             heading,
             {
-              clipPath: "inset(0% 18% 0% 18%)",
-              y: 16,
-              opacity: 0.15,
+              filter: isMobile ? "blur(6px)" : "blur(12px)",
+              scale: 1.04,
+              opacity: 0.12,
             },
             {
-              clipPath: "inset(0% 0% 0% 0%)",
-              y: 0,
+              filter: "blur(0px)",
+              scale: 1,
               opacity: 1,
-              duration: 1.4,
-              ease: "power3.out",
-              clearProps: "clipPath",
+              duration: 0.72,
+              ease: "power2.out",
+              clearProps: "filter",
             },
-            0.08
+            0.05
           );
         }
         if (cards.length) {
           valuesTl.fromTo(
             cards,
+            { scale: 0.88, y: 26, opacity: 0 },
             {
-              clipPath: "inset(8% 8% 8% 8%)",
-              scale: 0.94,
-              y: 16,
-              opacity: 0,
-            },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
               scale: 1,
               y: 0,
               opacity: 1,
-              duration: 1.15,
-              stagger: isMobile ? 0.09 : { each: 0.12, from: "center" },
-              ease: "power3.out",
-              clearProps: "clipPath",
+              duration: 0.62,
+              stagger: { each: 0.12, from: "center" },
+              ease: "power2.out",
             },
-            0.26
+            0.3
           );
         }
       }
 
-      // ── 6B. #trusted-clients: Editorial Hairline Rule + Ribbon Stage Lift ──
-      const clientsEl = root.querySelector("#trusted-clients");
-      const clientsTl = createSectionTimeline(clientsEl);
-      if (clientsTl && clientsEl) {
-        const eyebrow = clientsEl.querySelector("[data-tf-clients-eyebrow]");
-        const heading = clientsEl.querySelector("[data-tf-clients-heading]");
-        const intro = clientsEl.querySelector("[data-tf-clients-intro]");
-        const rule = clientsEl.querySelector("[data-tf-clients-rule]");
-        const marquee = clientsEl.querySelector("[data-tf-clients-marquee]");
+      // ── 7. #trusted-clients — Horizon Line Draw + Scrubbed Track Glide ──
+      const clientsEl = root.querySelector<HTMLElement>("#trusted-clients");
+      if (clientsEl) {
+        const eyebrow = clientsEl.querySelector<HTMLElement>("[data-tf-clients-eyebrow]");
+        const heading = clientsEl.querySelector<HTMLElement>("[data-tf-clients-heading]");
+        const intro = clientsEl.querySelector<HTMLElement>("[data-tf-clients-intro]");
+        const rule = clientsEl.querySelector<HTMLElement>("[data-tf-clients-rule]");
+        const marquee = clientsEl.querySelector<HTMLElement>("[data-tf-clients-marquee]");
+
+        const clientsTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: clientsEl,
+            start: "top 92%",
+            end: "top 40%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
-          clientsTl.fromTo(
-            eyebrow,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-            0
-          );
+          clientsTl.fromTo(eyebrow, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0);
         }
         if (heading) {
           clientsTl.fromTo(
             heading,
-            { yPercent: 105, opacity: 0.15 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: isMobile ? 1.2 : 1.4,
-              ease: "power4.out",
-            },
-            0.08
+            { yPercent: 105, opacity: 0.1 },
+            { yPercent: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+            0.06
           );
         }
         if (intro) {
           clientsTl.fromTo(
             intro,
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.1, ease: "power3.out" },
-            0.3
+            { x: isMobile ? 0 : 20, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+            0.2
           );
         }
         if (rule) {
           clientsTl.fromTo(
             rule,
             { scaleX: 0, transformOrigin: "center center" },
-            { scaleX: 1, duration: 1.15, ease: "expo.inOut" },
-            0.16
+            { scaleX: 1, duration: 0.75, ease: "power2.inOut" },
+            0.12
           );
         }
         if (marquee) {
           clientsTl.fromTo(
             marquee,
-            { clipPath: "inset(0% 14% 0% 14%)", y: 14, opacity: 0 },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              y: 0,
-              opacity: 1,
-              duration: 1.25,
-              ease: "expo.out",
-              clearProps: "clipPath",
-            },
-            0.28
+            { opacity: 0.1, y: 18 },
+            { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" },
+            0.22
           );
         }
       }
 
-      // ── 7. #featured-work: Editorial Header + Per-Card Shutter Wipe & Scrub Parallax ──
-      const workEl = root.querySelector("#featured-work");
-      const workTl = createSectionTimeline(workEl);
-      if (workTl && workEl) {
-        const eyebrow = workEl.querySelector("[data-tf-work-eyebrow]");
-        const heading = workEl.querySelector("[data-tf-work-heading]");
-        const intro = workEl.querySelector("[data-tf-work-intro]");
+      // ── 8. #featured-work — Aperture Shutter Reveal + Opposite-Flow Parallax ──
+      const workEl = root.querySelector<HTMLElement>("#featured-work");
+      if (workEl) {
+        const eyebrow = workEl.querySelector<HTMLElement>("[data-tf-work-eyebrow]");
+        const heading = workEl.querySelector<HTMLElement>("[data-tf-work-heading]");
+        const intro = workEl.querySelector<HTMLElement>("[data-tf-work-intro]");
+
+        const workHeadTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: workEl,
+            start: "top 90%",
+            end: "top 38%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
-          workTl.fromTo(
-            eyebrow,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-            0
-          );
+          workHeadTl.fromTo(eyebrow, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0);
         }
         if (heading) {
-          workTl.fromTo(
+          workHeadTl.fromTo(
             heading,
-            { yPercent: 105, opacity: 0.15 },
-            { yPercent: 0, opacity: 1, duration: 1.35, ease: "power4.out" },
-            0.08
+            { yPercent: 108, opacity: 0.1 },
+            { yPercent: 0, opacity: 1, duration: 0.68, ease: "power2.out" },
+            0.06
           );
         }
         if (intro) {
-          workTl.fromTo(
+          workHeadTl.fromTo(
             intro,
             { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
-            0.28
+            { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+            0.26
           );
         }
-      }
 
-      if (workEl) {
-        const cards = workEl.querySelectorAll("[data-tf-work-card]");
+        const cards = workEl.querySelectorAll<HTMLElement>("[data-tf-work-card]");
         cards.forEach((card) => {
-          const media = card.querySelector("[data-tf-work-media]");
-          const zoom = card.querySelector("[data-tf-work-zoom]");
-          const parallax = card.querySelector("[data-tf-work-parallax]");
-          const meta = card.querySelectorAll("[data-tf-work-meta]");
+          const media = card.querySelector<HTMLElement>("[data-tf-work-media]");
+          const zoom = card.querySelector<HTMLElement>("[data-tf-work-zoom]");
+          const parallax = card.querySelector<HTMLElement>("[data-tf-work-parallax]");
+          const metas = card.querySelectorAll<HTMLElement>("[data-tf-work-meta]");
 
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: card,
-              start: cardTrigger,
-              once: true,
+              start: "top 92%",
+              end: isMobile ? "top 40%" : "top 34%",
+              scrub: scrubEase,
               invalidateOnRefresh: true,
             },
           });
@@ -682,11 +881,12 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           if (media) {
             tl.fromTo(
               media,
-              { clipPath: "inset(0% 0% 100% 0%)" },
+              { clipPath: "inset(12% 0% 12% 0%)", opacity: 0.25 },
               {
                 clipPath: "inset(0% 0% 0% 0%)",
-                duration: isMobile ? 1.35 : 1.55,
-                ease: "expo.out",
+                opacity: 1,
+                duration: 0.85,
+                ease: "power2.out",
                 clearProps: "clipPath",
               },
               0
@@ -695,28 +895,22 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
           if (zoom) {
             tl.fromTo(
               zoom,
-              { scale: 1.1 },
-              { scale: 1, duration: isMobile ? 1.5 : 1.75, ease: "expo.out" },
+              { scale: 1.12 },
+              { scale: 1, duration: 0.9, ease: "power2.out" },
               0
             );
           }
-          if (meta.length) {
+          if (metas.length) {
             tl.fromTo(
-              meta,
-              { y: 18, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 1.05,
-                stagger: 0.12,
-                ease: "power3.out",
-              },
-              0.3
+              metas,
+              { y: 26, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.55, stagger: 0.1, ease: "power2.out" },
+              0.12
             );
           }
 
           if (parallax) {
-            const range = isMobile ? 3.5 : 6;
+            const range = isMobile ? 3.5 : 7;
             gsap.fromTo(
               parallax,
               { yPercent: -range },
@@ -727,7 +921,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
                   trigger: card,
                   start: "top bottom",
                   end: "bottom top",
-                  scrub: 1.1,
+                  scrub: scrubEase,
                   invalidateOnRefresh: true,
                 },
               }
@@ -736,144 +930,141 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
         });
       }
 
-      // ── 7B. #client-voices: Restrained Editorial Rule Draw + Stage Arrival ──
-      const voicesEl = root.querySelector("#client-voices");
-      const voicesTl = createSectionTimeline(voicesEl);
-      if (voicesTl && voicesEl) {
-        const eyebrow = voicesEl.querySelector("[data-tf-voices-eyebrow]");
-        const heading = voicesEl.querySelector("[data-tf-voices-heading]");
-        const intro = voicesEl.querySelector("[data-tf-voices-intro]");
-        const rule = voicesEl.querySelector("[data-tf-voices-rule]");
-        const stage = voicesEl.querySelector("[data-tf-voices-stage]");
+      // ── 9. #client-voices — Studio Deck Fan-Out (Keeps Interactive Slider Intact) ──
+      const voicesEl = root.querySelector<HTMLElement>("#client-voices");
+      if (voicesEl) {
+        const eyebrow = voicesEl.querySelector<HTMLElement>("[data-tf-voices-eyebrow]");
+        const heading = voicesEl.querySelector<HTMLElement>("[data-tf-voices-heading]");
+        const stage = voicesEl.querySelector<HTMLElement>("[data-tf-voices-stage]");
+
+        const voicesTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: voicesEl,
+            start: "top 92%",
+            end: isMobile ? "top 40%" : "top 34%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
-          voicesTl.fromTo(
-            eyebrow,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-            0
-          );
+          voicesTl.fromTo(eyebrow, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0);
         }
         if (heading) {
           voicesTl.fromTo(
             heading,
-            { yPercent: 105, opacity: 0.15 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: isMobile ? 1.2 : 1.4,
-              ease: "power4.out",
-            },
-            0.08
-          );
-        }
-        if (intro) {
-          voicesTl.fromTo(
-            intro,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
-            0.24
-          );
-        }
-        if (rule) {
-          voicesTl.fromTo(
-            rule,
-            { scaleX: 0, transformOrigin: "left center" },
-            { scaleX: 1, duration: 1.15, ease: "power3.inOut" },
-            0.18
+            { yPercent: 105, opacity: 0.1 },
+            { yPercent: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+            0.05
           );
         }
         if (stage) {
-          voicesTl.fromTo(
-            stage,
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.25, ease: "power3.out" },
-            0.3
-          );
+          const children = Array.from(stage.children) as HTMLElement[];
+          if (children.length === 3 && !isMobile) {
+            // Left card fans gently from center-left, active rises in focus, right fans from center-right
+            voicesTl.fromTo(
+              children[0],
+              { x: 42, scale: 0.92, opacity: 0 },
+              { x: 0, scale: 1, opacity: 0.4, duration: 0.75, ease: "power2.out", clearProps: "opacity" },
+              0.2
+            );
+            voicesTl.fromTo(
+              children[1],
+              { scale: 0.92, y: 26, opacity: 0.1 },
+              { scale: 1, y: 0, opacity: 1, duration: 0.75, ease: "power2.out" },
+              0.12
+            );
+            voicesTl.fromTo(
+              children[2],
+              { x: -42, scale: 0.92, opacity: 0 },
+              { x: 0, scale: 1, opacity: 0.4, duration: 0.75, ease: "power2.out", clearProps: "opacity" },
+              0.2
+            );
+          } else {
+            voicesTl.fromTo(
+              stage,
+              { scale: 0.95, y: 24, opacity: 0.1 },
+              { scale: 1, y: 0, opacity: 1, duration: 0.7, ease: "power2.out" },
+              0.15
+            );
+          }
         }
       }
 
-      // ── 8. #latest-insights: Editorial Publication Preview Stagger ──
-      const insightsEl = root.querySelector("#latest-insights");
-      const insightsTl = createSectionTimeline(insightsEl);
-      if (insightsTl && insightsEl) {
-        const eyebrow = insightsEl.querySelector("[data-tf-insights-eyebrow]");
-        const heading = insightsEl.querySelector("[data-tf-insights-heading]");
-        const intro = insightsEl.querySelector("[data-tf-insights-intro]");
-        const cta = insightsEl.querySelector("[data-tf-insights-cta]");
-        const cards = insightsEl.querySelectorAll("[data-tf-insights-card]");
+      // ── 10. #latest-insights — Varied-Depth Magazine Shelf + Scrub Image Zoom ──
+      const insightsEl = root.querySelector<HTMLElement>("#latest-insights");
+      if (insightsEl) {
+        const eyebrow = insightsEl.querySelector<HTMLElement>("[data-tf-insights-eyebrow]");
+        const heading = insightsEl.querySelector<HTMLElement>("[data-tf-insights-heading]");
+        const intro = insightsEl.querySelector<HTMLElement>("[data-tf-insights-intro]");
+        const cta = insightsEl.querySelector<HTMLElement>("[data-tf-insights-cta]");
+        const cards = insightsEl.querySelectorAll<HTMLElement>("[data-tf-insights-card]");
+
+        const insightsTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: insightsEl,
+            start: "top 92%",
+            end: isMobile ? "center 48%" : "center 58%",
+            scrub: scrubEase,
+            invalidateOnRefresh: true,
+          },
+        });
 
         if (eyebrow) {
-          insightsTl.fromTo(
-            eyebrow,
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-            0
-          );
+          insightsTl.fromTo(eyebrow, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0);
         }
         if (heading) {
           insightsTl.fromTo(
             heading,
-            { yPercent: 105, opacity: 0.15 },
-            { yPercent: 0, opacity: 1, duration: isMobile ? 1.2 : 1.4, ease: "power4.out" },
-            0.08
+            { yPercent: 105, opacity: 0.1 },
+            { yPercent: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+            0.05
           );
         }
         if (intro) {
           insightsTl.fromTo(
             intro,
             { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
-            0.28
+            { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+            0.18
           );
         }
         if (cta) {
           insightsTl.fromTo(
             cta,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
-            0.36
+            { x: isMobile ? 0 : 20, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" },
+            0.24
           );
         }
         if (cards.length) {
-          insightsTl.fromTo(
-            cards,
-            {
-              clipPath: "inset(0% 0% 100% 0%)",
-              y: 22,
-              opacity: 0.18,
-            },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              y: 0,
-              opacity: 1,
-              duration: isMobile ? 1.2 : 1.4,
-              stagger: isMobile ? 0.11 : 0.15,
-              ease: "expo.out",
-              clearProps: "clipPath",
-            },
-            0.26
-          );
-
-          // Continuous subtle scroll-linked image depth inside each Insights card
-          cards.forEach((card) => {
-            const img = card.querySelector("img");
-            if (!img) return;
-            gsap.fromTo(
-              img,
-              { scale: 1.01 },
-              {
-                scale: 1.06,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 1.2,
-                  invalidateOnRefresh: true,
-                },
-              }
+          const offsets = isMobile ? [26, 26, 26] : [30, 54, 38];
+          cards.forEach((card, idx) => {
+            insightsTl.fromTo(
+              card,
+              { y: offsets[idx] ?? 32, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.72, ease: "power2.out" },
+              0.2 + idx * 0.08
             );
+
+            const img = card.querySelector("img");
+            if (img) {
+              gsap.fromTo(
+                img,
+                { scale: 1.0 },
+                {
+                  scale: 1.08,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: scrubEase,
+                    invalidateOnRefresh: true,
+                  },
+                }
+              );
+            }
           });
         }
       }
@@ -904,6 +1095,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
       window.cancelAnimationFrame(refreshId);
       reducedMotionQuery.removeEventListener("change", handleMotionChange);
       mm.revert();
+      restoreSplits(splitRecords);
     };
   }, [containerRef]);
 }

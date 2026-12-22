@@ -37,7 +37,7 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
 
     const revealImmediately = () => {
       gsap.set([orb, ...Array.from(lines), body, actions].filter(Boolean), {
-        clearProps: "transform,opacity",
+        clearProps: "transform,opacity,filter",
       });
       sectionEl.setAttribute("data-tf-cta-state", "done");
     };
@@ -58,8 +58,9 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionEl,
-            start: isMobile ? "top 92%" : "top 88%",
-            once: true,
+            start: "top 92%",
+            end: "bottom 94%",
+            scrub: isMobile ? 0.45 : 0.8,
             invalidateOnRefresh: true,
           },
           onStart: () => sectionEl.setAttribute("data-tf-cta-state", "entering"),
@@ -69,15 +70,17 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
         if (orb) {
           gsap.fromTo(
             orb,
-            { yPercent: -12 },
+            { yPercent: -14, scale: 0.72, opacity: 0.3 },
             {
-              yPercent: 12,
+              yPercent: 10,
+              scale: 1.12,
+              opacity: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: sectionEl,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 1.35,
+                scrub: isMobile ? 0.5 : 0.9,
                 invalidateOnRefresh: true,
               },
             }
@@ -86,13 +89,19 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
         if (lines.length) {
           tl.fromTo(
             lines,
-            { yPercent: 105, opacity: 0.15 },
+            {
+              yPercent: 95,
+              filter: isMobile ? "blur(5px)" : "blur(10px)",
+              opacity: 0.08,
+            },
             {
               yPercent: 0,
+              filter: "blur(0px)",
               opacity: 1,
-              duration: isMobile ? 1.2 : 1.4,
-              stagger: 0.16,
-              ease: "power4.out",
+              duration: 0.7,
+              stagger: 0.14,
+              ease: "power2.out",
+              clearProps: "filter",
             },
             0
           );
@@ -100,17 +109,17 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({
         if (body) {
           tl.fromTo(
             body,
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.05, ease: "power3.out" },
-            0.28
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+            0.34
           );
         }
         if (actions) {
           tl.fromTo(
             actions,
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.0, ease: "power3.out" },
-            0.44
+            { y: 16, scale: 0.96, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power2.out" },
+            0.5
           );
         }
       }

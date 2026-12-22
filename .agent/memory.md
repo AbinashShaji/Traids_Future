@@ -3090,3 +3090,32 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
 - **Verification Results**:
   - `pnpm exec eslint src/hooks/use-homepage-motion.ts src/components/closing-cta-section.tsx src/components/client-voices-section.tsx`: **PASS** (`0` errors, `0` warnings).
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+
+---
+
+## 107. Phase 107 — Scroll-Scrubbed Non-Hero Homepage Motion System (Unique Per Section)
+
+- **Why Redesigned**: Replaced the previous `once: true` reveal-only homepage timelines with true 1:1 scroll-synced (`scrub`) choreography across all non-hero homepage sections (`#about-triads-future` through `#closing-cta`), ensuring animations pause mid-frame whenever the user stops scrolling, continue on resume, and rewind cleanly on scroll-up — and ensuring both `#our-process` and `#our-capabilities` animate their full inner row content (indices/icons, titles, body copy, and links).
+- **Untouched**: Home Hero (`src/components/hero-section.tsx`, `src/components/hero-particle-canvas.tsx`, and the `heroGlow` scrub) and section polarity fade transitions (`useSectionPolarityTransitions` in `src/hooks/use-hero-to-about-transition.ts`).
+- **Files Modified**:
+  - `src/hooks/use-homepage-motion.ts` — Rewritten with `scrub: 0.45` (mobile) / `0.75` (desktop), reversible `splitElementWords()` DOM helper (restores `innerHTML` on cleanup for StrictMode/HMR safety), `clearProps: "filter"` on settled blur-in tweens, `clearProps: "color"` on `#our-process` index highlight flicker, `clearProps: "opacity"` on flanking `#client-voices` cards, unused `[data-tf-cap-intro]` selector removed, and `prefers-reduced-motion: reduce` cleanup.
+  - `src/components/closing-cta-section.tsx` — Switched `#closing-cta` to scroll-scrubbed glow orb swell (`scale: 0.72 → 1.12`, `opacity: 0.3 → 1`), headline optical blur-in (`blur(10px) → 0`, `yPercent: 95 → 0`, `clearProps: "filter"`), and settled body/actions by `end: "bottom 94%"`; added `filter` to `clearProps` in `revealImmediately()`.
+- **Section-by-Section Unique Signatures (Zero Duplication)**:
+  1. `#about-triads-future` — **Scroll-lit reading paragraph** (word-by-word illumination `#71717a / 0.18` → `#F4F4F5 / 1.0`) + masked line rise, rule draws, pillars, and CTA.
+  2. `#our-process` — **Optical blur-in heading + cyan highlight-flicker indices** + per-row scrubbed `h3` title and `p` body copy sweep (`x`, `opacity`, subtle `blur` cleared on settle).
+  3. `#why-triads-future` — **Bilateral fly-through convergence** around the center spine draw (`x: ±42px` on desktop, stacked lift on mobile).
+  4. `#who-we-help` — **Aperture mask rise + sequential clipped sector reveals** (`clipPath: inset(22% 0% 0% 0%) → 0%`).
+  5. `#our-capabilities` — **Letter-spacing settle heading + 3D perspective cascade** (`rotateX: 12 → 0`) animating icon (`scale`/`rotate`), `h3` title, `p` body copy, and `a` (`Learn more →`) link per row.
+  6. `#our-values` — **Cinema defocus blur-in heading** (`blur(12px) → 0`, `scale: 1.04 → 1`) + center-out card bloom.
+  7. `#trusted-clients` — **Center-out horizon rule draw** + marquee glide entrance.
+  8. `#featured-work` — **Aperture shutter curtain** (`inset(12% 0% 12% 0%) → 0%`) + zoom settle + opposite-flow vertical scrub parallax + metadata drift.
+  9. `#client-voices` — **Studio deck fan-out** (center card focus settle + flanking preview cards fan out `±42px`, restoring Tailwind hover opacity via `clearProps: "opacity"`).
+  10. `#latest-insights` — **Varied-depth parallax magazine shelf** (`y: [30, 54, 38]` desktop) + continuous image zoom scrub.
+  11. `#closing-cta` — **Scroll-scrubbed glow orb swell** + headline optical blur-in + body/actions settle.
+- **Verification Results**:
+  - Verified all `data-tf-*` motion selectors exist in JSX markup (`src/app/` and `src/components/`).
+  - `pnpm exec eslint src/hooks/use-homepage-motion.ts src/components/closing-cta-section.tsx`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
+  - `pnpm build`: **PASS** (compiled in `8.0s`, TypeScript `14.4s`, `47/47` static pages generated in `3.4s`).
+- **Remaining Review**: Live visual feel check in browser at `http://localhost:3000` (confirm mid-scroll pausing/rewinding, `#our-process` and `#our-capabilities` content clarity, and reduced-motion preference).
