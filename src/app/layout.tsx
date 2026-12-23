@@ -74,6 +74,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
+  themeColor: "#000000",
 };
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://triadsfuture.com";

@@ -373,3 +373,61 @@ export async function releaseContactDedupLock(params: {
     params.fetchFn ?? fetch
   ).catch(() => undefined);
 }
+
+/**
+ * Lightweight persistent/fallback rate limiter for newsletter subscriptions,
+ * reusing the same Upstash Redis REST helper and salted IP hashing.
+ */
+export async function checkNewsletterQuota(params: {
+  ip: string;
+  env?: Record<string, string | undefined>;
+  fetchFn?: FetchLike;
+  nowMs?: number;
+  maxPer10m?: number;
+  maxPer24h?: number;
+}): Promise<{ allowed: boolean; mode: "persistent" | "fallback" }> {
+  const env = params.env ?? process.env;
+  const config = readRateLimitConfig(env);
+  const fetchFn = params.fetchFn ?? fetch;
+  const nowMs = params.nowMs ?? Date.now();
+  const maxPer10m = params.maxPer10m ?? 5;
+  const maxPer24h = params.maxPer24h ?? 15;
+
+  const ipHash = hashIdentifier(params.ip, config.salt);
+  const ip10mKey = `newsletter:rl:ip10m:${ipHash}`;
+  const ip24hKey = `newsletter:rl:ip24h:${ipHash}`;
+
+  if (hasPersistentStore(config)) {
+    try {
+      const entries = await runUpstashPipeline(
+        config,
+        [
+          ["INCR", ip10mKey],
+          ["EXPIRE", ip10mKey, TEN_MINUTES_SEC, "NX"],
+          ["INCR", ip24hKey],
+          ["EXPIRE", ip24hKey, DAY_SEC, "NX"],
+        ],
+        fetchFn
+      );
+      if (entries.some((e) => Boolean(e.error))) {
+        throw new Error("redis_command_error");
+      }
+      const c10m = Number(entries[0]?.result ?? 0);
+      const c24h = Number(entries[2]?.result ?? 0);
+      return {
+        allowed: c10m <= maxPer10m && c24h <= maxPer24h,
+        mode: "persistent",
+      };
+    } catch {
+      console.error("[newsletter] Persistent rate-limit store error.");
+    }
+  }
+
+  pruneFallback(nowMs);
+  const c10m = incrementFallback(ip10mKey, TEN_MINUTES_SEC, nowMs);
+  const c24h = incrementFallback(ip24hKey, DAY_SEC, nowMs);
+  return {
+    allowed: c10m <= maxPer10m && c24h <= maxPer24h,
+    mode: "fallback",
+  };
+}

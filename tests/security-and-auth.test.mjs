@@ -23,6 +23,15 @@ test("next.config.ts: security headers are configured and properly structured", 
   assert.equal(headerMap.get("Referrer-Policy"), "strict-origin-when-cross-origin");
   assert.equal(headerMap.get("Permissions-Policy"), "camera=(), microphone=(), geolocation=()");
   assert.equal(headerMap.get("X-DNS-Prefetch-Control"), "on");
+  assert.equal(
+    headerMap.get("Strict-Transport-Security"),
+    "max-age=63072000; includeSubDomains; preload"
+  );
+  const csp = headerMap.get("Content-Security-Policy") || "";
+  assert.ok(csp.includes("default-src 'self'"), "CSP must define default-src 'self'");
+  assert.ok(csp.includes("frame-ancestors 'none'"), "CSP must block framing");
+  assert.ok(csp.includes("object-src 'none'"), "CSP must block objects");
+  assert.ok(csp.includes("https://maps.google.com"), "CSP must allow Google Maps embeds");
 });
 
 test("cms removal: no dashboard routes, auth stub, or Card CMS component remain", () => {

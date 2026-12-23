@@ -204,6 +204,16 @@ test("SEO built HTML check: verifies titles, canonicals, OG images, noindex, and
         `Missing JSON-LD in ${r.file}`
       );
     }
+    assert.ok(
+      !/REQUIRES CLIENT APPROVAL/.test(html),
+      `Internal draft string leaked into ${r.file}`
+    );
+    if (r.file === "contact.html" || r.file === "insights.html") {
+      assert.ok(
+        /<h1\b/i.test(html),
+        `${r.file} must render <h1> in initial static HTML without Suspense skeleton bailout`
+      );
+    }
   }
 
   const tyHtml = fs.readFileSync(path.join(nextAppDir, "thank-you.html"), "utf8");

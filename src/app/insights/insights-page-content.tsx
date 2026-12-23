@@ -9,7 +9,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
+import { InsightsCategorySync } from "./insights-category-sync";
 import { ArrowRight, Search, X } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
@@ -25,22 +26,23 @@ interface InsightsPageContentProps {
 }
 
 export default function InsightsPageContent({ articles }: InsightsPageContentProps) {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const pageRef = React.useRef<HTMLDivElement>(null);
   const tablistRef = React.useRef<HTMLDivElement>(null);
 
   const [searchQuery, setSearchQuery] = React.useState("");
+  const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
 
-  const paramCat = searchParams.get("category");
-  const selectedCategory =
-    paramCat && INSIGHT_CATEGORIES.includes(paramCat as (typeof INSIGHT_CATEGORIES)[number])
-      ? paramCat
-      : null;
+  const handleSyncCategory = React.useCallback((next: string | null) => {
+    setSelectedCategory(next);
+  }, []);
 
   const handleSelectCategory = (category: string | null) => {
-    const params = new URLSearchParams(searchParams.toString());
+    setSelectedCategory(category);
+    const params = new URLSearchParams(
+      typeof window !== "undefined" ? window.location.search : ""
+    );
     if (category) {
       params.set("category", category);
     } else {
@@ -115,6 +117,9 @@ export default function InsightsPageContent({ articles }: InsightsPageContentPro
 
   return (
     <GlobalLayout>
+      <React.Suspense fallback={null}>
+        <InsightsCategorySync onCategoryChange={handleSyncCategory} />
+      </React.Suspense>
       <div ref={pageRef} className="w-full flex flex-col">
         {/* 1. TRIADS FUTURE BLACK & ELECTRIC BLUE EDITORIAL MASTHEAD */}
         <section className="relative bg-[#000000] text-white border-b border-white/[0.08] pt-5 pb-6 sm:pt-10 sm:pb-11 lg:pt-12 lg:pb-12 overflow-hidden">

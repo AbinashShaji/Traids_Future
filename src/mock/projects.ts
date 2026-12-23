@@ -10,8 +10,7 @@
  * and verified milestones rather than unsupported claims.
  * Integrity rules enforced:
  * - Zero invented campaign metrics, ROAS, traffic stats, or engagement claims.
- * - Zero fabricated or unapproved client testimonials published to the DOM
- *   (internal drafts carry explicit `DRAFT — REQUIRES CLIENT APPROVAL` markers only).
+ * - Zero fabricated or unapproved client testimonials published to the DOM.
  * - Zero stock photography passed off as client deliverables.
  */
 
@@ -43,8 +42,6 @@ export interface Project {
   solution: string;
   deliverables: string[];
   outcome: string;
-  visualProofPlaceholder: string;
-  draftTestimonial: string;
   results: ProjectResult[];
   coverImage: string;
   previewVideo?: string;
@@ -101,10 +98,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Structured the way the factory communicates its production infrastructure online so prospective B2B partners and retail buyers can evaluate manufacturing capability before visiting in person.",
-    visualProofPlaceholder:
-      "Client-approved factory floor photography, CNC machining stills, and edge-banding production clips from @ambienceinteriorsfactory awaiting approval and upload.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Working with Triads Future gave us a structured way to explain our factory machinery and production process clearly to architects, contractors, and out-of-region clients.\"",
     results: [],
     coverImage: "/images/work/ambience-interior-factory/website-desktop.jpg",
     previewVideo: "/images/work/ambience-interior-factory/website-preview.mp4",
@@ -196,10 +189,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Established a structured foundation for an organized, consistent, and recognizable social media presence showcasing Morespace Interior's work.",
-    visualProofPlaceholder:
-      "Client-approved residential transformation reels and carousel post creatives from @morespace.interiors awaiting approval and upload.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Triads Future brought visual order and planning discipline to how our interior projects and capabilities appear online.\"",
     results: [],
     coverImage: "/images/work/morespace-interior/living-room-showcase.jpg",
     brandLogo: "/brand/clients/morespace-interior.svg",
@@ -272,10 +261,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Focused campaign structure and audience messaging to improve prospect relevance and support qualified repair enquiry generation.",
-    visualProofPlaceholder:
-      "Client-approved ad creatives, service visuals, and verified campaign reporting snapshots pending client approval.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Campaign targeting and clear service messaging helped focus enquiries on customers who genuinely needed specialized repair work.\"",
     results: [],
     coverImage: "/images/work/shaftech-repairs/motherboard-repair-cover.jpg",
     brandLogo: "/brand/clients/shaftech-repairs.png",
@@ -350,10 +335,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Delivered structured visual and short-form video material designed to help the brand communicate deliberately and memorably with its audience.",
-    visualProofPlaceholder:
-      "Client-approved short-form video thumbnails and shoot stills from @dr.njneobliss awaiting approval and entity spelling confirmation.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Planned concepts and editing coordination turned our key messages into approachable short-form video content ready for social platforms.\"",
     results: [],
     coverImage: "/images/work/nj-neobliss/clinic-video-shoot-cover.jpg",
     gallery: ["/images/work/nj-neobliss/clinic-video-shoot-cover.jpg"],
@@ -428,10 +409,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Established a clearer, more consistent visual identity across promotional materials and everyday social communications.",
-    visualProofPlaceholder:
-      "Client-approved brand graphic posters, social campaign layouts, and visual identity cards from @dr.njfitnessfusion awaiting approval and upload.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Our promotional designs and social templates now carry one recognizable, energetic look across campaigns.\"",
     results: [],
     coverImage: "/images/work/nj-fitness-fusion/boxing-gloves-cover.jpg",
     gallery: ["/images/work/nj-fitness-fusion/boxing-gloves-cover.jpg"],
@@ -506,10 +483,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Delivered a structured digital touchpoint designed to introduce the property professionally and simplify how visitors explore stay information online.",
-    visualProofPlaceholder:
-      "Client-approved responsive website screenshots and property photography from @bikispalmvilla awaiting live URL confirmation and upload.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Guests can now review our rooms, amenities, and stay options clearly on mobile before reaching out.\"",
     results: [],
     coverImage: "/images/work/bikis-palm-villa/website-desktop.jpg",
     previewVideo: "/images/work/bikis-palm-villa/website-preview.mp4",
@@ -595,10 +568,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Strengthened core on-page architecture and keyword-intent foundations to support ongoing organic search discoverability.",
-    visualProofPlaceholder:
-      "Client-approved search structure snapshots and verified analytics reporting period data pending client approval.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Organizing our pages and metadata around real search intent gave our site much stronger organic foundations.\"",
     results: [],
     coverImage: "/images/work/mukal-go/website-desktop.jpg",
     previewVideo: "/images/work/mukal-go/website-preview.mp4",
@@ -685,10 +654,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Demonstrated practical ways conversational AI and structured workflow automation can accelerate customer responses and cut repetitive manual communication tasks.",
-    visualProofPlaceholder:
-      "Client-approved workflow architecture diagrams and deployed assistant screenshots pending final scope confirmation.",
-    draftTestimonial:
-      "DRAFT — REQUIRES CLIENT APPROVAL: \"Automating routine enquiry routing helped keep customer responses structured and reduced repetitive manual follow-up.\"",
     results: [],
     coverImage: "/images/work/zequa/automation-workflow-cover.jpg",
     brandLogo: "/brand/clients/zequa.svg",

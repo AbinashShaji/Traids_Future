@@ -44,6 +44,25 @@ test("newsletter subscription: displays maintenance notice without faking succes
   }
 });
 
+test("newsletter subscription: silently accepts honeypot bot and rejects non-HTTPS webhook", async () => {
+  const prevWebhook = process.env.NEWSLETTER_WEBHOOK_URL;
+  try {
+    process.env.NEWSLETTER_WEBHOOK_URL = "http://insecure.example.com/hook";
+    const botRes = await subscribeToNewsletter("bot@example.com", {
+      website: "https://spam.example",
+    });
+    assert.equal(botRes.ok, true);
+    assert.equal(botRes.status, "subscribed");
+
+    const insecureRes = await subscribeToNewsletter("founder@example.com");
+    assert.equal(insecureRes.ok, false);
+    assert.equal(insecureRes.status, "unconfigured");
+  } finally {
+    if (prevWebhook !== undefined) process.env.NEWSLETTER_WEBHOOK_URL = prevWebhook;
+    else delete process.env.NEWSLETTER_WEBHOOK_URL;
+  }
+});
+
 test("settings contact details: official email, phone, WhatsApp, and Instagram links match approved details", () => {
   assert.equal(settings.email, "info@triadsfuture.com");
   assert.equal(settings.phone, "91886 10273");

@@ -37,6 +37,7 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
   const feedbackId = `${idPrefix}-feedback`;
 
   const [email, setEmail] = React.useState("");
+  const [website, setWebsite] = React.useState("");
   const [status, setStatus] = React.useState<NewsletterSubscriptionStatus | null>(null);
   const [feedback, setFeedback] = React.useState<string>("");
   const [isPending, setIsPending] = React.useState(false);
@@ -58,11 +59,12 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
     setFeedback("");
 
     try {
-      const result = await subscribeToNewsletter(parsed.data);
+      const result = await subscribeToNewsletter(parsed.data, { website });
       setStatus(result.status);
       setFeedback(result.message);
       if (result.ok) {
         setEmail("");
+        setWebsite("");
       }
     } catch {
       setStatus("error");
@@ -72,14 +74,29 @@ export const NewsletterSubscribeForm: React.FC<NewsletterSubscribeFormProps> = (
     }
   };
 
-  const hasError = status === "error";
+  const hasError = status === "error" || status === "rate_limited";
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={cn("w-full flex flex-col gap-3", className)}
+      className={cn("w-full flex flex-col gap-3 relative", className)}
     >
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden pointer-events-none select-none"
+      >
+        <label htmlFor={`${idPrefix}-website`}>Website</label>
+        <input
+          id={`${idPrefix}-website`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
       <div
         className={cn(
           "flex transition-colors duration-200",

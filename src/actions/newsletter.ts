@@ -9,7 +9,11 @@ const newsletterEmailSchema = z
   .email({ message: "Please enter a valid email address." })
   .max(254, { message: "Email address is too long." });
 
-export type NewsletterSubscriptionStatus = "subscribed" | "unconfigured" | "error";
+export type NewsletterSubscriptionStatus =
+  | "subscribed"
+  | "unconfigured"
+  | "rate_limited"
+  | "error";
 
 export interface NewsletterSubscriptionResult {
   ok: boolean;
@@ -17,13 +21,43 @@ export interface NewsletterSubscriptionResult {
   message: string;
 }
 
+export interface NewsletterSubscribeOptions {
+  website?: string;
+}
+
+function getSafeWebhookEndpoint(): string | null {
+  const raw =
+    process.env.NEWSLETTER_WEBHOOK_URL?.trim() ||
+    process.env.FORMSPREE_ENDPOINT?.trim() ||
+    "";
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "https:") return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Handles article notification subscriptions using configured delivery environment
- * variables. Never fabricates success when no live backend service is configured.
+ * Handles article notification subscriptions using configured HTTPS webhook
+ * environment variables with honeypot + persistent/fallback rate limiting.
+ * Never fabricates success when no live backend service is configured.
  */
 export async function subscribeToNewsletter(
-  emailInput: string
+  emailInput: string,
+  options?: NewsletterSubscribeOptions
 ): Promise<NewsletterSubscriptionResult> {
+  if (options?.website && options.website.trim().length > 0) {
+    // Silent neutral response prevents bots from adapting while skipping webhook calls.
+    return {
+      ok: true,
+      status: "subscribed",
+      message: "You are subscribed to new article notifications.",
+    };
+  }
+
   const parsed = newsletterEmailSchema.safeParse(emailInput);
   if (!parsed.success) {
     return {
@@ -34,49 +68,78 @@ export async function subscribeToNewsletter(
   }
 
   const email = parsed.data;
-  const endpoint =
-    process.env.NEWSLETTER_WEBHOOK_URL?.trim() || process.env.FORMSPREE_ENDPOINT?.trim();
+  const endpoint = getSafeWebhookEndpoint();
 
-  if (endpoint) {
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          source: "triads-future-insights",
-        }),
-      });
+  if (!endpoint) {
+    return {
+      ok: false,
+      status: "unconfigured",
+      message:
+        "Newsletter subscription is currently undergoing maintenance. We'll be back soon!",
+    };
+  }
 
-      if (!response.ok) {
-        return {
-          ok: false,
-          status: "error",
-          message: "Unable to complete subscription right now. Please try again shortly.",
-        };
-      }
+  const { checkNewsletterQuota, extractClientIp } = await import(
+    "../lib/contact-protection"
+  );
 
-      return {
-        ok: true,
-        status: "subscribed",
-        message: "You are subscribed to new article notifications.",
-      };
-    } catch {
+  let clientIp = "unknown";
+  try {
+    const { headers } = await import("next/headers");
+    const reqHeaders = await headers();
+    clientIp = extractClientIp(reqHeaders);
+  } catch {
+    // Outside request context (e.g., direct unit tests)
+  }
+
+  const quota = await checkNewsletterQuota({ ip: clientIp });
+  if (!quota.allowed) {
+    return {
+      ok: false,
+      status: "rate_limited",
+      message:
+        "Too many subscription attempts were made recently. Please try again in a few minutes.",
+    };
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6_000);
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        source: "triads-future-insights",
+      }),
+      signal: controller.signal,
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
       return {
         ok: false,
         status: "error",
-        message: "Connection failed while submitting your subscription. Please try again.",
+        message: "Unable to complete subscription right now. Please try again shortly.",
       };
     }
-  }
 
-  return {
-    ok: false,
-    status: "unconfigured",
-    message:
-      "Newsletter subscription is currently undergoing maintenance. We'll be back soon!",
-  };
+    return {
+      ok: true,
+      status: "subscribed",
+      message: "You are subscribed to new article notifications.",
+    };
+  } catch {
+    return {
+      ok: false,
+      status: "error",
+      message: "Connection failed while submitting your subscription. Please try again.",
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
 }

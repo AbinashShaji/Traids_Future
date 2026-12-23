@@ -1,100 +1,63 @@
 # Triads Future
 
-Triads Future is a monochrome, calm, and editorial marketing prototype and showcase website built using Next.js 16 and Tailwind CSS v4, highlighting services, case studies, and insights for a modern premium agency.
+Official website for **Triads Future** — a digital marketing, creative, web development, and smart automation agency based in Thiruvananthapuram, Kerala, India. Built with **Next.js 16** (App Router, Turbopack), **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
 ## Prerequisites
 
-Before setting up the project, ensure you have the following installed on your machine:
-* **Node.js**: Version `>=20.9.0` (Verify using `node -v`)
-* **pnpm**: Fast, disk space efficient package manager (Verify using `pnpm -v`, or install globally via `npm install -g pnpm`)
-* **Git**: To clone the repository and manage version control
+- **Node.js** `>=20.9.0`
+- **pnpm** (`npm install -g pnpm` if not installed)
+- **Git**
 
-## Installation
+## Local Setup
 
-Follow these copy-pasteable commands step-by-step to get the project running locally:
+```bash
+git clone https://github.com/AbinashShaji/Triads_future.git
+cd Triads_future
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/AbinashShaji/Triads_future.git
-   ```
-
-2. **Navigate into the project folder:**
-   ```bash
-   cd triads_future
-   ```
-
-3. **Install the dependencies:**
-   ```bash
-   pnpm install
-   ```
-
-4. **Configure environment variables:**
-   > [!NOTE]
-   > The project currently runs fully self-contained on mock data and does not require any environment variables or API keys. You can skip setting up a `.env` or `.env.local` file.
-
-5. **Start the development server:**
-   ```bash
-   pnpm dev
-   ```
-
-6. **Open the application in your browser:**
-   Go to [http://localhost:3000](http://localhost:3000) to see the running project.
-
----
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Available Scripts
 
-The following scripts are defined in `package.json` and can be run using `pnpm`:
+| Command | Purpose |
+| :--- | :--- |
+| `pnpm dev` | Start the development server (`http://localhost:3000`) |
+| `pnpm build` | Compile and generate the production build into `.next/` |
+| `pnpm start` | Serve the production build locally after `pnpm build` |
+| `pnpm lint` | Run ESLint across the repository |
+| `pnpm test` | Run automated Node test suites (`tests/*.test.mjs`) |
 
-* **`pnpm dev`**: Starts the development server with hot-reloading at `http://localhost:3000`. Use this for local development.
-* **`pnpm build`**: Builds the application for production usage. It compiles and optimizes the Next.js pages and Tailwind styles into the `.next` directory.
-* **`pnpm start`**: Starts the Next.js production server. This requires running `pnpm build` first to compile the application.
-* **`pnpm lint`**: Runs ESLint across the codebase to check for code quality, formatting guidelines, and lint issues.
+## Key Features & Architecture
 
----
+- **Public Routes:** `/`, `/about`, `/solutions`, `/work`, `/work/[slug]` (8 case studies), `/insights`, `/insights/[slug]` (15 articles), `/contact`, `/thank-you` (`noindex`), `/privacy` (`#cookies`), `/terms`, plus `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/icon.png`, `/apple-icon.png`, `/favicon.ico`, and `/opengraph-image`.
+- **Contact Form & Anti-Abuse (`src/actions/contact.ts`, `src/lib/contact-email.ts`, `src/lib/contact-protection.ts`):** Server-side Zod validation, HTML escaping, Resend email delivery, honeypot/fill-time/URL-flood filtering, and atomic Upstash Redis REST persistent rate limiting + duplicate locks (with bounded local fallback when Redis is unset).
+- **Newsletter (`src/actions/newsletter.ts`):** Server-side Zod validation, HTTPS-only webhook check, honeypot, and rate limiting. Displays a maintenance notice with direct email fallback when no webhook URL is configured.
+- **Cookie Consent (`src/lib/cookie-consent.ts`, `src/components/cookie-consent.tsx`):** Enterprise bottom notice bar + Privacy Preference Center modal (`Accept All`, `Reject Optional`, `Customize Preferences`). Zero analytics or marketing trackers execute before explicit opt-in; preferences persist in `localStorage` + `SameSite=Lax` cookie and can be reopened from the Footer.
+- **SEO & Brand Metadata (`src/lib/seo.ts`, `src/app/manifest.ts`):** Canonical URLs, Open Graph / Twitter cards, dynamic `1200×630` OG image, verified `Organization`, `ProfessionalService`, `CreativeWork`, and `BlogPosting` JSON-LD, square favicons, Apple Touch Icon, and `themeColor`.
+- **Typography:** `Evil Empire` (local OTF by Tup Wanders, CC BY — credited on `/terms`), `Instrument Serif`, `Schibsted Grotesk`, and `Hanken Grotesk` loaded via `next/font`.
+- **Error Handling:** Branded `src/app/error.tsx`, `src/app/global-error.tsx`, and `src/app/not-found.tsx`.
+
+## Client Production Environment Configuration
+
+Copy `.env.example` to `.env.local` for local testing and configure the same keys in your hosting provider (e.g., Vercel Project Settings → Environment Variables):
+
+- **Site URL:** `NEXT_PUBLIC_SITE_URL` (exact live HTTPS domain for canonicals, OG URLs, `sitemap.xml`, and `robots.txt`).
+- **Contact Email (Resend, server-only):** `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, `LEAD_SENDER_EMAIL` (`onboarding@resend.dev` for initial testing; switch to a verified custom domain sender for production).
+- **Persistent Rate Limiting (Upstash Redis REST, server-only):** `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, optional `RATE_LIMIT_SALT`, `CONTACT_RATE_LIMIT_MAX_10M`, `CONTACT_RATE_LIMIT_MAX_24H`, `CONTACT_RATE_LIMIT_GLOBAL_24H`, and `REQUIRE_PERSISTENT_RATE_LIMIT="true"`.
+- **Newsletter (optional, server-only):** `NEWSLETTER_WEBHOOK_URL` or `FORMSPREE_ENDPOINT` (must be `https://`).
+
+> Never prefix secret credentials with `NEXT_PUBLIC_` and never commit `.env.local`.
 
 ## Project Structure
 
-A high-level overview of the top-level folders and key directories in the project:
-
-* **`src`**: Holds the main application source code including the pages, reusable React components, custom animations, mock data, and global utilities.
-  * **`src/app`**: Uses the Next.js App Router to define the application's page routes (e.g., Home, `/about`, `/solutions`, `/work`, `/insights`, `/contact`). It also manages the global layout styling.
-  * **`src/components`**: Contains reusable UI elements like buttons, cards, badges, and layout primitives such as the navigation menu, header, and footer.
-  * **`src/animations`**: Holds reusable Framer Motion configurations and transition variants to power the site's calm, rising animation transitions.
-  * **`src/mock`**: Contains local data structures (mock case studies, blog posts, and menu configurations) that supply static content to the pages.
-  * **`src/providers`**: Houses global React Context Providers, including the Framer Motion settings and animation provider.
-  * **`src/utils`**: Contains helper functions such as class name merge configurations (`cn`) that combine Tailwind CSS classes dynamically.
-* **`public`**: Contains static assets served directly to the browser, such as the company logo and other vector brand resources.
-
----
-
-## Troubleshooting
-
-Here are solutions to common issues that might arise during your first run:
-
-### Wrong Node.js Version
-* **Issue**: The project or its dependencies (such as Next.js 16) fail to install or start, throwing syntax errors or engine mismatch errors.
-* **Solution**: Ensure your active Node.js version is `>=20.9.0` by running `node -v`. If it is older, use a version manager like `nvm` to switch:
-  ```bash
-  nvm use 20
-  # or
-  nvm use 22
-  ```
-
-### Port Already in Use (Port 3000)
-* **Issue**: Starting the development server throws an error indicating that port `3000` is already in use.
-* **Solution**: You can specify a different port for the Next.js development server using the `--port` argument:
-  ```bash
-  pnpm dev -- --port 3001
-  ```
-
-### Native Dependency Errors
-* **Issue**: Errors related to native dependencies like `sharp` or `unrs-resolver` during build or install.
-* **Solution**: The project workspace handles these in `pnpm-workspace.yaml`. If you hit local compilation issues, clear your build cache and reinstall:
-  ```bash
-  # Remove cached build output and dependencies
-  rm -rf .next node_modules
-  
-  # Clean install
-  pnpm install
-  ```
+- `src/app/` — App Router pages, metadata, icons, manifest, sitemap, robots, and error boundaries.
+- `src/actions/` — Server Actions (`contact`, `newsletter`, `faq`, `insights`, `projects`, `testimonials`).
+- `src/components/` — UI primitives, layout, navigation, footer, cookie consent, case study, and motion components.
+- `src/lib/` — Server helpers (`contact-email`, `contact-protection`, `cookie-consent`, `seo`).
+- `src/mock/` — Structured static content datasets (projects, articles, solutions, testimonials, FAQs, settings).
+- `src/hooks/` & `src/providers/` — Scroll-scrubbed motion hooks, Lenis, preloader context, and root providers.
+- `public/` — Organized brand logos, team portraits, project visuals/videos, and insight imagery.
+- `tests/` — Automated unit, security, SEO, cookie consent, and route tests.

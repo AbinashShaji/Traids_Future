@@ -1,9 +1,6 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import InsightsPageContent from "./insights-page-content";
 import { getInsights } from "@/actions/insights";
-import { GlobalLayout } from "../../components/global-layout";
-import { Container } from "../../components/container";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -16,28 +13,5 @@ export const metadata: Metadata = buildPageMetadata({
 export default async function InsightsPage() {
   const articles = await getInsights();
 
-  return (
-    <Suspense
-      fallback={
-        <GlobalLayout>
-          <div className="bg-[#000000] border-b border-white/[0.08] pt-8 pb-10 sm:pt-12 sm:pb-14">
-            <Container size="default">
-              <div className="max-w-3xl flex flex-col gap-3 animate-pulse">
-                <div className="h-3 w-40 bg-[#000000] border border-[#142B59]/45" />
-                <div className="h-12 w-72 sm:w-[28rem] bg-[#000000] border border-[#142B59]/45" />
-                <div className="h-4 w-full max-w-md bg-[#000000] border border-[#142B59]/45" />
-              </div>
-            </Container>
-          </div>
-          <div className="bg-[#000000] py-10">
-            <Container size="default">
-              <div className="h-72 sm:h-96 w-full bg-[#000000] border border-[#142B59]/45 animate-pulse" />
-            </Container>
-          </div>
-        </GlobalLayout>
-      }
-    >
-      <InsightsPageContent articles={articles} />
-    </Suspense>
-  );
+  return <InsightsPageContent articles={articles} />;
 }

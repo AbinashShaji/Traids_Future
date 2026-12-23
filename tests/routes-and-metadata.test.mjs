@@ -41,7 +41,7 @@ test("route inventory: all primary marketing and legal routes are defined and ac
   assert.ok(staticUrls.includes(`${baseUrl}/contact`));
 });
 
-test("dynamic projects: all 8 researched PDF case studies exist with verified categories, draft markers, and local brand assets", () => {
+test("dynamic projects: all 8 researched PDF case studies exist with verified categories, clean public fields, and local brand assets", () => {
   assert.equal(projects.length, 8, "Must include all 8 documented client case studies");
   const expectedClients = [
     "Ambience Interior Factory",
@@ -73,8 +73,12 @@ test("dynamic projects: all 8 researched PDF case studies exist with verified ca
     assert.ok(Array.isArray(project.deliverables) && project.deliverables.length >= 3, `Missing deliverables for ${project.id}`);
     assert.ok(project.outcome && project.outcome.length > 20, `Missing outcome for ${project.id}`);
     assert.ok(
-      project.draftTestimonial.startsWith("DRAFT — REQUIRES CLIENT APPROVAL"),
-      `Testimonial draft must carry DRAFT marker on ${project.id}`
+      !("draftTestimonial" in project),
+      `Obsolete draftTestimonial must be removed from public Project ${project.id}`
+    );
+    assert.ok(
+      !("visualProofPlaceholder" in project),
+      `Obsolete visualProofPlaceholder must be removed from public Project ${project.id}`
     );
     assert.equal(project.testimonialId, undefined, `Must not publish unapproved testimonial on ${project.id}`);
     assert.deepEqual(project.results, [], `Must not invent numeric metrics on ${project.id}`);
@@ -117,7 +121,12 @@ test("dynamic articles: all 15 PDF-derived insights exist with valid SEO, unique
     images.add(article.featuredImage);
 
     assert.ok(article.imageAlt && article.imageAlt.length > 10, `Missing alt text for ${article.id}`);
-    assert.ok(article.seoTitle && article.seoTitle.endsWith("Insights"), `Expected clean seoTitle suffix for ${article.id}`);
+    assert.ok(
+      article.seoTitle &&
+        !article.seoTitle.includes("— Insights") &&
+        !article.seoTitle.includes("Triads Future"),
+      `Expected concise seoTitle without redundant suffix for ${article.id}: ${article.seoTitle}`
+    );
     assert.ok(article.seoDescription && article.seoDescription.length > 40, `Missing seoDescription for ${article.id}`);
     assert.ok(typeof article.readingTime === "number" && article.readingTime >= 2, `Invalid readingTime for ${article.id}`);
   }

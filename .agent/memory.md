@@ -3351,3 +3351,36 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm exec eslint src/components/cookie-consent.tsx`: **PASS** (`0` errors).
   - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
   - `pnpm test`: **PASS** (`48/48` passing, including cookie consent & SEO audits).
+
+---
+
+## 119. Phase 119 — Final Production Audit Fixes (`PRODUCTION_FINAL_FIXES_REPORT.md`)
+
+- **Scope**: Resolved verified findings from `FINAL_PRODUCTION_HANDOVER_AUDIT.md` with zero new dependencies; homepage `CinematicPreloader`, `PRELOADER_BOOT_SCRIPT`, visual identity, animations, and `.env.local` remained **100% untouched**.
+- **Files Created**:
+  - `src/app/contact/contact-interest-reader.tsx` & `src/app/insights/insights-category-sync.tsx` (isolated `useSearchParams()` client leaves)
+  - `src/app/error.tsx` & `src/app/global-error.tsx` (branded recovery boundaries)
+  - `src/app/manifest.ts` (`/manifest.webmanifest`)
+  - `src/app/apple-icon.png` (`180×180` PNG) & `src/app/favicon.ico` (`16/32/48` multi-size ICO)
+  - `PRODUCTION_FINAL_FIXES_REPORT.md`
+- **Files Modified**:
+  - `src/mock/projects.ts` — Removed `draftTestimonial` and `visualProofPlaceholder` from `Project` and all 8 entries (`0` leaked draft strings across all 34 built HTML/RSC files).
+  - `src/app/contact/{page,contact-page-content}.tsx` & `src/app/insights/{page,insights-page-content}.tsx` — Removed full-page `<Suspense>` skeleton wrappers; `contact.html` and `insights.html` now render full static HTML with `<h1>` (`hasAnimatePulse: false`).
+  - `src/mock/articles.ts` — Removed redundant ` — Insights` suffix from all 15 `seoTitle` values (rendered `<title>` lengths now `58–75` chars, down from `69–90`).
+  - `src/app/insights/[slug]/page.tsx` — Reused `getSiteUrl()` and `safeJsonLdString()` from `src/lib/seo.ts`.
+  - `src/app/icon.png` — Replaced non-square `281×242` black-on-transparent mark with crisp square `512×512` white-on-black official brand icon.
+  - `src/app/layout.tsx` — Added `themeColor: "#000000"` to `viewport`.
+  - `src/app/about/about-page-content.tsx`, `src/app/not-found.tsx`, `src/app/solutions/page.tsx`, `src/app/work/work-page-content.tsx` — Removed `max-h-[950px]` and switched `overflow-hidden` → `overflow-x-clip`.
+  - `next.config.ts` — Added `Strict-Transport-Security` and production-tight `Content-Security-Policy` (allowing Google Maps, fonts, configured image origins, required inline scripts/styles; `object-src 'none'`, `frame-ancestors 'none'`).
+  - `src/lib/contact-protection.ts` — Added `checkNewsletterQuota()` reusing Upstash Redis REST pipeline + fallback.
+  - `src/actions/newsletter.ts` & `src/components/newsletter-subscribe-form.tsx` — Added HTTPS-only webhook check, offscreen `website` honeypot, `6s` timeout, and `checkNewsletterQuota()`; used dynamic `import()` for `next/headers` and `contact-protection` in the live path so `tests/newsletter-and-settings.test.mjs` runs cleanly under Node `--experimental-strip-types`.
+  - `README.md`, `docs/SECURITY.md`, `.env.example` — Synced docs and added `NEWSLETTER_WEBHOOK_URL` & `FORMSPREE_ENDPOINT`.
+  - `tests/{routes-and-metadata,security-and-auth,cookie-and-seo,newsletter-and-settings}.test.mjs` — Updated/added assertions (`49/49` passing).
+- **Verification Results (`task-1903` + HTML/RSC/Icon Inspection)**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors)
+  - `pnpm exec eslint .`: **PASS** (`0` errors, `0` warnings)
+  - `pnpm build`: **PASS** (`5.1s` compile, `7.5s` TS, **`41/41` static/SSG routes** in `4.4s`, including `/icon.png`, `/apple-icon.png`, `/manifest.webmanifest`, `/opengraph-image`)
+  - `pnpm test`: **PASS** (**`49/49` passing**, `0` failed, `0` skipped)
+  - Built HTML/RSC scan (34 files): `0` draft leaks, `0` invalid JSON-LD, `0` duplicate titles, `badH1: []`, `theme-color` on 33/33 pages, `manifest` on 34/34 pages, `apple-touch-icon` on 33/33 pages, `favicon.ico` + `icon.png` + `apple-icon.png` built bodies all present, `31` sitemap URLs (`/thank-you` excluded).
+  - `git diff src/components/cinematic-preloader.tsx`: empty (100% untouched).
+- **Remaining Optional Items**: Live browser check of Google Maps under new CSP, live Resend/Upstash/newsletter E2E tests once client sets env vars, self-hosting `/about` Unsplash image, PNG/MP4 asset compression, and true `lastModified`/`datePublished` metadata dates.

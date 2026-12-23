@@ -29,12 +29,13 @@ import {
   getAdjacentInsights,
 } from "@/actions/insights";
 import { settings } from "@/mock/settings";
+import { getSiteUrl, safeJsonLdString } from "@/lib/seo";
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://triadsfuture.com").replace(/\/$/, "");
+const siteUrl = getSiteUrl();
 
 export async function generateMetadata({
   params,
@@ -134,7 +135,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: safeJsonLdString(jsonLd),
         }}
       />
 

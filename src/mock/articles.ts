@@ -130,7 +130,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#digital-marketing-strategy",
       description: "Align your goals, audience focus, and digital channels before spending a rupee.",
     },
-    seoTitle: "The Future Belongs to Businesses That Evolve — Insights",
+    seoTitle: "The Future Belongs to Businesses That Evolve",
     seoDescription:
       "Why adaptability beats company size, and how small steady changes in process and communication build lasting growth.",
   },
@@ -187,7 +187,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#ai-business-automation",
       description: "Put practical AI helpers and clean workflows inside the tools your team already uses.",
     },
-    seoTitle: "AI Is Not Replacing Businesses. It's Empowering Them. — Insights",
+    seoTitle: "AI Is Not Replacing Businesses. It's Empowering Them.",
     seoDescription:
       "How real businesses use practical AI tools to clear routine admin while keeping human care and oversight central.",
   },
@@ -241,7 +241,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#branding-creative-design",
       description: "Shape clear visual identities, messaging, and cohesive brand materials.",
     },
-    seoTitle: "From Unknown to Unforgettable: The Power of Branding — Insights",
+    seoTitle: "From Unknown to Unforgettable: The Power of Branding",
     seoDescription:
       "Why branding goes far beyond a logo, and how consistency across design and communication builds customer recognition.",
   },
@@ -298,7 +298,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#website-design-development",
       description: "Build fast, mobile-first websites designed to turn visits into real enquiries.",
     },
-    seoTitle: "Your Website Is More Than a Digital Presence — Insights",
+    seoTitle: "Your Website Is More Than a Digital Presence",
     seoDescription:
       "What visitors look for on a business website, and how plain language, mobile speed, and clear actions drive real enquiries.",
   },
@@ -349,7 +349,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#digital-marketing-strategy",
       description: "Track meaningful business outcomes rather than empty clicks or surface vanity stats.",
     },
-    seoTitle: "Data-Driven Decisions Build Stronger Businesses — Insights",
+    seoTitle: "Data-Driven Decisions Build Stronger Businesses",
     seoDescription:
       "How tracking a small set of honest indicators alongside customer feedback helps business owners make calmer, better decisions.",
   },
@@ -399,7 +399,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#performance-advertising",
       description: "Focused Meta and Google campaigns built for qualified enquiries rather than empty reach.",
     },
-    seoTitle: "Marketing Beyond Visibility: Creating Real Business Impact — Insights",
+    seoTitle: "Marketing Beyond Visibility: Creating Real Business Impact",
     seoDescription:
       "Move past empty views by aligning clear messaging, right-fit audiences, and practical conversion paths.",
   },
@@ -450,7 +450,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#ai-business-automation",
       description: "Eliminate manual data shuffling and speed up customer follow-ups cleanly.",
     },
-    seoTitle: "Work Smarter, Not Harder: The Automation Advantage — Insights",
+    seoTitle: "Work Smarter, Not Harder: The Automation Advantage",
     seoDescription:
       "Where small-business automation helps most—removing manual copy-pasting and response delays without losing personal service.",
   },
@@ -502,7 +502,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#lead-generation-business-development",
       description: "Turn wider regional discovery into reliable, manageable enquiry flow.",
     },
-    seoTitle: "Small Businesses, Big Possibilities: Scaling Without Limits — Insights",
+    seoTitle: "Small Businesses, Big Possibilities: Scaling Without Limits",
     seoDescription:
       "How lean businesses use websites, booking tools, and clear delivery habits to reach wider markets without losing quality.",
   },
@@ -552,7 +552,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#website-design-development",
       description: "Build connected online experiences that streamline bookings, enquiries, and trust.",
     },
-    seoTitle: "Going Digital Is No Longer an Option. It's an Opportunity. — Insights",
+    seoTitle: "Going Digital Is No Longer an Option. It's an Opportunity.",
     seoDescription:
       "Why real digital adoption focuses on fixing everyday customer and staff friction step by step instead of chasing flashy tools.",
   },
@@ -607,7 +607,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#search-engine-optimization",
       description: "Build clean on-page, technical, and local search visibility designed to last.",
     },
-    seoTitle: "Be Found. Be Trusted. Be Chosen: The Power of SEO — Insights",
+    seoTitle: "Be Found. Be Trusted. Be Chosen: The Power of SEO",
     seoDescription:
       "How straightforward site structure, helpful answers, and local consistency earn lasting search visibility without shortcuts.",
   },
@@ -659,7 +659,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#content-marketing-video",
       description: "Bring fresh visual concepts, reels, and sharper brand storytelling to life.",
     },
-    seoTitle: "Innovation Starts When You Think Beyond the Ordinary — Insights",
+    seoTitle: "Innovation Starts When You Think Beyond the Ordinary",
     seoDescription:
       "Why practical business innovation begins with ordinary customer frustrations and small, low-risk experiments.",
   },
@@ -709,7 +709,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#social-media-marketing",
       description: "Keep brand communication warm, clear, and responsive across customer channels.",
     },
-    seoTitle: "Customer Experience Is the New Competitive Advantage — Insights",
+    seoTitle: "Customer Experience Is the New Competitive Advantage",
     seoDescription:
       "How simple communication, clear expectations, and root-cause listening build lasting customer loyalty.",
   },
@@ -759,7 +759,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#lead-generation-business-development",
       description: "Build connected campaigns and enquiry pathways engineered for measurable sales.",
     },
-    seoTitle: "Turning Digital Opportunities into Revenue — Insights",
+    seoTitle: "Turning Digital Opportunities into Revenue",
     seoDescription:
       "How lining up ads, websites, clear offers, and simple enquiry steps turns digital attention into actual business revenue.",
   },
@@ -814,7 +814,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#ai-business-automation",
       description: "Build dependable, documented digital workflows that grow cleanly with your team.",
     },
-    seoTitle: "Building a Business That Is Ready for Tomorrow — Insights",
+    seoTitle: "Building a Business That Is Ready for Tomorrow",
     seoDescription:
       "Why reliable software, backups, shared process notes, and calm learning prepare companies far better than chasing every trend.",
   },
@@ -864,7 +864,7 @@ const rawArticles: Omit<Article, "readingTime">[] = [
       href: "/solutions#digital-marketing-strategy",
       description: "Bring positioning, creative identity, web presence, and systems into clear alignment.",
     },
-    seoTitle: "The Next Era of Business Growth Starts Today — Insights",
+    seoTitle: "The Next Era of Business Growth Starts Today",
     seoDescription:
       "How uniting human empathy, clear creative communication, and practical technology creates real momentum starting today.",
   },
