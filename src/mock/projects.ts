@@ -360,7 +360,7 @@ export const projects: Project[] = [
     galleryImages: [
       {
         url: "/images/work/nj-neobliss/clinic-video-shoot-cover.jpg",
-        alt: "Video editing timeline during post-production for short-form social reels",
+        alt: "Cinema camera and softbox lighting set up inside a calm, daylight-lit pediatric clinic room",
       },
     ],
     narrativeSections: [
@@ -438,7 +438,7 @@ export const projects: Project[] = [
     galleryImages: [
       {
         url: "/images/work/nj-fitness-fusion/boxing-gloves-cover.jpg",
-        alt: "Modern strength training gym studio with rows of dumbbells",
+        alt: "Matte-black boxing gloves resting on a cool slate training mat",
       },
     ],
     narrativeSections: [
@@ -696,7 +696,7 @@ export const projects: Project[] = [
     galleryImages: [
       {
         url: "/images/work/zequa/automation-workflow-cover.jpg",
-        alt: "Clean analytics and automated workflow interface on a dark laptop display",
+        alt: "Illuminated cyan circuit and automated workflow architecture diagram on a dark background",
       },
     ],
     narrativeSections: [

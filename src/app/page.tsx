@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import HomePageContent from "./home-page-content";
 import { getFeaturedProjects } from "@/actions/projects";
 import { getHomeInsights } from "@/actions/insights";
@@ -6,6 +7,21 @@ import { getTestimonials } from "@/actions/testimonials";
 import { GlobalLayout } from "../components/global-layout";
 import { SectionWrapper } from "../components/section-wrapper";
 import { Container } from "../components/container";
+import {
+  buildLocalBusinessJsonLd,
+  buildOrganizationJsonLd,
+  buildPageMetadata,
+  safeJsonLdString,
+} from "@/lib/seo";
+import { settings } from "@/mock/settings";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: settings.seo.defaultTitle,
+  description: settings.seo.defaultDescription,
+  path: "/",
+  absoluteTitle: true,
+  keywords: settings.seo.keywords,
+});
 
 export default async function Home() {
   const [featuredProjects, homeInsights, testimonials] = await Promise.all([
@@ -14,8 +30,15 @@ export default async function Home() {
     getTestimonials(),
   ]);
 
+  const jsonLd = [buildOrganizationJsonLd(), buildLocalBusinessJsonLd()];
+
   return (
-    <Suspense
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLdString(jsonLd) }}
+      />
+      <Suspense
       fallback={
         <GlobalLayout>
           <SectionWrapper className="pt-24 pb-12 md:pt-32 md:pb-16">
@@ -35,6 +58,7 @@ export default async function Home() {
         articles={homeInsights}
         testimonials={testimonials}
       />
-    </Suspense>
+      </Suspense>
+    </>
   );
 }

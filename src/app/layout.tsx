@@ -92,11 +92,20 @@ export const metadata: Metadata = {
     siteName: "Triads Future",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Triads Future — Digital Marketing & Creative Agency in Kerala",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Triads Future — Digital Marketing & Creative Agency in Kerala",
     description: "A digital marketing and creative agency helping businesses grow through strategy, content, branding, web development and smart automation. Based in Thiruvananthapuram, Kerala, India.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,

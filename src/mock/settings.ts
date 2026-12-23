@@ -43,7 +43,7 @@ export const settings = {
     defaultTitle: "Triads Future | Digital Marketing & Creative Growth Agency in Kerala",
     defaultDescription:
       "Triads Future helps businesses grow through digital marketing, social media, branding, content, website development, lead generation and automation solutions.",
-    ogImage: "/static/og-default.jpg",
+    ogImage: "/opengraph-image",
     keywords: [
       "digital marketing agency Kerala",
       "digital marketing agency Thiruvananthapuram",

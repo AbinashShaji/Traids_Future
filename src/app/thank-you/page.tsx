@@ -6,10 +6,19 @@
  */
 
 import * as React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle, House, LayoutGrid, BookOpen } from "lucide-react";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Thank You — Inquiry Received",
+  description: "Confirmation page following a contact inquiry submission to Triads Future.",
+  path: "/thank-you",
+  noindex: true,
+});
 
 export default function ThankYouPage() {
   return (

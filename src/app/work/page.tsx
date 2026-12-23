@@ -6,11 +6,14 @@ import { getTestimonials } from "@/actions/testimonials";
 import { GlobalLayout } from "../../components/global-layout";
 import { SectionWrapper } from "../../components/section-wrapper";
 import { Container } from "../../components/container";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Work — Triads Future | Ideas in Action",
-  description: "Explore selected client projects, brand campaigns, and digital platforms delivered by Triads Future for growing businesses.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Our Work — Ideas in Action",
+  description:
+    "Explore selected client projects, brand campaigns, and digital platforms delivered by Triads Future for growing businesses.",
+  path: "/work",
+});
 
 export default async function WorkPage() {
   const [projects, allTestimonials] = await Promise.all([

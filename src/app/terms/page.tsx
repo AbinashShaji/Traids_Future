@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { settings } from "../../mock/settings";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions — Triads Future",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms & Conditions",
   description: "Terms and commercial conditions governing Triads Future engagements.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -69,6 +71,9 @@ export default function TermsPage() {
                 <a href={`mailto:${settings.email}`} className="text-[#00B7FF] font-medium underline hover:text-white">
                   {settings.email}
                 </a>.
+              </p>
+              <p className="text-xs text-[#a1a1aa] pt-3">
+                Typography credit: &ldquo;Evil Empire&rdquo; display typeface by Tup Wanders (used under Creative Commons Attribution).
               </p>
             </section>
           </article>

@@ -32,11 +32,14 @@ import { TypewriterHeroHeading } from "../../components/typewriter-hero-heading"
 import { Reveal } from "../../components/reveal";
 import { HeroSupport } from "../../components/hero-reveal";
 import { solutions } from "../../mock/solutions";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services — Triads Future | Digital Marketing & Creative Agency",
-  description: "Comprehensive digital marketing, social media marketing, paid ads, SEO, branding, web development, and AI business automation in Kerala.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Services — Digital Marketing, Web & Automation",
+  description:
+    "Comprehensive digital marketing, social media marketing, paid ads, SEO, branding, web development, and AI business automation in Kerala.",
+  path: "/solutions",
+});
 
 const serviceIcons = [Megaphone, Share2, Target, Search, Video, Palette, Globe, UserCheck, Bot];
 

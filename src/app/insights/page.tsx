@@ -4,26 +4,14 @@ import InsightsPageContent from "./insights-page-content";
 import { getInsights } from "@/actions/insights";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
-import { settings } from "@/mock/settings";
+import { buildPageMetadata } from "@/lib/seo";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://triadsfuture.com").replace(/\/$/, "");
-
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Insights — Ideas Beyond The Ordinary",
   description:
     "Explore 15 practical editorial articles from Triads Future covering business evolution, branding, high-converting websites, SEO, customer experience, and practical AI automation.",
-  alternates: {
-    canonical: `${siteUrl}/insights`,
-  },
-  openGraph: {
-    type: "website",
-    url: `${siteUrl}/insights`,
-    title: "Insights — Ideas Beyond The Ordinary | Triads Future",
-    description:
-      "Practical editorial articles on business growth, branding, digital presence, SEO, customer experience, and automation.",
-    siteName: settings.siteName,
-  },
-};
+  path: "/insights",
+});
 
 export default async function InsightsPage() {
   const articles = await getInsights();

@@ -3316,3 +3316,38 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm test`: **PASS** (`44/44` passing).
   - `pnpm build`: **PASS** (compiled in `3.4s`, TypeScript `10.3s`, `37/37` public static pages in `2.7s`).
 - **Remaining Check**: Physical mobile/DevTools visual check across `320px`, `360px`, `375px`, `390px`, and `430px` (and shake interaction on a real phone after deploy) since no browser was opened during this run.
+
+---
+
+## 117. Phase 117 — Cookie Consent Banner & Comprehensive Technical/On-Page SEO
+
+- **Cookie Consent (Zero New Dependencies, Zero Pre-Consent Trackers)**:
+  - **Created**: `src/lib/cookie-consent.ts` — Pure schema/storage/event helper (`tf_cookie_consent_v1` in `localStorage` + `SameSite=Lax; Path=/; Max-Age=31536000` cookie with `Secure` on HTTPS), locking `essential: true` and defaulting `analytics: false` / `marketing: false`. Exposes `hasConsentFor()` for gating any future optional scripts and `openCookiePreferences()` custom DOM event.
+  - **Created**: `src/components/cookie-consent.tsx` — Dark liquid-glass fixed bottom-left banner (zero CLS, clears right-side contact orb & safe areas) with **Accept All**, **Reject Optional**, **Customize**, and **Cookie Policy** (`/privacy#cookies`). Accessible preferences modal (`role="dialog"`, `role="switch"`, Escape close, focus management) mounted in `src/providers/root-providers.tsx` via `requestAnimationFrame` (hydration-safe, React Compiler clean).
+  - **Modified**: `src/components/footer.tsx` (added **Cookie Preferences** reopen button beside Privacy/Terms) and `src/app/privacy/page.tsx` (updated to `December 2026`, added email/Maps disclosure and `#cookies` Cookie & Consent Policy section).
+- **Technical & On-Page SEO**:
+  - **Created**: `src/lib/seo.ts` — Shared `buildPageMetadata()`, `buildOrganizationJsonLd()`, `buildLocalBusinessJsonLd()` (`ProfessionalService`), `buildCaseStudyJsonLd()` (`CreativeWork`), and XSS-safe `safeJsonLdString()` using strictly verified data from `src/mock/settings.ts` (zero fabricated ratings/reviews/coordinates).
+  - **Created**: `src/app/opengraph-image.tsx` — Dynamic `1200×630` branded dark obsidian + electric-blue OG/social PNG via `next/og`; updated `settings.seo.ogImage` from broken `/static/og-default.jpg` to `/opengraph-image`.
+  - **Modified**: `src/app/layout.tsx` (default OG/Twitter image), `src/app/page.tsx` (absolute homepage metadata + `Organization` & `ProfessionalService` JSON-LD), `src/app/about/page.tsx`, `src/app/solutions/page.tsx`, `src/app/work/page.tsx`, `src/app/work/[slug]/page.tsx` (+ `CreativeWork` JSON-LD & project cover OG image), `src/app/insights/page.tsx`, `src/app/contact/page.tsx` (+ `ProfessionalService` JSON-LD), `src/app/thank-you/page.tsx` (`robots: { index: false, follow: false }`), `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` (+ `Evil Empire` CC BY attribution to Tup Wanders). Eliminated all duplicate `| Triads Future` `<title>` suffixes.
+  - **Modified**: `src/mock/projects.ts` — Corrected 3 stale gallery `alt` texts (`nj-neobliss`, `nj-fitness-fusion`, `zequa`) to match actual visually inspected images.
+- **Tests Added**: `tests/cookie-and-seo.test.mjs` (`4` tests covering consent helpers, UI/zero unconsented trackers, source SEO invariants, and **built HTML verification** inside `.next/server/app/`).
+- **Verification Results**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint .`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm build`: **PASS** (`6.0s` compile, `16.7s` TS, **`38/38` static pages including `/opengraph-image` in `3.8s`**).
+  - `pnpm test`: **PASS** (**`48/48` passing**, including rendered `.next/server/app/*.html` checks for `<title>`, canonical URLs, `og:image`, Twitter cards, `noindex, nofollow` on `/thank-you`, and JSON-LD).
+- **Note**: Optional analytics/marketing scripts remain intentionally absent until explicitly configured and gated behind `hasConsentFor()`. Set `NEXT_PUBLIC_SITE_URL` in production hosting env to match the live domain (`https://triadsfuture.com` default).
+
+---
+
+## 118. Phase 118 — Corporate Cookie Consent Banner & Preference Center Redesign
+
+- **User Feedback**: Replaced the glowing rounded-pill floating cookie banner with a restrained, enterprise-grade corporate privacy notice (Stripe / Vercel / OneTrust aesthetic).
+- **Modified**: `src/components/cookie-consent.tsx`
+  - **Bottom Notice Bar**: Full-width matte dark bar (`bg-[#09090b]/[0.98] backdrop-blur-md border-t border-white/[0.12]`, `lg:pr-24` to clear the floating contact orb, `env(safe-area-inset-bottom)` safe). Rectangular `rounded-[4px]` `h-9` controls: quiet underlined **Customize Preferences**, outlined **Reject Optional**, and solid high-contrast white **Accept All**. Preserved `/privacy#cookies` Cookie Policy link and `role="region"` accessibility.
+  - **Privacy Preference Center Modal**: Crisp `rounded-[6px]` dark dialog without glows or decorative icon badges. Displays `TRIADS FUTURE` eyebrow, category rows with `Always Active` label on Strictly Necessary cookies and accessible `role="switch"` toggles for Analytics and Marketing (default off), expandable **cookie details accordion tables** (`Name`, `Type`, `Retention`, `Purpose`) disclosing `tf_cookie_consent`, `tf_cookie_consent_v1`, and confirming no active analytics/marketing trackers, plus a formatted `"Last saved"` timestamp.
+  - **Preserved Behavior**: `src/lib/cookie-consent.ts`, localStorage + cookie persistence, Footer **Cookie Preferences** trigger (`OPEN_COOKIE_PREFERENCES_EVENT`), Escape-key dismiss, focus management, zero pre-consent trackers, and zero CLS.
+- **Verification Results (`task-1737`)**:
+  - `pnpm exec eslint src/components/cookie-consent.tsx`: **PASS** (`0` errors).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`48/48` passing, including cookie consent & SEO audits).

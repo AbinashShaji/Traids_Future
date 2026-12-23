@@ -7,6 +7,7 @@ import { BrandMark } from "./brand-mark";
 import { BRAND_MARK_PATH } from "./brand-assets";
 import { NewsletterSubscribeForm } from "./newsletter-subscribe-form";
 import { footerSocials, settings, type FooterSocialEntry } from "../mock/settings";
+import { openCookiePreferences } from "@/lib/cookie-consent";
 
 const FOOTER_NAV = [
   { label: "Services", href: "/solutions" },
@@ -371,6 +372,13 @@ export const Footer: React.FC = () => {
             >
               Terms &amp; Conditions
             </Link>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="hover:text-white transition-colors fz-link-underline py-0.5 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] rounded-sm"
+            >
+              Cookie Preferences
+            </button>
           </div>
         </div>
       </div>

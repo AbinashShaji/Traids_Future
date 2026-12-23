@@ -26,6 +26,7 @@ import { LenisProvider } from "./lenis-provider";
 import { CinematicPreloader } from "../components/cinematic-preloader";
 import { Navigation } from "../components/navigation";
 import { TriadsCursor } from "../components/triads-cursor";
+import { CookieConsent } from "../components/cookie-consent";
 
 export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
@@ -36,6 +37,7 @@ export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ childre
         <Navigation />
         <TriadsCursor />
         {children}
+        <CookieConsent />
         <Toaster
           position="bottom-right"
           toastOptions={{

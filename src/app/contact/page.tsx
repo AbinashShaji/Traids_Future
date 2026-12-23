@@ -5,17 +5,30 @@ import { GlobalLayout } from "../../components/global-layout";
 import { SectionWrapper } from "../../components/section-wrapper";
 import { Container } from "../../components/container";
 import { getFAQs } from "@/actions/faq";
+import {
+  buildLocalBusinessJsonLd,
+  buildPageMetadata,
+  safeJsonLdString,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Consultation — Triads Future",
-  description: "Get in touch with Triads Future to discuss digital marketing, branding, web development, or growth strategy for your business.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact & Consultation",
+  description:
+    "Get in touch with Triads Future in Thiruvananthapuram, Kerala to discuss digital marketing, branding, web development, or growth strategy for your business.",
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const faqs = await getFAQs();
+  const jsonLd = buildLocalBusinessJsonLd();
 
   return (
-    <Suspense
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLdString(jsonLd) }}
+      />
+      <Suspense
       fallback={
         <GlobalLayout>
           <SectionWrapper className="pt-24 pb-12 md:pt-32 md:pb-16">
@@ -31,6 +44,7 @@ export default async function ContactPage() {
       }
     >
       <ContactPageContent faqs={faqs} />
-    </Suspense>
+      </Suspense>
+    </>
   );
 }

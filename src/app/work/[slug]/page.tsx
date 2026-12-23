@@ -11,6 +11,11 @@ import { GlobalLayout } from "../../../components/global-layout";
 import { CaseStudyExperience } from "../../../components/case-study-experience";
 import { getProjects, getProjectBySlug } from "@/actions/projects";
 import { getTestimonialForProject } from "@/actions/testimonials";
+import {
+  buildCaseStudyJsonLd,
+  buildPageMetadata,
+  safeJsonLdString,
+} from "@/lib/seo";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -23,13 +28,19 @@ export async function generateMetadata({
   const project = await getProjectBySlug(resolvedParams.slug);
   if (!project) {
     return {
-      title: "Project Not Found — Triads Future",
+      title: "Project Not Found",
+      robots: { index: false, follow: false },
     };
   }
-  return {
-    title: `${project.clientName} — ${project.serviceCategory || project.industry} | Triads Future`,
+  return buildPageMetadata({
+    title: `${project.clientName} — ${project.serviceCategory || project.industry}`,
     description: project.summary,
-  };
+    path: `/work/${project.slug}`,
+    ogType: "article",
+    ogImage: project.coverImage,
+    ogImageAlt: `${project.clientName} — ${project.serviceCategory || project.industry}`,
+    keywords: project.tags,
+  });
 }
 
 export async function generateStaticParams() {
@@ -60,9 +71,14 @@ export default async function ProjectDetailPage({
       : null;
 
   const testimonial = await getTestimonialForProject(project.slug);
+  const jsonLd = buildCaseStudyJsonLd(project);
 
   return (
     <GlobalLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLdString(jsonLd) }}
+      />
       <CaseStudyExperience
         project={project}
         testimonial={testimonial}

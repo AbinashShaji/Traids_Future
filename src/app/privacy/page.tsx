@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { GlobalLayout } from "../../components/global-layout";
 import { Container } from "../../components/container";
 import { settings } from "../../mock/settings";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Triads Future",
-  description: "Privacy policy and data handling principles for Triads Future.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy & Cookie Policy",
+  description: "Privacy policy, cookie preferences, and data handling principles for Triads Future.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -29,7 +31,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-[#D4D4D8] text-base sm:text-lg leading-relaxed mt-4 font-normal">
-              Last updated: August 2026. We are committed to safeguarding the personal and commercial data entrusted to us.
+              Last updated: December 2026. We are committed to safeguarding the personal and commercial data entrusted to us.
             </p>
           </header>
 
@@ -58,12 +60,31 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-xl md:text-2xl font-bold text-white">4. Data Retention & Security</h2>
               <p>
-                We retain personal data only as long as necessary to fulfill business engagements and regulatory obligations. Technical and operational measures are maintained to protect your data against unauthorized access, alteration, or disclosure.
+                We retain personal data only as long as necessary to fulfill business engagements and regulatory obligations. Contact form inquiries are delivered securely to our team over encrypted email transport and protected with spam prevention measures. Embedded location maps on our contact page load from Google Maps and are subject to Google&apos;s privacy terms.
               </p>
             </section>
 
+            <section id="cookies" className="space-y-4 scroll-mt-28">
+              <h2 className="text-xl md:text-2xl font-bold text-white">5. Cookies & Consent Policy</h2>
+              <p>
+                We respect your privacy and separate browser storage into three clear categories. You can review or change your choices anytime using the{" "}
+                <strong className="text-white font-semibold">Cookie Preferences</strong> link in the website footer.
+              </p>
+              <ul className="space-y-2.5 text-sm sm:text-base text-[#D4D4D8] list-disc pl-5">
+                <li>
+                  <strong className="text-white">Essential Cookies (Always Active):</strong> Needed for core site functionality, storing your cookie consent selection, and form security.
+                </li>
+                <li>
+                  <strong className="text-white">Analytics Cookies (Optional):</strong> Off by default. Reserved for aggregate traffic insights if analytics tools are ever enabled — no analytics trackers load without your consent.
+                </li>
+                <li>
+                  <strong className="text-white">Marketing Cookies (Optional):</strong> Off by default. Reserved for campaign measurement if configured in the future — never activated before explicit opt-in.
+                </li>
+              </ul>
+            </section>
+
             <section className="space-y-3 border-t border-white/[0.1] pt-8">
-              <h2 className="text-xl md:text-2xl font-bold text-white">5. Contact Us</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-white">6. Contact Us</h2>
               <p>
                 For privacy-related enquiries or data requests, contact us directly at{" "}
                 <a href={`mailto:${settings.email}`} className="text-[#00B7FF] font-medium underline hover:text-white">
