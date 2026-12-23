@@ -17,18 +17,3 @@ export async function getProjectBySlug(slug: string) {
 export async function getFeaturedProjects() {
   return mockGetFeaturedProjects();
 }
-
-export async function createProject(_formData: FormData) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] createProject called — no backend connected.");
-}
-
-export async function updateProject(_id: string, _formData: FormData) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] updateProject called — no backend connected.");
-}
-
-export async function deleteProject(_id: string) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] deleteProject called — no backend connected.");
-}

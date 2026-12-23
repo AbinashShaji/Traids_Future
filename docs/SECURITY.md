@@ -1,18 +1,19 @@
-# Security Audit & Hardening
+# Security Architecture & Current Status
 
-This document outlines the security stance of Version 1 of the Triads Future website.
+Summary of security controls currently implemented in the Triads Future codebase.
 
-## Current State (V1)
-Version 1 is a static frontend with mocked data. There is no backend database, authentication system, or CMS. As such, traditional backend vulnerabilities (SQL Injection, CSRF, broken authentication) do not apply to the current codebase.
+## Implemented Controls
+1. **HTTP Security Headers (`next.config.ts`):** `X-DNS-Prefetch-Control: on`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and `poweredByHeader: false`.
+2. **Server-Side Input Validation & Escaping (`src/lib/contact-email.ts`, `src/actions/newsletter.ts`):** All contact and newsletter submissions are validated server-side with **Zod**. Contact notification HTML escapes all user-supplied fields before sending through Resend.
+3. **Secret Hygiene:** `.env*` files are gitignored (only `.env.example` with placeholders is tracked). Server-only Resend credentials (`RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, `LEAD_SENDER_EMAIL`) are never prefixed with `NEXT_PUBLIC_` or exposed in client bundles.
+4. **CMS Surface Removed:** The former unprotected `/dashboard/**` route group, mock auth stubs (`src/actions/auth.ts`), and obsolete `DATABASE_URL`/`JWT_SECRET` `.env` file have been completely removed.
+5. **Internal Draft Isolation:** Internal testimonial draft PDF resides in `docs/customer-testimonials-natural-draft.pdf` (outside `public/`), so it is not served publicly.
+6. **JSON-LD Escaping:** Structured data in `src/app/insights/[slug]/page.tsx` escapes `<` as `\u003c`.
+7. **Inline Script Scope:** The only inline script (`PRELOADER_BOOT_SCRIPT` in `src/app/layout.tsx`) is a static constant with zero user input.
+8. **Dependency Audit:** `pnpm audit` currently reports zero known vulnerabilities.
 
-## Frontend Hardening Measures Implemented
-1. **Input Validation:** All user inputs on the `/contact` form and newsletter subscription are strictly validated on the client side using **Zod** schema definitions and React Hook Form. This ensures that no malformed data can trigger unexpected UI states.
-2. **XSS Protection:** The application relies natively on React's automatic string escaping. There is zero usage of `dangerouslySetInnerHTML` in the repository, making it highly resilient to DOM-based Cross-Site Scripting (XSS).
-3. **No Secret Exposure:** Since the data is mocked, no environment variables containing sensitive tokens (e.g., database credentials, API keys) are exposed in the browser bundle.
-
-## Future Security Considerations (When adding a Backend)
-If/when moving to a full-stack configuration (e.g., adding Prisma + PostgreSQL):
-- **API Routes:** Must enforce rate-limiting, strict Zod body validation, and authorized session checks.
-- **Authentication:** Must implement secure session management (e.g., NextAuth.js or Lucia) with HTTP-only cookies.
-- **Server Actions:** All mutations must re-verify user authorization on the server, not just the client.
-- **Environment Variables:** All secrets must be carefully managed and excluded from `NEXT_PUBLIC_` prefixes unless strictly intended for the client.
+## Remaining Pre-Launch Hardening
+1. Add persistent rate limiting and bot/spam protection (e.g., edge/Redis limiter + honeypot or Turnstile) to `submitContactInquiry()`.
+2. Populate and verify live Resend credentials in hosting environment variables.
+3. Add `Strict-Transport-Security` (HSTS) and a tested `Content-Security-Policy` header in `next.config.ts`.
+4. Add `robots: { index: false, follow: false }` on `/thank-you`.

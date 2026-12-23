@@ -80,6 +80,8 @@ export const contactInquirySchema = z.object({
     .string()
     .optional()
     .transform((v) => (v ? sanitizeSingleLine(v, 80) : "")),
+  website: z.string().max(300).optional(),
+  formRenderedAt: z.number().finite().positive().optional(),
 });
 
 export type ContactInquiryInput = z.input<typeof contactInquirySchema>;

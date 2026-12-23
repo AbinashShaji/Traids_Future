@@ -1,42 +1,36 @@
 # Code Guide
 
-This guide is for any developer taking over the Triads Future codebase. It outlines where code lives, how it is organized, and how to debug common issues.
+Developer reference for working in the current Triads Future codebase. *(Supersedes the older historical `docs/CODEBASE-GUIDE.md`.)*
 
 ## Where Things Live
 
 | What | Where |
 |------|-------|
 | **Pages & Routes** | `src/app/` (e.g., `src/app/about/page.tsx`) |
-| **Reusable UI Components** | `src/components/` (e.g., `src/components/button.tsx`) |
-| **Page Layouts & Global Wrapper** | `src/app/layout.tsx` and `src/components/global-layout.tsx` |
-| **Static Content & Data** | `src/mock/` (e.g., `src/mock/projects.ts`) |
-| **Global CSS & Theme Variables** | `src/app/globals.css` |
-| **Animations & Framer Motion Variants**| `src/animations/presets.ts` (or hardcoded in component) |
-| **Utility Functions** | `src/utils/` (e.g., `src/utils/cn.ts` for Tailwind merging) |
+| **UI & Section Components** | `src/components/` |
+| **Layout & Global Providers** | `src/app/layout.tsx`, `src/providers/`, `src/components/global-layout.tsx` |
+| **Content Data Modules** | `src/mock/` (`articles.ts`, `faq.ts`, `navigation.ts`, `projects.ts`, `settings.ts`, `solutions.ts`, `testimonials.ts`) |
+| **Core Members Data** | `src/components/core-members-curtain.tsx` |
+| **Server Actions & Email Lib** | `src/actions/` and `src/lib/contact-email.ts` |
+| **Scroll-Scrubbed Motion Hooks** | `src/hooks/` (`use-homepage-motion.ts`, `use-subpage-motion.ts`, `use-insights-motion.ts`, `use-hero-to-about-transition.ts`, `motion-text-utils.ts`) |
+| **Utilities** | `src/utils/cn.ts`, `src/utils/typewriter.tsx` |
+| **Global Styles & Tokens** | `src/app/globals.css` |
+| **Public Static Assets** | `public/brand/` and `public/images/{team,work,insights}/` |
+| **Internal Reference Docs & PDFs** | `docs/` (never publicly served) |
+| **Automated Tests** | `tests/*.test.mjs` |
 
-## How to Add New Things
+## Common Tasks
 
-### How to Add a Page
-1. Create a new folder in `src/app/` (e.g., `src/app/new-page/`).
-2. Add a `page.tsx` file inside that folder.
-3. Import `GlobalLayout` and wrap your content. If you want the desktop scroll snapping, wrap your sections in `ScrollWorldContainer` and ensure sections have the `.slide-section` class.
+### Add or Edit Content
+- Update the corresponding module in `src/mock/` (keeping TypeScript interfaces intact).
+- Place any new client logo or project media in `public/brand/clients/` or `public/images/work/<client-slug>/` using lowercase kebab-case filenames.
+- Store internal draft documents in `docs/`, never inside `public/`.
 
-### How to Add/Edit Content
-1. Navigate to `src/mock/`.
-2. Open the relevant file (e.g., `articles.ts` or `team.ts`).
-3. Add a new object to the exported array following the existing TypeScript interface structure. The UI will automatically reflect the new data.
-
-## Best Practices
-- **Single Responsibility:** Keep components small. If a page file gets too large, split it into smaller logical chunks.
-- **Tailwind:** Avoid creating bespoke CSS unless absolutely necessary. Rely on Tailwind's utility classes. Use `cn()` from `src/utils/cn.ts` when conditionally joining classes.
-- **Type Safety:** Always define explicit interfaces for component Props. Avoid `any`.
-
-## Debugging Common Problems
-- **"Scroll snapping isn't working on Desktop!"**
-  - Ensure the parent uses `<ScrollWorldContainer>`.
-  - Ensure the immediate children are `<section>` tags with the `slide-section` class.
-  - Verify that the `min-h-[100dvh]` (or appropriate height) is applied so the section takes up the screen.
-- **"Build fails with font error"**
-  - If `next/font/google` fails to fetch, check your internet connection or proxy settings.
-- **"Tailwind classes aren't applying dynamically"**
-  - Ensure you aren't concatenating partial class names (e.g., `bg-${color}-500`). Tailwind cannot scan dynamically constructed classes. Use full class names.
+### Run Verification
+```bash
+pnpm exec tsc --noEmit
+pnpm exec eslint .
+pnpm test
+pnpm build
+```
+*Note: On Windows/OneDrive, stop `next dev` before running `pnpm build` if `.next` hits an `EPERM` file lock.*

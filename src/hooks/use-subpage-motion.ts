@@ -3,46 +3,7 @@
 import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-interface SplitRecord {
-  el: HTMLElement;
-  originalHtml: string;
-  words: HTMLSpanElement[];
-}
-
-function splitElementWords(el: HTMLElement): SplitRecord {
-  const originalHtml = el.innerHTML;
-  const text = el.textContent ?? "";
-  const tokens = text.split(/(\s+)/);
-  const frag = document.createDocumentFragment();
-  const words: HTMLSpanElement[] = [];
-
-  for (const token of tokens) {
-    if (!token) continue;
-    if (/^\s+$/.test(token)) {
-      frag.appendChild(document.createTextNode(token));
-    } else {
-      const span = document.createElement("span");
-      span.textContent = token;
-      span.style.display = "inline-block";
-      span.style.willChange = "opacity, transform";
-      span.setAttribute("data-tf-word", "true");
-      frag.appendChild(span);
-      words.push(span);
-    }
-  }
-
-  el.textContent = "";
-  el.appendChild(frag);
-  return { el, originalHtml, words };
-}
-
-function restoreSplits(records: SplitRecord[]) {
-  for (const rec of records) {
-    rec.el.innerHTML = rec.originalHtml;
-  }
-  records.length = 0;
-}
+import { restoreSplits, splitElementWords, type SplitRecord } from "./motion-text-utils";
 
 /**
  * Scroll-scrubbed motion system for `/work` (Hero preserved untouched).

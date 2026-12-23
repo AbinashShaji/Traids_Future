@@ -10,13 +10,13 @@ import { articles } from "../src/mock/articles.ts";
 import { settings } from "../src/mock/settings.ts";
 import { desktopNav, mobileDrawerNav, mobileNav, tabletNav } from "../src/mock/navigation.ts";
 
-test("robots generator: permits indexing of public routes and shields internal paths", () => {
+test("robots generator: permits indexing of public routes", () => {
   const robots = robotsGenerator();
   assert.ok(robots.rules, "robots should contain rules");
   const rule = Array.isArray(robots.rules) ? robots.rules[0] : robots.rules;
   assert.equal(rule.userAgent, "*");
   assert.equal(rule.allow, "/");
-  assert.deepEqual(rule.disallow, ["/dashboard", "/admin", "/login"]);
+  assert.equal(rule.disallow, undefined);
   assert.ok(robots.sitemap.endsWith("/sitemap.xml"), "robots must point to sitemap.xml");
 });
 

@@ -106,30 +106,30 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Working with Triads Future gave us a structured way to explain our factory machinery and production process clearly to architects, contractors, and out-of-region clients.\"",
     results: [],
-    coverImage: "/images/work/ambience-site.jpg",
-    previewVideo: "/images/work/ambience-site.mp4",
+    coverImage: "/images/work/ambience-interior-factory/website-desktop.jpg",
+    previewVideo: "/images/work/ambience-interior-factory/website-preview.mp4",
     websiteUrl: "https://ambienceinterio.com/",
     gallery: [
-      "/images/work/ambience-site.jpg",
-      "/images/work/ambience-interior-factory.jpg",
-      "/images/work/ambience-cnc-canopy.jpg",
-      "/images/work/ambience-cnc-panel.jpg",
+      "/images/work/ambience-interior-factory/website-desktop.jpg",
+      "/images/work/ambience-interior-factory/cnc-screen-seating.jpg",
+      "/images/work/ambience-interior-factory/cnc-pergola-canopy.jpg",
+      "/images/work/ambience-interior-factory/cnc-botanical-panel.jpg",
     ],
     galleryImages: [
       {
-        url: "/images/work/ambience-site.jpg",
+        url: "/images/work/ambience-interior-factory/website-desktop.jpg",
         alt: "Ambience Interior Factory live website showcase",
       },
       {
-        url: "/images/work/ambience-interior-factory.jpg",
+        url: "/images/work/ambience-interior-factory/cnc-screen-seating.jpg",
         alt: "Ambience Interior Factory CNC laser-cut architectural metal screen and custom wood seating",
       },
       {
-        url: "/images/work/ambience-cnc-canopy.jpg",
+        url: "/images/work/ambience-interior-factory/cnc-pergola-canopy.jpg",
         alt: "Ambience Interior Factory geometric CNC-fabricated metal pergola canopy",
       },
       {
-        url: "/images/work/ambience-cnc-panel.jpg",
+        url: "/images/work/ambience-interior-factory/cnc-botanical-panel.jpg",
         alt: "Ambience Interior Factory precision laser-cut botanical privacy panel",
       },
     ],
@@ -201,12 +201,12 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Triads Future brought visual order and planning discipline to how our interior projects and capabilities appear online.\"",
     results: [],
-    coverImage: "/images/work/morespace-cover.jpg",
+    coverImage: "/images/work/morespace-interior/living-room-showcase.jpg",
     brandLogo: "/brand/clients/morespace-interior.svg",
-    gallery: ["/images/work/morespace-cover.jpg"],
+    gallery: ["/images/work/morespace-interior/living-room-showcase.jpg"],
     galleryImages: [
       {
-        url: "/images/work/morespace-cover.jpg",
+        url: "/images/work/morespace-interior/living-room-showcase.jpg",
         alt: "Warm minimalist residential interior design living room",
       },
     ],
@@ -277,12 +277,12 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Campaign targeting and clear service messaging helped focus enquiries on customers who genuinely needed specialized repair work.\"",
     results: [],
-    coverImage: "/images/work/shaftech-cover.jpg",
+    coverImage: "/images/work/shaftech-repairs/motherboard-repair-cover.jpg",
     brandLogo: "/brand/clients/shaftech-repairs.png",
-    gallery: ["/images/work/shaftech-cover.jpg"],
+    gallery: ["/images/work/shaftech-repairs/motherboard-repair-cover.jpg"],
     galleryImages: [
       {
-        url: "/images/work/shaftech-cover.jpg",
+        url: "/images/work/shaftech-repairs/motherboard-repair-cover.jpg",
         alt: "Close-up precision electronic circuit board and microchip hardware",
       },
     ],
@@ -355,11 +355,11 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Planned concepts and editing coordination turned our key messages into approachable short-form video content ready for social platforms.\"",
     results: [],
-    coverImage: "/images/work/njneobles-cover.jpg",
-    gallery: ["/images/work/njneobles-cover.jpg"],
+    coverImage: "/images/work/nj-neobliss/clinic-video-shoot-cover.jpg",
+    gallery: ["/images/work/nj-neobliss/clinic-video-shoot-cover.jpg"],
     galleryImages: [
       {
-        url: "/images/work/njneobles-cover.jpg",
+        url: "/images/work/nj-neobliss/clinic-video-shoot-cover.jpg",
         alt: "Video editing timeline during post-production for short-form social reels",
       },
     ],
@@ -433,11 +433,11 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Our promotional designs and social templates now carry one recognizable, energetic look across campaigns.\"",
     results: [],
-    coverImage: "/images/work/njfitness-cover.jpg",
-    gallery: ["/images/work/njfitness-cover.jpg"],
+    coverImage: "/images/work/nj-fitness-fusion/boxing-gloves-cover.jpg",
+    gallery: ["/images/work/nj-fitness-fusion/boxing-gloves-cover.jpg"],
     galleryImages: [
       {
-        url: "/images/work/njfitness-cover.jpg",
+        url: "/images/work/nj-fitness-fusion/boxing-gloves-cover.jpg",
         alt: "Modern strength training gym studio with rows of dumbbells",
       },
     ],
@@ -511,25 +511,25 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Guests can now review our rooms, amenities, and stay options clearly on mobile before reaching out.\"",
     results: [],
-    coverImage: "/images/work/bikis-site.jpg",
-    previewVideo: "/images/work/bikis-site.mp4",
+    coverImage: "/images/work/bikis-palm-villa/website-desktop.jpg",
+    previewVideo: "/images/work/bikis-palm-villa/website-preview.mp4",
     websiteUrl: "https://bikispalmvilla.com/",
     gallery: [
-      "/images/work/bikis-site.jpg",
-      "/images/work/bikis-palm-villa.jpg",
-      "/images/work/bikis-riverside-view.webp",
+      "/images/work/bikis-palm-villa/website-desktop.jpg",
+      "/images/work/bikis-palm-villa/villa-pool-exterior.jpg",
+      "/images/work/bikis-palm-villa/kerala-riverside-aerial.webp",
     ],
     galleryImages: [
       {
-        url: "/images/work/bikis-site.jpg",
+        url: "/images/work/bikis-palm-villa/website-desktop.jpg",
         alt: "Biki's Palm Villa live website showcase",
       },
       {
-        url: "/images/work/bikis-palm-villa.jpg",
+        url: "/images/work/bikis-palm-villa/villa-pool-exterior.jpg",
         alt: "Biki's Palm Villa aerial exterior view with private swimming pool and tropical greenery",
       },
       {
-        url: "/images/work/bikis-riverside-view.webp",
+        url: "/images/work/bikis-palm-villa/kerala-riverside-aerial.webp",
         alt: "Biki's Palm Villa aerial view of surrounding Kerala backwaters and lush palms",
       },
     ],
@@ -600,26 +600,26 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Organizing our pages and metadata around real search intent gave our site much stronger organic foundations.\"",
     results: [],
-    coverImage: "/images/work/mukalgo-site.jpg",
-    previewVideo: "/images/work/mukalgo-site.mp4",
+    coverImage: "/images/work/mukal-go/website-desktop.jpg",
+    previewVideo: "/images/work/mukal-go/website-preview.mp4",
     websiteUrl: "https://mukalgo.com/",
     brandLogo: "/brand/clients/mukal-go.webp",
     gallery: [
-      "/images/work/mukalgo-site.jpg",
-      "/images/work/mukalgo-kerala.webp",
-      "/images/work/mukalgo-tea-estates.jpg",
+      "/images/work/mukal-go/website-desktop.jpg",
+      "/images/work/mukal-go/kerala-hills-lake.webp",
+      "/images/work/mukal-go/tea-estates-aerial.jpg",
     ],
     galleryImages: [
       {
-        url: "/images/work/mukalgo-site.jpg",
+        url: "/images/work/mukal-go/website-desktop.jpg",
         alt: "MukalGo live website showcase",
       },
       {
-        url: "/images/work/mukalgo-kerala.webp",
+        url: "/images/work/mukal-go/kerala-hills-lake.webp",
         alt: "MukalGo Kerala hill station and misty lake landscape destination view",
       },
       {
-        url: "/images/work/mukalgo-tea-estates.jpg",
+        url: "/images/work/mukal-go/tea-estates-aerial.jpg",
         alt: "MukalGo aerial view across green terraced tea plantations in Kerala",
       },
     ],
@@ -690,12 +690,12 @@ export const projects: Project[] = [
     draftTestimonial:
       "DRAFT — REQUIRES CLIENT APPROVAL: \"Automating routine enquiry routing helped keep customer responses structured and reduced repetitive manual follow-up.\"",
     results: [],
-    coverImage: "/images/work/zequa-cover.jpg",
+    coverImage: "/images/work/zequa/automation-workflow-cover.jpg",
     brandLogo: "/brand/clients/zequa.svg",
-    gallery: ["/images/work/zequa-cover.jpg"],
+    gallery: ["/images/work/zequa/automation-workflow-cover.jpg"],
     galleryImages: [
       {
-        url: "/images/work/zequa-cover.jpg",
+        url: "/images/work/zequa/automation-workflow-cover.jpg",
         alt: "Clean analytics and automated workflow interface on a dark laptop display",
       },
     ],

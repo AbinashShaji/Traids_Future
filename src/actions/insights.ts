@@ -36,18 +36,3 @@ export async function getFeaturedArticle() {
 export async function getHomeInsights(limit = 3) {
   return findHomeInsights(limit);
 }
-
-export async function createInsight(_formData: FormData) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] createInsight called — no backend connected.");
-}
-
-export async function updateInsight(_id: string, _formData: FormData) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] updateInsight called — no backend connected.");
-}
-
-export async function deleteInsight(_id: string) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] deleteInsight called — no backend connected.");
-}

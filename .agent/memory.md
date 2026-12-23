@@ -3141,3 +3141,178 @@ In accordance with `.agent/FINZAVE_FRONTEND_DESIGN_ANALYSIS.md` and the updated 
   - `pnpm test`: **PASS** (`38/38` tests passing, `0` failed, `0` skipped).
   - `pnpm build`: **PASS** (compiled in `8.2s`, TypeScript `20.5s`, `47/47` static pages generated in `5.1s`).
 - **Note**: Visual feel check pending in browser across `/work`, `/about`, `/insights`, and `/contact` (did not open browser).
+
+---
+
+## 109. Phase 109 — Digital Asset Management & `public/` Reorganisation
+
+- **Goal**: Organise all 58 assets in `public/` by actual visual content, purpose, and client/project ownership with consistent kebab-case filenames, preserving exact original quality, formats, and backup originals (zero deletions, zero re-compression).
+- **Duplicate & Redundancy Findings**:
+  - **0 byte-identical duplicates** across all 58 files (SHA-256 verified).
+  - The 9 files previously inside `public/brand/client logo/` are **original client-supplied raster masters** (unreferenced in code), distinct from the 9 web-ready transparent/vector logos in `public/brand/clients/` (`endura-gym.png`, `shaftech-repairs.png`, `mukal-go.webp`, and 6 pure vector SVGs without embedded rasters). Preserved all 9 masters safely under `public/brand/clients/originals/` and corrected the filename typo `Edura GYM.jpeg` → `endura-gym-original.jpeg`.
+  - Removed empty legacy folders `public/brand/client logo` and `public/brand/Founders`.
+- **New `public/` Folder Hierarchy (58 files total)**:
+  - `public/brand/identity/` — `triads-future-header-logo.svg` (was `triads_future_header_logo (1).svg`), `triads-future-triangle-mark.svg` (was `triad_future_triangle_logo.svg`).
+  - `public/brand/clients/` — 9 active web-ready client logos (unchanged filenames to preserve test invariants & avoid churn).
+  - `public/brand/clients/originals/` — 9 original client-supplied raster masters (`*-original.{jpeg,webp}`).
+  - `public/docs/` — `customer-testimonials-natural-draft.pdf` (moved out of `public/brand/`).
+  - `public/images/team/` — `abin-g-achankunju.jpeg`, `ashwin-abraham-jose.jpeg`, `rizwan-salim.jpeg`, `sreejil-j-kumar.jpeg` (moved from `public/brand/Founders/`).
+  - `public/images/work/<client-slug>/` — All 18 portfolio files grouped per client project:
+    - `ambience-interior-factory/`: `website-desktop.jpg`, `website-preview.mp4`, `cnc-screen-seating.jpg`, `cnc-pergola-canopy.jpg`, `cnc-botanical-panel.jpg`.
+    - `bikis-palm-villa/`: `website-desktop.jpg`, `website-preview.mp4`, `villa-pool-exterior.jpg`, `kerala-riverside-aerial.webp`.
+    - `morespace-interior/`: `living-room-showcase.jpg`.
+    - `mukal-go/`: `website-desktop.jpg`, `website-preview.mp4`, `kerala-hills-lake.webp`, `tea-estates-aerial.jpg`.
+    - `nj-fitness-fusion/`: `boxing-gloves-cover.jpg`.
+    - `nj-neobliss/`: `clinic-video-shoot-cover.jpg`.
+    - `shaftech-repairs/`: `motherboard-repair-cover.jpg`.
+    - `zequa/`: `automation-workflow-cover.jpg`.
+  - `public/images/insights/` — 15 article covers renamed from `art-01..15.jpg` to `01-future-businesses-evolve.jpg` through `15-next-era-business-growth.jpg`.
+- **Codebase References Updated** (zero layout/design/animation changes):
+  - `src/components/core-members-curtain.tsx` (4 team portrait paths)
+  - `src/mock/projects.ts` (all 8 projects: covers, videos, galleries)
+  - `src/mock/articles.ts` (all 15 articles: `coverImage` and `featuredImage`)
+  - `src/mock/testimonials.ts` (`sourceFile` PDF path)
+  - `tests/testimonials.test.mjs` (`sourceFile` assertion)
+- **Verification Results**:
+  - Asset reference integrity check: `UNIQUE_REFS_CHECKED=47`, `MISSING=0`, `STALE_REFS=0`.
+  - `pnpm exec eslint` (all 5 modified files): **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`38/38` tests passing).
+  - `pnpm build`: **PASS** (compiled in `8.6s`, TypeScript `10.2s`, `47/47` static pages generated in `3.3s`).
+
+---
+
+## 110. Phase 110 — Comprehensive Pre-Production Audit (Read-Only)
+
+- **Audit Date**: 2026-12-23
+- **Scope**: Complete read-only audit of all 22 `page.tsx` routes (`47` build targets), `loading.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, server actions, security/env hygiene, SEO metadata, responsive clipping patterns, asset weights, and automated checks. Zero website source code modified.
+- **Full Report Artifact**: `C:\Users\abina\.gemini\antigravity\brain\a2b3d765-2725-48c0-81c2-96eb85ed18db\pre-production-audit-report.md`
+- **Automated Checks Executed**:
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors)
+  - `pnpm exec eslint .`: **PASS** (`0` errors, `0` warnings across entire repo)
+  - `pnpm test`: **PASS** (`38/38` passing, `1.14s`)
+  - `pnpm audit`: **PASS** (`No known vulnerabilities found`)
+  - `pnpm build`: **FAIL (Windows/OneDrive `EPERM` lock)** on `.next\server\app\(cms)` while `next dev` runs (last clean build was Phase 109: `47/47` static pages in `3.3s`).
+- **Key Verified Findings (Verdict: `Not Production Ready` — 5 Blocking Items)**:
+  1. **Critical**: 11 `/dashboard/**` CMS routes unprotected (`middleware.ts`/`proxy.ts` absent, no auth check in `(cms)/layout.tsx`), mock hardcoded appointments, desktop-only layout (`w-64 fixed` + `pl-64`), no `noindex`.
+  2. **Critical**: `.env.local` has empty `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, and `LEAD_SENDER_EMAIL` (live contact delivery unconfigured/untested).
+  3. **High**: `submitContactInquiry()` uses only an in-memory `Map` dedup — lacks persistent rate limiting, honeypot, or bot challenge.
+  4. **High**: Clean `pnpm build` blocked locally by `EPERM` lock (must run in CI or with `next dev` stopped before release).
+  5. **High**: Testimonials remain `sourceStatus: "pdf_draft"` pending client sign-off and `nj-beauty-clinic.svg` entity confirmation.
+  - **Non-blocking High/Medium/Low**: Duplicate `| Triads Future` title suffix on 7 routes (`about`, `solutions`, `work`, `work/[slug]`, `contact`, `privacy`, `terms`); remaining `max-h-[950px] overflow-hidden` clipping risk on `not-found.tsx`, `about`, `solutions`, `work` heroes; missing `error.tsx`/`global-error.tsx`; missing canonicals/OG images/`Organization` JSON-LD on non-Insights routes; missing `noindex` on `/thank-you`; missing CSP & HSTS headers in `next.config.ts`; unconfigured newsletter backend; stale Privacy Policy date (`August 2026`); missing `Evil Empire` CC BY attribution (Tup Wanders); external Unsplash image on `/about:146`; 2 unused components (`filter-chips.tsx`, `section-heading.tsx`); 12 `[MOCK]` `console.log`s; unused `DATABASE_URL`/`JWT_SECRET` in local `.env` (gitignored); `36/72` (`50%`) Client Components and `2.88 MB` of work MP4 previews.
+- **Note**: No browser/Lighthouse runtime testing was performed during this audit.
+
+---
+
+## 111. Phase 111 — Complete Removal of Unfinished CMS / Dashboard
+
+- **Goal**: Safely remove the entire unused `/dashboard/**` CMS system, auth stubs, mock CRUD actions, CMS-only components, routing flags, and obsolete `.env` variables while preserving 100% of the public website.
+- **Removed Files & Folders**:
+  - `src/app/(cms)/` (entire route group: `layout.tsx`, `dashboard/page.tsx`, `appointments`, `faq`, `insights`, `media`, `profile`, `settings`, `testimonials`, `work/page.tsx`, `work/project-form.tsx`, `work/add/page.tsx`, `work/[id]/edit/page.tsx` — 13 files total).
+  - `src/actions/auth.ts` (mock `login`, `logout`, `getSession` stubs).
+  - `src/components/card.tsx` (used exclusively by `src/app/(cms)/dashboard/page.tsx`; zero public references).
+  - `.env` (gitignored legacy file containing only unused `DATABASE_URL` and `JWT_SECRET`; `.env.local` and `.env.example` left intact).
+- **Modified Files (References & Mock CRUD Cleanup)**:
+  - `src/actions/faq.ts` — removed `createFAQ`, `updateFAQ`, `deleteFAQ` stubs (preserved `getFAQs`, `getFAQ`).
+  - `src/actions/insights.ts` — removed `createInsight`, `updateInsight`, `deleteInsight` stubs (preserved all read helpers).
+  - `src/actions/projects.ts` — removed `createProject`, `updateProject`, `deleteProject` stubs (preserved all read helpers).
+  - `src/actions/testimonials.ts` — removed `createTestimonial`, `updateTestimonial`, `deleteTestimonial` stubs (preserved all read helpers).
+  - `src/providers/root-providers.tsx` — removed `usePathname` & `isCms` checks so `<Navigation />` and `<TriadsCursor />` mount unconditionally.
+  - `src/providers/lenis-provider.tsx` — removed `isCmsRoute` checks & CMS comments.
+  - `src/app/robots.ts` — removed obsolete `disallow: ["/dashboard", "/admin", "/login"]` rule.
+  - `tests/routes-and-metadata.test.mjs` — updated `robots` test to match cleaned `robots.ts`.
+  - `tests/security-and-auth.test.mjs` — removed deleted `auth.ts` import/stub tests; preserved `next.config.ts` header tests and added assertion verifying `src/app/(cms)`, `src/actions/auth.ts`, and `src/components/card.tsx` do not exist.
+- **Verification Results**:
+  - Leftover CMS reference sweep (`src/` & `tests/`): **`LEFTOVER_REFS=0`**.
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm exec eslint .`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm test`: **PASS** (`36/36` passing — 3 old auth stub tests replaced by 1 CMS removal test).
+  - `pnpm build`: **BLOCKED by local environment lock** — `EPERM: operation not permitted, unlink '.next\server\app\(cms)'` (Windows/OneDrive lock on stale `.next` artifact while `next dev` runs). Next build loads only `.env.local` (confirming legacy `.env` removed).
+- **Remaining Action**: Stop `next dev`, delete stale `.next`, and run `pnpm build` (plus runtime 404 check on `/dashboard`) on a clean unlocked filesystem / CI pipeline.
+
+---
+
+## 112. Phase 112 — Full Codebase Redundancy & Production Audit (`PRODUCTION_CODEBASE_AUDIT.md`)
+
+- **Audit Date**: 2026-12-23
+- **Mode**: Analysis-only (zero existing source files modified, deleted, renamed, or moved).
+- **Report Location**: `PRODUCTION_CODEBASE_AUDIT.md` (project root).
+- **Scope Examined**: Complete root directory, `src/` (all App Router routes, `40` components, `4` hooks, `3` providers, `2` utils, `6` server actions, `1` lib, `7` mock data files), `tests/`, `docs/`, `public/`, `.agent/`, `package.json`, `pnpm-workspace.yaml`, `tsconfig.json`, `eslint.config.mjs`, `next.config.ts`, `.gitignore`.
+- **Key Verified Findings**:
+  - **0 duplicate public pages** (`36` public static/SSG routes across distinct purposes; zero CMS routes left).
+  - **0 unused `package.json` dependencies** (all runtime deps & devDeps accounted for; `react-dom` is required peer, `@types/*` are ambient typings).
+  - **2 unused components (`0` imports)**: `src/components/filter-chips.tsx`, `src/components/section-heading.tsx` (plus unused `TriadMark` export in `src/components/triad-mark.tsx`; `TriadPanel` is active on `/about`).
+  - **1 duplicate helper pair**: `splitElementWords()` / `restoreSplits()` duplicated verbatim between `src/hooks/use-homepage-motion.ts` and `src/hooks/use-subpage-motion.ts`.
+  - **Stale artifacts/config**: `build/` (`256.22 MB` stale Next `16.3.8` cache, gitignored), Prisma `allowBuilds` entries in `pnpm-workspace.yaml`, overlapping `docs/CODE_GUIDE.md` vs `docs/CODEBASE-GUIDE.md` plus stale doc refs to removed CMS/Prisma/`team.ts`, and `.agent/` (`38.77 MB` incl. non-production cloned skills/reference assets — keep `memory.md`).
+  - **New security/hygiene catch**: `public/docs/customer-testimonials-natural-draft.pdf` is publicly served at `/docs/...` — consider moving outside `public/` to `docs/`.
+  - **Zero `console.log`/`TODO`/`FIXME`/`[MOCK]`** in `src/` (only 2 server-side `console.error` calls in `src/actions/contact.ts`).
+- **Pending Actions**: Awaiting user review & approval before executing any cleanup or production fixes from `PRODUCTION_CODEBASE_AUDIT.md`.
+
+---
+
+## 113. Phase 113 — Verified Production Codebase Cleanup (`PRODUCTION_CLEANUP_REPORT.md`)
+
+- **Report Location**: `PRODUCTION_CLEANUP_REPORT.md` (project root).
+- **Removed**:
+  - `src/components/filter-chips.tsx` (`0` imports)
+  - `src/components/section-heading.tsx` (`0` imports)
+  - Unused `TriadMark` / `TriadMarkProps` exports from `src/components/triad-mark.tsx` (preserved `TriadPanel`)
+  - Obsolete `@prisma/client`, `@prisma/engines`, and `prisma` lines from `pnpm-workspace.yaml`
+  - Stale root `build/` directory (`256.22 MB`, gitignored Next `16.3.8` cache; `.next/` preserved)
+  - Empty `public/docs/` directory after PDF move
+- **Moved**: `public/docs/customer-testimonials-natural-draft.pdf` → `docs/customer-testimonials-natural-draft.pdf` (no longer publicly served); updated `src/mock/testimonials.ts` and `tests/testimonials.test.mjs`.
+- **Deduplicated**: Extracted `splitElementWords()` and `restoreSplits()` into `src/hooks/motion-text-utils.ts` (optional `willChange` parameter preserves exact behavior in `use-homepage-motion.ts` and `use-subpage-motion.ts`).
+- **Docs Aligned**: Updated `docs/ARCHITECTURE.md`, `docs/ROUTES.md`, `docs/SECURITY.md`, and `docs/CODE_GUIDE.md`; added historical pointer banner to `docs/CODEBASE-GUIDE.md`. Preserved all historical root docs and `docs/Triads_Future_Complete_Insights_Article_Content.pdf`.
+- **Verification Results**:
+  - Stale ref sweep: `STALE_HITS=0`, `EXISTS_BUILD=false`, `EXISTS_PUBLIC_DOCS=false`, `EXISTS_DOCS_PDF=true`, `EXISTS_INSIGHTS_PDF=true`.
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors)
+  - `pnpm exec eslint .`: **PASS** (`0` errors, `0` warnings)
+  - `pnpm test`: **PASS** (`36/36` passing)
+  - `pnpm build`: **PASS** (`8.8s` compile, `14.2s` TS, **`37/37` clean public static pages generated in `2.8s`**, zero `/dashboard` routes).
+- **Remaining Pre-Launch Items**: Live Resend credentials & delivery test, persistent rate limiting/anti-spam on contact form, client sign-off on 8 `pdf_draft` testimonials & `nj-beauty-clinic.svg`, duplicate `<title>` suffixes (7 routes), `/thank-you` `noindex`, canonicals/OG/JSON-LD, `error.tsx`/`global-error.tsx`, `max-h-[950px]` fixes (4 files), HSTS/CSP, `Evil Empire` CC BY credit, `/about` Unsplash photo, Privacy Policy update, and newsletter webhook.
+
+---
+
+## 114. Phase 114 — Marked All 8 Testimonials as Client-Approved
+
+- **User Confirmation**: Triads Future confirmed all 8 testimonials in `src/mock/testimonials.ts` were supplied and already approved by their respective clients.
+- **Modified**: `src/mock/testimonials.ts` — changed all 8 entries from `sourceStatus: "pdf_draft"` to `sourceStatus: "client_confirmed"` and updated the file header note accordingly. Preserved all quote wording, client names, order, mappings, and logo paths verbatim.
+- **Verification**: `pnpm exec eslint src/mock/testimonials.ts` (**PASS**, 0 errors/warnings), `pnpm exec tsc --noEmit` (**PASS**, 0 errors), `pnpm test` (**PASS**, `36/36` passing).
+
+---
+
+## 115. Phase 115 — Production Contact-Form Spam Protection & Persistent Rate Limiting
+
+- **Goal**: Replace in-memory-only contact deduplication with cross-instance persistent rate limiting, honeypot spam detection, fill-time heuristics, and URL-flood protection — zero new npm dependencies, zero visual/UX changes, Resend integration preserved.
+- **Files Created / Modified**:
+  - **Created**: `src/lib/contact-protection.ts` — Server-only module using native HTTPS `fetch` against **Upstash Redis REST `/pipeline`** (atomic `SET ... EX 120 NX` dedup lock + per-IP 10-min burst `INCR` + per-IP 24h `INCR` + global 24h Resend circuit breaker). Hashes client IPs with salted SHA-256 so raw IPs are never stored/logged. Includes `extractClientIp()` (header validation), `evaluateSpamSignals()` (`honeypot`, `< 1500ms` fill-time, `> 4` URLs), `releaseContactDedupLock()` (releases lock on Resend delivery failure so visitors can retry), optional `REQUIRE_PERSISTENT_RATE_LIMIT="true"` fail-closed mode, and bounded local fallback solely for dev/tests or transient store outage.
+  - **Created**: `tests/contact-protection.test.mjs` (`8` new unit tests covering IP extraction, salted hashing, spam signals, atomic Upstash pipeline, duplicate/rate-limit handling & lock release, fail-closed mode, fallback mode, and client UI hygiene).
+  - **Modified**: `src/actions/contact.ts` — Runs honeypot & timing checks before Zod validation, URL-flood check on sanitized message, extracts validated IP via `await headers()`, acquires persistent quota before calling Resend, releases dedup lock on delivery failure, and returns neutral accepted response on spam hits without invoking Resend or leaking internal details.
+  - **Modified**: `src/lib/contact-email.ts` — Added optional `website` and `formRenderedAt` fields to `contactInquirySchema`.
+  - **Modified**: `src/app/contact/contact-page-content.tsx` — Added visually hidden `website` honeypot input (`aria-hidden="true"`, `tabIndex={-1}`, `autoComplete="off"`, offscreen) and `formRenderedAt` state initialized via `requestAnimationFrame` (React Compiler clean), preserved `idempotencyKey` on both `duplicate` and `rate_limited` responses.
+  - **Modified**: `.env.example` — Documented Upstash Redis REST & optional tuning env vars.
+- **Verification Results**:
+  - `pnpm exec eslint` (all 5 contact/test files): **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`44/44` passing — `+8` new protection tests).
+  - `pnpm build`: **PASS** (compiled in `6.2s`, TypeScript `14.7s`, `37/37` public static pages in `3.0s`).
+- **Required Production Env Vars**:
+  - Resend: `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, `LEAD_SENDER_EMAIL`
+  - Persistent rate limiting (Upstash Redis free tier, zero extra npm deps): `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (plus optional `RATE_LIMIT_SALT`, `CONTACT_RATE_LIMIT_MAX_10M=3`, `CONTACT_RATE_LIMIT_MAX_24H=10`, `CONTACT_RATE_LIMIT_GLOBAL_24H=80`, `REQUIRE_PERSISTENT_RATE_LIMIT=true`).
+
+---
+
+## 116. Phase 116 — Mobile Hero Rotating-Word Alignment & Particle Optimization
+
+- **Root Causes Identified**:
+  1. **Rotating word doubled/overlapping on mobile**: On `< 768px`, `stableSlotRef` was centered inside `h1.text-center` with `width = maxRotatingWidth`, while `buildHeadlineScene()` sampled canvas particles/sprites at `slotRect.left` (instead of the word's centered offset), AND `setDomWordMasked()` only set `color: transparent` (leaving CSS `drop-shadow` visible), AND `commitClearFrames = 1` re-drew the canvas sprite simultaneously on top of the unmasked DOM span. Plus `rotAscent`/`rotDescent` used `actualBoundingBox*` instead of `fontBoundingBox*`, shifting italic `Instrument Serif` vertically on Android Chromium.
+  2. **Mobile particle performance**: Mobile used tight `stepCss` (`clamp(fontSizePx / 22, 1.95, 3.05)`), `dpr <= 2`, large desktop-sized canvas padding (`90–240px`), and called `hash01()` inside 60 FPS hot loops.
+- **Files Modified**:
+  - `src/components/hero-section.tsx` — Locked line 3 to `flex flex-nowrap items-baseline justify-center whitespace-nowrap`, aligned `stableSlotRef` (`inline-flex justify-center md:justify-start`), replaced GPU-heavy `drop-shadow-[...]` on the rotating word with lightweight `[text-shadow:0_0_24px_rgba(6,75,255,0.45)]`, and tightened trailing padding (`pr-2` → `pr-1.5`) across slot and measure spans.
+  - `src/components/hero-particle-canvas.tsx` — Aligned mobile rotating-word variants to their centered anchor (`slotRect.left + (slotRect.width - wordW) * 0.5` on mobile, `slotRect.left` on `md+`), switched masking from `color: transparent` to `visibility: hidden` (preserves layout box, hides shadow), removed overlapping `commitClearFrames = 1` sprite redraws on unmask, switched `rotAscent`/`rotDescent` to prefer `fontBoundingBox*`, precomputed `pRadiusFactor`/`pReturnK`/`pReturnCurl` outside the hot loop, and applied adaptive mobile scaling (`dpr <= 1.25–1.5`, device-aware `stepCss`, tighter `padX`/`padY`). Desktop (`>= 768px`) DPR, density, padding, and hover physics preserved.
+- **Verification Results**:
+  - `pnpm exec eslint src/components/hero-section.tsx src/components/hero-particle-canvas.tsx`: **PASS** (`0` errors, `0` warnings).
+  - `pnpm exec tsc --noEmit`: **PASS** (`0` errors).
+  - `pnpm test`: **PASS** (`44/44` passing).
+  - `pnpm build`: **PASS** (compiled in `3.4s`, TypeScript `10.3s`, `37/37` public static pages in `2.7s`).
+- **Remaining Check**: Physical mobile/DevTools visual check across `320px`, `360px`, `375px`, `390px`, and `430px` (and shake interaction on a real phone after deploy) since no browser was opened during this run.

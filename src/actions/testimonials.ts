@@ -22,18 +22,3 @@ export async function getFeaturedTestimonials() {
 export async function getTestimonialForProject(projectSlug: string) {
   return getTestimonialByProjectSlug(projectSlug) || null;
 }
-
-export async function createTestimonial(_formData: FormData) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] createTestimonial called — no backend connected.");
-}
-
-export async function updateTestimonial(_id: string, _formData: FormData) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] updateTestimonial called — no backend connected.");
-}
-
-export async function deleteTestimonial(_id: string) {
-  // Mock mode: no-op. Backend will be implemented in the next phase.
-  console.log("[MOCK] deleteTestimonial called — no backend connected.");
-}

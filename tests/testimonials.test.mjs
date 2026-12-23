@@ -35,7 +35,7 @@ test("testimonials dataset: preserves all 8 PDF clients verbatim with zero fake 
     assert.equal(item.display, true);
     assert.equal(
       item.sourceFile,
-      "public/brand/Triads_Future_Customer_Testimonials_Natural_Draft.pdf"
+      "docs/customer-testimonials-natural-draft.pdf"
     );
     assert.ok(item.quote.length > 60, `Expected full quote text for ${item.clientName}`);
     assert.equal("rating" in item, false, `Must not include fabricated rating on ${item.id}`);

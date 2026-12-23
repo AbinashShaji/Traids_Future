@@ -43,7 +43,7 @@ const CORE_MEMBERS: readonly CoreMember[] = [
       "Works closely with businesses to connect positioning, creative communication, and measurable outreach.",
     ],
     location: "Thiruvananthapuram, Kerala",
-    image: "/brand/Founders/Abin G Achankunju.jpeg",
+    image: "/images/team/abin-g-achankunju.jpeg",
   },
   {
     id: "rizwan-salim",
@@ -56,7 +56,7 @@ const CORE_MEMBERS: readonly CoreMember[] = [
       "Helps align creative assets and digital channels toward clear customer engagement and enquiries.",
     ],
     location: "Thiruvananthapuram, Kerala",
-    image: "/brand/Founders/Rizwan Salim.jpeg",
+    image: "/images/team/rizwan-salim.jpeg",
   },
   {
     id: "sreejil-j-kumar",
@@ -69,7 +69,7 @@ const CORE_MEMBERS: readonly CoreMember[] = [
       "Helps bring creative craft and connected technical delivery together across client projects.",
     ],
     location: "Thiruvananthapuram, Kerala",
-    image: "/brand/Founders/Sreejil J Kumar.jpeg",
+    image: "/images/team/sreejil-j-kumar.jpeg",
   },
   {
     id: "ashwin-abraham-jose",
@@ -82,7 +82,7 @@ const CORE_MEMBERS: readonly CoreMember[] = [
       "Supports a thoughtful, collaborative approach that keeps ideas aligned, communication clear, and client work moving steadily forward.",
     ],
     location: "Thiruvananthapuram, Kerala",
-    image: "/brand/Founders/Ashwin Abraham jose.jpeg",
+    image: "/images/team/ashwin-abraham-jose.jpeg",
   },
 ];
 

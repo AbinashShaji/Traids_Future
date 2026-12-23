@@ -5,17 +5,26 @@
  *
  * Contact form Server Action:
  * - Validates and sanitizes submitted inquiry fields on the server with Zod.
- * - Guards against accidental duplicate submissions within a 60s window.
+ * - Filters automated spam via honeypot, minimum fill-time, and URL-flood checks.
+ * - Enforces persistent cross-instance rate limiting & deduplication via Upstash Redis REST
+ *   (per-IP burst, per-IP daily, global daily Resend breaker, and 120s duplicate lock).
  * - Sends a formatted lead notification email server-side via Resend.
- * - Keeps credentials, provider details, and internal errors strictly server-side.
+ * - Keeps credentials, provider details, client IPs, and internal errors strictly server-side.
  */
 
+import { headers } from "next/headers";
 import {
   computeLeadDedupKey,
   contactInquirySchema,
   sendLeadNotificationEmail,
   type ContactInquiryInput,
 } from "../lib/contact-email";
+import {
+  checkAndAcquireContactQuota,
+  evaluateSpamSignals,
+  extractClientIp,
+  releaseContactDedupLock,
+} from "../lib/contact-protection";
 
 export type { ContactInquiryInput };
 
@@ -23,6 +32,7 @@ export type ContactSubmissionStatus =
   | "accepted"
   | "validation_error"
   | "duplicate"
+  | "rate_limited"
   | "error";
 
 export interface ContactSubmissionResult {
@@ -32,23 +42,37 @@ export interface ContactSubmissionResult {
   message: string;
 }
 
-const DEDUP_TTL_MS = 60_000;
-const recentSubmissions = new Map<string, number>();
+const ACCEPTED_RESPONSE: ContactSubmissionResult = {
+  ok: true,
+  status: "accepted",
+  title: "Thank you for reaching out!",
+  message:
+    "We've received your inquiry. Our team will review your details and get in touch with you shortly.",
+};
 
 const GENERIC_ERROR_MESSAGE =
   "We couldn't submit your inquiry right now. Please try again in a moment.";
 
-function pruneExpiredKeys(now: number) {
-  for (const [key, expiresAt] of recentSubmissions) {
-    if (expiresAt <= now) {
-      recentSubmissions.delete(key);
-    }
-  }
-}
+const RATE_LIMIT_MESSAGE =
+  "Too many inquiries were submitted recently. Please wait a few minutes and try again.";
 
 export async function submitContactInquiry(
   rawInput: ContactInquiryInput
 ): Promise<ContactSubmissionResult> {
+  // 1. Check honeypot & basic automated signals early before heavy processing
+  const earlySpam = evaluateSpamSignals({
+    honeypot: typeof rawInput?.website === "string" ? rawInput.website : "",
+    formRenderedAt:
+      typeof rawInput?.formRenderedAt === "number"
+        ? rawInput.formRenderedAt
+        : undefined,
+  });
+  if (earlySpam.isSpam) {
+    // Silent accepted response prevents bots from adapting while skipping Resend completely.
+    return ACCEPTED_RESPONSE;
+  }
+
+  // 2. Validate and sanitize every field server-side with Zod
   const parsed = contactInquirySchema.safeParse(rawInput);
   if (!parsed.success) {
     return {
@@ -61,25 +85,53 @@ export async function submitContactInquiry(
   }
 
   const lead = parsed.data;
-  const now = Date.now();
-  pruneExpiredKeys(now);
 
-  const dedupKey = computeLeadDedupKey(lead);
-  const existingExpiry = recentSubmissions.get(dedupKey);
-  if (existingExpiry && existingExpiry > now) {
+  // 3. Check sanitized message for link-flood spam
+  const contentSpam = evaluateSpamSignals({ message: lead.message });
+  if (contentSpam.isSpam) {
+    return ACCEPTED_RESPONSE;
+  }
+
+  // 4. Persistent cross-instance deduplication & multi-window rate limiting
+  const reqHeaders = await headers();
+  const clientIp = extractClientIp(reqHeaders);
+  const rawDedupKey = computeLeadDedupKey(lead);
+
+  const guard = await checkAndAcquireContactQuota({
+    ip: clientIp,
+    dedupKey: rawDedupKey,
+  });
+
+  if (!guard.allowed) {
+    if (guard.reason === "duplicate") {
+      return {
+        ok: false,
+        status: "duplicate",
+        message:
+          "We already received this inquiry. Please wait a moment before submitting again.",
+      };
+    }
+    if (guard.reason === "rate_limited") {
+      return {
+        ok: false,
+        status: "rate_limited",
+        message: RATE_LIMIT_MESSAGE,
+      };
+    }
     return {
       ok: false,
-      status: "duplicate",
-      message:
-        "We already received this inquiry. Please wait a moment before submitting again.",
+      status: "error",
+      message: GENERIC_ERROR_MESSAGE,
     };
   }
 
-  recentSubmissions.set(dedupKey, now + DEDUP_TTL_MS);
-
+  // 5. Deliver formatted lead email via Resend
   const delivery = await sendLeadNotificationEmail(lead);
   if (!delivery.ok) {
-    recentSubmissions.delete(dedupKey);
+    await releaseContactDedupLock({
+      dedupKey: guard.dedupKey,
+      mode: guard.mode,
+    });
 
     if (delivery.status === "unconfigured") {
       console.error(
@@ -98,11 +150,5 @@ export async function submitContactInquiry(
     };
   }
 
-  return {
-    ok: true,
-    status: "accepted",
-    title: "Thank you for reaching out!",
-    message:
-      "We've received your inquiry. Our team will review your details and get in touch with you shortly.",
-  };
+  return ACCEPTED_RESPONSE;
 }

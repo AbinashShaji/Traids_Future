@@ -2,48 +2,14 @@
  * FILE: src/components/triad-mark.tsx
  *
  * WHAT THIS DOES:
- * Renders Triads Future's signature visual motif: 3 ascending horizontal bars (35%, 65%, 100% opacity)
- * and the 3-step Triad panel (Strategy -> Technology -> Execution).
+ * Renders the 3-step Triad panel (Strategy -> Technology -> Execution).
  *
  * WHERE IT IS USED:
- * - Next to section headings and eyebrows across the site (`<TriadMark />`).
- * - In the About and Homepage philosophy cards (`<TriadPanel />`).
+ * - In the About page Mission/Vision section (`<TriadPanel />`).
  */
 
 import * as React from "react";
 import { cn } from "../utils/cn";
-
-export interface TriadMarkProps extends React.HTMLAttributes<HTMLSpanElement> {
-  size?: "sm" | "md" | "lg";
-}
-
-export const TriadMark: React.FC<TriadMarkProps> = ({
-  className,
-  size = "md",
-  ...props
-}) => {
-  const sizeStyles = {
-    sm: "gap-1 [&>span]:h-[2px] [&>span]:w-[8px] [&>span]:rounded-[1px]",
-    md: "gap-1 [&>span]:h-[3px] [&>span]:w-[10px] [&>span]:rounded-[1px]",
-    lg: "gap-1.5 [&>span]:h-[4px] [&>span]:w-[16px] [&>span]:rounded-[1px]",
-  };
-
-  return (
-    <span
-      className={cn(
-        "triad-mark tf-triad-live inline-flex items-center select-none",
-        sizeStyles[size],
-        className
-      )}
-      aria-hidden="true"
-      {...props}
-    >
-      <span className="bg-white opacity-35" />
-      <span className="bg-white opacity-65" />
-      <span className="bg-[#1677FF] opacity-100" />
-    </span>
-  );
-};
 
 // TriadPanel represents the tripartite metaphor (Strategy -> Technology -> Execution)
 export interface TriadStep {

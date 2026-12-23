@@ -1,3 +1,5 @@
+> **Historical Reference (Superseded):** This older walkthrough predates the CMS removal, `public/` asset reorganisation, Resend email integration, and GSAP scroll-scrubbed motion system. See [`docs/CODE_GUIDE.md`](./CODE_GUIDE.md), [`docs/ARCHITECTURE.md`](./ARCHITECTURE.md), and [`docs/ROUTES.md`](./ROUTES.md) for the current codebase.
+
 # Triads Future — Complete Beginner Codebase Guide
 
 Welcome to the **Triads Future** codebase!

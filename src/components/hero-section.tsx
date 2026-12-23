@@ -451,7 +451,7 @@ export const HeroSection: React.FC = () => {
             ref={(el) => {
               measureRefs.current[index] = el;
             }}
-            className="tf-hero-accent inline-block pr-2"
+            className="tf-hero-accent inline-block pr-1.5"
           >
             {word}
           </span>
@@ -472,7 +472,7 @@ export const HeroSection: React.FC = () => {
             ref={(el) => {
               variantMeasureRefs.current[index] = el;
             }}
-            className="tf-hero-accent inline-block pr-2"
+            className="tf-hero-accent inline-block pr-1.5"
           >
             {word}
           </span>
@@ -549,8 +549,8 @@ export const HeroSection: React.FC = () => {
             </span>
           </span>
 
-          {/* Headline 3: Static "Make" (#71717A) + Electric blue rotating word (always opacity: 1 on mobile) */}
-          <span className="tf-hero-line-3 block md:flex md:flex-nowrap md:items-baseline md:justify-center md:whitespace-nowrap max-w-full">
+          {/* Headline 3: Static "Make" (#71717A) + Electric blue rotating word (never wraps or collides) */}
+          <span className="tf-hero-line-3 flex flex-nowrap items-baseline justify-center whitespace-nowrap max-w-full">
             <span
               ref={(el) => {
                 staticTokenRefs.current[4] = el;
@@ -562,18 +562,18 @@ export const HeroSection: React.FC = () => {
 
             <span
               ref={stableSlotRef}
-              className="tf-hero-word-slot tf-hero-stage-item inline-block md:inline-flex md:justify-start md:items-baseline md:text-left overflow-visible shrink-0"
+              className="tf-hero-word-slot tf-hero-stage-item inline-flex justify-center md:justify-start items-baseline text-center md:text-left overflow-visible shrink-0"
             >
               <span
                 ref={typewriterRef}
                 className={cn(
-                  "tf-hero-word-clip inline-block opacity-100 align-baseline text-[#1677FF] drop-shadow-[0_0_24px_rgba(6,75,255,0.45)] md:whitespace-nowrap",
+                  "tf-hero-word-clip inline-block opacity-100 align-baseline text-[#1677FF] [text-shadow:0_0_24px_rgba(6,75,255,0.45)] whitespace-nowrap",
                   particleActive || reducedMotion || isMobileViewport
                     ? "overflow-visible"
                     : "overflow-hidden"
                 )}
               >
-                <span ref={rotatingWordSpanRef} className="tf-hero-accent inline-block pr-2 opacity-100">
+                <span ref={rotatingWordSpanRef} className="tf-hero-accent inline-block pr-1.5 opacity-100">
                   {renderedWord}
                 </span>
               </span>

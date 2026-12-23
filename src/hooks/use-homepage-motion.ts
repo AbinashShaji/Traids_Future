@@ -3,6 +3,7 @@
 import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { restoreSplits, splitElementWords, type SplitRecord } from "./motion-text-utils";
 
 const ALL_MOTION_SELECTORS = [
   "[data-tf-about-eyebrow]",
@@ -61,51 +62,6 @@ const ALL_MOTION_SELECTORS = [
   "[data-tf-insights-cta]",
   "[data-tf-insights-card]",
 ].join(", ");
-
-interface SplitRecord {
-  el: HTMLElement;
-  originalHtml: string;
-  words: HTMLSpanElement[];
-}
-
-/**
- * Clean, reversible word splitter for scroll-lit paragraphs and word blur-ins.
- * Preserves spaces and restores exact original markup on cleanup so React
- * StrictMode double-mounts and HMR never duplicate spans.
- */
-function splitElementWords(el: HTMLElement): SplitRecord {
-  const originalHtml = el.innerHTML;
-  const text = el.textContent ?? "";
-  const tokens = text.split(/(\s+)/);
-  const frag = document.createDocumentFragment();
-  const words: HTMLSpanElement[] = [];
-
-  for (const token of tokens) {
-    if (!token) continue;
-    if (/^\s+$/.test(token)) {
-      frag.appendChild(document.createTextNode(token));
-    } else {
-      const span = document.createElement("span");
-      span.textContent = token;
-      span.style.display = "inline-block";
-      span.style.willChange = "opacity, transform, filter";
-      span.setAttribute("data-tf-word", "true");
-      frag.appendChild(span);
-      words.push(span);
-    }
-  }
-
-  el.textContent = "";
-  el.appendChild(frag);
-  return { el, originalHtml, words };
-}
-
-function restoreSplits(records: SplitRecord[]) {
-  for (const rec of records) {
-    rec.el.innerHTML = rec.originalHtml;
-  }
-  records.length = 0;
-}
 
 /**
  * Homepage Scroll-Scrubbed Cinematic Motion System (Hero & section polarity fades untouched).
@@ -203,7 +159,7 @@ export function useHomepageMotion(containerRef: React.RefObject<HTMLElement | nu
 
         // Scroll-lit word-by-word illumination on the About lead paragraph
         if (lead) {
-          const split = splitElementWords(lead);
+          const split = splitElementWords(lead, "opacity, transform, filter");
           splitRecords.push(split);
 
           const litTl = gsap.timeline({

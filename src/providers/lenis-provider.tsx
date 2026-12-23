@@ -5,7 +5,7 @@
  * - Synchronized strictly through GSAP's single ticker (`autoRaf: false`) to prevent duplicate RAF loops
  * - Connects `lenis.on("scroll", ScrollTrigger.update)` so ScrollTrigger & scrub animations stay frame-locked
  * - Preserves native mobile touch (`syncTouch: false`), nested scrollers (`allowNestedScroll: true`),
- *   OS reduced motion (`respectReducedMotion: true`), and native scrolling on CMS (`/dashboard*`) routes
+ *   OS reduced motion (`respectReducedMotion: true`), and clean native fallback behavior
  * - Provides ref-counted scroll locking (`acquireScrollLock`) and programmatic `scrollTo` helper
  */
 "use client";
@@ -41,7 +41,6 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const pathname = usePathname();
-  const isCmsRoute = Boolean(pathname?.startsWith("/dashboard"));
 
   const lenisRef = React.useRef<Lenis | null>(null);
   const lockCountRef = React.useRef(0);
@@ -88,7 +87,7 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({
         return;
       }
 
-      // Native fallback (CMS routes or while Lenis is inactive)
+      // Native fallback (while Lenis is inactive)
       const behavior: ScrollBehavior =
         reduced || options?.immediate ? "auto" : "smooth";
       if (typeof target === "number") {
@@ -114,9 +113,9 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({
     []
   );
 
-  // Initialize Lenis strictly on public routes and drive it from GSAP's single ticker
+  // Initialize Lenis and drive it from GSAP's single ticker
   React.useEffect(() => {
-    if (typeof window === "undefined" || isCmsRoute) {
+    if (typeof window === "undefined") {
       return;
     }
 
@@ -159,7 +158,7 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [isCmsRoute]);
+  }, []);
 
   // Preserve native scroll restoration on browser Back/Forward
   React.useEffect(() => {

@@ -1,22 +1,29 @@
 # Application Routes
 
-This document outlines the primary user-facing routes and their purpose within the Triads Future application.
+Current public routes served by the Triads Future Next.js App Router application (`src/app/`). The former unfinished `/dashboard/**` CMS routes have been removed.
 
 ## Public Routes
 
-| Route | Main Component | Purpose | Data Source | Next Action |
-|-------|----------------|---------|-------------|-------------|
-| `/` | `src/app/page.tsx` | Homepage providing an overview of the Triad model, solutions, and featured work. | `src/mock/projects.ts`, `src/mock/testimonials.ts`, `src/mock/articles.ts` | Navigate to Solutions or Contact |
-| `/about` | `src/app/about/page.tsx` | Details the founding philosophy, team members, and operating principles. | `src/mock/team.ts`, `src/mock/faq.ts` | Read insights or contact |
-| `/contact` | `src/app/contact/page.tsx` | Strategy consultation booking form and general inquiries. | `src/mock/settings.ts`, `src/mock/faq.ts` | Submit contact form -> `/thank-you` |
-| `/insights` | `src/app/insights/page.tsx` | Strategic perspectives, thought leadership, and blog directory. | `src/mock/articles.ts` | Read an article (`/insights/[slug]`) |
-| `/insights/[slug]` | Not implemented in mock | Individual article details page. | `src/mock/articles.ts` | N/A |
-| `/solutions` | `src/app/solutions/page.tsx` | Detailed breakdown of offered commercial solutions. | `src/mock/solutions.ts` | Book a call |
-| `/work` | `src/app/work/page.tsx` | Case studies and featured client outcomes directory. | `src/mock/projects.ts` | Read a case study (`/work/[slug]`) |
-| `/work/[slug]` | Not implemented in mock | Individual project/case study details page. | `src/mock/projects.ts` | N/A |
-| `/thank-you` | `src/app/thank-you/page.tsx` | Confirmation page following a successful contact form submission. | N/A | Return to home |
-| `/privacy` | `src/app/privacy/page.tsx` | Static privacy policy placeholder. | N/A | N/A |
-| `/terms` | `src/app/terms/page.tsx` | Static terms of service placeholder. | N/A | N/A |
+| Route | Source | Purpose | Data Source |
+|-------|--------|---------|-------------|
+| `/` | `src/app/page.tsx` | Homepage (Hero, About, Process, Why, Who, Capabilities, Values, Clients, Featured Work, Testimonials, Insights, Closing CTA) | `projects`, `articles`, `testimonials` |
+| `/about` | `src/app/about/page.tsx` | Agency philosophy, Triad model, core values, Core Members curtain, FAQ | `src/components/core-members-curtain.tsx`, `faq` |
+| `/solutions` | `src/app/solutions/page.tsx` | 9 approved service categories and deliverables | `src/mock/solutions.ts` |
+| `/work` | `src/app/work/page.tsx` | Live launched site previews + interactive studio project showcase | `projects`, `testimonials` |
+| `/work/[slug]` | `src/app/work/[slug]/page.tsx` | Editorial case study pages (`generateStaticParams`, 8 projects) | `projects`, `testimonials` |
+| `/insights` | `src/app/insights/page.tsx` | Searchable, filterable journal directory (15 articles) | `articles` |
+| `/insights/[slug]` | `src/app/insights/[slug]/page.tsx` | Article reading view with sticky rail & `BlogPosting` JSON-LD (15 articles) | `articles` |
+| `/contact` | `src/app/contact/page.tsx` | Consultation form (Resend), direct channels, dark Google Map, FAQ | `settings`, `faq`, `src/actions/contact.ts` |
+| `/thank-you` | `src/app/thank-you/page.tsx` | Post-submission confirmation screen | Static |
+| `/privacy` | `src/app/privacy/page.tsx` | Privacy policy | `settings` |
+| `/terms` | `src/app/terms/page.tsx` | Terms & conditions | `settings` |
 
-## Protected Routes
-*Note: Authentication and Protected Routes (CMS, Admin Dashboard) are not implemented in Version 1.*
+## Metadata & System Files
+
+| Route / File | Source | Purpose |
+|--------------|--------|---------|
+| `/robots.txt` | `src/app/robots.ts` | Allows indexing of public routes and links `/sitemap.xml` |
+| `/sitemap.xml` | `src/app/sitemap.ts` | Lists 8 static routes, 8 projects, and 15 articles |
+| Loading | `src/app/loading.tsx` | Global loading overlay |
+| 404 | `src/app/not-found.tsx` | Branded not-found page |
+| Icon | `src/app/icon.png` | Application icon |

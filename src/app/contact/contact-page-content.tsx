@@ -47,6 +47,7 @@ export const contactSchema = z.object({
   email: z.union([z.string().email({ message: "Please enter a valid email address." }), z.literal("")]).optional(),
   businessName: z.string().optional(),
   message: z.string().optional(),
+  website: z.string().optional(),
 });
 
 export type ContactFormValues = z.infer<typeof contactSchema>;
@@ -71,8 +72,16 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [idempotencyKey, setIdempotencyKey] = React.useState<string>("");
   const [addressCopied, setAddressCopied] = React.useState(false);
+  const [formRenderedAt, setFormRenderedAt] = React.useState<number>(0);
   const pageRef = React.useRef<HTMLDivElement>(null);
   useContactMotion(pageRef);
+
+  React.useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      setFormRenderedAt(Date.now());
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, []);
 
   const {
     register,
@@ -88,6 +97,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
       email: "",
       businessName: "",
       message: interest ? `Interested in: ${interest}. ` : "",
+      website: "",
     },
   });
 
@@ -112,11 +122,13 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
         ...data,
         selectedService: interest || "",
         idempotencyKey: activeKey,
+        website: data.website || "",
+        formRenderedAt: formRenderedAt || undefined,
       });
 
       if (!result.ok) {
         setSubmitError(result.message);
-        if (result.status !== "duplicate") {
+        if (result.status !== "duplicate" && result.status !== "rate_limited") {
           setIdempotencyKey("");
         }
         toast.error(result.message, { duration: 6000 });
@@ -130,6 +142,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
         email: "",
         businessName: "",
         message: "",
+        website: "",
       });
       setIsSubmitted(true);
       toast.success(result.title || "Thank you for reaching out!", {
@@ -151,6 +164,7 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
     setIsSubmitted(false);
     setSubmitError(null);
     setIdempotencyKey("");
+    setFormRenderedAt(Date.now());
   };
 
   const isBusy = isSubmitting || isPending;
@@ -324,7 +338,22 @@ export function ContactPageContent({ faqs }: ContactPageContentProps) {
                     </p>
                   </div>
 
-                  <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+                  <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5 relative">
+                    {/* Visually hidden anti-spam field — left blank by real visitors */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden pointer-events-none select-none"
+                    >
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        {...register("website")}
+                      />
+                    </div>
+
                     {submitError && (
                       <div
                         role="alert"

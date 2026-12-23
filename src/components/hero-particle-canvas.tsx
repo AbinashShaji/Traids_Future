@@ -454,16 +454,38 @@ function buildHeadlineScene(
       : 0.03 * fontSizePx;
   const fontCss = `${fontWeight} ${fontSizePx}px ${fontFamily}`;
 
-  const padX = clamp(Math.round(window.innerWidth * 0.14), 90, 240);
-  const padY = clamp(Math.round(window.innerHeight * 0.16), 96, 210);
+  const isMobileDensity = window.innerWidth < 768;
+  const hwCores =
+    typeof navigator !== "undefined" && typeof navigator.hardwareConcurrency === "number"
+      ? navigator.hardwareConcurrency
+      : 6;
+  const deviceMem =
+    typeof navigator !== "undefined" &&
+    "deviceMemory" in navigator &&
+    typeof (navigator as Navigator & { deviceMemory?: number }).deviceMemory === "number"
+      ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 6
+      : 6;
+  const isLowEndMobile = isMobileDensity && (hwCores <= 4 || deviceMem <= 4);
+
+  const padX = isMobileDensity
+    ? clamp(Math.round(window.innerWidth * 0.08), 24, 56)
+    : clamp(Math.round(window.innerWidth * 0.14), 90, 240);
+  const padY = isMobileDensity
+    ? clamp(Math.round(window.innerHeight * 0.08), 32, 72)
+    : clamp(Math.round(window.innerHeight * 0.16), 96, 210);
   const width = Math.ceil(h1Rect.width + padX * 2);
   const height = Math.ceil(h1Rect.height + padY * 2);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = isMobileDensity
+    ? Math.min(window.devicePixelRatio || 1, isLowEndMobile ? 1.25 : 1.5)
+    : Math.min(window.devicePixelRatio || 1, 2);
 
-  // Calibrated particle density: lighter step on mobile (<768px) for smooth 60 FPS shake bursts
-  const isMobileDensity = window.innerWidth < 768;
+  // Calibrated particle density: adapt step size on mobile for smooth FPS while preserving desktop look
   const stepCss = isMobileDensity
-    ? clamp(fontSizePx / 22, 1.95, 3.05)
+    ? clamp(
+        fontSizePx / (isLowEndMobile ? 13 : 16),
+        isLowEndMobile ? 3.2 : 2.65,
+        isLowEndMobile ? 4.4 : 3.8
+      )
     : clamp(fontSizePx / 26, 1.38, 3.05);
 
   const probeCanvas = document.createElement("canvas");
@@ -570,11 +592,16 @@ function buildHeadlineScene(
   const rotFontCss = `${rotFontStyle}${rotFontWeight} ${rotFontSizePx}px ${rotFontFamily}`;
   probeCtx.font = rotFontCss;
   const rotMetrics = probeCtx.measureText("Hg");
-  const rotAscent = rotMetrics.actualBoundingBoxAscent || rotFontSizePx * 0.78;
-  const rotDescent = rotMetrics.actualBoundingBoxDescent || rotFontSizePx * 0.22;
+  const rotAscent =
+    rotMetrics.fontBoundingBoxAscent ||
+    rotMetrics.actualBoundingBoxAscent ||
+    rotFontSizePx * 0.8;
+  const rotDescent =
+    rotMetrics.fontBoundingBoxDescent ||
+    rotMetrics.actualBoundingBoxDescent ||
+    rotFontSizePx * 0.2;
 
   const slotRect = rotatingSlotEl.getBoundingClientRect();
-  const slotLocalLeft = slotRect.left - h1Rect.left + padX;
   const slotLocalTop = slotRect.top - h1Rect.top + padY;
 
   const rotatingVariants: BuiltWordVariant[] = [];
@@ -587,10 +614,19 @@ function buildHeadlineScene(
       ? measureEl.getBoundingClientRect()
       : slotRect;
 
+    const wordW = measureEl ? measureRect.width : slotRect.width;
+    const wordH = measureEl ? measureRect.height : slotRect.height;
+
+    // Match exact flex alignment of rotatingSlotEl (centered on mobile, left-aligned on md+)
+    const variantAnchorLeftViewport = isMobileDensity
+      ? slotRect.left + Math.max(0, (slotRect.width - wordW) * 0.5)
+      : slotRect.left;
+    const variantLocalLeft = variantAnchorLeftViewport - h1Rect.left + padX;
+
     const boxes = measureEl
       ? measureDomCharBoxes(
           measureEl,
-          slotRect.left,
+          variantAnchorLeftViewport,
           slotRect.top,
           h1Rect.left,
           h1Rect.top,
@@ -599,14 +635,11 @@ function buildHeadlineScene(
         )
       : [];
 
-    const wordW = measureEl ? measureRect.width : slotRect.width;
-    const wordH = measureEl ? measureRect.height : slotRect.height;
-
     const { sprite, spriteLeft, spriteTop, spriteWidth, spriteHeight, glyphPoints } =
       buildWordSpriteAndSamples(
         word,
         rotatingWordColor,
-        slotLocalLeft,
+        variantLocalLeft,
         slotLocalTop,
         wordW,
         wordH,
@@ -669,7 +702,7 @@ function buildHeadlineScene(
     color: rotatingWordColor,
     spanEl: rotatingWordSpanEl,
     sprite: initialVariant?.sprite ?? document.createElement("canvas"),
-    spriteLeft: initialVariant?.spriteLeft ?? slotLocalLeft,
+    spriteLeft: initialVariant?.spriteLeft ?? slotRect.left - h1Rect.left + padX,
     spriteTop: initialVariant?.spriteTop ?? slotLocalTop,
     spriteWidth: initialVariant?.spriteWidth ?? 1,
     spriteHeight: initialVariant?.spriteHeight ?? 1,
@@ -784,6 +817,11 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
     let pMorphOutDx = new Float32Array(0);
     let pMorphOutDy = new Float32Array(0);
 
+    // Precomputed per-particle jitter/variation (avoids hashing inside 60 FPS hot loops)
+    let pRadiusFactor = new Float32Array(0);
+    let pReturnK = new Float32Array(0);
+    let pReturnCurl = new Float32Array(0);
+
     // Cinematic entrance assembly arrays (scattered -> spiral converge -> crisp typography lock)
     let pIntroStartX = new Float32Array(0);
     let pIntroStartY = new Float32Array(0);
@@ -821,6 +859,9 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
     let pointerVelY = 0;
 
     const clearDomWordMask = (w: BuiltWord) => {
+      if (w.spanEl && w.spanEl.style.visibility === "hidden") {
+        w.spanEl.style.visibility = "";
+      }
       if (w.spanEl && w.spanEl.style.color === "transparent") {
         w.spanEl.style.color = "";
       }
@@ -828,9 +869,12 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
 
     const setDomWordMasked = (w: BuiltWord, masked: boolean) => {
       if (!w.spanEl) return;
-      const desired = masked ? "transparent" : "";
-      if (w.spanEl.style.color !== desired) {
-        w.spanEl.style.color = desired;
+      const desired = masked ? "hidden" : "";
+      if (w.spanEl.style.visibility !== desired) {
+        w.spanEl.style.visibility = desired;
+      }
+      if (w.spanEl.style.color === "transparent") {
+        w.spanEl.style.color = "";
       }
     };
 
@@ -925,6 +969,15 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
       pTargetAlpha = new Float32Array(totalCount);
       pBaseSize = new Float32Array(totalCount);
       pColor = new Array(totalCount);
+      pRadiusFactor = new Float32Array(totalCount);
+      pReturnK = new Float32Array(totalCount);
+      pReturnCurl = new Float32Array(totalCount);
+
+      for (let i = 0; i < totalCount; i++) {
+        pRadiusFactor[i] = 0.68 + hash01(i * 17 + 9) * 0.56;
+        pReturnK[i] = 0.072 * (0.88 + hash01(i * 7 + 1) * 0.32);
+        pReturnCurl[i] = (hash01(i * 5 + 2) - 0.5) * 0.016;
+      }
 
       pMorphStartX = new Float32Array(built.wordParticleBudget);
       pMorphStartY = new Float32Array(built.wordParticleBudget);
@@ -1348,7 +1401,7 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
           }
           for (let wIdx = 0; wIdx < words.length; wIdx++) {
             setDomWordMasked(words[wIdx], false);
-            words[wIdx].commitClearFrames = 1;
+            words[wIdx].commitClearFrames = 0;
           }
           onAssemblyCompleteRef.current?.();
           scheduleWordHoldTimer();
@@ -1482,8 +1535,7 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
               let nextY = posY[i] + vy * dt60;
 
               // Gently tether particle excursion cleanly within its intensity-scaled envelope
-              const pRadiusLimit =
-                baseRadiusLimit * (0.68 + hash01(i * 17 + 9) * 0.56);
+              const pRadiusLimit = baseRadiusLimit * pRadiusFactor[i];
               const dispX = nextX - targetX[i];
               const dispY = nextY - targetY[i];
               const dispDist = Math.hypot(dispX, dispY);
@@ -1563,9 +1615,8 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
               const dx = targetX[i] - posX[i];
               const dy = targetY[i] - posY[i];
 
-              const pVar = 0.88 + hash01(i * 7 + 1) * 0.32;
-              const k = 0.072 * pVar;
-              const curl = (hash01(i * 5 + 2) - 0.5) * 0.016;
+              const k = pReturnK[i];
+              const curl = pReturnCurl[i];
 
               const ax = (dx * k - dy * curl) * dt60;
               const ay = (dy * k + dx * curl) * dt60;
@@ -1607,11 +1658,10 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
         const shouldMaskDom =
           wordHasAnyBroken || (word.isRotating && wordMorphState !== "idle");
 
-        // Seamless atomic handoff: unmask solid HTML first, keeping sprite overlay for 1 frame before clearing
+        // Clean immediate handoff: unmask crisp DOM text and clear canvas without double-painting
         setDomWordMasked(word, shouldMaskDom);
         if (wasWordBroken && !shouldMaskDom) {
-          word.commitClearFrames = 1;
-          anyActiveAnimation = true;
+          word.commitClearFrames = 0;
         }
       }
 
@@ -1714,8 +1764,7 @@ export const HeroParticleCanvas: React.FC<HeroParticleCanvasProps> = ({
             pAlpha[idx] = 0;
           }
           setDomWordMasked(rotWord, false);
-          rotWord.commitClearFrames = 1;
-          anyActiveAnimation = true;
+          rotWord.commitClearFrames = 0;
           scheduleWordHoldTimer();
         }
       }

@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 
 import nextConfig from "../next.config.ts";
-import { login, logout, getSession } from "../src/actions/auth.ts";
 
 test("next.config.ts: security headers are configured and properly structured", async () => {
   assert.ok(typeof nextConfig.headers === "function", "next.config.ts must define an async headers() function");
@@ -24,23 +25,9 @@ test("next.config.ts: security headers are configured and properly structured", 
   assert.equal(headerMap.get("X-DNS-Prefetch-Control"), "on");
 });
 
-test("auth boundaries: login stub returns explicit unconfigured error without faking authentication", async () => {
-  const dummyFormData = new FormData();
-  dummyFormData.set("email", "admin@triadsfuture.com");
-  dummyFormData.set("password", "SuperSecret123!");
-
-  const response = await login(dummyFormData);
-  assert.ok(response && response.error, "login must return an error object");
-  assert.equal(response.error, "Authentication is not configured. Backend will be implemented in the next phase.");
-});
-
-test("auth boundaries: getSession returns null preventing unauthorized session hijacking", async () => {
-  const session = await getSession();
-  assert.equal(session, null, "Mock session must return null until production authentication is configured");
-});
-
-test("auth boundaries: logout executes safely as no-op", async () => {
-  await assert.doesNotReject(async () => {
-    await logout();
-  });
+test("cms removal: no dashboard routes, auth stub, or Card CMS component remain", () => {
+  const root = process.cwd();
+  assert.equal(fs.existsSync(path.join(root, "src/app/(cms)")), false, "CMS route group must be removed");
+  assert.equal(fs.existsSync(path.join(root, "src/actions/auth.ts")), false, "auth stub must be removed");
+  assert.equal(fs.existsSync(path.join(root, "src/components/card.tsx")), false, "unused CMS Card component must be removed");
 });

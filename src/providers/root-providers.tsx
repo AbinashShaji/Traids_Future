@@ -19,7 +19,6 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
 import { Toaster } from "sonner";
 import { ScrollObserver } from "../components/scroll-observer";
 import { PreloaderProvider } from "./preloader-context";
@@ -29,16 +28,13 @@ import { Navigation } from "../components/navigation";
 import { TriadsCursor } from "../components/triads-cursor";
 
 export const RootProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const pathname = usePathname();
-  const isCms = pathname?.startsWith("/dashboard");
-
   return (
     <PreloaderProvider>
       <LenisProvider>
         <CinematicPreloader />
         <ScrollObserver />
-        {!isCms && <Navigation />}
-        {!isCms && <TriadsCursor />}
+        <Navigation />
+        <TriadsCursor />
         {children}
         <Toaster
           position="bottom-right"
